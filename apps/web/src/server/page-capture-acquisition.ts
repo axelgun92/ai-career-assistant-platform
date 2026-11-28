@@ -7,6 +7,7 @@ import {
   pageCaptureDetailPageScripts,
   pageCapturePageScriptsSettingName,
   pageCaptureScriptlessMinDescriptionChars,
+  linkedInSearchWorkplaceFilter,
   pageCaptureSiteByKey,
   RetrievedListingNormalizationError,
   reobservationEvent,
@@ -420,6 +421,8 @@ export function createPageCaptureIngestor(dependencies: PageCaptureIngestorDepen
         domain: dependencies.discovery.domain,
         receivedAt: isPageCaptureRefresh(item.lastReason) ? now() : item.firstSeenAt,
         method: "batch",
+        // LinkedIn only: the search's single workplace filter, as weak context.
+        ...(item.site === "linkedin" ? { searchWorkplaceFilter: linkedInSearchWorkplaceFilter(item.resultsPageUrl) } : {}),
       });
       const ingested = await dependencies.ingestion.ingest(raw);
       // A refresh (a saved job read again) records how it went; an

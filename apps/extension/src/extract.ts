@@ -36,6 +36,9 @@ export interface ExtractedPosting {
   remoteLocations: string[];
   // A seniority label the page's own job metadata states, as stated.
   seniority: string | null;
+  // LinkedIn only (November 28, 2026): where the employment type was read,
+  // the job's visible criteria or its JobPosting data.
+  employmentTypeBasis?: "criteria" | "json-ld" | null;
 }
 
 // How the page shows where to apply (see the envelope's applicationUrlBasis).
@@ -459,7 +462,10 @@ export function extractJobPosting(): PageExtraction {
       const value = line(item.querySelector(".description__job-criteria-text, span")?.textContent, limits.short);
       if (!label || !value) continue;
       if (label === "seniority level") result.seniority = value;
-      if (label === "employment type") result.employmentType = line(value, limits.employmentType);
+      if (label === "employment type") {
+        result.employmentType = line(value, limits.employmentType);
+        if (result.employmentType) result.employmentTypeBasis = "criteria";
+      }
     }
     result.postedAt = linkedInPostedAge();
     result.applicationUrl = linkedInApplyUrl();
@@ -910,6 +916,8 @@ export function extractJobPosting(): PageExtraction {
           applicationUrl: stated.applicationUrl ?? cardApply,
           applicationUrlBasis: stated.applicationUrl ? stated.applicationUrlBasis : cardApply ? "PAGE_APPLY_LINK" : null,
           employmentType: stated.employmentType ?? card?.employmentType ?? null,
+          // The JobPosting data's own type first, then the visible criteria.
+          employmentTypeBasis: stated.employmentType ? "json-ld" : card?.employmentType ? "criteria" : null,
           seniority: stated.seniority ?? card?.seniority ?? null,
           salaryText: stated.salaryText ?? card?.salaryText ?? null,
         }

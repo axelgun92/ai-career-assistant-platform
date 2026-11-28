@@ -10,7 +10,7 @@ import {
   PrismaTitlePolicyRepository,
   type ExtensionPairingRecord,
 } from "@ai-career/database";
-import { createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
+import { createRetrievedOpportunityNormalizer, linkedInEvidenceDiagnostics } from "@ai-career/normalization";
 import { z } from "zod";
 import { EvaluationApiError } from "./evaluation-errors";
 import { handleProductionEvaluationGet, handleProductionEvaluationPost } from "./evaluation-api";
@@ -325,7 +325,7 @@ export function getExtensionApi(): ExtensionApiHandlers {
   if (handlers) return handlers;
   const ingestion = createRetrievalIngestionService({
     repository: new PrismaManualOpportunityRepository(),
-    normalizer: createRetrievedOpportunityNormalizer(),
+    normalizer: createRetrievedOpportunityNormalizer(linkedInEvidenceDiagnostics),
   });
   const pageCaptureRepository = new PrismaPageCaptureRepository();
   // The target job titles, read for each request (November 22, 2026), and

@@ -239,6 +239,11 @@ Task 1–9 completion pass (features 1–10): Task 8 complete (534a4c7); Task 9 
   in the current monthly window, one transaction under the
   duplicate-spend and admission locks, existing queue and single worker; verified offline;
   approved by Alex and committed November 26)
+  → November 28 LinkedIn public evidence correction (salary, work arrangement, employment
+  type: shared explicit-evidence rules, location-based salary tiers, LinkedIn acquisition
+  parity, field-aware EVIDENCE_MISSING refresh, normalization:field-audit and LinkedIn-only
+  normalization:reapply; non-LinkedIn output unchanged against a committed baseline;
+  verified offline; approved by Alex and committed November 28; acceptance dry run/apply separately approved)
   → Alex runs pnpm triage:route-historical on
   the acceptance database → one LinkedIn Mode B live batch (unattended capture, continuation, title
   filter) → final end-to-end triage/evaluator acceptance → production readiness and merge

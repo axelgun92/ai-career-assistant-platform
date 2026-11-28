@@ -9,7 +9,7 @@ import {
   type RawOpportunity,
 } from "@ai-career/core";
 import { storedCompensationTiers, type StoredOpportunityFacts, type StoredSourceVersion, type StoredSourceVersionRead } from "@ai-career/database";
-import { createManualOpportunityNormalizer, createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
+import { createManualOpportunityNormalizer, createRetrievedOpportunityNormalizer, linkedInEvidenceDiagnostics } from "@ai-career/normalization";
 import {
   employmentTypeLabel,
   formatResidency,
@@ -68,7 +68,7 @@ export function storedRawOpportunity(version: StoredSourceVersion): RawOpportuni
 // manual one.
 export function productionNormalizerFor(raw: RawOpportunity): { name: string; normalizer: OpportunityNormalizer } {
   return raw.retrieval
-    ? { name: "createRetrievedOpportunityNormalizer", normalizer: createRetrievedOpportunityNormalizer() }
+    ? { name: "createRetrievedOpportunityNormalizer", normalizer: createRetrievedOpportunityNormalizer(linkedInEvidenceDiagnostics) }
     : { name: "createManualOpportunityNormalizer", normalizer: createManualOpportunityNormalizer() };
 }
 

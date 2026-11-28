@@ -319,7 +319,9 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
         rawPayload: source.rawPayload,
       })),
       provenance: provenanceRows
-        .filter((provenance) => !withheldFromEvaluator.has(provenance.fieldName) && !approximatePostingDate(provenance))
+        // Evidence-only diagnostic rows ("evidence.*", November 28, 2026) are
+        // never evaluator input.
+        .filter((provenance) => !withheldFromEvaluator.has(provenance.fieldName) && !provenance.fieldName.startsWith("evidence.") && !approximatePostingDate(provenance))
         .map((provenance) => ({
           id: provenance.id,
           sourceRecordId: provenance.sourceRecordId,

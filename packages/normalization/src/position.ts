@@ -55,6 +55,12 @@ const employmentTypes: Record<string, EmploymentType> = {
   apprentice: "APPRENTICESHIP",
   freelance: "CONTRACT",
   freelancer: "CONTRACT",
+  // November 28, 2026: a fixed-term or seasonal post is temporary, and a
+  // contract-to-hire role starts as a contract. "Permanent" alone is a
+  // qualifier, never a type (see permanence below).
+  fixedterm: "TEMPORARY",
+  seasonal: "TEMPORARY",
+  contracttohire: "CONTRACT",
 };
 
 // Words that qualify an employment type without changing it

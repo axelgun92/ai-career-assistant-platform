@@ -20,6 +20,15 @@ export const extensionCaptureSchemaVersion = 1;
 // read.
 export const pageReaderRevision = 2;
 
+// The LinkedIn evidence contract's revision (November 28, 2026), apart from
+// pageReaderRevision so no other site's stored metadata changes: a LinkedIn
+// read at this revision carried every public evidence source the current
+// reader checks for salary, work arrangement and employment type (the
+// page's JobPosting data, the visible job criteria, the salary element and
+// the full description). Reads without it are 0. Selective refresh checks
+// it field by field (page-capture.ts linkedinEvidenceStatus).
+export const linkedinEvidenceRevision = 1;
+
 // Sites whose structured validThrough is the listing's expiry, not an
 // application deadline: it states no closing date. Welcome to the Jungle and
 // Otta (October 27, 2026): a rolling expiry that moves forward on every visit.
@@ -149,6 +158,10 @@ export const extensionCaptureFieldsSchema = z
     // A seniority or experience-level label the page states in its own job
     // metadata (LinkedIn's "Seniority level"), kept as stated.
     seniority: optionalText(extensionCaptureLimits.shortText),
+    // Where the employment type was read on a LinkedIn page: its visible job
+    // criteria or its JobPosting data (November 28, 2026). Optional and set
+    // only by the LinkedIn reader; an older envelope still validates.
+    employmentTypeBasis: z.enum(["criteria", "json-ld"]).nullable().optional(),
   })
   .strict();
 
@@ -172,6 +185,9 @@ export const extensionCaptureSchema = z
     // The reader's revision (pageReaderRevision): which extraction fixes the
     // read includes. Absent from older companions: revision 0.
     readerRevision: z.number().int().min(0).max(10_000).optional(),
+    // The LinkedIn evidence revision (linkedinEvidenceRevision), sent with
+    // LinkedIn reads only. Absent: revision 0.
+    linkedinEvidenceRevision: z.number().int().min(0).max(10_000).optional(),
     editedFields: z
       .array(z.enum(extensionEditableFieldValues))
       .max(extensionEditableFieldValues.length)

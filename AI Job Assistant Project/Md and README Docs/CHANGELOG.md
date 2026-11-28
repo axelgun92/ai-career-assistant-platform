@@ -10,6 +10,18 @@ This changelog summarizes major implementation milestones and evaluator evolutio
 
 Entries are newest first. The October 15 entries below describe the project as of October 15, 2026. The entries marked "added October 16, 2026" were recovered from Git history and the branch records. The Task 9 entry was added when Task 9 closed on October 16, 2026. The Features 1–10 Gap Closure entry was added at its closeout on October 17, 2026. The Feature 11A entry was added at its closeout on October 18, 2026. The Feature 11B entry was added at its closeout on October 18, 2026. The Feature 12 entry was added when Feature 12 was implemented and verified, awaiting review, on October 18, 2026. The Feature 13 entry was added when Feature 13 was implemented and verified, awaiting review, on October 19, 2026. The Feature 14 entry was added when Feature 14 was implemented and verified, awaiting review, on October 19, 2026. The Feature 14B correction entry was added when it was implemented and verified, awaiting review, on October 23, 2026. The Feature 14B cross-source correction entry was added on October 26, 2026. The Feature 14B final cross-source batch and currency symbol correction entries were added on October 27, 2026. The Feature 14B live acceptance batch and round 2 entries were added on October 29, 2026. The Feature 15 entry was added when Feature 15 was implemented and verified, awaiting review, on October 31, 2026.
 
+### LinkedIn Public Evidence Normalization Correction (November 28, 2026; verified offline on top of `9db355b`; approved by Alex and committed)
+
+- Correction: earlier testing established LinkedIn public retrieval but did not enforce end-to-end parity for salary, work arrangement and employment type across every LinkedIn acquisition path.
+- Shared JD reading: cue-required Hybrid from office attendance ("office-flexible", "hybrid", remaining days remote), "(3)" numerals, leading "Note:", "not a remote position" as evidence; the existing office-days reading unchanged.
+- Salary: general range plus named-location exception tiers, with the applicable tier from the listing's city and state (`primaryLocationTier`, `usCityAndState`; provenance `rawText:compensation-tier-applicable`).
+- Employment type: fixed-term and seasonal → Temporary, contract-to-hire → Contract.
+- LinkedIn: employment-type basis, same-job selection keeps page facts, `f_WT` as weak search context, 14A `baseSalary`, `capture.linkedinEvidence` revision 1, `EVIDENCE_MISSING` selective refresh (field-aware `linkedinEvidenceStatus`).
+- Evidence-only provenance for LinkedIn (`evidence.*`), withheld from the evaluator.
+- New commands: `pnpm normalization:field-audit` (read-only) and `pnpm normalization:reapply` (dry run; `--apply --expect`; `--request-refresh --expect`; LinkedIn only).
+- Test tooling: normalization characterization and differential (`vitest.characterization.config.ts`, `tests/support/normalization-differential.ts`); committed non-LinkedIn baseline replay.
+- No schema change.
+
 ### Bulk Paid-Evaluation Selection (November 26, 2026; verified offline on top of `3097980`; approved by Alex and committed)
 
 - Dashboard Evaluate section: a "Paid evaluation" panel below the selection toolbar with "Evaluate N selected…"; a server preflight, then a confirmation; every exceeded limit named with a Budget settings link; jobs no longer available listed with "Deselect these jobs".

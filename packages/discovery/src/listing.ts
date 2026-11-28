@@ -131,7 +131,11 @@ export function buildRetrievedListing(
     sourceFacts.compensationText !== null ||
     sourceFacts.closingDate !== null ||
     sourceFacts.applicationUrlBasis !== null ||
-    sourceFacts.remoteLocations.length > 0;
+    sourceFacts.remoteLocations.length > 0 ||
+    // LinkedIn evidence contract (November 28, 2026; optional, other sources
+    // never set them).
+    (sourceFacts.employmentTypeBasis ?? null) !== null ||
+    (sourceFacts.searchWorkplaceFilter ?? null) !== null;
   const fields = {
     title: text(input.title),
     company: text(input.company),

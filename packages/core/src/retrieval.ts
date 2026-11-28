@@ -179,6 +179,16 @@ export const retrievedSourceFactsSchema = z
     closingDate: z.string().trim().min(1).nullable().default(null),
     applicationUrlBasis: z.enum(applicationUrlBasisValues).nullable().default(null),
     remoteLocations: z.array(z.string().trim().min(1).max(120)).max(30).default([]),
+    // LinkedIn evidence contract (November 28, 2026). Where the stated
+    // employment type came from on the page ("criteria": the visible job
+    // criteria; "json-ld": the page's JobPosting data), and the single
+    // workplace filter (f_WT) of the search a batch was taken from. The
+    // filter describes the requested result set, not the job: weak context,
+    // recorded as evidence and never a value on its own.
+    // (Optional with no default: other sources' stored facts keep their
+    // exact shape.)
+    employmentTypeBasis: z.enum(["criteria", "json-ld"]).nullable().optional(),
+    searchWorkplaceFilter: z.enum(["REMOTE", "HYBRID", "ONSITE"]).nullable().optional(),
   })
   .strict();
 export type RetrievedSourceFacts = z.infer<typeof retrievedSourceFactsSchema>;

@@ -1,4 +1,5 @@
-import { pageCaptureIncompleteRefreshes, pageCaptureRefreshReason, type PageCaptureDisposition, type PageCaptureRefreshPolicy } from "@ai-career/core";
+import { randomUUID } from "node:crypto";
+import { linkedinEvidenceStatus, linkedinFieldsResolved, pageCaptureIncompleteRefreshes, pageCaptureRefreshReason, type PageCaptureDisposition, type PageCaptureRefreshPolicy } from "@ai-career/core";
 import { Prisma } from "../generated/prisma/client";
 import { getDatabaseClient } from "./client";
 import { namedTransaction, workerTransactionOptions } from "./transaction-diagnostics";
@@ -151,19 +152,27 @@ type Transaction = Prisma.TransactionClient;
 export function latestExtensionRead(
   sourceMetadata: unknown,
   lastObservedAt: Date,
-): { readerRevision: number; readQuality: "COMPLETE" | "PARTIAL" | null; lastReadAt: Date } {
+): { readerRevision: number; readQuality: "COMPLETE" | "PARTIAL" | null; lastReadAt: Date; linkedinEvidence: number } {
   const metadata = (sourceMetadata ?? {}) as Record<string, unknown>;
   const capture = (metadata.capture ?? {}) as Record<string, unknown>;
   const lastRead = (metadata.lastRead ?? null) as Record<string, unknown> | null;
   const time = (value: unknown) => (typeof value === "string" && !Number.isNaN(Date.parse(value)) ? new Date(value) : null);
   const quality = (value: unknown): "COMPLETE" | "PARTIAL" | null => (value === "COMPLETE" || value === "PARTIAL" ? value : null);
-  const stored = { readerRevision: typeof capture.readerRevision === "number" ? capture.readerRevision : 0, readQuality: quality(capture.readQuality), lastReadAt: time(capture.capturedAt) ?? lastObservedAt };
+  // The LinkedIn evidence revision (LinkedIn reads only; 0 when absent).
+  const evidenceOf = (value: unknown) => (typeof value === "number" ? value : 0);
+  const stored = {
+    readerRevision: typeof capture.readerRevision === "number" ? capture.readerRevision : 0,
+    readQuality: quality(capture.readQuality),
+    lastReadAt: time(capture.capturedAt) ?? lastObservedAt,
+    linkedinEvidence: evidenceOf(capture.linkedinEvidence),
+  };
   const again = lastRead ? time(lastRead.at) : null;
   if (!lastRead || !again || again < stored.lastReadAt) return stored;
   return {
     readerRevision: Math.max(stored.readerRevision, typeof lastRead.readerRevision === "number" ? lastRead.readerRevision : 0),
     readQuality: quality(lastRead.readQuality),
     lastReadAt: again,
+    linkedinEvidence: Math.max(stored.linkedinEvidence, evidenceOf(lastRead.linkedinEvidence)),
   };
 }
 
@@ -263,6 +272,7 @@ export class PrismaPageCaptureRepository {
     policy: PageCaptureRefreshPolicy,
     now: Date,
     existing: Map<string, { status: PageCaptureItemStatusValue; lastReason: string | null }>,
+    site?: string,
   ): Promise<Map<string, string>> {
     const records = await transaction.sourceRecord.findMany({
       where: { source: "browser-extension", externalId: { in: cards.map((card) => card.externalId) }, opportunityId: { not: null } },
@@ -271,7 +281,20 @@ export class PrismaPageCaptureRepository {
         externalId: true,
         lastObservedAt: true,
         sourceMetadata: true,
-        opportunity: { select: { applicationUrl: true, jobDescription: true } },
+        opportunity: {
+          select: {
+            applicationUrl: true,
+            jobDescription: true,
+            // LinkedIn evidence status (November 28, 2026): the saved
+            // opportunity's target fields, kept current from stored evidence
+            // by the correction on re-read and normalization:reapply.
+            salaryMin: true,
+            salaryMax: true,
+            remoteStatus: true,
+            workArrangements: true,
+            employmentType: true,
+          },
+        },
       },
     });
     const reasons = new Map<string, string>();
@@ -281,13 +304,19 @@ export class PrismaPageCaptureRepository {
       const latest = records.find((record) => record.externalId === card.externalId);
       if (!latest) continue;
       const incompleteRefreshes = pageCaptureIncompleteRefreshes(item?.lastReason);
+      const latestRead = latestExtensionRead(latest.sourceMetadata, latest.lastObservedAt);
       const reason = pageCaptureRefreshReason({
         policy,
-        latestRead: latestExtensionRead(latest.sourceMetadata, latest.lastObservedAt),
+        latestRead,
         hasApplicationRoute: Boolean(latest.opportunity?.applicationUrl),
         hasDescription: Boolean(latest.opportunity?.jobDescription),
         incompleteRefreshes,
         now,
+        // LinkedIn only: the field-aware evidence status (never evaluated for
+        // another site).
+        ...(site === "linkedin" && latest.opportunity
+          ? { linkedinEvidence: linkedinEvidenceStatus({ site, linkedinEvidence: latestRead.linkedinEvidence, resolved: linkedinFieldsResolved(latest.opportunity) }) }
+          : {}),
       });
       if (reason) reasons.set(card.externalId, `REFRESH:${reason === "INCOMPLETE" ? incompleteRefreshes : 0}`);
     }
@@ -297,6 +326,63 @@ export class PrismaPageCaptureRepository {
   // Stages one batch in one transaction. Repeating a batch (the same batchId)
   // changes nothing; a later batch refreshes the card's stated fields and
   // last sighting. A job already in the app is not queued again.
+  // normalization:reapply --request-refresh (November 28, 2026; LinkedIn
+  // only): saved LinkedIn jobs whose stored evidence predates the current
+  // LinkedIn evidence revision and leaves a target field Unknown are queued
+  // to be read once more, exactly as a save that finds such a job due queues
+  // it (QUEUED with the refresh marker REFRESH:0, keeping its opportunity).
+  // The public page is then read only by the existing worker. A job already
+  // queued or being read is not queued again; another site's job is never
+  // queued.
+  async queueEvidenceRefresh(
+    entries: ReadonlyArray<{
+      opportunityId: string;
+      externalId: string;
+      sourceUrl: string;
+      siteJobId: string | null;
+      title: string;
+      host: string;
+      pairingId: string;
+    }>,
+    now: Date,
+  ): Promise<{ queued: string[]; alreadyQueued: string[] }> {
+    const queued: string[] = [];
+    const alreadyQueued: string[] = [];
+    for (const entry of entries) {
+      if (!entry.externalId.startsWith("linkedin:")) continue;
+      await this.database.$transaction(async (transaction) => {
+        const existing = await transaction.pageCaptureItem.findUnique({ where: { externalId: entry.externalId } });
+        if (existing && (existing.status === "QUEUED" || existing.status === "ACQUIRING") && existing.lastReason?.startsWith("REFRESH")) {
+          alreadyQueued.push(entry.opportunityId);
+          return;
+        }
+        const data = { status: "QUEUED" as const, attempts: 0, nextAttemptAt: null, lastReason: "REFRESH:0", lastSeenAt: now };
+        if (existing) {
+          await transaction.pageCaptureItem.update({ where: { id: existing.id }, data: { ...data, opportunityId: existing.opportunityId ?? entry.opportunityId } });
+        } else {
+          await transaction.pageCaptureItem.create({
+            data: {
+              ...data,
+              site: "linkedin",
+              host: entry.host,
+              externalId: entry.externalId,
+              sourceUrl: entry.sourceUrl,
+              siteJobId: entry.siteJobId,
+              title: entry.title,
+              resultsPageUrl: entry.sourceUrl,
+              firstSeenAt: now,
+              lastBatchId: randomUUID(),
+              pairingId: entry.pairingId,
+              opportunityId: entry.opportunityId,
+            },
+          });
+        }
+        queued.push(entry.opportunityId);
+      });
+    }
+    return { queued, alreadyQueued };
+  }
+
   async stageBatch(input: {
     site: string;
     host: string;
@@ -331,7 +417,7 @@ export class PrismaPageCaptureRepository {
       const savedByExternalId = await this.savedOpportunities(transaction, input.cards, input.site);
       const existingItems = await transaction.pageCaptureItem.findMany({ where: { externalId: { in: input.cards.map((card) => card.externalId) } } });
       const existingByExternalId = new Map(existingItems.map((item) => [item.externalId, item]));
-      const refreshable = input.refresh && !input.refresh.siteStopped && input.detailsAvailable ? await this.refreshReasons(transaction, input.cards, input.refresh.policy, input.receivedAt, existingByExternalId) : new Map<string, string>();
+      const refreshable = input.refresh && !input.refresh.siteStopped && input.detailsAvailable ? await this.refreshReasons(transaction, input.cards, input.refresh.policy, input.receivedAt, existingByExternalId, input.site) : new Map<string, string>();
       for (const card of input.cards) {
         const saved = savedByExternalId.get(card.externalId) ?? null;
         const existing = existingByExternalId.get(card.externalId) ?? null;
@@ -585,7 +671,7 @@ export class PrismaPageCaptureRepository {
     const existing = new Map(items.map((item) => [item.externalId, item]));
     const refreshable =
       !input.refresh.siteStopped && input.detailsAvailable
-        ? await this.refreshReasons(this.database, input.cards, input.refresh.policy, input.now, existing)
+        ? await this.refreshReasons(this.database, input.cards, input.refresh.policy, input.now, existing, input.site)
         : new Map<string, string>();
     return new Map(
       input.cards.map((card) => [

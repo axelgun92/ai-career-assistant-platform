@@ -1,4 +1,4 @@
-import { geographyCountryNames, readLocationGeography, scanGeography, type CompensationTier } from "@ai-career/core";
+import { geographyCountryNames, geographySubdivisionNames, readLocationGeography, scanGeography, type CompensationTier } from "@ai-career/core";
 
 // The primary range of country-labelled salary tiers (Workstream B, November
 // 5, 2026). A posting that states a range per country ("U.S.: $86,000 –
@@ -70,4 +70,60 @@ export function primaryCountryTier(input: {
   const index = tierCountries.indexOf(country);
   if (index < 0 || tierCountries.lastIndexOf(country) !== index) return null;
   return { index, country, evidence };
+}
+
+// The applicable tier of a general range plus named-location exceptions
+// (November 28, 2026; job-text-facts.ts generalAndExceptionTiers). The job's
+// stated location must be one U.S. city with its state ("Atlanta, GA",
+// "Springfield, Illinois", "Chicago, IL, United States"):
+//   - an exception applies when it names the location's state, or names the
+//     location's city (a whole-name comparison: "Washington DC" is the
+//     city of Washington in DC, never Washington State; a named metro never
+//     stands for its whole state);
+//   - otherwise the general range applies;
+//   - two exceptions that both apply, or a location that is absent, remote,
+//     several places or not a single U.S. city and state, establish none
+//     (the tiers are kept and the salary stays Unknown).
+// A suburb inside a named metropolitan area cannot be recognized without
+// metro membership data and is given the general range (a known limit).
+export type TierScope = { kind: "general" } | { kind: "exception"; states: readonly string[]; cities: readonly string[] };
+
+const usStateCodes = Object.keys(geographySubdivisionNames).filter((code) => code.startsWith("US-"));
+const usStateByName = new Map<string, string>([
+  ...usStateCodes.map((code) => [geographySubdivisionNames[code]!.toLowerCase(), code] as [string, string]),
+  ["washington", "US-WA"],
+  ["district of columbia", "US-DC"],
+  ["d.c.", "US-DC"],
+  ["dc", "US-DC"],
+]);
+const countryParts = /^(?:united\s+states(?:\s+of\s+america)?|u\.?s\.?a?\.?|us)$/i;
+const cityKey = (name: string) => name.toLowerCase().replace(/[.,]/g, "").replace(/\s+/g, " ").trim();
+
+export function usCityAndState(location: string | null | undefined): { city: string; state: string } | null {
+  if (!location) return null;
+  const text = location.replace(/\((?:hybrid|on-?site|in[- ]office)\)/gi, " ").trim();
+  if (/\bremote\b|;|\||\bor\b|\band\b|\d+\s+locations?|\bmultiple\b/i.test(text)) return null;
+  const parts = text.split(",").map((part) => part.trim()).filter(Boolean);
+  while (parts.length > 2 && countryParts.test(parts.at(-1)!)) parts.pop();
+  if (parts.length !== 2) return null;
+  const [city, statePart] = parts as [string, string];
+  const abbreviation = statePart.replace(/\./g, "").toUpperCase();
+  const state = /^[A-Z]{2}$/.test(abbreviation) && usStateCodes.includes(`US-${abbreviation}`) ? `US-${abbreviation}` : usStateByName.get(statePart.toLowerCase()) ?? null;
+  if (!state || !/^[A-Za-z][A-Za-z .'’-]{1,40}$/.test(city)) return null;
+  return { city, state };
+}
+
+export function primaryLocationTier(input: { scopes: ReadonlyArray<TierScope | undefined>; location: string | null }): PrimaryTier | null {
+  if (input.scopes.length < 2 || input.scopes.some((scope) => !scope)) return null;
+  const general = input.scopes.findIndex((scope) => scope!.kind === "general");
+  if (general < 0 || input.scopes.filter((scope) => scope!.kind === "general").length !== 1) return null;
+  const place = usCityAndState(input.location);
+  if (!place) return null;
+  const abbreviation = place.state.slice(3);
+  const cityForms = new Set([cityKey(place.city), cityKey(`${place.city} ${abbreviation}`)]);
+  const applying = input.scopes.flatMap((scope, index) =>
+    scope!.kind === "exception" && (scope!.states.includes(place.state) || scope!.cities.some((city) => cityForms.has(cityKey(city)))) ? [index] : [],
+  );
+  if (applying.length > 1) return null;
+  return { index: applying[0] ?? general, country: "US", evidence: input.location! };
 }

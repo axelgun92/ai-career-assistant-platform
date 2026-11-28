@@ -3,6 +3,8 @@ import {
   extensionCaptureSchema,
   extensionCaptureSchemaVersion,
   extensionEditableFieldValues,
+  linkedInJobIdFromUrl,
+  linkedinEvidenceRevision,
   pageReaderRevision,
   type ExtensionCapture,
   type ExtensionEditableField,
@@ -55,18 +57,27 @@ export function buildCaptureEnvelope(
   if (choice === "selection") {
     if (!extraction.selection) return { ok: false, problems: ["No text is selected on the page"] };
     extractor = "selection";
+    // LinkedIn only (November 28, 2026): text selected on a LinkedIn job's
+    // own page is the same job the page's reader read, so its salary, work
+    // arrangement and employment type stay with the selection. On any other
+    // site, or another job, the selection carries none (as before).
+    const sameLinkedInJob = Boolean(
+      extraction.posting?.siteJobId && linkedInJobIdFromUrl(extraction.pageUrl) === extraction.posting.siteJobId,
+    );
+    const pageFacts = sameLinkedInJob && extraction.posting ? extraction.posting : null;
     posting = {
       title: extraction.selection.title,
       description: extraction.selection.description,
       company: extraction.posting?.company ?? null,
       location: extraction.posting?.location ?? null,
-      salaryText: null,
-      salaryMin: null,
-      salaryMax: null,
-      salaryCurrency: null,
-      salaryPeriod: null,
-      workplaceType: null,
-      employmentType: null,
+      salaryText: pageFacts?.salaryText ?? null,
+      salaryMin: pageFacts?.salaryMin ?? null,
+      salaryMax: pageFacts?.salaryMax ?? null,
+      salaryCurrency: pageFacts?.salaryCurrency ?? null,
+      salaryPeriod: pageFacts?.salaryPeriod ?? null,
+      workplaceType: pageFacts?.workplaceType ?? null,
+      employmentType: pageFacts?.employmentType ?? null,
+      ...(pageFacts?.employmentTypeBasis ? { employmentTypeBasis: pageFacts.employmentTypeBasis } : {}),
       postedAt: null,
       closingDate: null,
       // Where to apply is the page's own evidence, whichever text is used.
@@ -109,6 +120,8 @@ export function buildCaptureEnvelope(
     notes: extraction.notes.slice(0, 5),
     editedFields,
     readerRevision: pageReaderRevision,
+    // LinkedIn reads only: the evidence contract this reader implements.
+    ...(linkedInJobIdFromUrl(extraction.pageUrl) ? { linkedinEvidenceRevision } : {}),
   };
   // The context is optional: it is left out rather than making the capture
   // too large to send.

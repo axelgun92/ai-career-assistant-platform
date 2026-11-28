@@ -11,7 +11,7 @@ import {
   RetrievalWorkerLock,
 } from "@ai-career/database";
 import { createFetchTransport, createPoliteTransport, defaultAdapterRegistry } from "@ai-career/discovery";
-import { createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
+import { createRetrievedOpportunityNormalizer, linkedInEvidenceDiagnostics } from "@ai-career/normalization";
 import { readRetrievalWorkerEnvironment, readServerEnvironment } from "@ai-career/shared";
 import { ZodError } from "zod";
 import { getEvaluationService } from "./evaluation-service";
@@ -206,7 +206,7 @@ async function main(): Promise<number> {
   const captureRepository = new PrismaManualOpportunityRepository();
   const ingestion = createRetrievalIngestionService({
     repository: captureRepository,
-    normalizer: createRetrievedOpportunityNormalizer(),
+    normalizer: createRetrievedOpportunityNormalizer(linkedInEvidenceDiagnostics),
   });
   const browser = settings.RETRIEVAL_BROWSER_EXECUTABLE ? browserLauncher(settings.RETRIEVAL_BROWSER_EXECUTABLE) : null;
   // The target job titles, read afresh for each run and pass (November 22,

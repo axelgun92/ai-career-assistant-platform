@@ -12,8 +12,8 @@ import {
 import { bareDollarCurrencySourceField, parseCompensation } from "./compensation";
 import { onTargetStatementFor, readJobTextFacts, remoteByExceptionValue, type TextFact } from "./job-text-facts";
 import { parseResidency, residencySourceFields } from "./residency";
-import { compensationTier, primaryTierSourceField } from "./retrieved";
-import { primaryCountryTier } from "./salary-tiers";
+import { applicableTierSourceField, compensationTier, primaryTierSourceField } from "./retrieved";
+import { primaryCountryTier, primaryLocationTier } from "./salary-tiers";
 import {
   seniorityFromTitle,
   standardizeEmploymentType,
@@ -42,7 +42,16 @@ export {
 export { seniorityFromTitle, standardizeEmploymentType, workArrangementFromLocation } from "./position";
 export { readPositionEvidence, type PositionEvidence, type PositionEvidenceFact } from "./position-evidence";
 export { decodeHtmlEntities, htmlToText, markdownToText } from "./html-text";
-export { createRetrievedOpportunityNormalizer, structuredCompensationApplies } from "./retrieved";
+export {
+  applicableTierSourceField,
+  createRetrievedOpportunityNormalizer,
+  evidenceFieldPrefix,
+  isLinkedInListing,
+  linkedInEvidenceDiagnostics,
+  structuredCompensationApplies,
+  type RetrievedNormalizerOptions,
+} from "./retrieved";
+export { primaryLocationTier, usCityAndState } from "./salary-tiers";
 export { explicitArrangementOpen, explicitNoDeadline, explicitSalaryWithheld, withdrawalSourceFields } from "./withdrawal";
 export { parseResidency, residencySourceFields, type ParsedResidency, type ResidencyStatement } from "./residency";
 
@@ -210,7 +219,7 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       const onTarget = compensation.basis === "OTE" ? null : onTargetStatementFor(rawOpportunity.description, compensation);
       // A country tier is also the role's range only when the posting's own
       // eligibility evidence names that one country (salary-tiers.ts).
-      const primary = tiers && compensationTiers.length
+      const countryTier = tiers && compensationTiers.length
         ? primaryCountryTier({
             tiers: compensationTiers,
             tierStatements: tiers.tiers.map((tier) => tier.statement),
@@ -219,6 +228,13 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
             description: rawOpportunity.description,
           })
         : null;
+      // A general range with named-location exceptions: the stated location
+      // decides (November 28, 2026).
+      const locationTier = tiers && compensationTiers.length && !countryTier
+        ? primaryLocationTier({ scopes: tiers.tiers.map((tier) => tier.scope), location })
+        : null;
+      const primary = countryTier ?? locationTier;
+      const tierSourceField = countryTier ? primaryTierSourceField : applicableTierSourceField;
       const primaryStatement = primary ? tiers!.tiers[primary.index]!.statement : null;
       const primaryCompensation = primaryStatement ? parseCompensation(primaryStatement) : null;
       const compensationBasis = primaryCompensation ? primaryCompensation.basis : onTarget?.value ?? compensation.basis;
@@ -440,10 +456,10 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       }
       if (primary && primaryCompensation && primaryStatement) {
         const evidenceText = `${primaryStatement}\n${primary.evidence}`;
-        if (primaryCompensation.minimum !== null) derived("salaryMin", primaryTierSourceField, "DETERMINISTIC", primaryCompensation.minimum, evidenceText);
-        if (primaryCompensation.maximum !== null) derived("salaryMax", primaryTierSourceField, "DETERMINISTIC", primaryCompensation.maximum, evidenceText);
-        if (primaryCompensation.currency !== null) derived("currency", primaryTierSourceField, "DETERMINISTIC", primaryCompensation.currency, evidenceText);
-        if (primaryCompensation.basis !== null) derived("compensationBasis", primaryTierSourceField, "DETERMINISTIC", primaryCompensation.basis, evidenceText);
+        if (primaryCompensation.minimum !== null) derived("salaryMin", tierSourceField, "DETERMINISTIC", primaryCompensation.minimum, evidenceText);
+        if (primaryCompensation.maximum !== null) derived("salaryMax", tierSourceField, "DETERMINISTIC", primaryCompensation.maximum, evidenceText);
+        if (primaryCompensation.currency !== null) derived("currency", tierSourceField, "DETERMINISTIC", primaryCompensation.currency, evidenceText);
+        if (primaryCompensation.basis !== null) derived("compensationBasis", tierSourceField, "DETERMINISTIC", primaryCompensation.basis, evidenceText);
       }
       if (workAuthorization) {
         derived("workAuthorizationRequirement", workAuthorization.sourceField, "DETERMINISTIC", workAuthorization.value.requirement, workAuthorization.sourceText);

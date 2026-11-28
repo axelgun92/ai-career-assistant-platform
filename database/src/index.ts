@@ -29,6 +29,7 @@ export * from "./title-policy-repository";
 export * from "./opportunity-tombstone-repository";
 export * from "./opportunity-deletion-repository";
 export * from "./source-version-reader";
+export * from "./evidence-correction-reader";
 export * from "./source-intelligence-repository";
 export * from "./market-analytics-repository";
 export * from "./personal-analytics-repository";

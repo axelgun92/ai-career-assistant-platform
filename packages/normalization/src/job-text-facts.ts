@@ -31,6 +31,14 @@ import { standardizeEmploymentType, workArrangementFromLocation } from "./positi
 // nothing is guessed from word frequency, company prose, absence or
 // location (a time zone, for example, is never inferred from a place).
 
+// Where a tier of a general range plus named-location exceptions applies
+// (November 28, 2026): the general range everywhere not named, or the
+// states and the cities / metropolitan areas an exception names, kept
+// apart (a named city never stands for its whole state).
+export type CompensationTierScope =
+  | { kind: "general" }
+  | { kind: "exception"; states: string[]; cities: string[] };
+
 export interface TextFact<T> {
   value: T;
   // Provenance marker: where in the text the value came from.
@@ -50,6 +58,13 @@ export interface JobTextFacts {
   // Remote work the posting offers only by exception, for an office-first
   // role (its remoteStatus is then HYBRID): the statement that says so.
   remoteByException: TextFact<string> | null;
+  // The posting says the position is not remote ("This is not a remote
+  // position."): Remote is excluded; nothing else is implied (November 28,
+  // 2026). Evidence for provenance.
+  notRemote: TextFact<string> | null;
+  // Part-week office attendance stated without any flexibility or remote
+  // cue: no arrangement, kept as evidence (November 28, 2026).
+  officeAttendance: TextFact<string> | null;
   employmentType: TextFact<EmploymentType> | null;
   // The compensation statement, kept whole; the normalizer parses it as
   // salary text.
@@ -59,7 +74,7 @@ export interface JobTextFacts {
   // range is the role's, so no bounds are taken (from the text or from a
   // source field). The value is the tiers' statements, kept as salary text;
   // `currency` is their one currency, if they share one.
-  compensationTiers: (TextFact<string> & { currency: string | null; tiers: Array<{ label: string; statement: string }> }) | null;
+  compensationTiers: (TextFact<string> & { currency: string | null; tiers: Array<{ label: string; statement: string; scope?: CompensationTierScope }> }) | null;
   // A bonus, commission or other variable pay the posting states on its own
   // ("Bonus potential up to $10,000"): additional pay, never the salary
   // range, kept as stated.
@@ -745,6 +760,15 @@ function modifierSentence(sentence: string): ModifierReading | null {
 }
 
 interface PositionCandidates {
+  // A statement that the position is not remote ("This is not a remote
+  // position."): it excludes Remote and states nothing else (November 28,
+  // 2026).
+  notRemote: Array<TextFact<string>>;
+  // Office attendance for part of the week stated with no flexibility or
+  // remote cue ("in-office a minimum of three (3) days per week"): the
+  // company could require more, so it states no arrangement; kept as
+  // evidence only (November 28, 2026).
+  attendanceOnly: Array<TextFact<string>>;
   // What the posting says of this position (labelled values, role
   // statements, the employer's workplace tag, page metadata).
   arrangements: Array<TextFact<WorkArrangement>>;
@@ -835,14 +859,73 @@ const onsiteCue = /\b(?:on-?site|on\s+site|in[- ]office|in[- ]person|office[- ]b
 const negatedCue = /\b(?:not|no|non|never)\s+(?:\w+\s+){0,2}?(?:fully\s+)?(?:remote|hybrid|on-?site|in[- ]office|office[- ]based)\b|n['’]t\s+(?:\w+\s+){0,2}?(?:remote|hybrid|on-?site|in[- ]office|office[- ]based)\b|\bnon-(?:remote|hybrid)\b/i;
 const arrangementAlternative = /\b(?:remote|hybrid|on-?site|in[- ]office)\s*(?:,\s*)?(?:or|\/)\s*(?:fully\s+)?(?:remote|hybrid|on-?site|in[- ]office)\b/i;
 const limitedRemote = /\bfor\s+up\s+to\b|\b(?:\d+|one|two|three|four|a\s+few)\s+(?:days|weeks)\s+(?:a|per|each)\s+year\b|\bweeks?\s+(?:a|per)\s+year\b/i;
+// A leading note marker ("Note:", "Please note:", "Important:") says nothing
+// about the statement after it; the position statement readers below are
+// anchored at the start, so it is set aside first (Salesforce, November 28,
+// 2026: "Note: This role is office-flexible …").
+const discoursePrefix = /^(?:(?:please\s+)?note|important|nb|n\.b\.|reminder)\s*[:：–—-]\s+/i;
+export function withoutDiscoursePrefix(sentence: string): string {
+  return sentence.replace(discoursePrefix, "");
+}
+
+// Office attendance on some days of the week, in the forms the office-day
+// reader above does not read ("in-office a minimum of three (3) days per
+// week", "three (3) days per week in the office", "in the office every
+// day"; Salesforce, November 28, 2026). A minimum number of office days
+// alone does not say the other days may be remote, so it gives Hybrid only
+// with an explicit flexibility or remote cue in the same statement
+// ("office-flexible", "hybrid", "the remaining days remote", "work from
+// home on the other days"); without one it is attendance only, and states
+// no arrangement. Every working day, or five days, in the office is
+// On-site (and with a flexibility cue, contradictory: nothing).
+const attendanceDayCount = String.raw`(\d|one|two|three|four|five)(?:\s*\(\s*\d\s*\))?`;
+const attendanceMinimum = String.raw`(?:at\s+least\s+|a\s+minimum\s+of\s+|minimum\s+(?:of\s+)?)?`;
+const attendancePlace = String.raw`(?:in[- ](?:the[- ])?office|in[- ]person|on[- ]?site|at\s+(?:the|our|an?)\s+office)`;
+const attendanceDays = new RegExp(
+  String.raw`\b(?:${attendancePlace}\s+(?:for\s+)?${attendanceMinimum}${attendanceDayCount}\s+days?\s+(?:a|per|each)\s+week` +
+    String.raw`|${attendanceMinimum}${attendanceDayCount}\s+days?\s+(?:a|per|each)\s+week\s+(?:in|at)\s+(?:the\s+|our\s+|an\s+)?(?:office|offices|hq|headquarters)` +
+    String.raw`|${attendancePlace}\s+(every\s+(?:work(?:ing)?\s+)?day|five\s+days|full[- ]time))\b`,
+  "i",
+);
+const flexibilityCue =
+  /\b(?:office[- ]flexible|flexible\s+(?:hybrid|office|work(?:ing)?|schedule)|hybrid|remaining\s+days?\s+(?:may\s+be\s+|can\s+be\s+|are\s+)?(?:remote(?:ly)?|from\s+home)|(?:work(?:ing)?)\s+(?:from\s+home|remotely)\s+(?:on\s+)?(?:the\s+)?(?:other|remaining)\s+days?|rest\s+of\s+the\s+week\s+(?:remotely|from\s+home))\b/i;
+export function flexibleAttendance(sentence: string): WorkArrangement | "ATTENDANCE_ONLY" | null {
+  const text = withoutDiscoursePrefix(collapse(sentence).replace(/^[-–•·*]\s*/, ""));
+  if (text.length > 250 || officeDaysArrangement(text) !== null) return null;
+  const match = attendanceDays.exec(text);
+  if (!match || indefiniteDays.test(text) || negation.test(text.slice(0, match.index + match[0].length))) return null;
+  const word = (match[1] ?? match[2] ?? "").toLowerCase();
+  const days = match[3] ? 5 : dayCounts[word] ?? Number(word);
+  const flexible = flexibilityCue.test(text);
+  if (days >= 1 && days <= 4) return flexible ? "HYBRID" : "ATTENDANCE_ONLY";
+  if (days === 5) return flexible ? null : "ONSITE";
+  return null;
+}
+
+// "This is not a remote position.", "This role is not remote.": the
+// position is not remote. It excludes Remote and implies neither On-site
+// nor Hybrid on its own (November 28, 2026).
+const notRemoteStatement =
+  /^(?:this\s+is\s+not\s+(?:a\s+)?(?:fully\s+)?remote\s+(?:role|position|job|opportunity)|(?:this|the)\s+(?:role|position|job|opportunity)\s+is\s+not\s+(?:a\s+)?(?:fully\s+)?remote(?:\s+(?:role|position|job|opportunity))?)\s*[.!]?$/i;
+export function notRemoteSentence(sentence: string): boolean {
+  const text = withoutDiscoursePrefix(collapse(sentence).replace(/^[-–•·*]\s*/, ""));
+  return text.length <= 120 && notRemoteStatement.test(text);
+}
+
 function roleArrangementStatement(sentence: string): WorkArrangement | null {
-  const text = collapse(sentence).replace(/^[-–•·*]\s*/, "");
+  const text = withoutDiscoursePrefix(collapse(sentence).replace(/^[-–•·*]\s*/, ""));
   if (text.length > 250) return null;
   if (!positionSubject.test(text) && !(text.length <= 80 && remoteAnywhereLine.test(text))) return null;
   if (negatedCue.test(text) || arrangementAlternative.test(text) || indefiniteDays.test(text) || limitedRemote.test(text)) return null;
   // Someone's past work ("… for someone who has worked remotely") is not
   // the position's arrangement.
   if (/\b(?:worked|experience|previously|prior)\b/i.test(text)) return null;
+  // Part-week office attendance in a form the office-day reader does not
+  // read: Hybrid only with a flexibility cue, otherwise unresolved (an
+  // "in-office" cue alone is never On-site for it).
+  const attendance = flexibleAttendance(text);
+  if (attendance === "HYBRID") return "HYBRID";
+  if (attendance === "ATTENDANCE_ONLY") return null;
   const cadence = officeDaysArrangement(text);
   if (hybridCue.test(text) || cadence === "HYBRID") return "HYBRID";
   if (remoteCue.test(text)) return "REMOTE";
@@ -928,7 +1011,7 @@ const arrangementLabels = [
 ];
 
 function collectArrangementAndEmployment(source: TextSource): PositionCandidates {
-  const result: PositionCandidates = { arrangements: [], generalArrangements: [], arrangementOptions: [], employments: [], arrangementConflict: false, employmentConflict: false };
+  const result: PositionCandidates = { notRemote: [], attendanceOnly: [], arrangements: [], generalArrangements: [], arrangementOptions: [], employments: [], arrangementConflict: false, employmentConflict: false };
   for (const { value, sourceText } of labelledValues(source.lines, arrangementLabels, { bareLabel: source.labelledOnly })) {
     const key = firstSentence(value).toLowerCase();
     const arrangement = labelledArrangementValues[key] ?? labelledOnlyArrangementValues[key];
@@ -1002,6 +1085,18 @@ function collectArrangementAndEmployment(source: TextSource): PositionCandidates
       const target = ofPosition ? result.arrangements : result.generalArrangements;
       target.push({ value: cadence, sourceField: marker(source, "explicit-office-days-statement"), sourceText: sentence });
     }
+    // Part-week office attendance in the forms the cadence reader does not
+    // read (November 28, 2026): Hybrid with a flexibility cue, On-site for
+    // every day, otherwise attendance only (evidence, no arrangement).
+    const attendance = sentence.length <= maxStatementLength ? flexibleAttendance(sentence) : null;
+    if (attendance === "ATTENDANCE_ONLY") {
+      result.attendanceOnly.push({ value: "OFFICE_ATTENDANCE", sourceField: marker(source, "office-attendance-without-flexibility"), sourceText: sentence });
+    } else if (attendance) {
+      const statement = withoutDiscoursePrefix(collapse(sentence).replace(/^[-–•·*]\s*/, ""));
+      const ofPosition = cadenceOfPosition.test(statement) || positionSubject.test(statement);
+      (ofPosition ? result.arrangements : result.generalArrangements).push({ value: attendance, sourceField: marker(source, "explicit-flexible-office-statement"), sourceText: sentence });
+    }
+    if (notRemoteSentence(sentence)) result.notRemote.push({ value: "NOT_REMOTE", sourceField: marker(source, "not-remote-statement"), sourceText: sentence });
     const required = roleHybridRequirement(sentence);
     if (required) result.arrangements.push({ value: required, sourceField: marker(source, "explicit-work-arrangement-statement"), sourceText: sentence });
     const stated = roleArrangementStatement(sentence);
@@ -1315,6 +1410,76 @@ function compensationTiers(statements: Array<TextFact<string>>): JobTextFacts["c
       const statement = statementOf(candidate);
       return { label: (candidate.label && tierName(statement)) || candidate.label || tierName(statement) || `Range ${index + 1}`, statement };
     }),
+  };
+}
+
+// A general base range plus ranges for named locations, in one compensation
+// passage (Salesforce, November 28, 2026: "The typical base salary range for
+// this position is $123,100 - $227,000 annually. … In California and New
+// York, and select cities in the metropolitan areas of Boston, Chicago,
+// Seattle, and Washington DC, the base pay range for this role in those
+// locations is $147,400 - $247,900 per year."). Read only when the ordinary
+// tier reading finds none:
+//   - exactly one range is the general one: it says so ("typical",
+//     "standard", "all other locations", "otherwise", "elsewhere") and names
+//     no place;
+//   - every other range names the places it is for: states (read with the
+//     shared geography) and cities or metropolitan areas (as named), kept
+//     apart;
+//   - all are base (never on-target, variable or non-annual), in one
+//     currency, and stated close together.
+// Every range is kept as a tier; which one applies is decided from the
+// job's location (salary-tiers.ts primaryLocationTier).
+const generalRangeCue = /\b(?:typical|standard|general(?:ly)?|all\s+other\s+(?:U\.?S\.?\s+)?locations|other\s+(?:U\.?S\.?\s+)?locations|otherwise|elsewhere)\b/i;
+const metroCities =
+  /\b(?:(?:select|certain|specific|some)\s+)?(?:cities|city|areas?)\s+(?:in|within)\s+the\s+(?:greater\s+)?(?:metropolitan|metro)\s+areas?\s+of\s+([^.;$]+?)(?=,\s*(?:the|this|our|base|pay|salary)\b|\s+(?:the|this|our)\s+(?:base|pay|salary|range)\b|[.;]|$)/i;
+const passageSpan = 1500;
+function cityNames(list: string): string[] {
+  return list
+    .split(/\s*,\s*(?:and\s+)?|\s+and\s+/i)
+    .map((name) => collapse(name.replace(/\b(?:the|greater)\b/gi, " ")))
+    .filter((name) => /^[A-Z][A-Za-z.'’ -]{1,40}$/.test(name));
+}
+function generalAndExceptionTiers(candidates: Array<TextFact<string>>, text: string | null): JobTextFacts["compensationTiers"] {
+  if (!text || candidates.length < 2) return null;
+  const ranges: Array<{ candidate: TextFact<string>; parsed: ParsedRange }> = [];
+  for (const candidate of candidates) {
+    const parsed = parseCompensation(candidate.value);
+    if (parsed.basis === "OTE") return null;
+    if (parsed.amountsUnknownReason !== null || parsed.minimum === null || parsed.maximum === null || parsed.minimum >= parsed.maximum) continue;
+    if (!ranges.some((range) => sameRange(range.parsed, parsed))) ranges.push({ candidate, parsed });
+  }
+  if (ranges.length < 2) return null;
+  const currencies = new Set(ranges.map(({ parsed }) => parsed.currency).filter((currency) => currency !== null));
+  if (currencies.size > 1) return null;
+  const positions = ranges.map(({ candidate }) => text.indexOf(candidate.sourceText.split("\n")[0]!));
+  if (positions.some((position) => position < 0) || Math.max(...positions) - Math.min(...positions) > passageSpan) return null;
+  const scopes = ranges.map(({ candidate }): CompensationTierScope | null => {
+    const statement = candidate.value;
+    const metro = metroCities.exec(statement);
+    const cities = metro ? cityNames(metro[1]!) : [];
+    const rest = metro ? statement.replace(metro[0], " ") : statement;
+    const places = scanGeography(rest);
+    if (places.ambiguous) return null;
+    const states = places.codes.filter((code) => /^US-[A-Z]{2}$/.test(code));
+    if (states.length !== places.codes.length) return null;
+    if (!states.length && !cities.length) return generalRangeCue.test(statement) ? { kind: "general" } : null;
+    return { kind: "exception", states, cities };
+  });
+  if (scopes.some((scope) => scope === null)) return null;
+  if (scopes.filter((scope) => scope!.kind === "general").length !== 1) return null;
+  const label = (scope: CompensationTierScope) => {
+    if (scope.kind === "general") return "Other locations";
+    const names = [...scope.states.map(geographyName), ...scope.cities].join(", ");
+    return names.length <= 80 ? names : "Named states and metropolitan areas";
+  };
+  const tiers = ranges.map(({ candidate }, index) => ({ label: label(scopes[index]!), statement: candidate.value, scope: scopes[index]! }));
+  return {
+    value: tiers.map((tier) => tier.statement).join(" / "),
+    sourceField: ranges[0]!.candidate.sourceField.replace(/:[^:]+$/, ":compensation-tiers"),
+    sourceText: [...new Set(ranges.map(({ candidate }) => candidate.sourceText))].join("\n"),
+    currency: currencies.size === 1 ? [...currencies][0]! : null,
+    tiers,
   };
 }
 
@@ -2098,7 +2263,12 @@ export function readJobTextFacts(input: JobTextInput): JobTextFacts {
   // remote statements are the exception).
   const officeFirst = statedOptions || (statedArrangement && statedArrangement.value !== "REMOTE") ? null : officeFirstWithRemoteException(posting);
   const workArrangements = officeFirst ? null : statedOptions;
-  const remoteStatus = officeFirst ? officeFirst.office : statedArrangement;
+  // "This is not a remote position" excludes a Remote reading of the text
+  // (the two statements contradict each other: Unknown).
+  const notRemote = posting.sentences.length ? positions[0]!.notRemote[0] ?? null : null;
+  const textArrangement = officeFirst ? officeFirst.office : statedArrangement;
+  const remoteStatus = notRemote && textArrangement?.value === "REMOTE" ? null : textArrangement;
+  const officeAttendance = remoteStatus ? null : positions[0]!.attendanceOnly[0] ?? null;
   const employmentType = positions.some((reading) => reading.employmentConflict) ? null : agreed(positions.flatMap((reading) => reading.employments));
 
   const companies = sources.flatMap((source) => collectCompany(source, title));
@@ -2109,7 +2279,9 @@ export function readJobTextFacts(input: JobTextInput): JobTextFacts {
   }
 
   const compensationCandidates = sources.flatMap(collectCompensation);
-  const tiers = compensationTiers(compensationCandidates);
+  const tiers =
+    compensationTiers(compensationCandidates) ??
+    generalAndExceptionTiers(compensationCandidates.filter((candidate) => candidate.sourceField.startsWith("rawText:")), input.text);
   // A page metadata line that is only the posting's age.
   const postedAges: Array<TextFact<Date>> = [];
   if (input.observedAt) {
@@ -2131,6 +2303,8 @@ export function readJobTextFacts(input: JobTextInput): JobTextFacts {
     broaderRemoteLocation: input.remoteLocations?.length ? broaderLabelledLocation(input.remoteLocations.join(", "), locations.flatMap((reading) => reading.candidates)) : null,
     remoteStatus,
     remoteByException: officeFirst?.exception ?? null,
+    notRemote,
+    officeAttendance,
     employmentType,
     compensation: tiers ? null : agreedCompensation(compensationCandidates) ?? postingRangeWithinPage(compensationCandidates),
     compensationTiers: tiers,

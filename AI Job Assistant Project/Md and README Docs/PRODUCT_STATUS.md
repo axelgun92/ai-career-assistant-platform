@@ -156,6 +156,13 @@ Supported results page (Alex's Chrome)
   - Mode B is complete for a site only when an approved automatic detail mechanism moves its batch jobs into real opportunities without Alex opening each one. Awaiting details never counts.
   - *(Earlier, November 3: "Neither is enabled or complete yet", pending F0 and P1.)*
 
+### LinkedIn public evidence: salary, work arrangement and employment type (November 28, 2026; verified offline; approved and committed)
+
+- **What changed:** LinkedIn jobs no longer reach Needs Review for these three fields when the public page or the preserved description states them. The Salesforce example (Atlanta, GA) now reads Hybrid, a $123,100–$227,000 base range (the general tier; the California/New York/metro tier kept beside it) and Full-time.
+- **Correction:** earlier testing established LinkedIn public retrieval but did not enforce end-to-end parity for these fields across every LinkedIn path.
+- **Existing records:** `pnpm normalization:reapply --database <name> --source linkedin` (dry run, then a separate `--apply`) corrects saved LinkedIn records from their stored evidence; `--request-refresh` queues one public read for records whose evidence was never stored. Not yet run on the acceptance database (separate approval).
+- **Other sources:** unchanged (verified against a pre-change baseline of every non-LinkedIn fixture).
+
 ### Bulk paid evaluation from the Evaluate section (November 26, 2026; verified offline; approved and committed)
 
 - **What it does:** in the dashboard's Evaluate section, the user selects jobs (one at a time or all on the current page) and chooses "Evaluate N selected…".

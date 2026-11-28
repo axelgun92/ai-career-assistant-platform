@@ -18,12 +18,15 @@ import {
 import { bareDollarCurrencySourceField, parseCompensation } from "./compensation";
 import { baseAndOnTargetStatements, readJobTextFacts, statementsForRange, relativePostedDate, remoteByExceptionValue, standardizeSeniorityLabel, statedCompensationTiers, type TextFact } from "./job-text-facts";
 import { parseResidency, residencySourceFields } from "./residency";
-import { primaryCountryTier } from "./salary-tiers";
+import { primaryCountryTier, primaryLocationTier } from "./salary-tiers";
 import { explicitArrangementOpen, explicitNoDeadline, explicitSalaryWithheld, withdrawalSourceFields } from "./withdrawal";
 
 // A country tier chosen as the role's range by the posting's eligibility
 // evidence (November 5, 2026).
 export const primaryTierSourceField = "rawText:compensation-tier-primary";
+// The tier of a general range plus named-location exceptions that the job's
+// stated location establishes (November 28, 2026).
+export const applicableTierSourceField = "rawText:compensation-tier-applicable";
 // The employer's base salary range and on-target figure, read in place of a
 // board range that states neither (November 15, 2026).
 export const employerBaseSourceField = "rawText:employer-base-and-ote-statement";
@@ -106,7 +109,29 @@ function knownCurrency(value: string | null): CompensationCurrency | null {
   return (compensationCurrencyCodes as readonly string[]).includes(code) ? (code as CompensationCurrency) : null;
 }
 
-export function createRetrievedOpportunityNormalizer(): OpportunityNormalizer {
+// Evidence diagnostics (November 28, 2026): provenance-only rows that record
+// what the posting says beside the chosen value (a "not a remote position"
+// statement, office attendance without a flexibility cue, a lower-ranked
+// statement that disagrees, a search's workplace filter). They never change
+// a normalized value, and are kept under their own field names
+// ("evidence.remoteStatus", "evidence.employmentType"), which the evaluator
+// never receives. Off unless a caller enables them; in this release only
+// LinkedIn listings do (linkedInEvidenceDiagnostics).
+export const evidenceFieldPrefix = "evidence.";
+export interface RetrievedNormalizerOptions {
+  evidenceDiagnostics?: (rawOpportunity: RawOpportunity) => boolean;
+}
+export function isLinkedInListing(rawOpportunity: Pick<RawOpportunity, "externalId" | "sourceUrl">): boolean {
+  if (rawOpportunity.externalId?.startsWith("linkedin:")) return true;
+  try {
+    return /(?:^|\.)linkedin\.com$/i.test(new URL(rawOpportunity.sourceUrl ?? "").hostname);
+  } catch {
+    return false;
+  }
+}
+export const linkedInEvidenceDiagnostics: RetrievedNormalizerOptions = { evidenceDiagnostics: isLinkedInListing };
+
+export function createRetrievedOpportunityNormalizer(options: RetrievedNormalizerOptions = {}): OpportunityNormalizer {
   return {
     async normalize(rawOpportunity: RawOpportunity) {
       const retrieval = rawOpportunity.retrieval;
@@ -246,6 +271,27 @@ export function createRetrievedOpportunityNormalizer(): OpportunityNormalizer {
       if (remoteStatus === "HYBRID" && !sourceArrangement && facts.remoteByException) {
         record("remoteStatus", facts.remoteByException.sourceField, "DETERMINISTIC", remoteByExceptionValue, facts.remoteByException.sourceText);
       }
+      const diagnostics = options.evidenceDiagnostics?.(rawOpportunity) ?? false;
+      if (diagnostics) {
+        const evidence = (sourceField: string, value: FieldProvenanceInput["normalizedValue"], sourceText: string | null) =>
+          record(`${evidenceFieldPrefix}remoteStatus`, sourceField, "DETERMINISTIC", value, sourceText);
+        if (facts.notRemote) evidence(facts.notRemote.sourceField, "NOT_REMOTE", facts.notRemote.sourceText);
+        if (!remoteStatus && facts.officeAttendance) evidence(facts.officeAttendance.sourceField, "OFFICE_ATTENDANCE_ONLY", facts.officeAttendance.sourceText);
+        // A lower-ranked statement that disagrees with the source's own value
+        // is surfaced, never applied.
+        if (sourceArrangement && facts.remoteStatus && facts.remoteStatus.value !== sourceArrangement) {
+          evidence(`conflict:${facts.remoteStatus.sourceField}`, { kept: sourceArrangement, stated: facts.remoteStatus.value }, facts.remoteStatus.sourceText);
+        }
+        if (sourceArrangement === "REMOTE" && facts.notRemote) {
+          evidence(`conflict:${facts.notRemote.sourceField}`, { kept: sourceArrangement, stated: "NOT_REMOTE" }, facts.notRemote.sourceText);
+        }
+        // The search's workplace filter: weak context, corroborating or
+        // disagreeing with the value, never one on its own.
+        if (sourceFacts.searchWorkplaceFilter) {
+          const relation = !remoteStatus ? "UNRESOLVED" : remoteStatus === sourceFacts.searchWorkplaceFilter ? "CORROBORATES" : "DISAGREES";
+          evidence("searchContext.workplaceFilter", { filter: sourceFacts.searchWorkplaceFilter, relation }, null);
+        }
+      }
       // Several arrangements the posting offers as options, kept as stated
       // when the source names no single one.
       const offeredArrangements = remoteStatus ? null : fallback("workArrangements", facts.workArrangements);
@@ -271,6 +317,9 @@ export function createRetrievedOpportunityNormalizer(): OpportunityNormalizer {
       // A stated but unrecognized value ("Full-time, Contract") stays Unknown
       // rather than being replaced by the text.
       const employmentType = sourceEmploymentType ?? (employmentSource ? null : fallback("employmentType", facts.employmentType));
+      if (diagnostics && sourceEmploymentType && facts.employmentType && facts.employmentType.value !== sourceEmploymentType) {
+        record(`${evidenceFieldPrefix}employmentType`, `conflict:${facts.employmentType.sourceField}`, "DETERMINISTIC", { kept: sourceEmploymentType, stated: facts.employmentType.value }, facts.employmentType.sourceText);
+      }
 
       // Seniority: a level the source states and the title's own level word
       // are both explicit; when both are read and disagree, or the source
@@ -491,13 +540,18 @@ export function createRetrievedOpportunityNormalizer(): OpportunityNormalizer {
         record("compensationTiers", tiers.sourceField, "DETERMINISTIC", compensationTiers, tiers.sourceText);
         // A country tier is also the role's range only when the posting's own
         // eligibility evidence names that one country (salary-tiers.ts).
-        const primary = primaryCountryTier({
+        const countryTier = primaryCountryTier({
           tiers: compensationTiers,
           tierStatements: tiers.tiers.map((tier) => tier.statement),
           residency,
           location: remoteLocation ?? location,
           description: rawOpportunity.description,
         });
+        // A general range with named-location exceptions: the job's stated
+        // location decides (salary-tiers.ts primaryLocationTier).
+        const locationTier = countryTier ? null : primaryLocationTier({ scopes: tiers.tiers.map((tier) => tier.scope), location });
+        const primary = countryTier ?? locationTier;
+        const tierSourceField = countryTier ? primaryTierSourceField : applicableTierSourceField;
         if (primary) {
           const statement = tiers.tiers[primary.index]!.statement;
           const parsed = parseCompensation(statement);
@@ -507,10 +561,10 @@ export function createRetrievedOpportunityNormalizer(): OpportunityNormalizer {
           currency = knownCurrency(parsed.currency);
           compensationBasis = parsed.basis;
           for (let index = provenance.length - 1; index >= 0; index -= 1) if (provenance[index]!.fieldName === "currency") provenance.splice(index, 1);
-          if (salaryMin !== null) record("salaryMin", primaryTierSourceField, "DETERMINISTIC", salaryMin, evidenceText);
-          if (salaryMax !== null) record("salaryMax", primaryTierSourceField, "DETERMINISTIC", salaryMax, evidenceText);
-          if (currency) record("currency", primaryTierSourceField, "DETERMINISTIC", currency, evidenceText);
-          if (compensationBasis !== null) record("compensationBasis", primaryTierSourceField, "DETERMINISTIC", compensationBasis, evidenceText);
+          if (salaryMin !== null) record("salaryMin", tierSourceField, "DETERMINISTIC", salaryMin, evidenceText);
+          if (salaryMax !== null) record("salaryMax", tierSourceField, "DETERMINISTIC", salaryMax, evidenceText);
+          if (currency) record("currency", tierSourceField, "DETERMINISTIC", currency, evidenceText);
+          if (compensationBasis !== null) record("compensationBasis", tierSourceField, "DETERMINISTIC", compensationBasis, evidenceText);
         }
       }
       // The posting says it does not disclose pay: an explicit withdrawal of

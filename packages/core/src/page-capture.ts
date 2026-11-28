@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { cleanPageUrl, extensionCaptureLimits, isHttpUrl } from "./extension-capture";
+import { cleanPageUrl, extensionCaptureLimits, isHttpUrl, linkedinEvidenceRevision } from "./extension-capture";
 import { knownSiteForUrl } from "./known-sites";
 
 // Bounded results-page capture ("Mode B", the browser extension's second
@@ -122,7 +122,82 @@ export interface PageCaptureRefreshPolicy {
 }
 const defaultRefreshPolicy: PageCaptureRefreshPolicy = { minReaderRevision: 1, incompleteRefreshAfterHours: 24, maxIncompleteRefreshes: 3, staleAfterDays: 14 };
 
-export type PageCaptureRefreshReason = "OUTDATED_READER" | "INCOMPLETE" | "STALE";
+// ---------------------------------------------------------------- LinkedIn evidence
+// (November 28, 2026; LinkedIn only.)
+
+// The single workplace filter of a LinkedIn search results address (f_WT: 1
+// On-site, 2 Remote, 3 Hybrid). It describes the requested result set, not
+// the job (LinkedIn can return promoted or approximate results): weak
+// search context, kept as evidence and never the job's arrangement on its
+// own. Several values, or none, give null.
+export function linkedInSearchWorkplaceFilter(resultsPageUrl: string | null | undefined): "ONSITE" | "REMOTE" | "HYBRID" | null {
+  if (!resultsPageUrl) return null;
+  let url: URL;
+  try {
+    url = new URL(resultsPageUrl);
+  } catch {
+    return null;
+  }
+  if (!/(?:^|\.)linkedin\.com$/i.test(url.hostname)) return null;
+  const values = url.searchParams.getAll("f_WT").flatMap((value) => value.split(",")).map((value) => value.trim()).filter(Boolean);
+  if (values.length !== 1) return null;
+  return ({ "1": "ONSITE", "2": "REMOTE", "3": "HYBRID" } as const)[values[0] as "1" | "2" | "3"] ?? null;
+}
+
+// The three target fields of the LinkedIn evidence contract.
+export const linkedinEvidenceFields = ["salary", "workArrangement", "employmentType"] as const;
+export type LinkedinEvidenceField = (typeof linkedinEvidenceFields)[number];
+
+// Which target fields a set of normalized facts resolves: a salary range
+// (also the applicable tier of several), a work arrangement (or stated
+// options), an employment type.
+export function linkedinFieldsResolved(facts: {
+  salaryMin: unknown;
+  salaryMax: unknown;
+  remoteStatus: string | null;
+  workArrangements?: readonly string[] | null;
+  employmentType: string | null;
+}): Record<LinkedinEvidenceField, boolean> {
+  return {
+    salary: facts.salaryMin !== null || facts.salaryMax !== null,
+    workArrangement: facts.remoteStatus !== null || (facts.workArrangements?.length ?? 0) > 0,
+    employmentType: facts.employmentType !== null,
+  };
+}
+
+// Whether a saved LinkedIn read still needs the public page read again for
+// the evidence contract, field by field:
+//   NOT_LINKEDIN       any other site: never evaluated further;
+//   CURRENT            read at the current revision: every current public
+//                      evidence source was checked, so a field may be
+//                      genuinely Unknown and is never refreshed for it;
+//   STALE_STORED       an older (or no) revision, but the stored evidence,
+//                      re-normalized with the current rules, resolves all
+//                      three fields: corrected from storage, no refresh;
+//   STALE_UNAVAILABLE  an older (or no) revision and at least one field
+//                      still Unknown: the old read cannot prove the current
+//                      reader would find nothing (it may have missed a
+//                      workplace label, a salary element or a criterion), so
+//                      the public page is read once more.
+// A complete stored description alone never proves the evidence sufficient.
+export type LinkedinEvidenceStatus =
+  | { status: "NOT_LINKEDIN" }
+  | { status: "CURRENT"; unresolved: LinkedinEvidenceField[] }
+  | { status: "STALE_STORED" }
+  | { status: "STALE_UNAVAILABLE"; unresolved: LinkedinEvidenceField[] };
+
+export function linkedinEvidenceStatus(input: {
+  site: string | null;
+  linkedinEvidence: number;
+  resolved: Record<LinkedinEvidenceField, boolean>;
+}): LinkedinEvidenceStatus {
+  if (input.site !== "linkedin") return { status: "NOT_LINKEDIN" };
+  const unresolved = linkedinEvidenceFields.filter((field) => !input.resolved[field]);
+  if (input.linkedinEvidence >= linkedinEvidenceRevision) return { status: "CURRENT", unresolved };
+  return unresolved.length ? { status: "STALE_UNAVAILABLE", unresolved } : { status: "STALE_STORED" };
+}
+
+export type PageCaptureRefreshReason = "OUTDATED_READER" | "INCOMPLETE" | "STALE" | "EVIDENCE_MISSING";
 
 // Whether a saved job seen in a new save is read again, and why.
 export function pageCaptureRefreshReason(input: {
@@ -132,6 +207,9 @@ export function pageCaptureRefreshReason(input: {
   hasDescription: boolean;
   incompleteRefreshes: number;
   now: Date;
+  // LinkedIn only (November 28, 2026): the field-aware evidence status of
+  // the saved read. Other sites never pass it.
+  linkedinEvidence?: LinkedinEvidenceStatus | null;
 }): PageCaptureRefreshReason | null {
   const { policy, latestRead } = input;
   if (latestRead.readerRevision < policy.minReaderRevision) return "OUTDATED_READER";
@@ -139,6 +217,7 @@ export function pageCaptureRefreshReason(input: {
   const incomplete = latestRead.readQuality === "PARTIAL" || !input.hasApplicationRoute || !input.hasDescription;
   if (incomplete && input.incompleteRefreshes < policy.maxIncompleteRefreshes && age >= policy.incompleteRefreshAfterHours * 3_600_000) return "INCOMPLETE";
   if (age >= policy.staleAfterDays * 86_400_000) return "STALE";
+  if (input.linkedinEvidence?.status === "STALE_UNAVAILABLE") return "EVIDENCE_MISSING";
   return null;
 }
 

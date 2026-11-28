@@ -148,7 +148,7 @@ function summaries(decision: DuplicateDecisionResult, labels: CandidateDetails["
 // without being changed), or a new one. Stored names are never rewritten.
 // A browser-extension read's own time, reader revision and completeness, as
 // its capture metadata states them (null for any other source).
-function extensionReadOf(raw: RawOpportunity): { at: string; readerRevision: number; readQuality: string | null } | null {
+function extensionReadOf(raw: RawOpportunity): { at: string; readerRevision: number; readQuality: string | null; linkedinEvidence?: number } | null {
   if (raw.sourceType !== "BROWSER_EXTENSION") return null;
   const capture = raw.sourceMetadata?.capture as Record<string, unknown> | undefined;
   if (!capture || typeof capture !== "object") return null;
@@ -157,6 +157,9 @@ function extensionReadOf(raw: RawOpportunity): { at: string; readerRevision: num
     at,
     readerRevision: typeof capture.readerRevision === "number" ? capture.readerRevision : 0,
     readQuality: typeof capture.readQuality === "string" ? capture.readQuality : null,
+    // LinkedIn reads only (November 28, 2026): the evidence revision of
+    // this read, so a refresh that found the posting unchanged still counts.
+    ...(typeof capture.linkedinEvidence === "number" ? { linkedinEvidence: capture.linkedinEvidence } : {}),
   };
 }
 
@@ -892,6 +895,68 @@ export class PrismaManualOpportunityRepository
   // its provenance, unless this capture is itself the user's change to it.
   // Lifecycle, links, identity and first-seen facts are untouched, and
   // nothing is evaluated.
+  // normalization:reapply (November 28, 2026): the stored evidence of the
+  // listing that created the opportunity, normalized again by the current
+  // rules, corrects the target fields exactly as the correction on re-read
+  // (D1) does: the same source version (no new version), only groups whose
+  // value differs, user corrections and other sources' evidence kept, a
+  // partial salary never overwriting a saved one, the correction recorded on
+  // the version. Only the given fields may change. The opportunity row is
+  // locked and the version rechecked as the current one of its origin;
+  // anything else (another listing, a newer version) changes nothing.
+  // Confirmed facts, applications, duplicates, lifecycle and evaluations are
+  // never touched.
+  async applyStoredEvidenceCorrection(input: {
+    opportunityId: string;
+    sourceRecordId: string;
+    rawOpportunity: RawOpportunity;
+    opportunity: NormalizedOpportunity;
+    provenance: FieldProvenanceInput[];
+    fields: readonly string[];
+    by: string;
+  }): Promise<string[]> {
+    return this.database.$transaction(async (transaction) => {
+      await transaction.$executeRaw`SELECT 1 FROM "Opportunity" WHERE "id" = ${input.opportunityId}::uuid FOR UPDATE`;
+      const origin = await originatingVersion(transaction, input.opportunityId);
+      if (
+        !origin ||
+        origin.origin.sourceType === "MANUAL" ||
+        origin.currentId !== input.sourceRecordId ||
+        origin.origin.source !== input.rawOpportunity.source ||
+        origin.origin.externalId !== input.rawOpportunity.externalId
+      ) {
+        return [];
+      }
+      const corrected = await this.reprojectCurrentFacts(transaction, {
+        opportunityId: input.opportunityId,
+        sourceRecordId: input.sourceRecordId,
+        rawOpportunity: input.rawOpportunity,
+        opportunity: input.opportunity,
+        provenance: input.provenance,
+        correction: true,
+        limitTo: input.fields,
+      });
+      if (corrected.length) {
+        const capture = input.rawOpportunity.sourceMetadata?.capture as { readerRevision?: unknown } | undefined;
+        const event = {
+          at: new Date().toISOString(),
+          observedAt: input.rawOpportunity.discoveredAt.toISOString(),
+          readerRevision: typeof capture?.readerRevision === "number" ? capture.readerRevision : 0,
+          fields: corrected,
+          by: input.by,
+        };
+        await transaction.$executeRaw`
+          UPDATE "SourceRecord" SET "sourceMetadata" = jsonb_set(
+            COALESCE("sourceMetadata", '{}'::jsonb), '{normalizationCorrections}',
+            COALESCE("sourceMetadata"->'normalizationCorrections', '[]'::jsonb) || ${JSON.stringify([event])}::jsonb
+          ), "normalizedAt" = now()
+          WHERE "id" = ${input.sourceRecordId}::uuid
+        `;
+      }
+      return corrected;
+    });
+  }
+
   private async reprojectCurrentFacts(
     transaction: Transaction,
     input: {
@@ -904,6 +969,10 @@ export class PrismaManualOpportunityRepository
       // value differs from the saved one are written, and a fact currently
       // backed by another source's evidence is kept.
       correction?: boolean;
+      // Only these fields (and their groups) may change (November 28, 2026:
+      // normalization:reapply corrects salary, work arrangement and
+      // employment type only).
+      limitTo?: readonly string[];
     },
   ): Promise<string[]> {
     const current = await transaction.fieldProvenance.findMany({
@@ -978,6 +1047,7 @@ export class PrismaManualOpportunityRepository
         !(keepSavedSalary && salaryGroup.includes(field)) &&
         (!evidenceOnly || groupOf(field).some(stated) || groupOf(field).some((member) => withdrawn.has(member)) || (field === "closingDate" && retractedExpiry !== null)),
     );
+    if (input.limitTo) fields = fields.filter((field) => input.limitTo!.includes(field));
     if (input.correction) {
       // Another source's evidence (a fact whose current provenance cites a
       // different listing) is never replaced by a re-reading of this one.
@@ -1032,11 +1102,14 @@ export class PrismaManualOpportunityRepository
     let data: Prisma.OpportunityUpdateInput = {};
     for (const field of fields) data = { ...data, ...(await values[field]()) };
     await transaction.opportunity.update({ where: { id: input.opportunityId }, data });
+    // Evidence-only diagnostic rows ("evidence.<field>", November 28, 2026;
+    // LinkedIn reads only) follow their field: replaced when it is.
+    const evidenceNames = fields.flatMap((field) => (field === "remoteStatus" || field === "employmentType" ? [`evidence.${field}`] : []));
     await transaction.fieldProvenance.updateMany({
-      where: { opportunityId: input.opportunityId, fieldName: { in: [...fields] }, supersededAt: null },
+      where: { opportunityId: input.opportunityId, fieldName: { in: [...fields, ...evidenceNames] }, supersededAt: null },
       data: { supersededAt: new Date() },
     });
-    const rows = input.provenance.filter((row) => (fields as readonly string[]).includes(row.fieldName));
+    const rows = input.provenance.filter((row) => (fields as readonly string[]).includes(row.fieldName) || evidenceNames.includes(row.fieldName));
     if (retractedExpiry && fields.includes("closingDate") && next.closingDate === null) {
       rows.push({
         fieldName: "closingDate",

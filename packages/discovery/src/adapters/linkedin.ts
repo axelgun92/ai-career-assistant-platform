@@ -146,6 +146,12 @@ export interface LinkedInJob {
   jobFunction: string | null;
   industries: string | null;
   salaryText: string | null;
+  // The page's JobPosting baseSalary, as stated (November 28, 2026: the same
+  // structured salary the browser extension's reader takes).
+  baseSalary: { minimum: number | null; maximum: number | null; currency: string | null; period: "YEAR" | "MONTH" | "WEEK" | "DAY" | "HOUR" | null } | null;
+  // Where the employment type was read: the visible criteria, else the
+  // JobPosting data.
+  employmentTypeBasis: "json-ld" | "criteria" | null;
   remote: boolean;
   applicationUrl: string | null;
   structuredData: boolean;
@@ -212,6 +218,26 @@ function applicationUrl(document: Document): string | null {
   return null;
 }
 
+// The JobPosting baseSalary (schema.org MonetaryAmount), read as the
+// browser extension reads it: a range or a single value, its currency and
+// its unit.
+function baseSalaryOf(value: unknown): LinkedInJob["baseSalary"] {
+  if (!value || typeof value !== "object") return null;
+  const salary = value as Record<string, unknown>;
+  const inner = salary.value && typeof salary.value === "object" ? (salary.value as Record<string, unknown>) : { value: salary.value };
+  const amount = (raw: unknown) => {
+    const number = typeof raw === "number" ? raw : typeof raw === "string" ? Number(raw.replace(/[,\s]/g, "")) : NaN;
+    return Number.isFinite(number) && number >= 0 ? number : null;
+  };
+  const single = amount(inner.value);
+  const currency = typeof salary.currency === "string" && /^[A-Za-z]{3}$/.test(salary.currency.trim()) ? salary.currency.trim().toUpperCase() : null;
+  const unit = String(inner.unitText ?? salary.unitText ?? "").toUpperCase();
+  const period = unit === "YEAR" || unit === "MONTH" || unit === "WEEK" || unit === "DAY" || unit === "HOUR" ? unit : null;
+  const minimum = amount(inner.minValue) ?? single;
+  const maximum = amount(inner.maxValue) ?? single;
+  return minimum === null && maximum === null ? null : { minimum, maximum, currency, period };
+}
+
 function criteria(document: Document): Map<string, string> {
   const values = new Map<string, string>();
   for (const item of document.querySelectorAll(".description__job-criteria-item")) {
@@ -240,7 +266,13 @@ export function parseLinkedInJobPage(document: Document, id: string): LinkedInJo
     location: structuredLocation(structured?.jobLocation) ?? text(document.querySelector(".topcard__flavor--bullet")),
     descriptionHtml,
     postedAt: structured?.datePosted ?? null,
+    // The visible criteria first, as stated (kept: the stated value is part
+    // of the content hash), else the JobPosting data; both standardize to
+    // the same type when both are stated. The basis records which was read
+    // (November 28, 2026).
     employmentType: facts.get("employment type") ?? employment,
+    employmentTypeBasis: facts.get("employment type") ? "criteria" : employment ? "json-ld" : null,
+    baseSalary: baseSalaryOf((structured as Record<string, unknown> | null)?.baseSalary),
     seniority: facts.get("seniority level") ?? null,
     jobFunction: facts.get("job function") ?? null,
     industries: facts.get("industries") ?? null,
@@ -428,10 +460,19 @@ export const linkedinAdapter: SourceAdapter<LinkedInConfig> = {
               sourceUrl,
               // Only an external apply address the page itself states.
               applicationUrl: job.applicationUrl,
-              structured: { workplaceType: job.remote ? "REMOTE" : null },
+              structured: {
+                workplaceType: job.remote ? "REMOTE" : null,
+                ...(job.baseSalary
+                  ? { salaryMin: job.baseSalary.minimum, salaryMax: job.baseSalary.maximum, salaryCurrency: job.baseSalary.currency, salaryPeriod: job.baseSalary.period }
+                  : {}),
+              },
               sourceFacts: {
                 seniority: job.seniority?.trim() ? [job.seniority.trim()] : [],
                 applicationUrlBasis: job.applicationUrl ? "SOURCE_APPLY_URL" : null,
+                ...(job.employmentType && job.employmentTypeBasis ? { employmentTypeBasis: job.employmentTypeBasis } : {}),
+                // The search's Remote filter: weak context, never the job's
+                // arrangement on its own.
+                ...(config.workplace === "remote" ? { searchWorkplaceFilter: "REMOTE" as const } : {}),
               },
               material: { seniority: job.seniority, jobFunction: job.jobFunction, industries: job.industries },
               metadata: {

@@ -156,7 +156,16 @@ export function capturedListing(
   // method: how the job was captured, kept as provenance only ("single" for
   // the single-job save, "batch" for a results-page job read later). It is
   // not a material field, so it never changes the listing's content hash.
-  context: { pairingId: string; domain: string; receivedAt: Date; method?: "single" | "batch" },
+  context: {
+    pairingId: string;
+    domain: string;
+    receivedAt: Date;
+    method?: "single" | "batch";
+    // LinkedIn batches only: the single workplace filter (f_WT) of the search
+    // the job was saved from: weak context, kept as evidence (November 28,
+    // 2026).
+    searchWorkplaceFilter?: "REMOTE" | "HYBRID" | "ONSITE" | null;
+  },
 ): { raw: RawOpportunity; identity: CapturedPageIdentity } {
   const identity = capturedPageIdentity(capture.pageUrl);
   const fields = capture.fields;
@@ -253,6 +262,11 @@ export function capturedListing(
         applicationUrlBasis: validated.applicationUrlBasis,
         remoteLocations: validated.remoteLocations,
         seniority: validated.seniority ? [validated.seniority] : [],
+        // LinkedIn evidence contract (November 28, 2026): where the
+        // employment type was read, and the search's workplace filter. Other
+        // sites' facts keep their exact shape.
+        ...(linkedIn && fields.employmentTypeBasis && validated.employmentType ? { employmentTypeBasis: fields.employmentTypeBasis } : {}),
+        ...(linkedIn && context.searchWorkplaceFilter ? { searchWorkplaceFilter: context.searchWorkplaceFilter } : {}),
       },
       structured: {
         salaryMin: validated.salaryMin,
@@ -287,6 +301,9 @@ export function capturedListing(
           // this read, and whether it read the rendered page (page context,
           // or LinkedIn's own job page) with a description.
           readerRevision: capture.readerRevision ?? 0,
+          // LinkedIn reads only: the evidence revision (0 when the read
+          // predates it), checked by selective refresh field by field.
+          ...(linkedIn ? { linkedinEvidence: capture.linkedinEvidenceRevision ?? 0 } : {}),
           readQuality: (capture.pageText !== null || identity.site.key === "linkedin") && validated.description ? "COMPLETE" : "PARTIAL",
           pageUrl: cleanPageUrl(capture.pageUrl),
           host: identity.site.host,
