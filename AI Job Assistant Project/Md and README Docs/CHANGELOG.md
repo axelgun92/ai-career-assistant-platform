@@ -10,6 +10,14 @@ This changelog summarizes major implementation milestones and evaluator evolutio
 
 Entries are newest first. The October 15 entries below describe the project as of October 15, 2026. The entries marked "added October 16, 2026" were recovered from Git history and the branch records. The Task 9 entry was added when Task 9 closed on October 16, 2026. The Features 1–10 Gap Closure entry was added at its closeout on October 17, 2026. The Feature 11A entry was added at its closeout on October 18, 2026. The Feature 11B entry was added at its closeout on October 18, 2026. The Feature 12 entry was added when Feature 12 was implemented and verified, awaiting review, on October 18, 2026. The Feature 13 entry was added when Feature 13 was implemented and verified, awaiting review, on October 19, 2026. The Feature 14 entry was added when Feature 14 was implemented and verified, awaiting review, on October 19, 2026. The Feature 14B correction entry was added when it was implemented and verified, awaiting review, on October 23, 2026. The Feature 14B cross-source correction entry was added on October 26, 2026. The Feature 14B final cross-source batch and currency symbol correction entries were added on October 27, 2026. The Feature 14B live acceptance batch and round 2 entries were added on October 29, 2026. The Feature 15 entry was added when Feature 15 was implemented and verified, awaiting review, on October 31, 2026.
 
+### New Opportunity Automatic Field Extraction (November 30, 2026; post-Feature 18 product improvement; verified offline on top of `885890a`; approved by Alex and committed)
+
+- Pasting a raw posting on the New Opportunity page fills in the fields it states (read-only `POST /api/opportunities/extract`), each marked with its statement; user-entered, corrected or cleared fields are never overwritten.
+- Manual normalizer reads the title (labelled, hiring statement, or opening heading; never a reporting line), the company named around it or in the posting's own statements, equity offered as pay, and labelled links (`pasted-posting.ts`, manual entry only).
+- Unchanged filled-in values are re-read on save with posting provenance; corrections are stored as stated; cleared fields stay Unknown (`notStatedFields`, `details.notStated`).
+- Regression: the Instrumentl Customer Enablement Manager posting (no longer "Untitled opportunity" / "Unknown company").
+- No schema change, no migration, no paid provider call, no evaluation started.
+
 ### LinkedIn Public Evidence Normalization Correction (November 28, 2026; verified offline on top of `9db355b`; approved by Alex and committed)
 
 - Correction: earlier testing established LinkedIn public retrieval but did not enforce end-to-end parity for salary, work arrangement and employment type across every LinkedIn acquisition path.

@@ -2386,3 +2386,19 @@ export function pageContextEvidence(
   add("relocationSupport", collectRelocation(page).map((candidate) => candidate.value));
   return [...evidence].sort();
 }
+
+// Building blocks the pasted-posting reader (pasted-posting.ts, manual entry
+// only) shares with this reader, so both read text the same way.
+export const jobTextReading = {
+  agreed,
+  collapse,
+  collectCompany,
+  isPlatformName,
+  labelledValues,
+  namesSomethingElse,
+  negation,
+  plausibleCompany,
+  sameText,
+  textSource,
+  trimEnd,
+};

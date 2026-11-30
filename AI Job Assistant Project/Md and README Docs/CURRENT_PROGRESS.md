@@ -1,7 +1,55 @@
 # Current Progress
 
 **Project:** AI Career Platform / AI Job Assistant  
-**Last updated:** November 28, 2026
+**Last updated:** November 30, 2026
+
+## New Opportunity Automatic Field Extraction (November 30, 2026; post-Feature 18 product improvement on top of `885890a` on `integration/final-evaluator-product`; implemented and verified offline on `ai_career_assistant_test` only; approved by Alex and committed on `integration/final-evaluator-product` and `claude/gallant-pasteur-y1ou3i`; no paid provider call; nothing run on the acceptance database)
+
+- **Problem (found in final evaluator acceptance preparation):** the historical Instrumentl Customer Enablement Manager posting pasted on the New Opportunity page was saved as "Untitled opportunity" / "Unknown company". The salary was read ($70,000–$85,000 USD), but the title and the company, both stated in the posting, were not.
+- **Root cause:**
+  - The manual normalizer had no title reading at all: the title was only what the user typed.
+  - The shared company reading needs the title (it reads "<title> at <Company>", "Join <Company> as a <title>"), so without a typed title no company was read either.
+  - The form never showed what the posting states: every field had to be typed again.
+- **Extraction (deterministic, manual entry only; new `packages/normalization/src/pasted-posting.ts`, called only by the manual normalizer, so no other source's result changes):**
+  - Title:
+    - read from a labelled title ("Job Title:", "Position:", "Role:");
+    - from a hiring statement ("We’re hiring a <Title>, …", "<Company> is looking for a <Title>", "Join … as a <Title>", "As a <Title>, you …");
+    - or from a heading among the first lines.
+    - The title is the capitalized run naming a role, up to the first comma, so "reporting to the Manager, Customer Success" is never read as the title.
+    - Disagreeing titles leave it Unknown; a more specific one agreeing with the others is kept.
+  - Company:
+    - around the read title, as for every source; otherwise the posting's own statements ("About <Company>", "Why <Company>?", "At <Company>, we …", "Join <Company>", "<Company> is hiring").
+    - The name must appear at least twice and must not be a section word, a place or a team.
+  - Equity, as pay only:
+    - "+ equity", "plus equity", "salary and stock options", an "Equity:" label, or a benefits line "Meaningful equity";
+    - never "diversity, equity and inclusion", pay equity, private equity or a negation.
+  - Links, only when labelled ("Apply here: <url>", "Job URL: <url>") or a posting link pasted alone at the top.
+  - Everything else uses the existing shared reading unchanged: location, salary and currency, basis, bonus, arrangement, residency, employment type, seniority, work authorization, time zone, dates, requisition ID, department.
+  - Each value carries DETERMINISTIC provenance with a `rawText:` marker and its statement.
+  - Nothing is inferred from remote-work experience, compensation geography or years of experience.
+- **Form (New Opportunity page):**
+  - Pasting (or the "Fill in details from the posting" button, or leaving the text area after a change) calls the new read-only `POST /api/opportunities/extract`. It runs the same manual normalizer on the capture saving would make, and writes nothing, runs no duplicate check or evaluation, and calls no provider.
+  - The fields it states are filled in, each marked "From the posting" with its statement.
+  - Facts with no form field are listed under "Also read from the posting": requisition ID, compensation basis, additional compensation (bonus, equity), salary tiers, work authorization, department.
+  - Conflicts are named.
+  - A field the user typed, corrected or cleared is never changed by a later read.
+- **Saving (the existing normalization, provenance and deduplication pipeline):**
+  - A value still as filled in is not sent; the server reads it from the posting the same way, so it is stored with posting provenance, not as user-entered.
+  - A correction is sent as stated (DIRECT).
+  - A field the user cleared after it was filled in is sent in the new optional `notStatedFields` and stays Unknown. It is recorded in the SourceRecord's `sourceMetadata.details.notStated`, so re-normalization keeps it Unknown.
+  - The full posting is preserved as before.
+  - Saving never starts an evaluation.
+  - The extracted title and company now reach deduplication: the same posting pasted twice is a possible duplicate (no URL), or an exact duplicate when its posting link was pasted with it.
+- **Instrumentl regression (reconstruction of the posting in `tests/fixtures/manual-postings/`; the original is private, and `MANUAL_POSTING_INSTRUMENTL=<path>` runs the same assertions on a local copy):**
+  - Title: Customer Enablement Manager.
+  - Company: Instrumentl.
+  - Salary: 70000–85000 USD.
+  - Equity: yes.
+  - Work arrangement and residency: Unknown.
+- **No schema change and no migration:** `Opportunity.equity` already existed (it was always null for manual entry); `notStatedFields` is an optional request field and a JSON metadata key.
+- **Evaluator boundary:** no evaluator, routing, semantic-schema or recommendation change. The `equity` subject field the evaluator already receives is now filled for manual entries that state equity.
+- **Base:** built on `885890a`. The 65-file v2 corrected implementation was not present in this container; the incremental patch is generated against `885890a` and touches no evaluator files.
+- **Not done (by instruction):** no paid AI extraction (not needed: the regression case and the other formats tested are read deterministically); no acceptance-database access; no historical correction of manual records already saved without a title or company (a backfill needs separate approval). The local acceptance checkout is synchronized separately, keeping its uncommitted evaluator corrections.
 
 ## LinkedIn Public Evidence Normalization Audit and Correction (November 28, 2026; on top of `9db355b` on `integration/final-evaluator-product`; implemented and verified offline on `ai_career_assistant_test` only; approved by Alex and committed on `claude/gallant-pasteur-y1ou3i` and `integration/final-evaluator-product`; no paid provider call; nothing run on the acceptance database)
 

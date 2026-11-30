@@ -2164,3 +2164,55 @@ main {
   margin-bottom: 0.35rem;
   overflow-wrap: anywhere;
 }
+
+/* New Opportunity: details filled in from the pasted posting (November 30, 2026). */
+.extraction-summary {
+  margin: 0.5rem 0 1rem;
+}
+
+.extraction-summary > button {
+  margin-top: 0;
+}
+
+.field-source {
+  display: block;
+  margin-top: 0.2rem;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.extraction-conflicts {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
+.extraction-also-read dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.extraction-also-read dl > div {
+  display: contents;
+}
+
+.extraction-also-read dt {
+  color: #4b5563;
+}
+
+.extraction-also-read dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A note under one field in a row (an error or "From the posting") must not
+   stretch the inputs of the other fields in that row. */
+.form-grid > label {
+  align-content: start;
+}

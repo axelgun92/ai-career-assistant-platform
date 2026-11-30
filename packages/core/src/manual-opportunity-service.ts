@@ -128,74 +128,80 @@ export interface ManualOpportunityService {
   getById(id: unknown): Promise<ManualOpportunityDetail | null>;
 }
 
-export function createManualOpportunityService(input: {
-  repository: ManualOpportunityRepository;
-  normalizer: OpportunityNormalizer;
-  clock?: () => Date;
-}): ManualOpportunityService {
-  const clock = input.clock ?? (() => new Date());
-
-  function rawOpportunityFor(
-    submission: z.infer<typeof manualOpportunitySubmissionSchema>,
-    discoveredAt: Date,
-  ): RawOpportunity {
-    return rawOpportunitySchema.parse({
-      source: "manual-input",
-      sourceType: "MANUAL",
-      sourceUrl: submission.sourceUrl ?? null,
+// The raw capture a manual submission is preserved as (sourceType MANUAL):
+// the pasted text in full, with only what the user stated. Shared by saving,
+// the duplicate pre-check and the extraction preview, so all three read the
+// same capture.
+export function manualRawOpportunity(
+  submission: z.infer<typeof manualOpportunitySubmissionSchema>,
+  discoveredAt: Date,
+): RawOpportunity {
+  return rawOpportunitySchema.parse({
+    source: "manual-input",
+    sourceType: "MANUAL",
+    sourceUrl: submission.sourceUrl ?? null,
+    applicationUrl: submission.applicationUrl ?? null,
+    domain: submission.domain ?? null,
+    externalId: submission.sourceJobId?.trim() ?? null,
+    requisitionId: null,
+    title: submission.title ?? null,
+    company: submission.company ?? null,
+    location: submission.location ?? null,
+    description: submission.rawText,
+    salaryText: submission.compensationText ?? null,
+    employmentType: submission.employmentType ?? null,
+    postingDate: submission.postingDate ?? null,
+    sourceMetadata: {
       applicationUrl: submission.applicationUrl ?? null,
       domain: submission.domain ?? null,
-      externalId: submission.sourceJobId?.trim() ?? null,
-      requisitionId: null,
-      title: submission.title ?? null,
-      company: submission.company ?? null,
-      location: submission.location ?? null,
-      description: submission.rawText,
-      salaryText: submission.compensationText ?? null,
-      employmentType: submission.employmentType ?? null,
-      postingDate: submission.postingDate ?? null,
-      sourceMetadata: {
-        applicationUrl: submission.applicationUrl ?? null,
-        domain: submission.domain ?? null,
-        // Informational only; never used as the source identity.
-        reportedSource: submission.foundOn?.trim() ?? null,
-        // Details the user stated explicitly (see manualStatedDetailsSchema).
-        details: {
-          workArrangement: submission.workArrangement ?? null,
-          seniority: submission.seniority ?? null,
-          department: submission.department ?? null,
-          closingDate: submission.closingDate ?? null,
-          timeZoneRequirements: submission.timeZoneRequirements ?? null,
-          compensationCurrency: submission.compensationCurrency ?? null,
-          residencyRequirement: submission.residencyRequirement ?? null,
-          residencyRegions: submission.residencyRegions ?? null,
-        },
-      },
-      rawPayload: {
-        rawText: submission.rawText,
-        title: submission.title ?? null,
-        company: submission.company ?? null,
-        location: submission.location ?? null,
-        compensationText: submission.compensationText ?? null,
-        postingDate: submission.postingDate ?? null,
-        sourceUrl: submission.sourceUrl ?? null,
-        applicationUrl: submission.applicationUrl ?? null,
-        domain: submission.domain ?? null,
-        sourceJobId: submission.sourceJobId ?? null,
-        foundOn: submission.foundOn ?? null,
+      // Informational only; never used as the source identity.
+      reportedSource: submission.foundOn?.trim() ?? null,
+      // Details the user stated explicitly (see manualStatedDetailsSchema).
+      details: {
         workArrangement: submission.workArrangement ?? null,
         seniority: submission.seniority ?? null,
-        employmentType: submission.employmentType ?? null,
         department: submission.department ?? null,
         closingDate: submission.closingDate ?? null,
         timeZoneRequirements: submission.timeZoneRequirements ?? null,
         compensationCurrency: submission.compensationCurrency ?? null,
         residencyRequirement: submission.residencyRequirement ?? null,
         residencyRegions: submission.residencyRegions ?? null,
+        ...(submission.notStatedFields?.length ? { notStated: submission.notStatedFields } : {}),
       },
-      discoveredAt,
-    });
-  }
+    },
+    rawPayload: {
+      rawText: submission.rawText,
+      title: submission.title ?? null,
+      company: submission.company ?? null,
+      location: submission.location ?? null,
+      compensationText: submission.compensationText ?? null,
+      postingDate: submission.postingDate ?? null,
+      sourceUrl: submission.sourceUrl ?? null,
+      applicationUrl: submission.applicationUrl ?? null,
+      domain: submission.domain ?? null,
+      sourceJobId: submission.sourceJobId ?? null,
+      foundOn: submission.foundOn ?? null,
+      workArrangement: submission.workArrangement ?? null,
+      seniority: submission.seniority ?? null,
+      employmentType: submission.employmentType ?? null,
+      department: submission.department ?? null,
+      closingDate: submission.closingDate ?? null,
+      timeZoneRequirements: submission.timeZoneRequirements ?? null,
+      compensationCurrency: submission.compensationCurrency ?? null,
+      residencyRequirement: submission.residencyRequirement ?? null,
+      residencyRegions: submission.residencyRegions ?? null,
+      ...(submission.notStatedFields?.length ? { notStatedFields: submission.notStatedFields } : {}),
+    },
+    discoveredAt,
+  });
+}
+
+export function createManualOpportunityService(input: {
+  repository: ManualOpportunityRepository;
+  normalizer: OpportunityNormalizer;
+  clock?: () => Date;
+}): ManualOpportunityService {
+  const clock = input.clock ?? (() => new Date());
 
   // Deterministic and side-effect free.
   async function normalize(rawOpportunity: RawOpportunity) {
@@ -218,7 +224,7 @@ export function createManualOpportunityService(input: {
   return {
     async submit(unvalidatedInput) {
       const submission = manualOpportunitySubmissionSchema.parse(unvalidatedInput);
-      const rawOpportunity = rawOpportunityFor(submission, clock());
+      const rawOpportunity = manualRawOpportunity(submission, clock());
 
       let normalized: Awaited<ReturnType<typeof normalize>>;
       try {
@@ -247,7 +253,7 @@ export function createManualOpportunityService(input: {
 
     async checkDuplicates(unvalidatedInput) {
       const submission = manualOpportunitySubmissionSchema.parse(unvalidatedInput);
-      const rawOpportunity = rawOpportunityFor(submission, clock());
+      const rawOpportunity = manualRawOpportunity(submission, clock());
       const { opportunity } = await normalize(rawOpportunity);
       return input.repository.checkDuplicates({ rawOpportunity, opportunity });
     },

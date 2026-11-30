@@ -1,6 +1,7 @@
 // Presentational fields for manual opportunity entry, with per-field
 // validation messages from the API's `issues` array.
 
+import type { ReactNode } from "react";
 import { salaryCurrencyOptions } from "../server/opportunity-query";
 import {
   employmentTypeChoices,
@@ -72,6 +73,23 @@ function errorProps(name: ManualOpportunityFieldName, fieldErrors: FieldErrors) 
     : {};
 }
 
+// Values the page filled in from the pasted posting, with the statement each
+// came from (November 30, 2026). Shown under the field until the user
+// changes it.
+export type ExtractedFieldNotes = Partial<Record<ManualOpportunityFieldName, { sourceText: string | null }>>;
+
+const excerpt = (text: string) => (text.length > 110 ? `${text.slice(0, 107).trimEnd()}…` : text);
+
+function ExtractedNote({ name, extracted }: { name: ManualOpportunityFieldName; extracted?: ExtractedFieldNotes }) {
+  const note = extracted?.[name];
+  if (!note) return null;
+  return (
+    <span className="field-source" data-extracted={name} title={note.sourceText ?? undefined}>
+      From the posting{note.sourceText ? `: “${excerpt(note.sourceText.replace(/\s+/g, " "))}”` : ""}
+    </span>
+  );
+}
+
 function FieldError({ name, fieldErrors }: { name: ManualOpportunityFieldName; fieldErrors: FieldErrors }) {
   const message = fieldErrors[name];
   return message ? (
@@ -113,14 +131,36 @@ const selectFields = [
   readonly [ManualOpportunityFieldName, string, ReadonlyArray<readonly [string, string]>]
 >;
 
-export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErrors }) {
+export function ManualOpportunityFields({
+  fieldErrors,
+  extracted,
+  onRawTextPaste,
+  onRawTextBlur,
+  afterRawText,
+}: {
+  fieldErrors: FieldErrors;
+  extracted?: ExtractedFieldNotes;
+  // The pasted posting is read as soon as it is pasted (or when the text
+  // area loses focus after a change), so the fields below fill in.
+  onRawTextPaste?: () => void;
+  onRawTextBlur?: () => void;
+  afterRawText?: ReactNode;
+}) {
   return (
     <>
       <label>
         Raw opportunity or job-description text
-        <textarea name="rawText" rows={14} required {...errorProps("rawText", fieldErrors)} />
+        <textarea
+          name="rawText"
+          rows={14}
+          required
+          onPaste={onRawTextPaste}
+          onBlur={onRawTextBlur}
+          {...errorProps("rawText", fieldErrors)}
+        />
         <FieldError name="rawText" fieldErrors={fieldErrors} />
       </label>
+      {afterRawText}
 
       <div className="form-grid">
         {optionalTextFields.map(([name, label, type]) => (
@@ -128,6 +168,7 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
             {label}
             <input name={name} type={type} {...errorProps(name, fieldErrors)} />
             <FieldError name={name} fieldErrors={fieldErrors} />
+            <ExtractedNote name={name} extracted={extracted} />
           </label>
         ))}
         <label>
@@ -146,6 +187,7 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
             {label}
             <input name={name} type="url" {...errorProps(name, fieldErrors)} />
             <FieldError name={name} fieldErrors={fieldErrors} />
+            <ExtractedNote name={name} extracted={extracted} />
           </label>
         ))}
         {provenanceFields.map(([name, label]) => (
@@ -153,6 +195,7 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
             {label}
             <input name={name} {...errorProps(name, fieldErrors)} />
             <FieldError name={name} fieldErrors={fieldErrors} />
+            <ExtractedNote name={name} extracted={extracted} />
           </label>
         ))}
       </div>
@@ -160,9 +203,11 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
       <fieldset className="form-details">
         <legend>Additional details (optional)</legend>
         <p className="field-help">
-          Fill in only what the listing states. Anything left blank stays Unknown; nothing is guessed from the
-          job text. Salary amounts are read from the compensation text; a plain “$” is read as US dollars unless
-          you choose a currency here. Residency is only recorded when the listing states where you must or may
+          Fill in only what the listing states. Details the posting states explicitly are filled in from it
+          (marked “From the posting”); check them and correct anything that is wrong. Anything left blank stays
+          Unknown, and a field you clear after it was filled in is saved as not stated. Nothing is guessed from
+          the job text. Salary amounts are read from the compensation text; a plain “$” is read as US dollars
+          unless you choose a currency here. Residency is only recorded when the listing states where you must or may
           live; a salary currency or “Remote” alone never implies it.
         </p>
         <div className="form-grid">
@@ -178,6 +223,7 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
                 ))}
               </select>
               <FieldError name={name} fieldErrors={fieldErrors} />
+              <ExtractedNote name={name} extracted={extracted} />
             </label>
           ))}
           <label>
@@ -189,11 +235,13 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
               {...errorProps("residencyRegions", fieldErrors)}
             />
             <FieldError name="residencyRegions" fieldErrors={fieldErrors} />
+            <ExtractedNote name="residencyRegions" extracted={extracted} />
           </label>
           <label>
             Closing date
             <input name="closingDate" type="date" {...errorProps("closingDate", fieldErrors)} />
             <FieldError name="closingDate" fieldErrors={fieldErrors} />
+            <ExtractedNote name="closingDate" extracted={extracted} />
           </label>
           <label>
             Time-zone requirements
@@ -204,6 +252,7 @@ export function ManualOpportunityFields({ fieldErrors }: { fieldErrors: FieldErr
               {...errorProps("timeZoneRequirements", fieldErrors)}
             />
             <FieldError name="timeZoneRequirements" fieldErrors={fieldErrors} />
+            <ExtractedNote name="timeZoneRequirements" extracted={extracted} />
           </label>
         </div>
       </fieldset>

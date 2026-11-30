@@ -8,6 +8,29 @@ import {
   workArrangementValues,
 } from "./opportunity";
 
+// Form fields the New Opportunity page may fill in from the pasted posting
+// (November 30, 2026). A field the user cleared after it was filled in is
+// sent in notStatedFields: it stays Unknown, and saving does not read it
+// from the posting again.
+export const manualExtractableFields = [
+  "title",
+  "company",
+  "location",
+  "compensationText",
+  "postingDate",
+  "closingDate",
+  "sourceUrl",
+  "applicationUrl",
+  "workArrangement",
+  "seniority",
+  "employmentType",
+  "residencyRequirement",
+  "residencyRegions",
+  "timeZoneRequirements",
+  "department",
+] as const;
+export type ManualExtractableField = (typeof manualExtractableFields)[number];
+
 const optionalSuppliedText = z
   .string()
   .min(1)
@@ -66,9 +89,17 @@ export const manualOpportunitySubmissionSchema = z
     // Processing choice for an exact duplicate (not a listing fact; never
     // stored in the raw payload). Absent means ATTACH.
     duplicateResolution: duplicateResolutionChoiceSchema.optional(),
+    // Fields the user cleared after the page filled them in from the posting
+    // (never a field the submission also states).
+    notStatedFields: z.array(z.enum(manualExtractableFields)).max(manualExtractableFields.length).optional(),
   })
   .strict()
   .superRefine((value, context) => {
+    for (const field of value.notStatedFields ?? []) {
+      if (value[field] !== undefined) {
+        context.addIssue({ code: "custom", path: ["notStatedFields"], message: `${field} cannot be both stated and not stated` });
+      }
+    }
     // A stated requirement and stated locations must agree.
     if (!value.residencyRequirement || !value.residencyRegions) return;
     const regions = parseGeographyList(value.residencyRegions);
@@ -96,6 +127,9 @@ export const manualStatedDetailsSchema = z
     compensationCurrency: z.enum(compensationCurrencyCodes).nullable().default(null),
     residencyRequirement: z.enum(residencyRequirementValues).nullable().default(null),
     residencyRegions: z.string().nullable().default(null),
+    // Fields the user said the posting does not state (absent on older
+    // records and when there are none).
+    notStated: z.array(z.enum(manualExtractableFields)).default([]),
   })
   .default({
     workArrangement: null,
@@ -106,6 +140,7 @@ export const manualStatedDetailsSchema = z
     compensationCurrency: null,
     residencyRequirement: null,
     residencyRegions: null,
+    notStated: [],
   });
 
 export type ManualStatedDetails = z.infer<typeof manualStatedDetailsSchema>;

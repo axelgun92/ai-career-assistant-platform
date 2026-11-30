@@ -233,6 +233,16 @@ try {
         update: { userProfileId: previousActiveId },
       });
     }
+  } else if (command === "cleanup-company") {
+    // A company an E2E capture created, once none of its opportunities
+    // remain, and the manual captures (left unlinked when their opportunity
+    // is deleted) whose pasted text carries the spec's token.
+    const name = process.argv[3]!;
+    const token = process.argv[4];
+    if (token) await database.sourceRecord.deleteMany({ where: { sourceType: "MANUAL", opportunityId: null, rawDescription: { contains: token } } });
+    for (const company of await database.company.findMany({ where: { name }, select: { id: true } })) {
+      if (!(await database.opportunity.count({ where: { companyId: company.id } }))) await database.company.delete({ where: { id: company.id } });
+    }
   } else if (command === "cleanup-extension-pairings") {
     // Feature 14B: pairings an extension spec created, by label, and the
     // source records captured with them.

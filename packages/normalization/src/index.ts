@@ -4,6 +4,7 @@ import {
   parseGeographyList,
   residencyRequirementFor,
   type FieldProvenanceInput,
+  type ManualExtractableField,
   type ManualStatedDetails,
   type NormalizedOpportunity,
   type OpportunityNormalizer,
@@ -11,6 +12,7 @@ import {
 } from "@ai-career/core";
 import { bareDollarCurrencySourceField, parseCompensation } from "./compensation";
 import { onTargetStatementFor, readJobTextFacts, remoteByExceptionValue, type TextFact } from "./job-text-facts";
+import { readPastedPosting } from "./pasted-posting";
 import { parseResidency, residencySourceFields } from "./residency";
 import { applicableTierSourceField, compensationTier, primaryTierSourceField } from "./retrieved";
 import { primaryCountryTier, primaryLocationTier } from "./salary-tiers";
@@ -54,6 +56,7 @@ export {
 export { primaryLocationTier, usCityAndState } from "./salary-tiers";
 export { explicitArrangementOpen, explicitNoDeadline, explicitSalaryWithheld, withdrawalSourceFields } from "./withdrawal";
 export { parseResidency, residencySourceFields, type ParsedResidency, type ResidencyStatement } from "./residency";
+export { pastedPostingSourceFields, readPastedPosting, type PastedPostingFacts } from "./pasted-posting";
 
 function normalizeOptionalText(value: string | null): string | null {
   if (value === null) {
@@ -125,7 +128,7 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
         throw new Error("Manual source records require raw opportunity text");
       }
 
-      const title = normalizeOptionalText(rawOpportunity.title);
+      const statedTitle = normalizeOptionalText(rawOpportunity.title);
       const statedCompany = normalizeOptionalText(rawOpportunity.company);
       const statedLocation = normalizeOptionalText(rawOpportunity.location);
       const statedSalaryText = normalizeOptionalText(rawOpportunity.salaryText);
@@ -141,15 +144,44 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       // filled from the pasted job text, by the same shared reading every
       // source path uses (explicit statements only, marked in provenance);
       // it never replaces a value the user gave.
-      const facts = readJobTextFacts({ text: rawOpportunity.description, title, location: statedLocation, company: statedCompany, observedAt: rawOpportunity.discoveredAt });
+      const facts = readJobTextFacts({ text: rawOpportunity.description, title: statedTitle, location: statedLocation, company: statedCompany, observedAt: rawOpportunity.discoveredAt });
+      // The pasted posting's own title, employer, equity and labelled links
+      // (pasted-posting.ts, manual entry only; November 30, 2026).
+      const pasted = readPastedPosting({ text: rawOpportunity.description, title: statedTitle, company: statedCompany });
+      // Fields the user cleared after the page filled them in from the
+      // posting: Unknown, never read from the text again (November 30, 2026).
+      const notStated = new Set<ManualExtractableField>(details.notStated);
+      const declinedFacts: Record<string, ManualExtractableField> = {
+        title: "title",
+        "company.name": "company",
+        location: "location",
+        salaryText: "compensationText",
+        compensationTiers: "compensationText",
+        postingDate: "postingDate",
+        closingDate: "closingDate",
+        canonicalUrl: "sourceUrl",
+        applicationUrl: "applicationUrl",
+        remoteStatus: "workArrangement",
+        workArrangements: "workArrangement",
+        seniority: "seniority",
+        seniorityLabel: "seniority",
+        employmentType: "employmentType",
+        timeZoneRequirements: "timeZoneRequirements",
+        department: "department",
+      };
+      const declined = (fieldName: string) => declinedFacts[fieldName] !== undefined && notStated.has(declinedFacts[fieldName]!);
       const fallbacks: Array<{ fieldName: string; fact: TextFact<unknown>; normalizedValue: FieldProvenanceInput["normalizedValue"] }> = [];
       const fallback = <T>(fieldName: string, fact: TextFact<T> | null, normalizedValue: (value: T) => FieldProvenanceInput["normalizedValue"] = String): T | null => {
-        if (!fact) return null;
+        if (!fact || declined(fieldName)) return null;
         fallbacks.push({ fieldName, fact, normalizedValue: normalizedValue(fact.value) });
         return fact.value;
       };
       const isoDate = (date: Date) => date.toISOString();
-      const companyName = statedCompany ?? fallback("company.name", facts.companyName);
+      const title = statedTitle ?? fallback("title", pasted.title);
+      const companyName = statedCompany ?? fallback("company.name", facts.companyName) ?? fallback("company.name", pasted.companyName);
+      const equity = fallback("equity", pasted.equity);
+      const canonicalUrl = rawOpportunity.sourceUrl ?? fallback("canonicalUrl", pasted.sourceUrl);
+      const applicationUrl = rawOpportunity.applicationUrl ?? fallback("applicationUrl", pasted.applicationUrl);
       const location = statedLocation ?? fallback("location", facts.location);
       const postingDate = statedPostingDate ?? fallback("postingDate", facts.postingDate, isoDate);
       const closingDate = statedClosingDate ?? fallback("closingDate", facts.closingDate, isoDate);
@@ -164,19 +196,19 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       const employmentType = sourceEmploymentType ?? (statedEmploymentType ? null : fallback("employmentType", facts.employmentType));
       // A stated choice takes precedence over a value read from another
       // field; a value is read from location or title only when explicit.
-      const locationArrangement = workArrangementFromLocation(statedLocation);
+      const locationArrangement = notStated.has("workArrangement") ? null : workArrangementFromLocation(statedLocation);
       const remoteStatus = details.workArrangement ?? locationArrangement ??
         fallback("remoteStatus", facts.remoteStatus);
       // Hybrid read from an office-first posting that offers remote work only
       // by exception: the exception is recorded beside it (November 7, 2026).
-      if (remoteStatus === "HYBRID" && !details.workArrangement && !locationArrangement && facts.remoteByException) {
+      if (remoteStatus === "HYBRID" && !details.workArrangement && !locationArrangement && facts.remoteByException && !declined("remoteStatus")) {
         fallbacks.push({ fieldName: "remoteStatus", fact: facts.remoteByException, normalizedValue: remoteByExceptionValue });
       }
       // Several arrangements the pasted text offers as options, kept as
       // stated when nothing names a single one.
       const offeredArrangements = remoteStatus ? null : fallback("workArrangements", facts.workArrangements, (value) => value);
       const workArrangements = remoteStatus ? [remoteStatus] : offeredArrangements ?? [];
-      const titleSeniority = seniorityFromTitle(title);
+      const titleSeniority = notStated.has("seniority") ? null : seniorityFromTitle(title);
       const seniority = details.seniority ?? titleSeniority ?? fallback("seniority", facts.seniority);
       // A seniority label the pasted text states, kept as stated (the user's
       // chosen level, when given, is the level).
@@ -190,9 +222,12 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
         throw new Error("Manual stated details are invalid");
       }
       const stated = details.residencyRequirement !== null || statedRegions !== null;
+      const residencyDeclined = notStated.has("residencyRequirement") || notStated.has("residencyRegions");
       const parsedResidency = stated
         ? null
-        : parseResidency({ location, rawText: rawOpportunity.description, remote: remoteStatus === "REMOTE" });
+        : residencyDeclined
+          ? { requirement: null, regions: [], statements: [], unknownReason: null, exclusions: [], exclusionStatements: [] }
+          : parseResidency({ location, rawText: rawOpportunity.description, remote: remoteStatus === "REMOTE" });
       const residencyRegions = stated
         ? statedRegions ?? (details.residencyRequirement === "US_REQUIRED" ? ["US"] : [])
         : parsedResidency!.regions;
@@ -205,7 +240,7 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       }
       // Pay stated in several regional tiers is kept whole as the salary text:
       // read as one statement it names no single range.
-      const tiers = statedSalaryText ? null : facts.compensationTiers;
+      const tiers = statedSalaryText || notStated.has("compensationText") ? null : facts.compensationTiers;
       const textCompensation = tiers ?? facts.compensation;
       const salaryText = statedSalaryText ?? fallback("salaryText", textCompensation);
       const compensationField = statedSalaryText ? "compensationText" : textCompensation?.sourceField ?? "compensationText";
@@ -243,8 +278,8 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
         domain,
         externalListingId: rawOpportunity.externalId,
         atsRequisitionId,
-        canonicalUrl: rawOpportunity.sourceUrl,
-        applicationUrl: rawOpportunity.applicationUrl,
+        canonicalUrl,
+        applicationUrl,
         originalSource: rawOpportunity.source,
         discoveredAt: rawOpportunity.discoveredAt,
         sourceUpdatedAt: null,
@@ -279,7 +314,7 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
         compensationBasis,
         compensationTiers,
         bonus,
-        equity: null,
+        equity,
         currency: primaryCompensation?.currency ?? compensation.currency,
         compensationNotes: null,
         postingDate,
@@ -306,7 +341,7 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       ];
 
       const suppliedTextFields = [
-        ["title", "title", rawOpportunity.title, title],
+        ["title", "title", rawOpportunity.title, statedTitle],
         ["company.name", "company", rawOpportunity.company, statedCompany],
         ["location", "location", rawOpportunity.location, statedLocation],
         [
@@ -439,7 +474,8 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
       if (details.seniority !== null) {
         derived("seniority", "seniority", "DIRECT", details.seniority, details.seniority);
       } else if (titleSeniority !== null && title !== null) {
-        derived("seniority", "title", "DETERMINISTIC", titleSeniority, title);
+        // (A title read from the posting carries its statement's marker.)
+        derived("seniority", statedTitle ? "title" : pasted.title!.sourceField, "DETERMINISTIC", titleSeniority, statedTitle ?? pasted.title!.sourceText);
       }
       if (salaryText !== null) {
         if (compensation.minimum !== null) {

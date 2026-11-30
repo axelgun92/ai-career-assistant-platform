@@ -156,6 +156,14 @@ Supported results page (Alex's Chrome)
   - Mode B is complete for a site only when an approved automatic detail mechanism moves its batch jobs into real opportunities without Alex opening each one. Awaiting details never counts.
   - *(Earlier, November 3: "Neither is enabled or complete yet", pending F0 and P1.)*
 
+### New Opportunity automatic field extraction (November 30, 2026; post-Feature 18 product improvement; verified offline; approved and committed)
+
+- **What changed:** pasting a raw job posting on the New Opportunity page fills in the fields it states (title, company, location, salary and currency, dates, links, work arrangement, residency, employment type, seniority, time zone), each marked "From the posting" with the statement it came from. Facts with no form field (requisition ID, compensation basis, bonus and equity, work authorization, department) are listed and saved with the opportunity.
+- **Review stays with the user:** a field the user typed, corrected or cleared is never overwritten; a cleared field is saved as not stated. Nothing is saved, deduplicated or evaluated until the user saves, and saving never starts an evaluation.
+- **Regression fixed:** the Instrumentl Customer Enablement Manager posting is no longer saved as "Untitled opportunity" / "Unknown company" (title, company, $70,000–$85,000 USD and equity are read; the reporting manager's title is never taken; work arrangement and residency stay Unknown).
+- **How:** deterministic reading only (no paid provider call), through the existing manual normalizer, provenance and deduplication pipeline; no schema change or migration. Other sources are unchanged.
+- **Existing records:** manual opportunities already saved without a title or company are not corrected automatically (re-paste, or "Add missing information"; a backfill needs separate approval).
+
 ### LinkedIn public evidence: salary, work arrangement and employment type (November 28, 2026; verified offline; approved and committed)
 
 - **What changed:** LinkedIn jobs no longer reach Needs Review for these three fields when the public page or the preserved description states them. The Salesforce example (Atlanta, GA) now reads Hybrid, a $123,100–$227,000 base range (the general tier; the California/New York/metro tier kept beside it) and Full-time.
