@@ -87,6 +87,19 @@ describe("Instrumentl Customer Enablement Manager (regression)", () => {
     await expectInstrumentl(`Customer Enablement Manager\n\n${instrumentl}`);
   });
 
+  // The original begins "About the job" / "Hello, we’re Instrumentl. 👋" (a
+  // LinkedIn copy) and has no "About Instrumentl" heading: the employer
+  // introduces itself in the first person (local acceptance, November 30,
+  // 2026: company was Unknown before this reading).
+  it("reads the company from the posting's first-person introduction, as the original states it", async () => {
+    const linkedInCopy = instrumentl
+      .replace("About Instrumentl\n\n", "About the job\nHello, we’re Instrumentl. 👋\n\n")
+      .replace("At Instrumentl, we are committed to diversity, equity and inclusion.", "We are committed to diversity, equity and inclusion.");
+    expect(linkedInCopy).not.toMatch(/About Instrumentl|At Instrumentl/);
+    const { provenance } = await expectInstrumentl(linkedInCopy);
+    expect(rows(provenance, "company.name")[0]).toMatchObject({ sourceField: "rawText:explicit-company-statement", sourceText: "Hello, we’re Instrumentl." });
+  });
+
   it.skipIf(!original || !existsSync(original))("reads the original posting the same way", async () => {
     await expectInstrumentl(readFileSync(original!, "utf8"));
   });
@@ -178,6 +191,29 @@ describe("other raw posting formats", () => {
     expect(facts.title).toBeNull();
     expect(facts.companyName).toBeNull();
     expect(facts.conflicts).toEqual([]);
+  });
+
+  it("a first-person introduction names the employer only when the name ends the clause and recurs", () => {
+    const company = (text: string) => readPastedPosting({ text }).companyName?.value ?? null;
+    for (const text of [
+      "Hello, we’re Instrumentl. 👋\nInstrumentl helps nonprofits find grants.",
+      "Hi there, we're Instrumentl!\nWork with the Instrumentl team.",
+      "We are Brightwave, a scheduling platform for clinics. Brightwave is growing fast.",
+      "We’re Acme Analytics — and we help hospitals. Acme Analytics was founded in 2019.",
+    ]) expect(company(text), text).not.toBeNull();
+    for (const text of [
+      // Named once only.
+      "Hello, we’re Instrumentl. 👋 We help nonprofits find grants.",
+      // Not a name ending the clause.
+      "We’re hiring a Customer Enablement Manager. Hiring is hard.",
+      "We are a team of 40. Team spirit matters.",
+      "We’re Instrumentl partners and resellers. Instrumentl partners sell grants software.",
+      // A stage, arrangement, team or past tense, not an employer.
+      "We are Series B. Series B funding closed in March.",
+      "We’re Remote. Remote work is our default.",
+      "We’re Customer Success. Customer Success owns renewals.",
+      "Were Acme customers happy? Acme customers renewed.",
+    ]) expect(company(text), text).toBeNull();
   });
 
   it("conflicting titles stay Unknown and are reported", async () => {

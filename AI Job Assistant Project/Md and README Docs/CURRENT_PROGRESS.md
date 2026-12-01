@@ -1,7 +1,7 @@
 # Current Progress
 
 **Project:** AI Career Platform / AI Job Assistant  
-**Last updated:** November 30, 2026
+**Last updated:** December 1, 2026
 
 ## New Opportunity Automatic Field Extraction (November 30, 2026; post-Feature 18 product improvement on top of `885890a` on `integration/final-evaluator-product`; implemented and verified offline on `ai_career_assistant_test` only; approved by Alex and committed on `integration/final-evaluator-product` and `claude/gallant-pasteur-y1ou3i`; no paid provider call; nothing run on the acceptance database)
 
@@ -46,6 +46,13 @@
   - Salary: 70000–85000 USD.
   - Equity: yes.
   - Work arrangement and residency: Unknown.
+- **Correction from local verification against the original posting (December 1, 2026):**
+  - On the original Instrumentl posting, the company stayed Unknown. All other expected fields passed (21 of 22 targeted tests).
+  - The original is a LinkedIn copy that opens "About the job" / "Hello, we’re Instrumentl. 👋" and has no "About Instrumentl" heading.
+  - The employer's first-person introduction now counts: "we’re <Company>" or "we are <Company>", optionally after a greeting ("Hello,", "Hi there,").
+  - It counts only when the name ends the clause, appears at least twice in the posting, and is not a section word, stage, place, arrangement or team. So "We’re hiring …", "We are a team …", "We are Series B", "We’re Remote" and "Were Acme …" never count.
+  - Regression coverage: the original's opening, and these negative cases.
+  - The original posting itself is verified locally with `MANUAL_POSTING_INSTRUMENTL`.
 - **No schema change and no migration:** `Opportunity.equity` already existed (it was always null for manual entry); `notStatedFields` is an optional request field and a JSON metadata key.
 - **Evaluator boundary:** no evaluator, routing, semantic-schema or recommendation change. The `equity` subject field the evaluator already receives is now filled for manual entries that state equity.
 - **Base:** built on `885890a`. The 65-file v2 corrected implementation was not present in this container; the incremental patch is generated against `885890a` and touches no evaluator files.

@@ -16,6 +16,7 @@ Entries are newest first. The October 15 entries below describe the project as o
 - Manual normalizer reads the title (labelled, hiring statement, or opening heading; never a reporting line), the company named around it or in the posting's own statements, equity offered as pay, and labelled links (`pasted-posting.ts`, manual entry only).
 - Unchanged filled-in values are re-read on save with posting provenance; corrections are stored as stated; cleared fields stay Unknown (`notStatedFields`, `details.notStated`).
 - Regression: the Instrumentl Customer Enablement Manager posting (no longer "Untitled opportunity" / "Unknown company").
+- Correction (December 1, 2026): the employer's first-person introduction ("Hello, we’re Instrumentl.") is read as the company when the name ends the clause and recurs in the posting; found by the regression against the original posting.
 - No schema change, no migration, no paid provider call, no evaluation started.
 
 ### LinkedIn Public Evidence Normalization Correction (November 28, 2026; verified offline on top of `9db355b`; approved by Alex and committed)

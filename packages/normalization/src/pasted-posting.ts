@@ -188,7 +188,7 @@ const strip = ({ value, sourceField, sourceText }: TextFact<string>): TextFact<s
 
 // Section words a heading puts after "About" or "Why" that are not a name.
 const sectionWords =
-  /^(?:the|this|our|us|you|your|role|team|job|position|opportunity|company|benefits|compensation|perks|responsibilities|requirements|qualifications|culture|mission|values|interview|process|hiring|location|salary|pay|equity|we)\b/i;
+  /^(?:the|this|our|us|you|your|role|team|job|position|opportunity|company|benefits|compensation|perks|responsibilities|requirements|qualifications|culture|mission|values|interview|process|hiring|location|salary|pay|equity|we|series|seed|pre-seed|b2b|b2c|saas|profitable|bootstrapped|venture|fully|proudly|excited|thrilled|growing|building|looking|here|back|live|open|online)\b/i;
 const occurrences = (name: string, text: string) =>
   (text.match(new RegExp(`(?<![\\w])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`, "g")) ?? []).length;
 
@@ -208,6 +208,10 @@ const companySentences: RegExp[] = [
   new RegExp(`^Join\\s+${nameRun}(?=\\s+(?:and|as|in|to|on|today|now)\\b|\\s*[!.,]|$)`),
   new RegExp(`^${nameRun}\\s+is\\s+(?:currently\\s+|now\\s+)?(?:hiring|looking\\s+for|seeking|growing|on\\s+a\\s+mission)\\b`),
   new RegExp(`^${nameRun}(?:'s|’s)\\s+mission\\b`),
+  // The posting introducing its employer in the first person ("Hello, we’re
+  // Instrumentl. 👋", "We are Acme, a …"; November 30, 2026): the name ends
+  // the clause, so "We’re hiring …" or "We are a team …" never count.
+  new RegExp(`^(?:(?:[Hh]ello|[Hh]i|[Hh]ey|[Gg]reetings)(?:\\s+(?:there|all|everyone))?\\s*[,!]?\\s+)?[Ww]e(?:(?:'|’)re|\\s+are)\\s+${nameRun}(?=\\s*(?:[.!,;:—–(]|$))`),
 ];
 
 function collectCompanyStatements(text: string, title: string | null): Array<TextFact<string>> {
