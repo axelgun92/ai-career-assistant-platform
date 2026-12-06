@@ -14,12 +14,14 @@ Before changing product behavior or architecture, read the relevant authoritativ
 2. Core Platform TDD — `AI Job Assistant Project/Technical Design Documents/Core Platform TDD v1.21.docx`
 3. Customer Success AI Assistant PRD — `AI Job Assistant Project/Product Recommendation Documents/Customer Success AI Assistant PRD v1.16.docx`
 4. Customer Success Assistant TDD — `AI Job Assistant Project/Technical Design Documents/Customer Success Assistant TDD v1.16.docx`
-5. AI Career Assistant Semantic Evaluation Implementation Playbook — `AI Job Assistant Project/Md and README Docs/AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.3.md`
+5. AI Career Assistant Semantic Evaluation Implementation Playbook — `AI Job Assistant Project/Md and README Docs/AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.4.md`
 6. `AI Job Assistant Project/Md and README Docs/PRODUCT_STATUS.md`
 7. `AI Job Assistant Project/Md and README Docs/CURRENT_PROGRESS.md`
 8. `AI Job Assistant Project/Md and README Docs/AGENT_WORKSTREAMS.md`
 
 Do not treat this file as a replacement for the PRDs/TDDs.
+
+[Final Evaluator PRD/TDD Addendum](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/FINAL_EVALUATOR_SPEC_ADDENDUM.md) records the accepted technical and product status alongside the current Word specs.
 
 ## Documentation Locations
 
@@ -31,7 +33,7 @@ Project documentation lives in the folders below. There is no `docs/` folder; us
 | Customer Success AI Assistant PRD | `AI Job Assistant Project/Product Recommendation Documents/Customer Success AI Assistant PRD v1.16.docx` |
 | Core Platform TDD | `AI Job Assistant Project/Technical Design Documents/Core Platform TDD v1.21.docx` |
 | Customer Success Assistant TDD | `AI Job Assistant Project/Technical Design Documents/Customer Success Assistant TDD v1.16.docx` |
-| Semantic Evaluation Implementation Playbook | `AI Job Assistant Project/Md and README Docs/AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.3.md` |
+| Semantic Evaluation Implementation Playbook | `AI Job Assistant Project/Md and README Docs/AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.4.md` |
 | `PRODUCT_STATUS.md` | `AI Job Assistant Project/Md and README Docs/PRODUCT_STATUS.md` |
 | `DEVELOPMENT_PLAN.md` | `AI Job Assistant Project/Md and README Docs/DEVELOPMENT_PLAN.md` |
 | `CURRENT_PROGRESS.md` | `AI Job Assistant Project/Md and README Docs/CURRENT_PROGRESS.md` |
@@ -52,7 +54,7 @@ Older formal PRD/TDD versions are intentionally kept for history and are not aut
 
 - Superseded PRDs: `AI Job Assistant Project/Product Recommendation Documents/Archive/`
 - Superseded TDDs: `AI Job Assistant Project/Technical Design Documents/Archive/`
-- The earlier Semantic Evaluation Playbooks (`AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.1.md` and `AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.2.md`) stay beside v1.3 in `Md and README Docs/`.
+- The earlier Semantic Evaluation Playbooks (`AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.1.md` and `AI_Career_Assistant_Semantic_Evaluation_Playbook_v1.2.md`) stay beside v1.4 in `Md and README Docs/`.
 
 The table above identifies the authoritative current versions. Do not edit, rename, or delete archived versions; they are frozen historical records.
 
@@ -72,29 +74,24 @@ The table above identifies the authoritative current versions. Do not edit, rena
 
 ## Evaluator Rules
 
-Locked routing (October 15, 2026):
+Accepted and frozen December 5, 2026, on `integration/final-evaluator-product`. See
+`EVALUATOR_STATUS.md` §22. Final product integration tests are separate and have not started.
 
-| Operation | Execution |
+| Operation | Frozen execution |
 | --- | --- |
 | Hard Filters | Deterministic |
-| JD Reconstruction | GPT-5.6 Terra |
-| Job Evaluation | GPT-5.6 Luna |
-| Company Alignment | GPT-6 Luna |
-| Organizational Maturity | GPT-5.6 Luna |
-| Alex Fit | GPT-5.6 Luna |
-| Burnout Risk | GPT-6 Luna |
-| Resume Match | GPT-5.6 Terra |
-| Opportunity Priority | GPT-5.6 Luna |
-| Ghost Job Risk | Deterministic when posting-history evidence is insufficient |
-| Final Recommendation | Deterministic application logic |
+| JD Reconstruction and Resume Match | GPT-6.1 Terra |
+| Job Evaluation, Organizational Maturity, Alex Fit, Opportunity Priority | GPT-5.6 Luna |
+| Company Alignment and Burnout Risk | GPT-6 Luna |
+| Ghost Job Risk | Deterministic Unknown when objective posting history is insufficient |
+| Final Recommendation | Deterministic |
 
-Branch state:
-
-- The final evaluator/product integration is committed on `integration/final-evaluator-product` at pre-triage baseline `45d5fff` (November 2, 2026). It combines Features 1–18 with the accepted evaluator checkpoint, including the GPT-6 Luna routes and the current semantic contracts.
-- The post-baseline pre-evaluator triage enhancement is implemented at `5ac3c9d`. It is deterministic product admission logic after normalization/deduplication and before budget/admission; it is not an evaluator stage and does not change Apply / Review / Skip.
-- Final live acceptance and current-contract cost measurement still require separate explicit paid-call authorization.
-
-Do not change routing casually. Model changes require quality/cost comparison against the last known-good route.
+Keep policy v5, Organizational Maturity v8, Burnout Risk v3, the 240-second Resume Match
+deadline, and the 300-second lease. Preserve the original Company Alignment and Job
+Evaluation evidence contracts. Propose changes only for demonstrated general weaknesses or
+material product-wide benefit; test against the frozen baseline and prioritize semantic
+quality and evidence integrity, then reliability, speed and cost. Monitor ordinary-use
+calibration without tuning to individual postings. Paid work always needs approval.
 
 ### Optimization Rule
 

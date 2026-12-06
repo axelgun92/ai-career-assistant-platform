@@ -289,6 +289,14 @@ export interface EvaluationRepository {
     domainResult?: JsonValue | null;
     recommendation?: RecommendationPersistence | null;
   }): Promise<void>;
+  // The same repository with every write conditional on a worker claim
+  // (November 30, 2026): a write under a superseded claim throws
+  // EvaluationOwnershipLostError and changes nothing.
+  withFence?(fence: {
+    taskId: string;
+    claimAttempt: number;
+    leaseSeconds: number | null;
+  }): EvaluationRepository;
 }
 
 export type EvaluationStatus = z.infer<typeof evaluationStatusSchema>;

@@ -44,11 +44,24 @@ export function toBurnoutRiskProviderTransport(domain: SemanticBurnoutRisk, evid
     finding: item.finding, effect, evidenceState: "SUPPORTED_PRESENT" as const,
     factIndexes: indexes(item.evidenceReferences),
   });
-  const { scoreEvidenceReferences, ...rest } = domain;
+  const contextIndexes = (references: string[]) => references.map(reference => {
+    const index = evidence.findIndex(item => item.referenceId === reference);
+    if (index < 0) throw new Error("Fixture lacks a Burnout Risk context reference");
+    return index;
+  });
+  const { scoreEvidenceReferences, evidenceReferences, unknowns, contradictions, ...rest } = domain;
   return {
     ...rest, scoreFactIndexes: indexes(scoreEvidenceReferences),
     majorContributors: domain.majorContributors.map(item => finding(item, "SUPPORTED_RISK")),
     positiveIndicators: domain.positiveIndicators.map(item => finding(item, "SUPPORTED_MITIGATION")),
+    contextEvidenceIndexes: contextIndexes(evidenceReferences),
+    unknowns: unknowns.map(({ evidenceReferences: references, ...unknown }) => ({
+      ...unknown, contextEvidenceIndexes: contextIndexes(references),
+    })),
+    contradictions: contradictions.map(({ evidenceReferencesA, evidenceReferencesB, ...contradiction }) => ({
+      ...contradiction, contextEvidenceIndexesA: contextIndexes(evidenceReferencesA),
+      contextEvidenceIndexesB: contextIndexes(evidenceReferencesB),
+    })),
   };
 }
 
@@ -303,7 +316,50 @@ const organizationalMaturityOwnershipDimensions = [
   "unrealisticOwnership",
 ] as const;
 
+// The provider output for the current Organizational Maturity contract (v8,
+// contained impact evidence): the v7 output below, with each established
+// assessment's evidence cited inside its impact (affirmative references, then
+// the assessment's other references). Fixture-only: it assumes the v7 output
+// is already contained, which the v7 builder guarantees.
 export function toOrganizationalMaturityProviderTransport(
+  maturity: SemanticOrganizationalMaturity,
+  relationshipCatalog?: Parameters<typeof organizationalMaturityRelationshipTransport>[0],
+) {
+  return asContainedOrganizationalMaturityTransport(
+    toOrganizationalMaturityV7ProviderTransport(maturity, relationshipCatalog),
+  );
+}
+
+export function asContainedOrganizationalMaturityTransport<T extends Record<string, any>>(transport: T): T {
+  const contain = (assessment: any) => {
+    if (assessment.semanticImpact.impact === "NOT_ESTABLISHED") return assessment;
+    const { evidenceReferences, ...rest } = assessment;
+    const affirmative: string[] = assessment.semanticImpact.affirmativeEvidenceReferences;
+    return {
+      ...rest,
+      semanticImpact: {
+        ...assessment.semanticImpact,
+        additionalEvidenceReferences: (evidenceReferences as string[]).filter((reference) => !affirmative.includes(reference)),
+      },
+    };
+  };
+  const design = transport.ownershipAndCrossFunctionalDesign;
+  return {
+    ...transport,
+    existingCustomerSuccessFunction: contain(transport.existingCustomerSuccessFunction),
+    customerOperatingModel: contain(transport.customerOperatingModel),
+    ownershipAndCrossFunctionalDesign: Object.fromEntries(
+      Object.entries(design).map(([key, value]) => [
+        key,
+        value && typeof value === "object" && !Array.isArray(value) && "semanticImpact" in value ? contain(value) : value,
+      ]),
+    ),
+  };
+}
+
+// The v7 provider output (cs-organizational-maturity-v7), kept for
+// historical-compatibility tests.
+export function toOrganizationalMaturityV7ProviderTransport(
   maturity: SemanticOrganizationalMaturity,
   relationshipCatalog?: Parameters<typeof organizationalMaturityRelationshipTransport>[0],
 ) {

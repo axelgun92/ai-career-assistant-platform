@@ -1,5 +1,9 @@
 # Agent Workstreams
 
+## Current workstream handoff (December 5, 2026)
+
+Evaluator accepted and frozen; final product integration testing has not started. Preserve the accepted evaluator and the product boundary. Do not reopen scoring or routing for an isolated disagreement; compare any later material enhancement against [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026). The next handoff is final product integration testing after separate authorization. Historical ownership and branch descriptions below are not current release status.
+
 **Project:** AI Career Platform / AI Job Assistant  
 **Last updated:** November 2, 2026
 

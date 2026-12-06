@@ -681,6 +681,27 @@ describe("production evaluation vertical slice", () => {
     });
   });
 
+  it("rejects DeepJudge-style Burnout Risk reference strings before downstream stages without a resend", async () => {
+    const { task, response } = await runFlow({
+      retryLimit: 0,
+      transformOutput(operationId, output) {
+        if (operationId !== "customer-success.burnout-risk") return output;
+        const invalid: Record<string, unknown> = { ...(output as Record<string, unknown>), evidenceReferences: ["r1", "q11", "q12"] };
+        delete invalid.contextEvidenceIndexes;
+        return invalid;
+      },
+    });
+    expect(task).toMatchObject({ status: "FAILED", attempt: 1 });
+    expect(response.stages.slice(0, 5).every(stage => stage.status === "COMPLETED")).toBe(true);
+    expect(response.stages[5]).toMatchObject({
+      stageId: "burnout-risk", status: "FAILED", failureCode: "STRUCTURED_OUTPUT_INVALID",
+    });
+    expect(response.stages.slice(6).every(stage => stage.status === "PENDING")).toBe(true);
+    expect(response.operations.filter(attempt => attempt.operationId === "customer-success.burnout-risk")).toHaveLength(1);
+    expect(response.operations).toHaveLength(6);
+    expect(response.recommendation).toBeNull();
+  });
+
   it("does not retry or switch models for an invalid Opportunity Priority evidence index", async () => {
     const calls = new Map<string, number>();
     const selectedModels = new Map<string, string[]>();
@@ -906,26 +927,35 @@ describe("production evaluation vertical slice", () => {
   });
 
   it("persists a sanitized pricing-mismatch category without database details", async () => {
+    let calls = 0;
     const { task, response } = await runFlow({
       sparseNormalizedFields: true,
       pricing: {
         ...productionSemanticPricing,
         effectiveFrom: new Date("2026-07-31T00:00:00.000Z"),
       },
+      onCall: () => {
+        calls += 1;
+      },
     });
 
+    // The mismatch is found by the durable pre-send record (November 30,
+    // 2026), so the request is never sent and no attempt exists.
+    expect(calls).toBe(0);
+    expect(response.operations).toEqual([]);
     expect(task).toMatchObject({
       status: "FAILED",
       errorCode:
-        "OPERATION_METADATA_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
+        "OPERATION_PRESEND_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
       errorMessage:
-        "Semantic operation metadata could not be persisted (PRICING_CONFIGURATION_MISMATCH)",
+        "The semantic operation could not be recorded before sending; it was not sent (PRICING_CONFIGURATION_MISMATCH)",
     });
+    expect(response.status).toBe("FAILED");
     expect(response.stages[0]).toMatchObject({
       stageId: "hard-filters",
       status: "FAILED",
       failureCode:
-        "OPERATION_METADATA_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
+        "OPERATION_PRESEND_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
     });
     expect(JSON.stringify({ task, response })).not.toMatch(
       /SELECT|INSERT|DATABASE_URL|postgresql:\/\//i,
@@ -950,6 +980,11 @@ describe("production evaluation vertical slice", () => {
       },
     });
     expect(response.evidence.length).toBeGreaterThan(0);
+    expect(
+      response.operations.find(operation => operation.operationId === "customer-success.burnout-risk")?.promptVersion,
+    ).toBe("cs-burnout-risk-v3");
+    expect(response.result?.burnoutRisk).toMatchObject({ evaluated: true, risk: { evidenceReferences: expect.any(Array) } });
+    expect(JSON.stringify(response.result?.burnoutRisk)).not.toContain("contextEvidenceIndexes");
     expect(
       response.evidence.every((record) => record.referenceId.length > 0),
     ).toBe(true);

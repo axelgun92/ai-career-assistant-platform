@@ -5,10 +5,12 @@ import type { QueueSnapshot } from "@ai-career/database";
 import {
   customerSuccessProductionSemanticPolicyVersion,
   readEvaluationWorkerEnvironment,
+  readSemanticEnvironment,
   readServerEnvironment,
 } from "@ai-career/shared";
 import { ZodError } from "zod";
 import { aiConfigurationStatus, describeConfigurationProblem } from "./ai-configuration";
+import { describeEffectiveRouting, semanticExecutorConfigFromEnvironment } from "./semantic-execution-config";
 
 // `pnpm app:doctor`: strictly read-only diagnostics. It only reads environment
 // variables, files and the database (SELECT queries). It never writes,
@@ -34,6 +36,10 @@ export interface DoctorReads {
   activeCustomerSuccessProfile(): Promise<{ version: number; storesLimitations: boolean } | null>;
   workerConnected(): Promise<boolean>;
   queueSnapshot(now: Date): Promise<QueueSnapshot>;
+  // Attempts whose provider charge is unknown and unresolved (November 30,
+  // 2026): ambiguous sends and responses without usage. Their reservations
+  // stay held until pnpm evaluator:resolve-attempt resolves them.
+  unresolvedAttempts?(): Promise<{ count: number; ambiguous: number; oldest: Date | null }>;
   // Open deferrals; those not waiting for a usage limit wait for the AI budget
   // (including legacy BUDGET_UNAVAILABLE rows).
   openDeferrals(): Promise<{ open: number; waitingForUsageLimits: number; pinnedToOtherVersion: number }>;
@@ -267,6 +273,25 @@ export async function runDoctorChecks(inputs: DoctorInputs): Promise<DoctorCheck
     );
   }
 
+  // Effective routing (November 30, 2026): the model each semantic operation
+  // runs on under the active policy, read from the same configuration the
+  // worker builds. Only model names and the policy label are printed.
+  if (ai.state === "configured") {
+    try {
+      const config = semanticExecutorConfigFromEnvironment(readSemanticEnvironment(inputs.environment));
+      // Shared with the worker's startup line (December 1, 2026).
+      const routing = describeEffectiveRouting(config);
+      add(
+        "PASS",
+        "Evaluation routing",
+        `${routing.policyVersion}; ${routing.routes}; deterministic: ${routing.deterministic} (ghost-job-risk makes no provider call); ` +
+          `${routing.providerCalls} provider calls per normal evaluation; default route ${routing.defaultRoute}`,
+      );
+    } catch {
+      add("FAIL", "Evaluation routing", "the semantic execution policy or its pricing is invalid; the worker cannot start evaluations");
+    }
+  }
+
   try {
     readEvaluationWorkerEnvironment(inputs.environment);
     add("PASS", "Worker settings", "EVALUATION_JOB_* and EVALUATION_WORKER_POLL_MS are valid");
@@ -319,17 +344,44 @@ export async function runDoctorChecks(inputs: DoctorInputs): Promise<DoctorCheck
   const queue = await reads.queueSnapshot(inputs.now);
   const oldest = queue.oldestPendingAt ? ` (oldest waiting ${minutes(inputs.now.getTime() - queue.oldestPendingAt.getTime())})` : "";
   add("PASS", "Queue", `${queue.pending} queued${oldest}, ${queue.running} running`);
+  const otherPolicy = (queue.activePolicyVersions ?? []).filter(
+    (item) => item.version !== null && item.version !== customerSuccessProductionSemanticPolicyVersion,
+  );
+  if (otherPolicy.length > 0) {
+    add(
+      "WARN",
+      "Queued execution policy",
+      `${otherPolicy.reduce((total, item) => total + item.count, 0)} queued or running evaluation(s) carry another execution policy ` +
+        `(${otherPolicy.map((item) => `${item.version}: ${item.count}`).join(", ")}). The worker fails them closed before any provider call; ` +
+        "let them finish under the worker that queued them before deploying, or request them again afterwards.",
+    );
+  }
   const expired = queue.expiredReclaimable + queue.expiredExhausted;
   if (expired > 0) {
     add(
       "WARN",
       "Stale evaluations",
-      `${expired} evaluation(s) exceeded their worker lease (${queue.expiredReclaimable} will be retried, ` +
+      `${expired} evaluation(s) exceeded their worker lease (${queue.expiredReclaimable} can be reclaimed, ` +
         `${queue.expiredExhausted} have no attempts left). This does not prove the worker stopped. ` +
         (connected
           ? "The worker is connected; they may still be running."
           : "If no worker is running, start pnpm worker:evaluations; it recovers them on startup."),
     );
+  }
+
+  if (reads.unresolvedAttempts) {
+    const unresolved = await reads.unresolvedAttempts();
+    if (unresolved.count > 0) {
+      add(
+        "WARN",
+        "Unresolved AI charges",
+        `${unresolved.count} attempt(s) have an unknown, unresolved charge (${unresolved.ambiguous} ambiguous send(s)` +
+          `${unresolved.oldest ? `, oldest ${minutes(inputs.now.getTime() - unresolved.oldest.getTime())} ago` : ""}); ` +
+          "their reservations stay held at least at their worst case. Review and resolve them with pnpm evaluator:resolve-attempt.",
+      );
+    } else {
+      add("PASS", "Unresolved AI charges", "none");
+    }
   }
 
   const deferrals = await reads.openDeferrals();
@@ -477,6 +529,19 @@ export function createDoctorReads(client: {
       return rows.filter((row) => normalizeCompanyName(row.name) !== null).length;
     },
     queueSnapshot: (now) => helpers.queueSnapshot(now),
+    async unresolvedAttempts() {
+      const rows = (await client.$queryRaw`
+        SELECT count(*)::int AS "count",
+          count(*) FILTER (WHERE "status" = 'SEND_AMBIGUOUS')::int AS "ambiguous",
+          min("createdAt") AS "oldest"
+        FROM "SemanticOperationAttempt"
+        WHERE "estimatedCost" IS NULL AND "resolution" IS NULL AND "status" <> 'IN_FLIGHT'`) as Array<{
+        count: number;
+        ambiguous: number;
+        oldest: Date | null;
+      }>;
+      return rows[0] ?? { count: 0, ambiguous: 0, oldest: null };
+    },
     async activeExtensionPairings() {
       const rows = (await client.$queryRaw`
         SELECT count(*)::int AS "count" FROM "ExtensionPairing" WHERE "revokedAt" IS NULL`) as Array<{ count: number }>;

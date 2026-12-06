@@ -1,6 +1,7 @@
 import { Prisma } from "../generated/prisma/client";
 import { getDatabaseClient } from "./client";
 import { duplicateSpendLockKey } from "./duplicate-spend-lock";
+import { bulkAdmissionBackendPid, bulkAdmissionPhase, bulkAdmissionPoint, bulkAdmissionTracking } from "./bulk-admission-diagnostics";
 
 // A live admission whose enqueue never happened (for example the process
 // died) may be abandoned after this long. Age only permits abandonment;
@@ -13,6 +14,14 @@ export type AdmissionTransaction = Prisma.TransactionClient;
 // One lock serializes every admit/resume decision: the read of active work
 // and budget with the write of the admission, reservation, or deferral.
 const admissionLockKey = Prisma.sql`hashtext('ai-career:evaluation-admission')`;
+
+// Takes the admission lock inside an existing transaction (December 1,
+// 2026): the pre-send spending ceiling reads the budget ledger under the same
+// lock admission writes it under. Taken before any row lock, as admission
+// does, so the two cannot deadlock.
+export async function takeAdmissionLock(transaction: AdmissionTransaction) {
+  await transaction.$queryRaw`SELECT pg_advisory_xact_lock(${admissionLockKey})::text`;
+}
 
 export class PrismaEvaluationAdmissionRepository {
   private readonly database = getDatabaseClient();
@@ -36,14 +45,29 @@ export class PrismaEvaluationAdmissionRepository {
   // advisory locks on one key exclude each other, and both paths take the
   // duplicate lock before the admission lock, so they cannot deadlock.
   async withBatchAdmissionLocks<T>(work: (transaction: AdmissionTransaction) => Promise<T>): Promise<T> {
-    return this.database.$transaction(
+    return bulkAdmissionPhase("transaction.total", () => this.database.$transaction(
       async (transaction) => {
-        await transaction.$queryRaw`SELECT pg_advisory_xact_lock(${duplicateSpendLockKey.namespace}::int, ${duplicateSpendLockKey.key}::int)::text`;
-        await transaction.$queryRaw`SELECT pg_advisory_xact_lock(${admissionLockKey})::text`;
-        return work(transaction);
+        bulkAdmissionPoint("transaction.opened");
+        try {
+          if (bulkAdmissionTracking()) {
+            const rows = await bulkAdmissionPhase("transaction.backend-pid", () =>
+              transaction.$queryRaw<Array<{ pid: number }>>`SELECT pg_backend_pid() AS pid`);
+            bulkAdmissionBackendPid(rows[0]?.pid);
+          }
+          await bulkAdmissionPhase("lock.duplicate-spend", () =>
+            transaction.$queryRaw`SELECT pg_advisory_xact_lock(${duplicateSpendLockKey.namespace}::int, ${duplicateSpendLockKey.key}::int)::text`);
+          await bulkAdmissionPhase("lock.admission", () =>
+            transaction.$queryRaw`SELECT pg_advisory_xact_lock(${admissionLockKey})::text`);
+          const result = await bulkAdmissionPhase("transaction.callback", () => work(transaction));
+          bulkAdmissionPoint("transaction.commit-start");
+          return result;
+        } catch (error) {
+          bulkAdmissionPoint("transaction.rollback-start");
+          throw error;
+        }
       },
       { maxWait: 15_000, timeout: 60_000 },
-    );
+    ));
   }
 
   // Abandons live admissions older than the cutoff. A conditional update:

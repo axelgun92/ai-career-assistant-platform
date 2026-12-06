@@ -20,8 +20,19 @@ const requiredText = z.string().trim().min(1);
 const optionalText = requiredText.nullable();
 const evidenceReferences = z.array(requiredText);
 
+// v8 (December 1, 2026): contained impact evidence. An established
+// assessment no longer authors its evidence list separately from its impact;
+// its evidence is exactly its impact's affirmative references plus its
+// additional supporting references, so impact evidence cannot fall outside
+// the assessment it belongs to (live acceptance, evaluation 17f1f97b:
+// ORGANIZATIONAL_MATURITY_IMPACT_EVIDENCE_INVALID). v7 transports remain
+// parseable and fail closed exactly as before.
 export const customerSuccessOrganizationalMaturityPromptVersion =
-  "cs-organizational-maturity-v7";
+  "cs-organizational-maturity-v8";
+
+export const customerSuccessOrganizationalMaturityHistoricalPromptVersions = [
+  "cs-organizational-maturity-v7",
+] as const;
 
 export const organizationalMaturityOperatingModelRules = {
   renewalFocused:
@@ -144,6 +155,7 @@ export const organizationalMaturitySemanticInstructions = [
   `Weak-signal handling: ${organizationalMaturityCalibration.weakSignalRules.join(" ")}`,
   `Dimension-local impact handling: ${organizationalMaturityCalibration.semanticImpactRules.join(" ")}`,
   `Evidence-state meanings: SUPPORTED_PRESENT means ${organizationalMaturityCalibration.evidenceStates.SUPPORTED_PRESENT} SUPPORTED_ABSENT means ${organizationalMaturityCalibration.evidenceStates.SUPPORTED_ABSENT} NOT_ESTABLISHED means ${organizationalMaturityCalibration.evidenceStates.NOT_ESTABLISHED}`,
+  "Evidence of an established assessment is cited only inside its semanticImpact: affirmativeEvidenceReferences are the references that themselves establish the strength or weakness, and additionalEvidenceReferences are the assessment's other supporting references. Together they are that assessment's complete evidence, so cite as affirmative evidence only references that also support the assessment's own classification or conclusion. Never cite another assessment's evidence for this assessment's impact unless it supports this assessment too. Use only referenceId values from availableEvidence.",
   `Do not assess ${organizationalMaturityCalibration.excludedMeasures.join(", ")}. Do not use weights, keyword points, prestige, culture, management assumptions, or a mathematical scoring formula.`,
 ].join(" ");
 
@@ -637,6 +649,253 @@ export const semanticOrganizationalMaturityTransportSchema = z
   .object(semanticOrganizationalMaturityTransportShape)
   .strict();
 
+// ---------------------------------------------------------------------------
+// v8 production transport: contained impact evidence (December 1, 2026).
+// The provider grammar cannot relate two arrays (one being a subset of the
+// other), so v8 does not ask the provider to author the assessment's evidence
+// and its impact evidence independently. An established assessment cites its
+// evidence only inside its semanticImpact, split into affirmative references
+// (which establish the strength or weakness) and additional references (its
+// other support); the assessment's evidence is their union, by definition of
+// the contract. Only keywords v7 already sends are used (object, array,
+// string, null, const/enum, anyOf, minItems/maxItems, minLength), and the
+// subset property does not depend on any of them. Non-empty requirements
+// are also enforced after generation (schema validation and the unchanged
+// converter checks), so they fail closed even where a provider would not
+// enforce minItems or maxItems.
+const containedKnownMaturityImpactSchema = (
+  reference: z.ZodType<string> = requiredText,
+) =>
+  z.union([
+    z
+      .object({
+        impact: z.literal("SUPPORTED_POSITIVE"),
+        finding: requiredText.describe(
+          "An affirmatively evidenced maturity strength. Missing, unclear, or unreported information is not a strength.",
+        ),
+        affirmativeEvidenceReferences: z.array(reference).min(1).describe(
+          "References that support this assessment and affirmatively establish the strength. They are part of this assessment's evidence.",
+        ),
+        additionalEvidenceReferences: z.array(reference).describe(
+          "This assessment's other supporting references that do not themselves establish the strength.",
+        ),
+      })
+      .strict(),
+    z
+      .object({
+        impact: z.literal("SUPPORTED_WEAKNESS"),
+        finding: requiredText.describe(
+          "An affirmatively evidenced structural weakness. Missing, unclear, or unreported information is not a weakness.",
+        ),
+        affirmativeEvidenceReferences: z.array(reference).min(1).describe(
+          "References that support this assessment and affirmatively establish the weakness. They are part of this assessment's evidence.",
+        ),
+        additionalEvidenceReferences: z.array(reference).describe(
+          "This assessment's other supporting references that do not themselves establish the weakness.",
+        ),
+      })
+      .strict(),
+    z
+      .object({
+        impact: z.literal("NEUTRAL"),
+        finding: z.null(),
+        affirmativeEvidenceReferences: z.array(reference).max(0),
+        additionalEvidenceReferences: z.array(reference).min(1).describe(
+          "The references supporting this assessment's classification or conclusion.",
+        ),
+      })
+      .strict(),
+  ]).describe([
+    ...organizationalMaturityCalibration.weakSignalRules,
+    ...organizationalMaturityCalibration.semanticImpactRules,
+    "The assessment's evidence is exactly affirmativeEvidenceReferences plus additionalEvidenceReferences.",
+  ].join(" "));
+
+const containedKnownMaturityAssessmentShape = (
+  reference?: z.ZodType<string>,
+) => ({
+  semanticImpact: containedKnownMaturityImpactSchema(reference),
+  unknowns: z.array(transportMaturityUnknownSchema),
+});
+
+const containedKnownMaturityCriterionSchema = <T extends z.ZodEnum>(
+  classification: T,
+) =>
+  z
+    .object({
+      classification: classification.exclude(["UNKNOWN"]),
+      explanation: requiredText,
+      ...containedKnownMaturityAssessmentShape(),
+    })
+    .strict();
+
+const containedExistingCustomerSuccessFunctionSchema = z.union([
+  containedKnownMaturityCriterionSchema(existingCustomerSuccessFunctionSchema),
+  transportUnknownMaturityCriterionSchema,
+]);
+
+function containedOperatingModelSchema<
+  K extends z.ZodEnum,
+  P extends z.ZodArray<z.ZodTypeAny>,
+>(knownClassification: K, patterns: P) {
+  return z.union([
+    z
+      .object({
+        classification: knownClassification,
+        explanation: requiredText,
+        substantialPatterns: patterns,
+        ...containedKnownMaturityAssessmentShape(),
+      })
+      .strict(),
+    z
+      .object({
+        classification: z.literal("HYBRID"),
+        explanation: requiredText,
+        substantialPatterns: patterns.min(2),
+        ...containedKnownMaturityAssessmentShape(),
+      })
+      .strict(),
+    z
+      .object({
+        classification: z.literal("UNKNOWN"),
+        explanation: requiredText,
+        evidenceReferences,
+        substantialPatterns: patterns.max(0),
+        ...transportNotEstablishedMaturityAssessmentShape,
+      })
+      .strict(),
+  ]);
+}
+
+const containedOwnershipDesignDimensionSchema = z.union([
+  z
+    .object({
+      evidenceState: z
+        .literal("SUPPORTED_PRESENT")
+        .describe(
+          organizationalMaturityCalibration.evidenceStates.SUPPORTED_PRESENT,
+        ),
+      conclusion: requiredText.describe(
+        "A conclusion affirmatively supported by the evidence cited in semanticImpact; it must not describe missing, unclear, or unavailable information.",
+      ),
+      ...containedKnownMaturityAssessmentShape(),
+    })
+    .strict(),
+  z
+    .object({
+      evidenceState: z
+        .literal("SUPPORTED_ABSENT")
+        .describe(
+          organizationalMaturityCalibration.evidenceStates.SUPPORTED_ABSENT,
+        ),
+      conclusion: requiredText.describe(
+        "A negative conclusion affirmatively supported by the evidence cited in semanticImpact; source silence or a statement that information is not described is not affirmative absence evidence.",
+      ),
+      ...containedKnownMaturityAssessmentShape(),
+    })
+    .strict(),
+  transportOwnershipDesignDimensionSchema.options[2],
+]);
+
+const containedOwnershipAndCrossFunctionalDesignSchema = z
+  .object({
+    summary: requiredText,
+    roleBoundaries: containedOwnershipDesignDimensionSchema,
+    teamBoundaries: containedOwnershipDesignDimensionSchema.describe(
+      organizationalMaturityCalibration.teamBoundariesRule,
+    ),
+    handoffs: containedOwnershipDesignDimensionSchema,
+    sharedOwnership: containedOwnershipDesignDimensionSchema,
+    crossFunctionalRelationships: containedOwnershipDesignDimensionSchema,
+    unrelatedResponsibilities: containedOwnershipDesignDimensionSchema,
+    scopeCreep: containedOwnershipDesignDimensionSchema,
+    multipleJobsCombined: containedOwnershipDesignDimensionSchema,
+    unrealisticOwnership: containedOwnershipDesignDimensionSchema,
+    evidenceReferences,
+  })
+  .strict();
+
+export const semanticOrganizationalMaturityContainedTransportSchema = z
+  .object({
+    ...semanticOrganizationalMaturityTransportShape,
+    existingCustomerSuccessFunction:
+      containedExistingCustomerSuccessFunctionSchema,
+    customerOperatingModel: containedOperatingModelSchema(
+      customerOperatingModelSchema.exclude(["HYBRID", "UNKNOWN"]),
+      substantialOperatingModelPatternsSchema,
+    ),
+    ownershipAndCrossFunctionalDesign:
+      containedOwnershipAndCrossFunctionalDesignSchema,
+  })
+  .strict();
+
+type ContainedAssessment = {
+  evidenceReferences?: string[];
+  semanticImpact: {
+    impact: string;
+    finding: string | null;
+    affirmativeEvidenceReferences: string[];
+    additionalEvidenceReferences?: string[];
+  };
+  [key: string]: unknown;
+};
+
+// The v8 assessment as the v7 transport shape the converter validates: its
+// evidence is the union of the references it cited in semanticImpact (in
+// citation order, without duplicates). Not-established assessments are
+// unchanged. Nothing is added that the provider did not cite for this
+// assessment.
+function containedAssessmentAsTransport<T extends ContainedAssessment>(assessment: T) {
+  const { additionalEvidenceReferences, ...semanticImpact } =
+    assessment.semanticImpact;
+  if (additionalEvidenceReferences === undefined) return assessment;
+  return {
+    ...assessment,
+    evidenceReferences: [
+      ...new Set([
+        ...semanticImpact.affirmativeEvidenceReferences,
+        ...additionalEvidenceReferences,
+      ]),
+    ],
+    semanticImpact,
+  };
+}
+
+export function organizationalMaturityContainedTransportAsTransport(
+  value: z.infer<typeof semanticOrganizationalMaturityContainedTransportSchema>,
+) {
+  const design = value.ownershipAndCrossFunctionalDesign;
+  return {
+    ...value,
+    existingCustomerSuccessFunction: containedAssessmentAsTransport(
+      value.existingCustomerSuccessFunction as ContainedAssessment,
+    ),
+    customerOperatingModel: containedAssessmentAsTransport(
+      value.customerOperatingModel as ContainedAssessment,
+    ),
+    ownershipAndCrossFunctionalDesign: {
+      ...design,
+      roleBoundaries: containedAssessmentAsTransport(design.roleBoundaries as ContainedAssessment),
+      teamBoundaries: containedAssessmentAsTransport(design.teamBoundaries as ContainedAssessment),
+      handoffs: containedAssessmentAsTransport(design.handoffs as ContainedAssessment),
+      sharedOwnership: containedAssessmentAsTransport(design.sharedOwnership as ContainedAssessment),
+      crossFunctionalRelationships: containedAssessmentAsTransport(
+        design.crossFunctionalRelationships as ContainedAssessment,
+      ),
+      unrelatedResponsibilities: containedAssessmentAsTransport(
+        design.unrelatedResponsibilities as ContainedAssessment,
+      ),
+      scopeCreep: containedAssessmentAsTransport(design.scopeCreep as ContainedAssessment),
+      multipleJobsCombined: containedAssessmentAsTransport(
+        design.multipleJobsCombined as ContainedAssessment,
+      ),
+      unrealisticOwnership: containedAssessmentAsTransport(
+        design.unrealisticOwnership as ContainedAssessment,
+      ),
+    },
+  };
+}
+
 const legacyTransportOwnershipDesignDimensionSchema = z.union([
   z.object({
     evidenceState: z.literal("SUPPORTED_PRESENT"),
@@ -891,6 +1150,46 @@ export function createSemanticOrganizationalMaturityTransportSchema(
   });
 }
 
+// The production provider schema (v8): the same input-dependent rules as
+// v7 (renewal focus only with material renewal responsibility; the
+// cross-functional relationship dimension fixed to the validated catalog),
+// over the contained-evidence assessments. For the catalog-bound dimension
+// every cited reference is also constrained to the catalog's references.
+export function createSemanticOrganizationalMaturityContainedTransportSchema(
+  responsibilityMap: ResponsibilityMap,
+  relationshipCatalog: RelationshipCatalog,
+) {
+  const schema = hasMaterialRenewalResponsibility(responsibilityMap)
+    ? semanticOrganizationalMaturityContainedTransportSchema
+    : semanticOrganizationalMaturityContainedTransportSchema.extend({
+        customerOperatingModel: containedOperatingModelSchema(
+          customerOperatingModelSchema.exclude(["HYBRID", "UNKNOWN", "RENEWAL_FOCUSED"]),
+          nonRenewalPatternsSchema,
+        ),
+      });
+  const dimension = organizationalMaturityRelationshipTransport(relationshipCatalog);
+  const dimensionSchema = dimension.evidenceState === "NOT_ESTABLISHED"
+    ? z.object({
+        evidenceState: z.literal("NOT_ESTABLISHED"),
+        conclusion: z.null(),
+        evidenceReferences: evidenceReferences.max(0),
+        ...transportNotEstablishedMaturityAssessmentShape,
+      }).strict()
+    : z.object({
+        evidenceState: z.literal("SUPPORTED_PRESENT"),
+        conclusion: z.literal(dimension.conclusion),
+        ...containedKnownMaturityAssessmentShape(
+          z.enum(dimension.evidenceReferences as [string, ...string[]]),
+        ),
+      }).strict();
+  return schema.extend({
+    ownershipAndCrossFunctionalDesign:
+      schema.shape.ownershipAndCrossFunctionalDesign.extend({
+        crossFunctionalRelationships: dimensionSchema,
+      }),
+  });
+}
+
 export function assertCustomerOperatingModelResponsibilitySupport(
   operatingModel: {
     classification: z.infer<typeof customerOperatingModelSchema>;
@@ -917,7 +1216,15 @@ export function semanticOrganizationalMaturityFromTransport(
   responsibilityMap?: ResponsibilityMap,
   relationshipCatalog?: RelationshipCatalog,
 ) {
-  const currentTransport = semanticOrganizationalMaturityTransportSchema.safeParse(value);
+  // v8 (contained impact evidence) is read as the v7 transport it defines,
+  // then validated by the unchanged v7 path below, so every v7 check still
+  // applies, fail-closed. v7 and earlier transports are read as before.
+  const contained = semanticOrganizationalMaturityContainedTransportSchema.safeParse(value);
+  const currentTransport = semanticOrganizationalMaturityTransportSchema.safeParse(
+    contained.success
+      ? organizationalMaturityContainedTransportAsTransport(contained.data)
+      : value,
+  );
   const legacyTransport = currentTransport.success
     ? null
     : legacySemanticOrganizationalMaturityTransportSchema.parse(value);

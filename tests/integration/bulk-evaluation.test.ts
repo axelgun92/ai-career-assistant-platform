@@ -18,7 +18,9 @@
 // current monthly window, each provider call counted once, reported usage
 // replacing that call's estimate, unused potential released when an
 // evaluation completes, fails permanently or its admission is abandoned.
+import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { promisify } from "node:util";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { budgetPeriod, createManualOpportunityService, worstCaseOutputTokens } from "@ai-career/core";
 import {
@@ -42,7 +44,7 @@ import { createCleanup, createProfile, database, recordAttempt, runWorker, seman
 const clock = { now: new Date("2032-06-16T15:00:00.000Z") };
 const cleanup = createCleanup();
 const budget = createBudgetService({ now: () => clock.now, pricingCurrencies: () => ["USD"] });
-const service = createEvaluationService({
+const serviceDependencies = {
   queries: new PrismaEvaluationQueryRepository(),
   evaluations: new PrismaEvaluationRepository(),
   tasks,
@@ -52,7 +54,8 @@ const service = createEvaluationService({
   duplicates: new PrismaDuplicateRepository(),
   duplicateSpendLock: (work) => withDuplicateSpendLock(work),
   triageGate: createPreEvaluatorTriageService({ repository: new PrismaPreEvaluatorTriageRepository(), now: () => clock.now }).gate,
-});
+};
+const service = createEvaluationService(serviceDependencies);
 const manual = createManualOpportunityService({ repository: new PrismaManualOpportunityRepository(), normalizer: createManualOpportunityNormalizer() });
 let profile = { id: "", version: 1 };
 let activeBefore: string | null = null;
@@ -167,6 +170,148 @@ describe("a batch that fits", () => {
     // Asking again: each job is now queued; nothing more is created.
     expect(await submit(ids)).toMatchObject({ outcome: "INELIGIBLE" });
     expect(await rows(ids)).toMatchObject({ admissions: 3, evaluations: 3 });
+  });
+});
+
+describe("cancel unclaimed admissions", () => {
+  const operation = "customer-success.resume-match";
+  const audit = { actor: "Acceptance operator", reason: "Replace obsolete execution policy" };
+  const ledger = () => new PrismaBudgetRepository().periodLedger({ period: budgetPeriod(clock.now, "UTC"), currency: "USD" });
+  const snapshot = (id: string) => database.evaluation.findUniqueOrThrow({
+    where: { id },
+    include: { task: true, admission: { include: { reservation: true } }, stageResults: { orderBy: { position: "asc" } } },
+  });
+  const cancel = (evaluationId: string) => tasks.cancelUnclaimed({ evaluationId, ...audit });
+  const cli = (evaluationId: string, databaseName: string) =>
+    promisify(execFile)(process.execPath, [
+      "--import", "tsx", "apps/web/src/server/cancel-unclaimed-evaluation-cli.ts",
+      "--database", databaseName, "--evaluation", evaluationId,
+      "--actor", audit.actor, "--reason", audit.reason,
+    ]);
+
+  it("keeps the audit history, releases only the cancelled hold, and permits one fresh bulk admission under 240 seconds", async () => {
+    await settings({ amount: 2 });
+    const [target, other] = await jobs(2);
+    const current = semanticConfig.executionPolicy!;
+    const oldService = createEvaluationService({
+      ...serviceDependencies,
+      semanticConfig: {
+        ...semanticConfig,
+        executionPolicy: {
+          ...current,
+          operations: { ...current.operations, [operation]: { ...current.operations[operation]!, timeoutMs: 120_000 } },
+        },
+      },
+    });
+    const original = await oldService.requestEvaluation(target!, {});
+    const before = await snapshot(original.evaluationId);
+    expect(before.executionMetadata).toMatchObject({ semanticOperationExecutionPolicy: { [operation]: { timeoutMs: 120_000 } } });
+
+    // Another evaluation's uncertain spending must stay held.
+    const added = await single(other!);
+    await recordAttempt(added.evaluationId, 1, null, clock.now);
+    await markLatestFailed(other!);
+    const beforeLedger = await ledger();
+    expect(beforeLedger.holds).toHaveLength(2);
+    expect(beforeLedger.holds.find((hold) => hold.evaluationId === added.evaluationId)?.hold.kind).toBe("UNKNOWN_IN_PERIOD");
+    const [databaseName] = await database.$queryRaw<Array<{ name: string }>>`SELECT current_database() AS name`;
+    await expect(cli(original.evaluationId, "not_the_configured_database")).rejects.toMatchObject({ code: 1 });
+    expect(await snapshot(original.evaluationId)).toEqual(before);
+    const { stdout } = await cli(original.evaluationId, databaseName!.name);
+    expect(JSON.parse(stdout)).toEqual({ evaluationId: original.evaluationId, outcome: "CANCELLED", taskId: before.task!.id });
+
+    const after = await snapshot(original.evaluationId);
+    expect(after).toMatchObject({ status: "FAILED", task: { status: "FAILED", attempt: 0, errorCode: "EVALUATION_CANCELLED_BEFORE_CLAIM" } });
+    expect(after.task?.errorMessage).toBe(`Cancelled before claim by ${audit.actor}: ${audit.reason}`);
+    expect(after.task?.completedAt).toEqual(after.completedAt);
+    expect(after.stageResults).toEqual(before.stageResults);
+    expect(after.executionMetadata).toEqual(before.executionMetadata);
+    expect(after.admission).toEqual(before.admission);
+    expect(await cancel(original.evaluationId)).toMatchObject({ outcome: "ALREADY_CANCELLED" });
+    expect(await snapshot(original.evaluationId)).toEqual(after);
+    const afterLedger = await ledger();
+    expect(afterLedger.holds).toEqual(beforeLedger.holds.filter((hold) => hold.evaluationId !== original.evaluationId));
+    expect(afterLedger.unknownAttempts).toBe(beforeLedger.unknownAttempts);
+    expect(afterLedger.knownSpent).toBe(beforeLedger.knownSpent);
+
+    // The normal admission paths pin the new timeout; repeated submission
+    // cannot produce another admission or reserve another dollar.
+    expect((await snapshot(added.evaluationId)).executionMetadata).toMatchObject({
+      semanticOperationExecutionPolicy: { [operation]: { model: "gpt-6.1-terra", timeoutMs: 240_000 } },
+    });
+    expect(await preflight([target!])).toMatchObject({ outcome: "READY" });
+    const replacements = await Promise.all([submit([target!]), submit([target!])]);
+    expect(replacements.map((result) => result.outcome).sort()).toEqual(["INELIGIBLE", "QUEUED"]);
+    const replacement = await database.evaluation.findFirstOrThrow({ where: { opportunityId: target!, status: "PENDING" } });
+    expect(replacement.executionMetadata).toMatchObject({ semanticOperationExecutionPolicy: { [operation]: { model: "gpt-6.1-terra", timeoutMs: 240_000 } } });
+    expect(await rows([target!])).toEqual({ admissions: 2, reservations: 2, evaluations: 2, tasks: 2, deferrals: 0, attempts: 0 });
+    expect((await ledger()).holds.filter((hold) => hold.opportunityId === target)).toEqual([
+      expect.objectContaining({ evaluationId: replacement.id }),
+    ]);
+  });
+
+  it("refuses claimed evaluations, even before their first provider attempt", async () => {
+    await settings();
+    const id = await job();
+    const { evaluationId } = await single(id);
+    const claimed = await tasks.claimNext({ leaseSeconds: 300 });
+    expect(claimed?.evaluationId).toBe(evaluationId);
+    const before = await snapshot(evaluationId);
+    expect(await cancel(evaluationId)).toMatchObject({ outcome: "NOT_ELIGIBLE" });
+    expect(await snapshot(evaluationId)).toEqual(before);
+    expect((await ledger()).holds).toEqual(expect.arrayContaining([expect.objectContaining({ evaluationId })]));
+  });
+
+  it("refuses zero-claim evaluations if even one attempt exists", async () => {
+    await settings();
+    const id = await job();
+    const { evaluationId } = await single(id);
+    await recordAttempt(evaluationId, 1, null, clock.now);
+    const before = await snapshot(evaluationId);
+    expect(await cancel(evaluationId)).toMatchObject({ outcome: "NOT_ELIGIBLE" });
+    expect(await snapshot(evaluationId)).toEqual(before);
+    expect(await database.semanticOperationAttempt.count({ where: { evaluationId } })).toBe(1);
+  });
+
+  it("lets exactly one of a racing cancellation and worker claim succeed", async () => {
+    await settings();
+    const id = await job();
+    const { evaluationId } = await single(id);
+    const [result, claimed] = await Promise.all([cancel(evaluationId), tasks.claimNext({ leaseSeconds: 300 })]);
+    const evaluation = await snapshot(evaluationId);
+    if (claimed) {
+      expect(claimed.evaluationId).toBe(evaluationId);
+      expect(result.outcome).toBe("NOT_ELIGIBLE");
+      expect(evaluation.task).toMatchObject({ status: "RUNNING", attempt: 1 });
+    } else {
+      expect(result.outcome).toBe("CANCELLED");
+      expect(evaluation.task).toMatchObject({ status: "FAILED", attempt: 0 });
+    }
+  });
+
+  it("rolls back the terminal evaluation and keeps its hold if the task update fails", async () => {
+    await settings();
+    const id = await job();
+    const { evaluationId } = await single(id);
+    const before = await snapshot(evaluationId);
+    const beforeLedger = await ledger();
+    await database.$executeRaw`
+      CREATE FUNCTION refuse_test_evaluation_cancellation() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN RAISE EXCEPTION 'injected cancellation write failure'; END;
+      $$`;
+    try {
+      await database.$executeRaw`
+        CREATE TRIGGER refuse_test_evaluation_cancellation
+        BEFORE UPDATE ON "EvaluationTask" FOR EACH ROW
+        WHEN (NEW."errorCode" = 'EVALUATION_CANCELLED_BEFORE_CLAIM')
+        EXECUTE FUNCTION refuse_test_evaluation_cancellation()`;
+      await expect(cancel(evaluationId)).rejects.toThrow();
+      expect(await snapshot(evaluationId)).toEqual(before);
+      expect(await ledger()).toEqual(beforeLedger);
+    } finally {
+      await database.$executeRaw`DROP TRIGGER IF EXISTS refuse_test_evaluation_cancellation ON "EvaluationTask"`;
+      await database.$executeRaw`DROP FUNCTION refuse_test_evaluation_cancellation()`;
+    }
   });
 });
 

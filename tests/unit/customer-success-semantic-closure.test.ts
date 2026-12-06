@@ -611,13 +611,32 @@ const injections: Injection[] = [
     },
   },
   {
-    name: "Organizational Maturity impact evidence outside its assessment evidence",
+    // v8 (December 1, 2026): an established assessment has no separate
+    // evidence list, so impact evidence outside it (the v7 live failure,
+    // ORGANIZATIONAL_MATURITY_IMPACT_EVIDENCE_INVALID) can no longer be
+    // expressed; a v7-shaped separate list is rejected at the provider
+    // schema boundary.
+    name: "Organizational Maturity separate assessment evidence list (v7 shape)",
     operationId: "customer-success.organizational-maturity",
     stageId: "organizational-maturity",
-    failureCode: "ORGANIZATIONAL_MATURITY_IMPACT_EVIDENCE_INVALID",
+    failureCode: "STRUCTURED_OUTPUT_INVALID",
+    inject(output) {
+      output.existingCustomerSuccessFunction.evidenceReferences = ["cs-function"];
+      output.existingCustomerSuccessFunction.semanticImpact = {
+        impact: "SUPPORTED_POSITIVE", finding: "An established function.",
+        affirmativeEvidenceReferences: ["actual-work"], additionalEvidenceReferences: [],
+      };
+    },
+  },
+  {
+    name: "Organizational Maturity impact evidence that is not available evidence",
+    operationId: "customer-success.organizational-maturity",
+    stageId: "organizational-maturity",
+    failureCode: "ORGANIZATIONAL_MATURITY_EVIDENCE_INVALID",
     inject(output) {
       output.existingCustomerSuccessFunction.semanticImpact = {
-        impact: "SUPPORTED_POSITIVE", finding: "An established function.", affirmativeEvidenceReferences: ["actual-work"],
+        impact: "SUPPORTED_POSITIVE", finding: "An established function.",
+        affirmativeEvidenceReferences: ["not-a-real-evidence-id"], additionalEvidenceReferences: [],
       };
     },
   },
@@ -765,6 +784,28 @@ describe("structural failure injection through the production executor", () => {
     expect(requests.at(-1)!.operationId).toBe(injection.operationId);
     expect(requests.filter((request) => request.operationId === injection.operationId)).toHaveLength(1);
   });
+
+  // December 1, 2026: a domain-converter rejection after a transport-valid
+  // response keeps its code and stores the rejected output's text-free
+  // structure on the stage result, never its text.
+  it("stores the structural skeleton of a converter-rejected output, without its text", async () => {
+    const { evaluation } = await runEvaluation((operationId, output) => {
+      if (operationId !== "customer-success.organizational-maturity") return output;
+      const corrupted = structuredClone(output) as Record<string, any>;
+      corrupted.existingCustomerSuccessFunction.semanticImpact = {
+        impact: "SUPPORTED_POSITIVE", finding: "An established function with private wording.",
+        affirmativeEvidenceReferences: ["not-a-real-evidence-id"], additionalEvidenceReferences: [],
+      };
+      return corrupted;
+    });
+    const failed = evaluation.stageResults.find((stage) => stage.status === "FAILED")!;
+    expect(failed.failureCode).toBe("ORGANIZATIONAL_MATURITY_EVIDENCE_INVALID");
+    expect(failed.errorMessage).toContain("[rejected output structure: ");
+    expect(failed.errorMessage).toContain('"affirmativeEvidenceReferences":["not-a-real-evidence-id"]');
+    expect(failed.errorMessage).toContain('"impact":"SUPPORTED_POSITIVE"');
+    expect(failed.errorMessage).toContain('"finding":"<text:');
+    expect(failed.errorMessage).not.toContain("private wording");
+  });
 });
 
 // Shape of the live failure in evaluation 8c77e46f: Existing CS Function
@@ -779,11 +820,12 @@ function liveFailureShape(explanation: string, extraUnknowns: unknown[] = []) {
       existingCustomerSuccessFunction: {
         classification: "PARTIALLY_ESTABLISHED",
         explanation,
-        evidenceReferences: ["cs-function", "actual-work"],
+        // v8: the assessment's evidence is cited inside its impact.
         semanticImpact: {
           impact: "SUPPORTED_POSITIVE",
           finding: "A Customer Success function owns onboarding, adoption, and retention work.",
           affirmativeEvidenceReferences: ["cs-function"],
+          additionalEvidenceReferences: ["actual-work"],
         },
         unknowns: [
           { code: "cs-staffing-capacity", description: "Team staffing and capacity are not described.", materiality: "Limits completeness only.", evidenceReferences: [] },
@@ -897,10 +939,12 @@ const allowedTextDependencies: Record<string, { lines: number; kind: TextDepende
   // Pre-evaluator triage (November 25, 2026): deterministic hard
   // requirements over the listing's own normalized title, tier labels and
   // location, before any provider call; never provider output.
-  "triage/position-requirements.ts#seniorityReasons": { lines: 5, kind: "SOURCE_TEXT", reason: "explicit level words in the listing's normalized title" },
+  "triage/position-requirements.ts#seniorityReasons": { lines: 4, kind: "SOURCE_TEXT", reason: "explicit level words in the listing's normalized title" },
+  "triage/position-requirements.ts#titleLevel": { lines: 4, kind: "SOURCE_TEXT", reason: "the title's role and level-only qualifiers (P2-a, November 30, 2026)" },
   "triage/position-requirements.ts#employmentReasons": { lines: 2, kind: "SOURCE_TEXT", reason: "employment type stated in the listing's normalized title; label formatting" },
-  "triage/position-requirements.ts#clearlyDisallowedCustomerSuccessTitle": { lines: 2, kind: "SOURCE_TEXT", reason: "pre-capture skip of titles that state a disallowed level or employment type" },
-  "triage/pre-evaluator-triage.ts#applicableCompensationTiers": { lines: 2, kind: "SOURCE_TEXT", reason: "matching a stated pay tier's label to the listing's normalized location" },
+  "triage/position-requirements.ts#clearlyDisallowedCustomerSuccessTitle": { lines: 1, kind: "SOURCE_TEXT", reason: "pre-capture skip of titles that state a disallowed level or employment type" },
+  "triage/pre-evaluator-triage.ts#applicableCompensationTiers": { lines: 3, kind: "SOURCE_TEXT", reason: "matching a stated pay tier's label to the listing's normalized location; ambiguous abbreviations" },
+  "triage/pre-evaluator-triage.ts#wholeWords": { lines: 2, kind: "SOURCE_TEXT", reason: "whole-word geography matching of tier labels (November 30, 2026)" },
   "triage/pre-evaluator-triage.ts#salaryCode": { lines: 1, kind: "IDENTIFIER", reason: "reason code formatting from the salary policy's reason identifier" },
   "triage/pre-evaluator-triage.ts#tierSalaryReasons": { lines: 1, kind: "IDENTIFIER", reason: "message formatting of tier results" },
 };

@@ -1,8 +1,11 @@
 import {
+  budgetPeriod,
   holdState,
+  presendSpendingCeiling,
   roundMoney,
   type BudgetPeriod,
   type HoldState,
+  type PresendCeilingDecision,
   type ThroughputUsage,
   type VolumeWindow,
 } from "@ai-career/core";
@@ -219,6 +222,7 @@ export class PrismaBudgetRepository {
         taskStatus: string | null;
         knownCost: Prisma.Decimal | null;
         unknownInPeriod: bigint;
+        unresolvedWorstCase: Prisma.Decimal | null;
       }>
     >`
       SELECT
@@ -243,7 +247,17 @@ export class PrismaBudgetRepository {
           WHERE a."evaluationId" = ad."evaluationId"
             AND a."createdAt" >= ${start} AND a."createdAt" < ${end}
             AND NOT (a."estimatedCost" IS NOT NULL AND p."currency" IS NOT NULL AND p."currency" = ${input.currency})
-        ) AS "unknownInPeriod"
+        ) AS "unknownInPeriod",
+        (
+          SELECT COALESCE(SUM(a."worstCaseCost"), 0)
+          FROM "SemanticOperationAttempt" a
+          JOIN "AiModelPricingConfiguration" p ON p."id" = a."pricingConfigurationId"
+          WHERE a."evaluationId" = ad."evaluationId"
+            AND a."estimatedCost" IS NULL
+            AND a."resolution" IS NULL
+            AND a."worstCaseCost" IS NOT NULL
+            AND p."currency" = ${input.currency}
+        ) AS "unresolvedWorstCase"
       FROM "EvaluationBudgetReservation" r
       JOIN "EvaluationAdmission" ad ON ad."id" = r."admissionId"
       LEFT JOIN "EvaluationTask" t ON t."evaluationId" = ad."evaluationId"
@@ -267,6 +281,18 @@ export class PrismaBudgetRepository {
       .map((row) => {
         const knownCost = toNumber(row.knownCost);
         const reserved = toNumber(row.amount);
+        const hold = holdState({
+          amount: reserved,
+          admission: row.evaluationId ? "CONSUMED" : "LIVE",
+          taskStatus: (row.taskStatus as "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | null) ?? null,
+          knownCost,
+          unknownAttemptsInPeriod: Number(row.unknownInPeriod),
+        });
+        // Sent requests whose charge is still unknown and unresolved hold at
+        // least their worst-case cost (November 30, 2026): the larger of the
+        // reservation's remainder and that worst case, never both, so the
+        // same attempt is not counted twice.
+        const worstCase = toNumber(row.unresolvedWorstCase);
         return {
           reservationId: row.reservationId,
           admissionId: row.admissionId,
@@ -274,13 +300,7 @@ export class PrismaBudgetRepository {
           evaluationId: row.evaluationId,
           reserved,
           knownCost,
-          hold: holdState({
-            amount: reserved,
-            admission: row.evaluationId ? "CONSUMED" : "LIVE",
-            taskStatus: (row.taskStatus as "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | null) ?? null,
-            knownCost,
-            unknownAttemptsInPeriod: Number(row.unknownInPeriod),
-          }),
+          hold: hold.kind === "NOT_HELD" ? hold : { ...hold, remaining: roundMoney(Math.max(hold.remaining, worstCase)) },
         };
       })
       .filter((item) => item.hold.kind !== "NOT_HELD");
@@ -292,6 +312,65 @@ export class PrismaBudgetRepository {
       holds,
       held: roundMoney(holds.reduce((total, item) => total + item.hold.remaining, 0)),
     };
+  }
+
+  // Pre-send spending ceiling (December 1, 2026; core presendSpendingCeiling).
+  // Read inside the caller's transaction, which must already hold the
+  // admission lock, so the decision and the IN_FLIGHT attempt it allows
+  // commit atomically against admissions and other sends. Null when no budget
+  // is set or it is not enforced (no ceiling to apply).
+  async presendCeiling(input: {
+    evaluationId: string;
+    requestWorstCase: number;
+    requestCurrency: string;
+    now: Date;
+    transaction: AdmissionTransaction;
+  }): Promise<(PresendCeilingDecision & { currency: string }) | null> {
+    const settings = await this.getSettings(input.transaction);
+    if (!settings || !settings.enforced) return null;
+    const period = budgetPeriod(input.now, settings.timeZone);
+    const ledger = await this.periodLedger({ period, currency: settings.currency, transaction: input.transaction });
+    const otherHolds = ledger.holds.filter((item) => item.evaluationId !== input.evaluationId);
+    const covered = ledger.holds.map((item) => item.evaluationId).filter((id): id is string => id !== null);
+    const [own] = await input.transaction.$queryRaw<Array<{ bounded: Prisma.Decimal | null; unbounded: bigint }>>`
+      SELECT
+        COALESCE(SUM(a."worstCaseCost") FILTER (
+          WHERE a."worstCaseCost" IS NOT NULL AND p."currency" = ${settings.currency}
+        ), 0) AS bounded,
+        COUNT(*) FILTER (
+          WHERE a."worstCaseCost" IS NULL OR p."id" IS NULL OR p."currency" <> ${settings.currency}
+        ) AS unbounded
+      FROM "SemanticOperationAttempt" a
+      LEFT JOIN "AiModelPricingConfiguration" p ON p."id" = a."pricingConfigurationId"
+      WHERE a."evaluationId" = ${input.evaluationId}::uuid
+        AND a."estimatedCost" IS NULL
+        AND a."resolution" IS NULL
+    `;
+    // Unresolved charges of evaluations no reservation holds (for example
+    // admitted while no budget was set) still count at their worst case.
+    const excluded = [input.evaluationId, ...covered];
+    const [uncovered] = await input.transaction.$queryRaw<Array<{ bounded: Prisma.Decimal | null }>>`
+      SELECT COALESCE(SUM(a."worstCaseCost"), 0) AS bounded
+      FROM "SemanticOperationAttempt" a
+      JOIN "AiModelPricingConfiguration" p ON p."id" = a."pricingConfigurationId"
+      WHERE a."createdAt" >= ${period.start} AND a."createdAt" < ${period.end}
+        AND a."estimatedCost" IS NULL
+        AND a."resolution" IS NULL
+        AND a."worstCaseCost" IS NOT NULL
+        AND p."currency" = ${settings.currency}
+        AND a."evaluationId"::text NOT IN (${Prisma.join(excluded)})
+    `;
+    const decision = presendSpendingCeiling({
+      amount: settings.amount,
+      knownSpent: ledger.knownSpent,
+      otherHeld: roundMoney(otherHolds.reduce((total, item) => total + item.hold.remaining, 0)),
+      uncoveredUnresolvedWorstCase: toNumber(uncovered?.bounded ?? null),
+      ownUnresolvedWorstCase: toNumber(own?.bounded ?? null),
+      ownUnboundedAttempts: Number(own?.unbounded ?? 0),
+      requestWorstCase: input.requestWorstCase,
+      requestCurrencyMatches: input.requestCurrency === settings.currency,
+    });
+    return { ...decision, currency: settings.currency };
   }
 
   // Persisted usage counted against throughput limits. Admissions count

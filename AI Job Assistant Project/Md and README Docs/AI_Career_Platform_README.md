@@ -1,5 +1,9 @@
 # AI Career Platform
 
+## Evaluator release checkpoint (December 5, 2026)
+
+Evaluator accepted and frozen; final product integration testing has not started. Individual and bulk evaluations persist separate evidence and recommendations; queue cancellation before claim is an audited operator action that releases unused budget without discarding history. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) and the repository README for operational details.
+
 **Last updated:** November 2, 2026
 
 A modular AI-assisted career platform for discovering, evaluating, and prioritizing opportunities using transparent, evidence-based reasoning.
@@ -91,16 +95,18 @@ Current accepted semantic model routing:
 | Operation | Execution |
 | --- | --- |
 | Hard Filters | Deterministic |
-| JD Reconstruction | GPT-5.6 Terra |
+| JD Reconstruction | GPT-6.1 Terra |
 | Job Evaluation | GPT-5.6 Luna |
 | Company Alignment | GPT-6 Luna |
 | Organizational Maturity | GPT-5.6 Luna |
 | Alex Fit | GPT-5.6 Luna |
 | Burnout Risk | GPT-6 Luna |
-| Resume Match | GPT-5.6 Terra |
+| Resume Match (including Effective Seniority) | GPT-6.1 Terra |
 | Opportunity Priority | GPT-5.6 Luna |
 | Ghost Job Risk | Deterministic Unknown when posting-history evidence is insufficient |
 | Final Recommendation | Deterministic application logic |
+
+Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` (November 30, 2026): JD Reconstruction and Resume Match (including Effective Seniority) run on GPT-6.1 Terra (`gpt-6.1-terra`, pricing `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write, $5 output per million tokens); every Luna assignment is unchanged. Adoption is provisional until integrated evaluator acceptance; earlier evaluations keep the model, pricing and policy they recorded.
 
 The routing policy is locked (October 15, 2026). A GPT-6 Luna Job Evaluation benchmark was rejected because it regressed an established classification and omitted established evidence; the remaining GPT-6 benchmarks were skipped by product decision.
 

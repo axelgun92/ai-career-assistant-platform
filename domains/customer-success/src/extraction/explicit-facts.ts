@@ -1,6 +1,7 @@
 import { evaluatedSource, type CoreEvaluationContext } from "@ai-career/evaluation";
 import type { EvidenceRecordDraft } from "@ai-career/evidence";
-import { parseCompensation } from "@ai-career/normalization";
+import { parseCompensation, readJobTextFacts } from "@ai-career/normalization";
+import { geographyCountryNames, scanGeography } from "@ai-career/core";
 import type {
   CustomerSuccessDomainData,
 } from "../evaluator";
@@ -213,22 +214,124 @@ function matchingSentence(text: string, pattern: RegExp): string | null {
   );
 }
 
+// Explicit job-level geographic restrictions (November 30, 2026): "Full-time,
+// remote within the United States", "US-remote", "Remote (US)", "Remote -
+// Canada", "open to candidates located in the UK", "you must live in
+// Germany". The place must read as countries (or parts of one); a city, a
+// region such as "Europe" or anything ambiguous establishes nothing.
+// Headquarters, offices, company-wide remote policies and prior remote
+// experience are never read as a restriction on the candidate.
+const restrictionPlace = "([^.,;:\\n()|]{2,48})";
+const restrictionPatterns = [
+  new RegExp(`\\bremote\\b(?:\\s+(?:role|position|job|opportunity))?\\s*,?\\s*(?:within|in|from|across|throughout)\\s+(?:the\\s+)?${restrictionPlace}`, "gi"),
+  /\b(u\.?s\.?a?|united states|canada|uk|united kingdom)[- ]remote\b/gi,
+  new RegExp(`\\bremote\\s*(?:[-–—,]\\s*|\\(\\s*)${restrictionPlace}`, "gi"),
+  new RegExp(`\\b(?:open|available)\\s+(?:only\\s+)?to\\s+(?:candidates|applicants|residents)\\s+(?:who\\s+(?:live|reside)\\s+|located\\s+|based\\s+|living\\s+|residing\\s+)?in\\s+(?:the\\s+)?${restrictionPlace}`, "gi"),
+  new RegExp(`\\b(?:candidates|applicants|you)\\s+must\\s+(?:live|reside|be\\s+located|be\\s+based)\\s+in\\s+(?:the\\s+)?${restrictionPlace}`, "gi"),
+];
+// Context that makes a sentence's place not a candidate restriction.
+const notCandidateRestriction = /\b(?:headquarter(?:s|ed)?|hq|offices?|experience|previously|prior|worked|history|customers|clients)\b/i;
+
+const countryNameOf = (code: string) =>
+  code.startsWith("US-") ? geographyCountryNames.US! : geographyCountryNames[code] ?? null;
+
+// The countries a stated place names, or null when it names none, names a
+// non-country region, or is ambiguous.
+function restrictionCountries(place: string): string[] | null {
+  const scanned = scanGeography(place);
+  if (scanned.ambiguous || scanned.codes.length === 0) return null;
+  const names = scanned.codes.map(countryNameOf);
+  if (names.some((name) => name === null)) return null;
+  return [...new Set(names as string[])];
+}
+
+function statedCountryRestrictions(combined: string): { countries: string[]; sourceText: string | null } {
+  const countries = new Set<string>();
+  let sourceText: string | null = null;
+  for (const sentence of combined.split(/(?<=[.!?])\s+|\r?\n/).map((part) => part.trim()).filter(Boolean)) {
+    for (const pattern of restrictionPatterns) {
+      pattern.lastIndex = 0;
+      for (const match of sentence.matchAll(pattern)) {
+        if (notCandidateRestriction.test(sentence.slice(0, match.index))) continue;
+        const named = restrictionCountries(match[1] ?? "");
+        if (!named) continue;
+        named.forEach((name) => countries.add(name));
+        sourceText ??= sentence;
+      }
+    }
+  }
+  return { countries: [...countries], sourceText };
+}
+
+// The countries the version-bound normalized residency facts establish
+// (released evaluator input), or none when they are unknown or name a
+// non-country region.
+function normalizedCountryRestrictions(context: CoreEvaluationContext<CustomerSuccessDomainData>): string[] {
+  const requirement = context.opportunity.residencyRequirement;
+  const regions = context.opportunity.residencyRegions ?? [];
+  if (requirement == null) return [];
+  if (regions.length === 0) return requirement === "US_REQUIRED" ? [geographyCountryNames.US!] : [];
+  const names = regions.map(countryNameOf);
+  if (names.some((name) => name === null)) return [];
+  return [...new Set(names as string[])];
+}
+
+// A sentence that mentions on-site or in-office presence without making it a
+// condition of the role: optional or occasional attendance, visits, events,
+// perks (December 1, 2026). "Office visits are optional", "quarterly on-site
+// team gatherings" and "in-office lunches" state no on-site arrangement.
+const optionalOrIncidentalAttendance =
+  /\b(?:optional(?:ly)?|not required|if you (?:want|wish|like|prefer)|whenever you (?:want|like|wish)|occasional(?:ly)?|visits?|gatherings?|events?|off-?sites?|retreats?|meet-?ups?|lunch(?:es)?|perks?|celebrations?|social)\b/i;
+
+const arrangementPreference = ["REMOTE", "HYBRID", "ONSITE"] as const;
+
+// The role's work arrangement (December 1, 2026; cs-rules-v1.4). The shared
+// job-text reader normalization uses decides first, on the bound version's
+// own text, title and stated location: it reads what the posting says of the
+// position (an optional office is not on-site, office attendance needs a
+// flexibility cue to be Hybrid, statements that disagree leave it Unknown).
+// Options the posting offers ("remote or hybrid") give the most flexible one.
+// Only when it reads nothing does the earlier keyword reading apply, with an
+// on-site or in-office mention counted only where attendance is not optional
+// or incidental.
+function statedWorkArrangement(
+  context: CoreEvaluationContext<CustomerSuccessDomainData>,
+  text: string,
+  combined: string,
+): { value: "REMOTE" | "HYBRID" | "ONSITE" | "UNKNOWN"; sourceText: string | null } {
+  const facts = readJobTextFacts({
+    text,
+    title: context.opportunity.title ?? null,
+    location: context.opportunity.location ?? null,
+  });
+  if (facts.remoteStatus) return { value: facts.remoteStatus.value, sourceText: facts.remoteStatus.sourceText };
+  const options = facts.workArrangements?.value ?? [];
+  const preferred = arrangementPreference.find((value) => options.includes(value));
+  if (preferred) return { value: preferred, sourceText: facts.workArrangements!.sourceText };
+  const sentences = combined.split(/(?<=[.!?])\s+|\r?\n/).map((part) => part.trim()).filter(Boolean);
+  const hybrid = sentences.find((sentence) => /\bhybrid\b/i.test(sentence));
+  if (hybrid) return { value: "HYBRID", sourceText: hybrid };
+  const onsite = sentences.find(
+    (sentence) => /\b(?:on[- ]site|in[- ]office)\b/i.test(sentence) && !optionalOrIncidentalAttendance.test(sentence),
+  );
+  if (onsite) return { value: "ONSITE", sourceText: onsite };
+  const remote = sentences.find((sentence) => /\bremote\b/i.test(sentence));
+  if (remote) return { value: "REMOTE", sourceText: remote };
+  return { value: "UNKNOWN", sourceText: null };
+}
+
 function parseLocation(
   context: CoreEvaluationContext<CustomerSuccessDomainData>,
   text: string,
+  residencyReferences: readonly string[] = [],
 ): Pick<ExplicitFacts, "location" | "evidence"> {
   const combined = `${context.opportunity.location ?? ""}\n${text}`;
   const sourceText = matchingSentence(
     combined,
     /remote|hybrid|on[- ]site|resid|country|time\s*zone|visa|relocat|employer of record|\bEOR\b|Deel|Oyster/i,
   );
-  const remoteStatus = /\bhybrid\b/i.test(combined)
-    ? "HYBRID"
-    : /\b(?:on[- ]site|in[- ]office)\b/i.test(combined)
-      ? "ONSITE"
-      : /\bremote\b/i.test(combined)
-        ? "REMOTE"
-        : "UNKNOWN";
+  const arrangement = statedWorkArrangement(context, text, combined);
+  const remoteStatus = arrangement.value;
   const usOnly = /(?:us|u\.s\.|united states)[ -]only|must (?:reside|be based) in (?:the )?(?:us|u\.s\.|united states)/i.test(
     combined,
   );
@@ -251,13 +354,60 @@ function parseLocation(
         sourceText,
       })
     : null;
+  // The job's country restrictions: its explicit statements, or the
+  // version-bound normalized residency facts. Statements and normalized
+  // facts that disagree are conservatively left Unknown (no restriction
+  // established).
+  const stated = statedCountryRestrictions(combined);
+  const legacy = usOnly
+    ? ["United States"]
+    : countryMatch?.[1]
+      ? restrictionCountries(countryMatch[1]) ?? [countryMatch[1].trim()]
+      : [];
+  const statedCountries = [...new Set([...legacy, ...stated.countries])];
+  const normalizedCountries = normalizedCountryRestrictions(context);
+  const conflicting =
+    statedCountries.length > 0 &&
+    normalizedCountries.length > 0 &&
+    (statedCountries.length !== normalizedCountries.length ||
+      statedCountries.some((country) => !normalizedCountries.includes(country)));
+  const countryRestrictions = conflicting ? [] : statedCountries.length > 0 ? statedCountries : normalizedCountries;
+  const restrictionItem =
+    !item && stated.sourceText
+      ? evidence({
+          context,
+          referenceId: "location-facts",
+          criterionId: "location",
+          claim: "The job states location or work-arrangement information.",
+          sourceField: "jobDescription",
+          sourceText: stated.sourceText,
+        })
+      : item;
+  // The statement the work arrangement was read from, when it is not the
+  // location evidence already cited (December 1, 2026).
+  const arrangementItem =
+    arrangement.sourceText && arrangement.sourceText !== restrictionItem?.sourceText
+      ? evidence({
+          context,
+          referenceId: "work-arrangement",
+          criterionId: "location",
+          claim: `The job states its work arrangement (${arrangement.value}).`,
+          sourceField: text.includes(arrangement.sourceText)
+            ? "jobDescription"
+            : context.opportunity.title && context.opportunity.title.includes(arrangement.sourceText)
+              ? "title"
+              : "location",
+          sourceText: arrangement.sourceText,
+        })
+      : null;
+  const references = [
+    ...(restrictionItem ? [restrictionItem.referenceId] : []),
+    ...(arrangementItem ? [arrangementItem.referenceId] : []),
+    ...(!conflicting && statedCountries.length === 0 && normalizedCountries.length > 0 ? residencyReferences : []),
+  ];
   return {
     location: {
-      countryRestrictions: usOnly
-        ? ["United States"]
-        : countryMatch?.[1]
-          ? [countryMatch[1].trim()]
-          : [],
+      countryRestrictions,
       remoteStatus,
       timeZoneRequirements: [...new Set(timeZones)],
       internationalEligibility: worldwide
@@ -280,9 +430,9 @@ function parseLocation(
       eor: /employer of record|\bEOR\b|\bDeel\b|\bOyster\b/i.test(combined)
         ? "AVAILABLE"
         : "UNKNOWN",
-      evidenceReferences: item ? [item.referenceId] : [],
+      evidenceReferences: references,
     },
-    evidence: item ? [item] : [],
+    evidence: [restrictionItem, arrangementItem].filter((record): record is EvidenceRecordDraft => record !== null),
   };
 }
 
@@ -468,7 +618,7 @@ export function extractExplicitCustomerSuccessFacts(
 ): ExplicitFacts {
   const salary = parseSalary(context, text);
   const residency = residencyEvidence(context);
-  const location = parseLocation(context, text);
+  const location = parseLocation(context, text, residency.map((record) => record.referenceId));
   const travel = parseTravel(context, text);
   const requirements = parseRequirements(context, text);
   return {

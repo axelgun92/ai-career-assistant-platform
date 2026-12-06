@@ -1,9 +1,12 @@
+import { randomUUID } from "node:crypto";
 import { originatingVersion, residencyRequirement, storedCompensationTiers, storedEligibilityFacts, storedWorkArrangements } from "./manual-opportunity-repository";
+import { normalizeCompanyName } from "@ai-career/deduplication";
 import { correctedFactLabels, normalizationCorrectionsOf, type NormalizedOpportunity } from "@ai-career/core";
 import {
   evaluationSnapshotSchema,
   persistedStageResultSchema,
   type DomainEvaluatorDefinition,
+  type EvaluationTaskFence,
   type EvaluationRepository,
   type EvaluationSnapshot,
   type EvaluationSubject,
@@ -12,6 +15,7 @@ import {
 } from "@ai-career/evaluation";
 import { Prisma } from "../generated/prisma/client";
 import { getDatabaseClient } from "./client";
+import { lockOwnedTask } from "./evaluation-task-repository";
 
 function asInputJson(value: JsonValue | unknown): Prisma.InputJsonValue {
   return value as Prisma.InputJsonValue;
@@ -46,6 +50,9 @@ export const fieldsWithheldFromEvaluator = [
   // stated on its own, newly read (it was always null before).
   "compensationTiers",
   "bonus",
+  // Explicitly classified (November 30, 2026): the places a residency rule
+  // excludes are product data, not evaluator input.
+  "residencyExclusions",
 ] as const;
 
 // What the evaluator received for each withheld field before it existed.
@@ -65,6 +72,7 @@ const withheldValues = {
   workArrangements: [],
   compensationTiers: [],
   bonus: null,
+  residencyExclusions: [],
 } satisfies Pick<NormalizedOpportunity, (typeof fieldsWithheldFromEvaluator)[number]>;
 
 const withheldFromEvaluator = new Set<string>(fieldsWithheldFromEvaluator);
@@ -230,8 +238,33 @@ function mapEvaluation(record: EvaluationRecord): EvaluationSnapshot {
   });
 }
 
+// The evaluation is bound to a listing version that can no longer be
+// reconstructed (November 30, 2026): no provenance or description of it
+// remains. The evaluation fails closed; the current listing is never
+// evaluated in its place.
+export class EvaluationSubjectNotRepresentableError extends Error {
+  constructor(readonly opportunityId: string) {
+    super("The evaluated listing version can no longer be reconstructed");
+    this.name = "EvaluationSubjectNotRepresentableError";
+  }
+}
+
 export class PrismaEvaluationRepository implements EvaluationRepository {
   private readonly database = getDatabaseClient();
+
+  // With a fence (November 30, 2026), every write below first locks the task
+  // and confirms the worker claim still owns it, in the write's own
+  // transaction, renewing its lease; a superseded claim gets
+  // EvaluationOwnershipLostError and writes nothing.
+  constructor(private readonly fence: EvaluationTaskFence | null = null) {}
+
+  withFence(fence: EvaluationTaskFence): PrismaEvaluationRepository {
+    return new PrismaEvaluationRepository(fence);
+  }
+
+  private async assertOwned(transaction: Prisma.TransactionClient, evaluationId: string) {
+    if (this.fence) await lockOwnedTask(transaction, { fence: this.fence, evaluationId });
+  }
 
   // The evaluated source version (Core TDD §51, v1.15). An evaluation is
   // bound, when it is created, to the current version of the opportunity's
@@ -284,21 +317,75 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
     // version's facts and description, not the newer projection.
     const changedSinceBinding = boundAt !== null && opportunity.fieldProvenance.some((row) => row.supersededAt !== null && row.supersededAt > boundAt);
     if (changedSinceBinding) {
+      // Every evaluator-consumed listing fact is restored from the
+      // provenance current at binding (November 30, 2026, D1): a projected
+      // fact that had no provenance row then was not stated by the bound
+      // version and is null, never the current value.
       const asOf = (fieldName: string) => provenanceRows.find((row) => row.fieldName === fieldName)?.normalizedValue ?? null;
       const textOf = (fieldName: string) => {
         const value = asOf(fieldName);
         return typeof value === "string" ? value : null;
       };
+      const amountOf = (fieldName: string) => {
+        const value = asOf(fieldName);
+        const amount = typeof value === "number" ? value : typeof value === "string" ? Number(value) : Number.NaN;
+        return Number.isFinite(amount) ? amount : null;
+      };
+      const listOf = (fieldName: string) => {
+        const value = asOf(fieldName);
+        return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+      };
       const boundRecord = opportunity.sourceRecords.find((source) => source.id === subjectSourceRecordId);
+      const jobDescription = boundRecord?.rawDescription ?? textOf("jobDescription");
+      // The bound version cannot be reconstructed: fail closed rather than
+      // evaluate the current listing under the old binding.
+      const projected = provenanceRows.some((row) => !row.fieldName.startsWith("evidence."));
+      if (!projected || !jobDescription) throw new EvaluationSubjectNotRepresentableError(opportunity.id);
       const postingDate = textOf("postingDate");
+      const boundCompanyName = textOf("company.name");
       Object.assign(mapped, {
         title: textOf("title"),
-        companyName: textOf("company.name"),
+        companyName: boundCompanyName,
         location: textOf("location"),
         salaryText: textOf("salaryText"),
         postingDate: postingDate ? new Date(postingDate) : null,
-        jobDescription: boundRecord?.rawDescription ?? textOf("jobDescription"),
+        jobDescription,
+        salaryMin: amountOf("salaryMin"),
+        salaryMax: amountOf("salaryMax"),
+        currency: textOf("currency"),
+        compensationBasis: storedEligibilityFacts({
+          compensationBasis: textOf("compensationBasis"),
+          workAuthorizationRequirement: null,
+          workAuthorizationRegions: [],
+          visaSponsorship: null,
+          relocationSupport: null,
+          employerOfRecordRegions: [],
+        }).compensationBasis,
+        residencyRequirement: residencyRequirement(textOf("residencyRequirement")),
+        residencyRegions: listOf("residencyRegions"),
       });
+      // Company attributes are company-level and not versioned: they come
+      // from the company the bound version names (read only; nothing is
+      // created), never from another company the listing names today. A
+      // documented limitation: an attribute edited after binding is read as
+      // it stands at execution.
+      const currentKey = normalizeCompanyName(opportunity.company?.name ?? "");
+      const boundKey = normalizeCompanyName(boundCompanyName ?? "");
+      if (boundKey !== currentKey) {
+        const company = boundKey
+          ? (await this.database.company.findMany({
+              where: { normalizedName: boundKey },
+              orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+              take: 1,
+            }))[0] ?? null
+          : null;
+        Object.assign(mapped, {
+          brand: company?.brand ?? null,
+          industry: company?.industry ?? null,
+          headquarters: company?.headquarters ?? null,
+          companySize: company?.companySize ?? null,
+        });
+      }
     }
     // A posting date dated from a stated age ("2 weeks ago") is approximate,
     // a fact newly derived by the cross-source correction (October 26, 2026):
@@ -410,6 +497,7 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
 
   async markEvaluationRunning(evaluationId: string) {
     await this.database.$transaction(async (transaction) => {
+      await this.assertOwned(transaction, evaluationId);
       await transaction.evaluation.updateMany({
         where: { id: evaluationId, startedAt: null },
         data: { startedAt: new Date() },
@@ -431,6 +519,7 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
     maxAttempts: number;
   }) {
     const stage = await this.database.$transaction(async (transaction) => {
+      await this.assertOwned(transaction, input.evaluationId);
       const current = await transaction.stageResult.findUnique({
         where: {
           evaluationId_stageId: {
@@ -468,6 +557,7 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
 
   async completeStage(input: Parameters<EvaluationRepository["completeStage"]>[0]) {
     const stage = await this.database.$transaction(async (transaction) => {
+      await this.assertOwned(transaction, input.evaluationId);
       const current = await transaction.stageResult.findUnique({
         where: { id: input.stageResultId },
       });
@@ -480,52 +570,62 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
         throw new Error("Stage completion rejected for invalid stage state");
       }
 
-      const evidenceByReference = new Map<string, string>();
-      for (const evidence of input.output.evidence) {
-        if (evidence.sourceRecordId) {
-          const source = await transaction.sourceRecord.findFirst({
-            where: {
-              id: evidence.sourceRecordId,
-              opportunityId: input.opportunityId,
-            },
-            select: { id: true },
-          });
-          if (!source) throw new Error("Evidence SourceRecord does not belong to the Opportunity");
-        }
-        if (evidence.provenanceId) {
-          const provenance = await transaction.fieldProvenance.findFirst({
-            where: {
-              id: evidence.provenanceId,
-              opportunityId: input.opportunityId,
-            },
-            select: { id: true },
-          });
-          if (!provenance) throw new Error("Evidence provenance does not belong to the Opportunity");
-        }
-
-        const created = await transaction.evidenceRecord.create({
-          data: {
-            opportunityId: input.opportunityId,
-            evaluationId: input.evaluationId,
-            stageResultId: input.stageResultId,
-            stageId: input.stageId,
-            referenceId: evidence.referenceId,
-            criterionId: evidence.criterionId,
-            claim: evidence.claim,
-            sourceType: evidence.sourceType,
-            sourceRecordId: evidence.sourceRecordId,
-            provenanceId: evidence.provenanceId,
-            sourceField: evidence.sourceField,
-            sourceReference: evidence.sourceReference,
-            sourceText: evidence.sourceText,
-            evidenceType: evidence.evidenceType,
-            origin: evidence.origin,
-            evidenceLevel: evidence.evidenceLevel,
-            collectedAt: evidence.collectedAt,
-          },
+      const evidence = input.output.evidence;
+      const sourceIds = [...new Set(evidence.flatMap((row) =>
+        row.sourceRecordId ? [row.sourceRecordId] : [],
+      ))];
+      const provenanceIds = [...new Set(evidence.flatMap((row) =>
+        row.provenanceId ? [row.provenanceId] : [],
+      ))];
+      // Validate the distinct links once, inside the fenced transaction.
+      if (sourceIds.length > 0) {
+        const sources = await transaction.sourceRecord.findMany({
+          where: { id: { in: sourceIds }, opportunityId: input.opportunityId },
           select: { id: true },
         });
-        evidenceByReference.set(evidence.referenceId, created.id);
+        if (sources.length !== sourceIds.length) {
+          throw new Error("Evidence SourceRecord does not belong to the Opportunity");
+        }
+      }
+      if (provenanceIds.length > 0) {
+        const provenance = await transaction.fieldProvenance.findMany({
+          where: { id: { in: provenanceIds }, opportunityId: input.opportunityId },
+          select: { id: true },
+        });
+        if (provenance.length !== provenanceIds.length) {
+          throw new Error("Evidence provenance does not belong to the Opportunity");
+        }
+      }
+
+      const evidenceByReference = new Map<string, string>();
+      const evidenceRows = evidence.map((row) => {
+        // Assign IDs before insertion so correspondence and order do not
+        // depend on the order returned by a bulk database operation.
+        const id = randomUUID();
+        evidenceByReference.set(row.referenceId, id);
+        return {
+          id,
+          opportunityId: input.opportunityId,
+          evaluationId: input.evaluationId,
+          stageResultId: input.stageResultId,
+          stageId: input.stageId,
+          referenceId: row.referenceId,
+          criterionId: row.criterionId,
+          claim: row.claim,
+          sourceType: row.sourceType,
+          sourceRecordId: row.sourceRecordId,
+          provenanceId: row.provenanceId,
+          sourceField: row.sourceField,
+          sourceReference: row.sourceReference,
+          sourceText: row.sourceText,
+          evidenceType: row.evidenceType,
+          origin: row.origin,
+          evidenceLevel: row.evidenceLevel,
+          collectedAt: row.collectedAt,
+        };
+      });
+      if (evidenceRows.length > 0) {
+        await transaction.evidenceRecord.createMany({ data: evidenceRows });
       }
 
       const contradictionIds: string[] = [];
@@ -583,15 +683,24 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
   }
 
   async failStage(input: Parameters<EvaluationRepository["failStage"]>[0]) {
-    const stage = await this.database.stageResult.update({
-      where: { id: input.stageResultId },
-      data: {
-        status: "FAILED",
-        retryable: input.failure.retryable,
-        failureCode: input.failure.code,
-        errorMessage: input.failure.reason,
-        completedAt: new Date(),
-      },
+    const stage = await this.database.$transaction(async (transaction) => {
+      if (this.fence) {
+        const current = await transaction.stageResult.findUniqueOrThrow({
+          where: { id: input.stageResultId },
+          select: { evaluationId: true },
+        });
+        await this.assertOwned(transaction, current.evaluationId);
+      }
+      return transaction.stageResult.update({
+        where: { id: input.stageResultId },
+        data: {
+          status: "FAILED",
+          retryable: input.failure.retryable,
+          failureCode: input.failure.code,
+          errorMessage: input.failure.reason,
+          completedAt: new Date(),
+        },
+      });
     });
     return mapStageResult(stage);
   }
@@ -600,6 +709,7 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
     input: Parameters<EvaluationRepository["finishEvaluation"]>[0],
   ) {
     await this.database.$transaction(async (transaction) => {
+      await this.assertOwned(transaction, input.evaluationId);
       const evaluation = await transaction.evaluation.update({
         where: { id: input.evaluationId },
         data: {

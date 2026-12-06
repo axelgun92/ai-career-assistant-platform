@@ -144,16 +144,24 @@ const salaryMessages: Record<SalaryPolicyDecision["reason"], string> = {
   OTE_NOT_CONFIRMED_BASE: "The disclosed compensation includes variable pay (such as OTE, target total cash or bonuses), not confirmed base salary.",
   CONFLICTING_SALARY: "The normalized salary bounds conflict.",
   CONFLICTING_RESIDENCY: "The structured residency evidence conflicts.",
-  US_THRESHOLD: "The definite base-salary ceiling is below the U.S. hard minimum.",
+  US_THRESHOLD: "The base-salary minimum is below the U.S. hard minimum.",
   US_REVIEW: "The salary is in the U.S. review band ($55,000-$59,999).",
   NON_US_PASS: "The salary meets the non-U.S. pass threshold.",
   NON_US_REVIEW: "The salary is in the non-U.S. review band.",
   NON_US_CONDITIONAL_REVIEW: "The salary is in the conditional non-U.S. review band.",
   NON_US_CONDITIONAL_UNKNOWN: "The salary is in the conditional band but location-cost viability is unresolved.",
-  BELOW_NON_US_MINIMUM: "The definite base-salary ceiling is below the non-U.S. hard minimum.",
+  BELOW_NON_US_MINIMUM: "The base-salary minimum is below the non-U.S. hard minimum.",
   NON_US_LOWER_COST_REVIEW: "The salary is below the non-U.S. minimum, but the eligible location is a configured lower-cost country.",
   OPEN_MAXIMUM_UNKNOWN: "Only a salary ceiling is known and it does not establish compatibility.",
 };
+// A salary with no stated minimum is decided by its ceiling (November 30,
+// 2026: the message names the bound that decided).
+const ceilingMessages: Partial<Record<SalaryPolicyDecision["reason"], string>> = {
+  US_THRESHOLD: "Only a base-salary ceiling is stated, and it is below the U.S. hard minimum.",
+  BELOW_NON_US_MINIMUM: "Only a base-salary ceiling is stated, and it is below the non-U.S. hard minimum.",
+};
+const salaryMessage = (reason: SalaryPolicyDecision["reason"], minimum: number | null) =>
+  (minimum === null ? ceilingMessages[reason] : undefined) ?? salaryMessages[reason];
 const salaryCode = (reason: SalaryPolicyDecision["reason"]) => `salary-${reason.toLowerCase().replace(/_/g, "-")}`;
 const salaryFields = ["salaryMin", "salaryMax", "currency", "compensationBasis", "compensationTiers", "residencyRequirement", "residencyRegions"];
 
@@ -173,6 +181,20 @@ function salaryDecision(
   });
 }
 
+// U.S. state abbreviations, which a two-letter tier label may mean instead
+// of a country code.
+const ambiguousGeographyAbbreviations = new Set([
+  "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
+  "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
+  "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
+]);
+
+// Whether `phrase` appears in `text` as whole words.
+function wholeWords(text: string, phrase: string) {
+  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:$|[^\\p{L}\\p{N}])`, "u").test(text);
+}
+
 // Compensation tiers (pay stated per place, zone or band; November 25,
 // 2026). The tiers the job's location or residency establishes are judged;
 // when none is established, every tier is potentially applicable: all pass
@@ -184,10 +206,15 @@ export function applicableCompensationTiers(
   const location = (opportunity.location ?? "").toLowerCase();
   const matches = tiers.filter((tier) => {
     const label = tier.label.toLowerCase().trim();
-    // The job's location names the tier ("Denver" in "Denver, CO"), or the
-    // tier names exactly the job's residency region ("UK" for GB). A wider
-    // residency ("US") never establishes a narrower tier ("New York").
-    if (label.length >= 3 && location.length > 0 && (location.includes(label) || label.includes(location))) return true;
+    // The job's location names the tier as whole words ("Denver" in
+    // "Denver, CO"; never "us" inside "Australia"), or the tier names
+    // exactly the job's residency region ("UK" for GB). A wider residency
+    // ("US") never establishes a narrower tier ("New York").
+    if (label.length >= 3 && location.length > 0 && (wholeWords(location, label) || wholeWords(label, location))) return true;
+    // A two-letter label that is also a U.S. state ("CA" California or
+    // Canada, "IN", "DE", "GA") is ambiguous: it never establishes a tier
+    // (November 30, 2026); every tier then stays potentially applicable.
+    if (ambiguousGeographyAbbreviations.has(tier.label.trim().toUpperCase())) return false;
     const codes = parseGeographyList(tier.label);
     return Boolean(codes && opportunity.residencyRegions.length > 0 && codes.some((code) => opportunity.residencyRegions.includes(code)));
   });
@@ -215,7 +242,7 @@ function tierSalaryReasons(opportunity: TriageOpportunity, preferences: Customer
   }
   if (decisions.length === 1) {
     const only = decisions[0]!.decision;
-    return [{ code: salaryCode(only.reason), fields: salaryFields, disposition: "NEEDS_REVIEW", message: `${salaryMessages[only.reason]} (tier ${decisions[0]!.tier.label}) Policy ${policy}.` }];
+    return [{ code: salaryCode(only.reason), fields: salaryFields, disposition: "NEEDS_REVIEW", message: `${salaryMessage(only.reason, decisions[0]!.tier.minimum)} (tier ${decisions[0]!.tier.label}) Policy ${policy}.` }];
   }
   return [{
     code: "salary-tiers-differ",
@@ -240,7 +267,7 @@ function salaryReasons(
     code: salaryCode(decision.reason),
     fields: salaryFields.filter((field) => field !== "compensationTiers"),
     disposition: decision.result === "FAIL" ? "REJECT" : "NEEDS_REVIEW",
-    message: `${salaryMessages[decision.reason]} Policy ${decision.policyVersion}.`,
+    message: `${salaryMessage(decision.reason, opportunity.salaryMin)} Policy ${decision.policyVersion}.`,
   }];
 }
 
@@ -326,7 +353,10 @@ function authorizationReasons(
 // fingerprint, so a rule change makes earlier assessments stale and they are
 // assessed again (November 25, 2026: seniority, employment type, on-site
 // only, compensation tiers).
-export const customerSuccessTriageRulesVersion = "cs-triage-2026-11-25";
+// November 30, 2026: title levels read from the role, not its descriptive
+// qualifiers; explicit people management rejects any title (ambiguous is
+// reviewed); geography-aware salary tiers; the minimum-based salary wording.
+export const customerSuccessTriageRulesVersion = "cs-triage-2026-11-30";
 
 export function triageCustomerSuccessOpportunity(input: {
   opportunity: TriageOpportunity;
@@ -338,7 +368,7 @@ export function triageCustomerSuccessOpportunity(input: {
     seniority: input.opportunity.seniority ?? null,
     seniorityLabel: input.opportunity.seniorityLabel ?? null,
     employmentType: input.opportunity.employmentType ?? null,
-    evidence: input.opportunity.evidence ?? { peopleManagement: null, fullTimeSchedule: null },
+    evidence: input.opportunity.evidence ?? { peopleManagement: null, peopleManagementAmbiguous: null, fullTimeSchedule: null },
   };
   const reasons = [
     ...seniorityReasons(position),

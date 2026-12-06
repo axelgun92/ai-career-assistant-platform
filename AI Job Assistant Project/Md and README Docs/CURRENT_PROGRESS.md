@@ -1,7 +1,165 @@
 # Current Progress
 
+## Final evaluator accepted and frozen (December 5, 2026)
+
+Evaluator accepted and frozen; final product integration testing has not started. Alex approved both individual and bulk paths and the JDA TSG Company Alignment caveat. The accepted baseline retains policy v5, Organizational Maturity v8, Burnout Risk v3, the 240-second Resume Match deadline and the 300-second lease. The final bulk completed 18 stages and 16 calls across two independent evaluations; both recommendations persisted, evidence stayed isolated, and all reservations reconciled. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for contracts, individual outcomes, spending, and monitoring notes. Earlier dated sections below are historical.
+
 **Project:** AI Career Platform / AI Job Assistant  
-**Last updated:** December 1, 2026
+**Last updated:** December 5, 2026
+
+## Evaluator Acceptance: Burnout Risk v3 Evidence Boundary (December 5, 2026; uncommitted)
+
+- Burnout Risk v2 accepted arbitrary reference strings in the summary, Unknowns and both sides of contradictions. DeepJudge returned two references absent from its evidence ledger; the domain validator correctly failed closed.
+- Burnout Risk v3 bounds those fields to indexes in the supplied evidence list and restores the original IDs before the unchanged domain validation. Scoring, risk and mitigation still use only the separate affirmative-fact catalog. No case-specific exceptions, changes in judgment or scoring, routing changes, or persisted shape changes.
+- Preserved redacted response replay: v2 accepted the transport then rejected its evidence; v3 rejected the same citation structure before restoration. Verification: 297 focused unit tests, 11 isolated database integration tests, web typecheck, focused lint, and diff check passed.
+- Remaining upstream reference-membership gaps in Job Evaluation, Company Alignment, and parts of Organizational Maturity are already fail-closed; reported separately for prioritization. JD Reconstruction creates its own evidence identities in the response. Opportunity Priority uses indexes with runtime bounds checks. The Ghost Job Risk production path remains deterministic where posting history is insufficient.
+- Next: fresh two-job preflight under Burnout Risk v3 and the verified 240-second Resume Match policy; no admission or generation before separate authorization.
+
+## Evaluator Acceptance: Resume Match Deadline and Unclaimed Cancellation (December 4, 2026; uncommitted)
+
+- GPT-6.1 Terra Resume Match has a 240-second request deadline under the current acceptance configuration. Other deadlines and the 300-second worker lease are unchanged. New individual and bulk admissions pin the effective policy; workers still reject older snapshots with conflicting settings before sending.
+- Operator command: `pnpm evaluator:cancel-unclaimed --database <configured-db-name> --evaluation <uuid> --actor <name> --reason "<reason>"`. Use an audit note without secrets. The command never starts a worker, calls a provider or enqueues a replacement. It refuses work with any claim or provider attempt.
+- Cancellation serializes with admission and worker claims. It uses the existing terminal status with the distinct audit code `EVALUATION_CANCELLED_BEFORE_CLAIM`. Unused budget is released atomically without deleting its original reservation or any prior history. Repeated invocation reports an already-cancelled task without writing.
+- Offline verification: 55 focused timeout and safeguard tests; five isolated cancellation cases including the CLI, budget reconciliation, duplicate admission prevention, claim races and rollback; the interrupted ambiguous-send test rerun passed. Web typecheck and focused lint passed.
+- Next: separately authorized two-opportunity bulk preflight and one batch with the current policy. No individual replacement or paid request was authorized for this cancellation pass.
+
+## Final Evaluator Acceptance: Two Targeted Corrections (December 2, 2026; on top of `8b1cc24` with the v2 and December 1 incremental evaluator patches; verified offline on `ai_career_assistant_test` only; uncommitted; no paid call; acceptance database untouched)
+
+- **Defect A, Standard Metrics work arrangement (`cs-rules-v1.4`, `cs-hard-filters-v5`):**
+  - The evaluator's work arrangement was never a model output. The deterministic location reading scanned the whole posting: any "hybrid" meant Hybrid, then any "on-site"/"in-office" meant On-site, before "remote" was considered. An incidental mention (an optional office visit, an on-site gathering, office lunches) made a remote-first role On-site, and the hard filter rejected it. The normalized REMOTE is withheld from the evaluator (input boundary unchanged).
+  - Now the shared job-text reader normalization uses decides first, on the bound version's text, title and stated location. It reads what the posting says of the position: an optional office is not on-site, Hybrid needs a flexibility cue, disagreeing statements leave it Unknown, and offered options give the most flexible one.
+  - Only when it reads nothing does the keyword reading apply, with on-site or in-office counted only where attendance is not optional or incidental. The deciding statement is cited as evidence.
+  - **Still to confirm:** the exact live posting was not available here. An environment-gated test (`ACCEPTANCE_FIXTURE_DIR`) runs it once supplied.
+- **Defect B, stage-save transaction expiry (lock contention):**
+  - **Verified offline:** record count does not explain it. The pre-batching save took 44 ms for 29 evidence records and 261 ms for 240.
+  - **Verified offline:** a concurrent `FOR UPDATE` on the opportunity (or the task) row delays the save by its full hold time, which counts against the 5 s limit. Each evidence insert takes a foreign-key key-share lock on the opportunity, and only `FOR UPDATE` conflicts with that.
+  - **Verified:** the worker itself never holds such a lock concurrently (its loop is sequential).
+  - **Hypothesis (not verified live):** another process, such as a capture or refresh, a stored-evidence correction, a lifecycle or application action, or triage routing, held the Regard and Instrumentl opportunity row during the save.
+  - **Correction:** those writer locks now take `FOR NO KEY UPDATE`. Writers still exclude each other and C5's share lock, but a running evaluation's evidence inserts are never blocked.
+  - Deletion keeps `FOR UPDATE`; it refuses while evaluation work is open. The stage-save transaction, its timeout, atomicity, fencing and lease renewal are unchanged.
+  - **Not yet incorporated:** Codex's batched-persistence patch, which was not available here.
+- **Verification:** typecheck, lint, unit 2,908 passed (8 skipped) and integration 614/614. The lock regression test fails with the previous `FOR UPDATE` (3,062 ms wait) and passes with the correction.
+
+## Consolidated Final Evaluator Corrections Following Live Acceptance (December 1, 2026; on top of the v2 corrected implementation and `8b1cc24` on `integration/final-evaluator-product`; implemented and verified offline on `ai_career_assistant_test` only; uncommitted pending Alex's approval; no paid provider call, no live evaluation, no access to the acceptance database, no migration)
+
+Corrections from the November 30 live acceptance round. Architecture C1–C5, policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` and routing are unchanged (8 provider calls per normal evaluation).
+
+- **Organizational Maturity impact evidence (evaluation 17f1f97b, `ORGANIZATIONAL_MATURITY_IMPACT_EVIDENCE_INVALID`):** prompt `cs-organizational-maturity-v7` → `v8`.
+  - Cause: the v7 transport carried an assessment's evidence list and its impact's evidence list separately, and the provider schema could not require one to contain the other. A schema-valid response could cite impact evidence outside its assessment, which the converter then rejected.
+  - v8 removes the separate list for established assessments. An assessment's evidence is exactly its impact's affirmative references plus its additional supporting references, so impact evidence cannot fall outside it. The constraint uses only keywords the provider schema already uses (unions, enums, minItems/maxItems).
+  - Validation is unchanged and still fails closed: nonexistent references, references from outside available evidence, NEUTRAL impact with affirmative evidence and every other check. Nothing is discarded, invented or reassigned.
+  - v7 outputs remain parseable and fail closed exactly as before (historical compatibility). The live response was not retained and is not reconstructed.
+- **Budget page call allowance (9 vs 8):** the minimum per-evaluation call allowance counted all nine semantic operation IDs, including Ghost Job Risk, which makes no provider call. It now counts the eight provider-calling operations.
+  - Functional impact: with `AI_CALL_BUDGET=8` the allowed range was 9–8, so no call limit could be saved. With the default of 16 only the displayed minimum was wrong. Admission and the worker were unaffected.
+- **Worker lease warning:** the 300-second lease is correct. The lease is renewed before every provider request and by every fenced write, so it only has to outlast one request (the longest route timeout, 120 seconds) plus a 60-second margin, which is 180 seconds.
+  - The old warning compared the lease with call budget × timeout (960 seconds). It is replaced by that rule. Renewal, fencing and stale-claim detection were verified unchanged.
+- **Worker startup routing:** the startup log showed the default route (GPT-5.6 Terra) as though it were the evaluation model. It now prints the effective routing as `pnpm app:doctor` reports it:
+  - the provider-calling operations grouped by model;
+  - the deterministic stages;
+  - 8 provider calls per normal evaluation;
+  - the default route on its own line, marked as used by no provider-calling operation.
+- **Permanent spending ceiling (pre-send):** before every provider request, under the admission lock and in the same transaction that records the attempt IN_FLIGHT, the request is sent only if the month's worst-case exposure stays within the enforced budget amount. Exposure is the sum of:
+  - known spend in the period;
+  - the holds of every other reservation;
+  - unresolved worst cases no reservation covers;
+  - this evaluation's own unresolved worst cases;
+  - this request's worst case.
+  Its own reservation is replaced by its actual requests, not added. A charge that cannot be bounded, or a request priced in another currency, fails closed.
+  - A refusal sends and records nothing. The evaluation fails non-retryably with `AI_BUDGET_CEILING_REACHED`, `AI_BUDGET_UNBOUNDED_CHARGE` or `AI_BUDGET_CURRENCY_MISMATCH`, each with a plain-language message.
+  - Single and bulk evaluations share the worker path. No migration is needed, and no amount is hard-coded (the $3 acceptance authorization is a budget setting).
+  - The temporary local safeguard stays until this is verified live.
+- **Rejected provider output diagnostic:** domain converters run after the executor has recorded a transport-valid response as a successful attempt, and the response text was never retained. That is why the 17f1f97b response was unavailable.
+  - A converter rejection now keeps its code and appends the rejected output's text-free structure to the stage failure message, which is stored on the stage result and never rendered. The structure contains:
+    - keys;
+    - enum constants, numbers and booleans;
+    - identifiers under reference fields;
+    - every other string as its length;
+    - at most 25 items per array and 4,000 characters.
+  - No schema or privacy-policy change.
+- **Five local unit failures (4 files):** not reproducible here on identical code. The full unit suite passes, also with `TZ=America/Chicago` and with an acceptance-like `.env`. They are environment-specific: the two local safeguard entries or local environment variables. The verbose failing-test output is needed to classify them exactly.
+- **Formal documents:** amendments are identified, not generated: Core PRD v1.20, Core TDD v1.23, CS PRD v1.17 and CS TDD v1.17.
+- **Verification (ai_career_assistant_test only):**
+  - unit: 2,898 passed, 7 skipped;
+  - integration: 609 passed (79 files);
+  - full E2E: 79 passed, retries 0;
+  - typecheck, lint, production build, `prisma validate` and `git diff --check` all pass.
+  - Two v2 integration tests read the ledger with their pinned November 30 clock and failed after midnight on December 1. They now read the period the attempts are stamped in and compare known spend as a change.
+
+## Final Evaluator Corrections and GPT-6.1 Terra Integration (November 30, 2026; on top of `885890a` on `integration/final-evaluator-product`; implemented and verified offline on `ai_career_assistant_test` only, on `claude/ecstatic-turing-wtzue6`; uncommitted pending Alex's approval; no paid provider call; nothing run on the acceptance database; migration 32 not deployed there)
+
+The approved consolidated correction plan (C1–C5, the country-restriction correction and the benchmark regression coverage) and the approved GPT-6.1 Terra substitution. Integrated (live) evaluator acceptance, including the outstanding bridge validation, is still required and needs separate authorization.
+
+- **Routing (policy `customer-success-semantic-policy-v5-terra61-luna-gpt6`):**
+  - JD Reconstruction and Resume Match, including Effective Seniority, run on GPT-6.1 Terra (`gpt-6.1-terra`).
+  - Company Alignment and Burnout Risk stay on GPT-6 Luna. Job Evaluation, Organizational Maturity, Alex Fit and Opportunity Priority stay on GPT-5.6 Luna.
+  - Ghost Job Risk and the Final Recommendation stay deterministic.
+  - Reasoning effort, output limits, timeout and retry settings are unchanged.
+  - The default route (`AI_MODEL`, GPT-5.6 Terra) now serves only the dormant semantic Ghost Job Risk branch, which makes no call.
+- **Pricing:** `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write, $5 output per million tokens; the same long-context rules; effective November 29, 2026.
+  - It comes from the verified benchmark configuration (`benchmark-openai-gpt-6.1-terra-standard-verified-2026-11-29`).
+  - **Cache writes (corrected):** an earlier draft left the write price out on the assumption that the provider reports no cache-write usage. That was wrong. Caching is automatic, the benchmark receipts include cache-write tokens, and they are reported as `input_tokens_details.cache_write_tokens`.
+  - Writes are now billed at the configuration's write price, or the input price where it has none. They are stored per attempt (`cacheWriteInputTokens`) and the price per pricing row (`cacheWriteCostPerMillionTokens`), both in migration 32.
+  - The worst-case bound uses the higher of the input and write prices.
+  - **Luna write prices (verified from OpenAI's model documentation; 1.25× uncached input):** new active versions are `openai-gpt-5.6-luna-standard-2026-11-30` (write $0.25 per million tokens) and `openai-gpt-6-luna-standard-2026-11-30` (write $0.125). Their input, cached and output prices are unchanged. The earlier versions (`…-2026-08-26`, `…-2026-09-22`) are kept as historical records and are no longer active pricing.
+  - The GPT-5.6 Terra pricing and the v4 policy label stay for history.
+- **Unchanged identifiers:** `cs-evaluation-v1.2-m9`, `customer-success-v1.2`, `cs-m9-prompts-v1`, JD Reconstruction prompt v7, Resume Match prompt v4.
+- **Changed versions:**
+  - `cs-rules-v1.2` → `cs-rules-v1.3` and `cs-hard-filters-v3` → `cs-hard-filters-v4`: the location rule.
+  - Triage `cs-triage-2026-11-25` → `cs-triage-2026-11-30`: the title, people-management, tier and wording rules. Earlier assessments become stale and are reassessed as before.
+- **C1, version-bound subject (D1):**
+  - An evaluation whose listing changed after binding now receives every evaluator-consumed fact of the bound version from the provenance current at binding: title, company name, location, salary text, posting date, description, salary minimum and maximum, currency, compensation basis, residency requirement and regions. A fact with no provenance then is null, never the current value.
+  - Company attributes come from the company the bound version names (read only; nothing is created).
+  - An unreconstructable bound version fails closed (`EVALUATION_SUBJECT_NOT_REPRESENTABLE`).
+  - `residencyExclusions` is explicitly withheld from the evaluator (now 16 withheld fields).
+  - **Documented limitation:** company attributes are not versioned, so an attribute edited between admission and execution is read as it stands. No application path writes them today; only a manual database edit could.
+- **C2, triage (D2):**
+  - P2-a: a title's level is read from its role, not its descriptive qualifiers ("Customer Success Manager — Senior Living", "…, Lead Accounts", "…, CXO Accounts" are eligible).
+    - A level-only qualifier ("(Senior)", ", Sr.") counts.
+    - "Head, Customer Success", "Customer Success Head" and AVP are now rejected.
+    - Onboarding Lead and Implementation Lead are removed from the default target titles.
+    - Acquisition and triage share the reading.
+  - P2-b: explicit people-management duties reject any title, a standard CSM included; a statement that may establish them goes to Needs Review.
+    - Mentoring, coaching, guiding and leading initiatives are never read as either, and explicit negatives never trigger.
+    - Fixed: "with no direct reports" was read as people management.
+    - A suffixed CSM title ("CSM II", "CSM, Enterprise") is never a manager-of title.
+  - Tiers: location words match whole (never "us" inside "Australia"); a two-letter label that is also a U.S. state ("CA") never establishes a tier.
+  - Salary messages name the bound that decided ("minimum", or "only a ceiling").
+  - Read-only report: `pnpm triage:title-rules-dry-run`.
+- **C3, execution-policy integrity and terminal states (D3):**
+  - The worker compares every per-operation route field it was queued with (provider, model, pricing version, reasoning effort, output maximum, timeout, retry limit) and fails closed before any provider call (`SEMANTIC_EXECUTION_POLICY_MISMATCH`, naming the fields).
+  - Every terminal task failure fails its evaluation in the same transaction, so the reservation is released.
+  - `pnpm app:doctor` reports the effective routing and queued or running work that carries another policy. **Deployment:** let v4-queued work finish (or request it again after deploying); the v5 worker fails it closed.
+- **C4, durable send state (D4, D5; migration 32 `20261130090000_durable_semantic_send_state`):**
+  - Every attempt is committed `IN_FLIGHT` before its request is sent, in the same transaction that confirms and renews the claim's lease. The fencing identity is the task's claim number. No record means no send (NOT_SENT).
+  - A timeout or lost connection after the send is `SEND_AMBIGUOUS`: never retried in the call, by a stage retry or by a reclaim.
+  - A reclaim that finds an unconfirmed send fails the evaluation as `PROVIDER_SEND_AMBIGUOUS` instead of resuming it.
+  - Confirmed HTTP responses keep their retry rules.
+  - Stage, evaluation and task writes are conditional on the claim. A superseded worker can neither send nor write results; its late response records only its own attempt's usage.
+  - Unresolved unknown-cost attempts hold at least their worst-case cost: request bytes as input tokens, plus the full output maximum. They are listed by `pnpm app:doctor`.
+  - They are resolved with the audited `pnpm evaluator:resolve-attempt`: `NOT_BILLED` (with a confirmation note), `BILLED_REPORTED` (provider-reported cost and output tokens) or `BILLED_WORST_CASE`. Corrections need `--correct` and keep the full history; a late response never overwrites a resolution.
+- **C5, admission (D7):**
+  - P5-a: a single request is admitted exactly like a bulk batch of one, counting the committed output-token potential, so it may defer before the limit is literally reached.
+  - The final triage and eligibility recheck now runs under the admission lock for single and bulk requests (opportunity and triage rows share-locked). A job dismissed, archived or re-triaged after its checks is refused (`TRIAGE_CHANGED`, `OPPORTUNITY_NOT_EVALUABLE`) and nothing is admitted.
+  - D6 (manual Evaluate after a Reject) is unchanged.
+- **Country restrictions (cs-rules-v1.3):**
+  - Explicit job-level restrictions are recognized: "remote within the United States", "US-remote", "Remote (US)", "Remote - Canada", "open to candidates located in …", "you must live in …".
+  - The version-bound normalized residency facts are used when the text states none. Disagreement, regions and ambiguity stay Unknown.
+  - Headquarters, offices, company-wide remote policies and prior remote experience are never read as a restriction.
+- **Benchmark findings:**
+  - A: the strict, fail-closed validation stays, with no repair and no retry.
+  - B: characterized offline. Alternative IDEAL qualifications keep IDEAL, carry no years threshold, can never be decisive, and only REQUIRED gaps feed the recommendation. The semantic score is checked in integrated acceptance.
+  - C–E: monitored in integrated acceptance. A single versioned Resume Match prompt revision follows only if a material problem reproduces.
+- **Replay:** the original recovered fixture and its recorded salary result are kept. A separately identified corrected fixture runs the same snapshot through production normalization ($70,000–$85,000 expected). Both run only where the private artifacts are (`LIVE_REPLAY_DIR`).
+- **Offline verification:**
+  - Prisma validate and generate pass.
+  - Migration verification: 32 migrations, only the known `Recommendation.evidenceReferences` drift.
+  - Typecheck (12 workspaces) and lint pass.
+  - Unit: 2,839 passed, 6 replay tests skipped.
+  - Integration: 595 of 595.
+  - Characterization: 44 recordings.
+  - Production and extension builds pass.
+  - E2E: 77 of 77 (12.5 minutes; CI=1, no retries). An earlier run failed once on the `/sources` page at a cold-compile timeout; that spec then passed alone and in the full run.
+- **Not done (by instruction):** no commit or push; no acceptance-database access or migration; no paid provider call; no live bridge validation; no DOCX edits (the required PRD/TDD updates are listed in `HANDOFFS.md`).
 
 ## New Opportunity Automatic Field Extraction (November 30, 2026; post-Feature 18 product improvement on top of `885890a` on `integration/final-evaluator-product`; implemented and verified offline on `ai_career_assistant_test` only; approved by Alex and committed on `integration/final-evaluator-product` and `claude/gallant-pasteur-y1ou3i`; no paid provider call; nothing run on the acceptance database)
 

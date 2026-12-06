@@ -715,7 +715,11 @@ export class PrismaManualOpportunityRepository
       // evaluations and application are not changed.
       const canonical = decision.canonical;
       await timing.step("attach", async () => {
-      await transaction.$queryRaw`SELECT "id" FROM "Opportunity" WHERE "id" = ${canonical.opportunityId}::uuid FOR UPDATE`;
+      // FOR NO KEY UPDATE (December 1, 2026): serializes writers of this
+      // opportunity exactly as before, but never blocks the key-share lock a
+      // running evaluation's evidence inserts take on it (only the row's id is
+      // a key, and it is never updated).
+      await transaction.$queryRaw`SELECT "id" FROM "Opportunity" WHERE "id" = ${canonical.opportunityId}::uuid FOR NO KEY UPDATE`;
       await transaction.sourceRecord.update({
         where: { id: sourceRecord.id },
         data: {
@@ -916,7 +920,8 @@ export class PrismaManualOpportunityRepository
     by: string;
   }): Promise<string[]> {
     return this.database.$transaction(async (transaction) => {
-      await transaction.$executeRaw`SELECT 1 FROM "Opportunity" WHERE "id" = ${input.opportunityId}::uuid FOR UPDATE`;
+      // FOR NO KEY UPDATE (December 1, 2026): see the capture attach lock.
+      await transaction.$executeRaw`SELECT 1 FROM "Opportunity" WHERE "id" = ${input.opportunityId}::uuid FOR NO KEY UPDATE`;
       const origin = await originatingVersion(transaction, input.opportunityId);
       if (
         !origin ||

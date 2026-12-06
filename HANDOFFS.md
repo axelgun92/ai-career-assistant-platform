@@ -1,5 +1,9 @@
 # HANDOFFS.md
 
+## Final evaluator handoff (December 5, 2026)
+
+Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
+
 # AI Job Assistant — Agent Handoffs
 
 ## Purpose
@@ -68,6 +72,63 @@ It is not a product specification and does not replace the PRDs, TDDs, `PRODUCT_
 - High-risk files, contracts, evaluator internals, schemas, routing, worker behavior, or shared persistence paths that should not be altered casually.
 
 ## Current Handoffs
+
+### Handoff: Final Evaluator Corrections and GPT-6.1 Terra Integration — Verification Needed
+
+- **Date:** 2026-11-30
+- **From:** Claude (`claude/ecstatic-turing-wtzue6`, on top of `885890a`)
+- **To:** Alex (review, then separately authorized acceptance-database deployment, integrated live acceptance and closeout)
+- **Status:** Verification Needed. Implemented and verified offline; uncommitted.
+
+**Completed**
+
+- C1–C5, the country-restriction correction, and the GPT-6.1 Terra routing (policy `customer-success-semantic-policy-v5-terra61-luna-gpt6`). Details are in `CURRENT_PROGRESS.md` (November 30, 2026).
+- Migration 32 (`20261130090000_durable_semantic_send_state`), verified on a temporary database only.
+- New commands:
+  - `pnpm evaluator:resolve-attempt`: audited resolution of unreported charges.
+  - `pnpm triage:title-rules-dry-run`: read-only.
+
+**Before deploying to the acceptance database (each separately approved)**
+
+1. Let any evaluation queued under policy v4 finish under the current worker. Otherwise the v5 worker fails it closed (`SEMANTIC_EXECUTION_POLICY_MISMATCH`). `pnpm app:doctor` lists such work.
+2. Back up, then `pnpm db:migrate` (migration 32), then `pnpm app:doctor`. Expect 32 migrations, the v5 routing line, and "Unresolved AI charges: none".
+3. Run `pnpm triage:title-rules-dry-run` and decide any re-triage of the listed dismissed jobs.
+
+**Still required (not done)**
+
+- Integrated live evaluator acceptance, including the bridge validation, with three cases:
+  - Instrumentl Customer Enablement Manager;
+  - a mandatory direct-SaaS mid-level CSM;
+  - a profile-v2-representative role.
+  Plus single and bulk execution, failure and recovery, and actual end-to-end cost.
+- The private replay run, which needs `LIVE_REPLAY_DIR` on Alex's machine.
+- Final evaluator acceptance and repository closeout.
+
+**Required DOCX updates (authoritative documents not edited here)**
+
+- Core Platform TDD v1.21:
+  - durable pre-send attempt state and migration 32;
+  - claim fencing and lease renewal;
+  - SEND_AMBIGUOUS, never resent;
+  - audited cost resolution and the worst-case hold;
+  - full execution-policy verification and consistent terminal states;
+  - single/batch-of-one admission parity (P5-a);
+  - the final recheck under the admission lock;
+  - the version-bound subject for all twelve released facts, and the company-attribute limitation.
+- Core AI Framework PRD v1.18: ambiguous sends never resent; unknown charges resolved with an audit trail; P5-a deferral semantics.
+- Customer Success PRD v1.16 and TDD v1.16:
+  - policy v5 routing and GPT-6.1 Terra pricing;
+  - P2-a and P2-b;
+  - geography-aware tiers;
+  - the country-restriction rule (`cs-rules-v1.3`, `cs-hard-filters-v4`);
+  - triage `cs-triage-2026-11-30`;
+  - Ghost Job Risk unchanged (GJR-1 deferred to final integration, requirement not removed).
+
+**Do Not Change Without Coordination**
+
+- Execution-policy identifiers and pricing versions.
+- The SemanticOperationAttempt send-state contract.
+- The resolution audit trail.
 
 ### Handoff: Historical Duplicate Investigation Command — Committed
 

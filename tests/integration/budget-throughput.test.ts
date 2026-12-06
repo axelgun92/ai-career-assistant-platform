@@ -3,7 +3,7 @@ import {
   PrismaEvaluationQueryRepository,
   PrismaEvaluationRepository,
 } from "@ai-career/database";
-import { createBudgetApiHandlers, createBudgetService } from "../../apps/web/src/server/budget-service";
+import { createBudgetApiHandlers, createBudgetService, evaluationCallLimitBounds } from "../../apps/web/src/server/budget-service";
 import { createEvaluationService } from "../../apps/web/src/server/evaluation-service";
 import {
   captureOpportunity,
@@ -131,29 +131,74 @@ describe("volume limits", () => {
 });
 
 describe("monthly output-token limit", () => {
-  it("counts only provider-reported output tokens, keeps unreported ones Unknown, and never stops running work", async () => {
-    await settings({ monthlyOutputTokenLimit: 300 });
-    const [a, b, c] = [await captureOpportunity(cleanup), await captureOpportunity(cleanup), await captureOpportunity(cleanup)];
+  // P5-a (November 30, 2026): a single request is admitted exactly as a
+  // batch of one, so the limit counts the committed potential (reported
+  // output plus the worst case still possible for admitted, queued and
+  // running work and for unreported calls) and a request defers when its own
+  // worst case would not fit, before the limit is literally reached.
+  const perEvaluation = 16 * 12_000;
+  const execution = { callBudget: 16, maxOutputTokens: 12_000, operationMaximums: [12_000] };
+
+  async function preflightOfOne(opportunityId: string) {
+    return harness.budget.gate.admitBatch!({
+      opportunityIds: [opportunityId],
+      mode: "PREFLIGHT",
+      execution,
+      check: async () => [],
+      enqueue: async () => {
+        throw new Error("a preflight never enqueues");
+      },
+    });
+  }
+
+  it("defers a single request on the committed output-token potential, as a batch of one, and never stops running work", async () => {
+    await settings({ monthlyOutputTokenLimit: perEvaluation + 1_000 });
+    const [a, b] = [await captureOpportunity(cleanup), await captureOpportunity(cleanup)];
+    // Nothing reported or committed yet: one worst case fits.
+    expect((await preflightOfOne(a)).outcome).toBe("READY");
     const queuedA = await request(a);
     if (queuedA.outcome !== "QUEUED") throw new Error("expected a queued evaluation");
-    await recordAttempt(queuedA.evaluationId, 1, 0.01, clock.now); // 200 output tokens
-    await recordAttempt(queuedA.evaluationId, 2, null, clock.now); // tokens not reported
+    await recordAttempt(queuedA.evaluationId, 1, 0.01, clock.now); // 200 output tokens reported
 
-    const queuedB = await request(b);
-    if (queuedB.outcome !== "QUEUED") throw new Error("200 of 300 tokens should still admit");
-    await recordAttempt(queuedB.evaluationId, 1, 0.01, clock.now); // 400 reported in total
-
-    expect(await request(c)).toMatchObject({ outcome: "DEFERRED", reason: "USAGE_LIMIT_REACHED" });
-    expect(((await deferralFor(c)).reasonSnapshot as { limits: { reached: string[] } }).limits.reached).toEqual([
+    // Reported usage (200) is far below the limit, but A's remaining worst
+    // case plus B's would exceed it: the single request and a batch of one
+    // decide the same.
+    expect(await preflightOfOne(b)).toMatchObject({
+      outcome: "LIMITS_EXCEEDED",
+      shortfalls: [{ limit: "MONTHLY_OUTPUT_TOKENS", remaining: 0 }],
+    });
+    expect(await request(b)).toMatchObject({ outcome: "DEFERRED", reason: "USAGE_LIMIT_REACHED" });
+    expect(((await deferralFor(b)).reasonSnapshot as { limits: { reached: string[] } }).limits.reached).toEqual([
       "MONTHLY_OUTPUT_TOKENS",
     ]);
     const status = await harness.budget.status();
     if (!status.configured) throw new Error("expected a budget");
-    expect(status.limits.outputTokens).toEqual({ limit: 300, used: 400, unreportedAttempts: 1 });
+    expect(status.limits.outputTokens).toEqual({ limit: perEvaluation + 1_000, used: 200, unreportedAttempts: 0 });
     // Already-queued work is not cancelled by reaching (or lowering) a limit.
-    for (const evaluationId of [queuedA.evaluationId, queuedB.evaluationId]) {
-      expect((await tasks.getByEvaluationId(evaluationId))?.status).toBe("PENDING");
-    }
+    expect((await tasks.getByEvaluationId(queuedA.evaluationId))?.status).toBe("PENDING");
+
+    // Once A finishes, only its reported calls remain committed: B fits
+    // (its deferred request resumes and queues).
+    await database.evaluationTask.update({ where: { evaluationId: queuedA.evaluationId }, data: { status: "COMPLETED", completedAt: clock.now } });
+    await database.evaluation.update({ where: { id: queuedA.evaluationId }, data: { status: "COMPLETED", completedAt: clock.now } });
+    const deferral = await deferralFor(b);
+    expect(await harness.service.resumeDeferred(deferral.id)).toMatchObject({ outcome: "QUEUED" });
+  });
+
+  it("counts an unreported call at its maximum until reported", async () => {
+    await settings({ monthlyOutputTokenLimit: perEvaluation + 12_000 });
+    const [a, b] = [await captureOpportunity(cleanup), await captureOpportunity(cleanup)];
+    const queuedA = await request(a);
+    if (queuedA.outcome !== "QUEUED") throw new Error("expected a queued evaluation");
+    await recordAttempt(queuedA.evaluationId, 1, null, clock.now); // no tokens reported
+    await database.evaluationTask.update({ where: { evaluationId: queuedA.evaluationId }, data: { status: "FAILED", completedAt: clock.now } });
+    await database.evaluation.update({ where: { id: queuedA.evaluationId }, data: { status: "FAILED", completedAt: clock.now } });
+    // 12,000 (the unreported call at its maximum) + one worst case fits exactly.
+    expect((await preflightOfOne(b)).outcome).toBe("READY");
+    expect(await request(b)).toMatchObject({ outcome: "QUEUED" });
+    const status = await harness.budget.status();
+    if (!status.configured) throw new Error("expected a budget");
+    expect(status.limits.outputTokens).toMatchObject({ used: 0, unreportedAttempts: 1 });
   });
 });
 
@@ -189,7 +234,7 @@ describe("per-evaluation AI call allowance", () => {
     const budget = createBudgetService({
       now: () => clock.now,
       pricingCurrencies: () => ["USD"],
-      callLimitBounds: () => ({ minimum: 9, maximum: semanticConfig.callBudget }),
+      callLimitBounds: () => evaluationCallLimitBounds(semanticConfig.callBudget),
     });
     const service = createEvaluationService({
       queries: new PrismaEvaluationQueryRepository(),
@@ -202,8 +247,10 @@ describe("per-evaluation AI call allowance", () => {
     await expect(settings({ evaluationCallLimit: semanticConfig.callBudget + 1 }, budget)).rejects.toMatchObject({
       issues: [expect.objectContaining({ path: "evaluationCallLimit", message: expect.stringContaining("system maximum") })],
     });
-    await expect(settings({ evaluationCallLimit: 8 }, budget)).rejects.toMatchObject({
-      issues: [expect.objectContaining({ path: "evaluationCallLimit", message: expect.stringContaining("at least 9") })],
+    // A normal evaluation sends eight provider calls (December 1, 2026: the
+    // bound was nine, counting deterministic Ghost Job Risk).
+    await expect(settings({ evaluationCallLimit: 7 }, budget)).rejects.toMatchObject({
+      issues: [expect.objectContaining({ path: "evaluationCallLimit", message: expect.stringContaining("at least 8") })],
     });
     // Without AI configuration the bounds are unknown, so it cannot be set.
     await expect(settings({ evaluationCallLimit: 10 })).rejects.toMatchObject({

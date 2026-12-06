@@ -9,7 +9,8 @@ import { readEvaluationWorkerEnvironment, readSemanticEnvironment, readServerEnv
 import { ZodError } from "zod";
 import { aiConfigurationStatus, describeConfigurationProblem } from "./ai-configuration";
 import { createProductionEvaluationWorker } from "./evaluation-worker";
-import { semanticExecutorConfigFromEnvironment } from "./semantic-execution-config";
+import { describeEffectiveRouting, semanticExecutorConfigFromEnvironment } from "./semantic-execution-config";
+import { workerLeaseWarning } from "./worker-lease";
 import { runWorkerLoop } from "./worker-loop";
 import { formatWorkerError } from "./worker-errors";
 
@@ -67,17 +68,21 @@ async function main(): Promise<number> {
   process.on("SIGINT", onSignal);
   process.on("SIGTERM", onSignal);
 
+  // Effective routing, as pnpm app:doctor reports it (December 1, 2026): the
+  // model each provider-calling operation runs on, the deterministic stages,
+  // and the default route separately.
+  const routing = describeEffectiveRouting(semantic);
   log.info(
-    `starting policy=${semantic.executionPolicy?.version ?? "default"} model=${semantic.model} ` +
-      `leaseSeconds=${settings.EVALUATION_JOB_LEASE_SECONDS} pollMs=${settings.EVALUATION_WORKER_POLL_MS}${once ? " once" : ""}`,
+    `starting policy=${routing.policyVersion} leaseSeconds=${settings.EVALUATION_JOB_LEASE_SECONDS} ` +
+      `pollMs=${settings.EVALUATION_WORKER_POLL_MS}${once ? " once" : ""}`,
   );
-  const worstCaseSeconds = (semantic.callBudget * semantic.timeoutMs) / 1000;
-  if (settings.EVALUATION_JOB_LEASE_SECONDS < worstCaseSeconds) {
-    log.warn(
-      `the lease (${settings.EVALUATION_JOB_LEASE_SECONDS}s) is shorter than the worst-case run (${worstCaseSeconds}s); ` +
-        "a long run may show as stale. Run exactly one worker.",
-    );
-  }
+  log.info(`routing ${routing.routes}; deterministic: ${routing.deterministic}; ${routing.providerCalls} provider calls per normal evaluation`);
+  log.info(`default route ${routing.defaultRoute}`);
+  // The lease is renewed before every provider request and by every fenced
+  // write (C4), so it only has to outlast one request and the processing
+  // around it, not a whole evaluation.
+  const leaseWarning = workerLeaseWarning(settings.EVALUATION_JOB_LEASE_SECONDS, semantic);
+  if (leaseWarning) log.warn(leaseWarning);
 
   const lock = new EvaluationWorkerLock();
   const tasks = new PrismaEvaluationTaskRepository();

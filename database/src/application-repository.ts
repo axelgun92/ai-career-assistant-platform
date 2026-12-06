@@ -227,10 +227,13 @@ function toDetail(row: DetailRow): ApplicationDetail {
 }
 
 // Every application write and every guarded lifecycle action takes this row
-// lock first, so they serialize per Opportunity.
+// lock first, so they serialize per Opportunity. FOR NO KEY UPDATE (December
+// 1, 2026): writers still exclude each other, but a running evaluation's
+// evidence inserts (which take a key-share lock on the opportunity) are never
+// blocked; only the row's id is a key, and it is never updated.
 async function lockOpportunity(transaction: Transaction, opportunityId: string) {
   const rows = await transaction.$queryRaw<Array<{ status: OpportunityLifecycleState }>>`
-    SELECT "status"::text AS "status" FROM "Opportunity" WHERE "id" = ${opportunityId}::uuid FOR UPDATE`;
+    SELECT "status"::text AS "status" FROM "Opportunity" WHERE "id" = ${opportunityId}::uuid FOR NO KEY UPDATE`;
   return rows[0]?.status ?? null;
 }
 

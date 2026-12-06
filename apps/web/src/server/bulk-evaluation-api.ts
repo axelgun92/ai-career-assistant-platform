@@ -1,4 +1,4 @@
-import { getDatabaseClient } from "@ai-career/database";
+import { getDatabaseClient, withBulkAdmissionDiagnostics } from "@ai-career/database";
 import { z } from "zod";
 import type { AdmitBatchResult } from "./budget-service";
 import { safeError } from "./evaluation-api";
@@ -92,7 +92,8 @@ export function createBulkEvaluationHandlers(dependencies: {
     const selection = await readSelection(request);
     if ("error" in selection) return selection.error;
     try {
-      return await respond(selection.ids, await dependencies.service.requestEvaluationBatch(selection.ids, { mode }));
+      return await withBulkAdmissionDiagnostics(mode, selection.ids.length, async () =>
+        respond(selection.ids, await dependencies.service.requestEvaluationBatch(selection.ids, { mode })));
     } catch (error) {
       return safeError(error);
     }

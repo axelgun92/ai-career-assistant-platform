@@ -2,7 +2,7 @@ import { fieldsWithheldFromEvaluator } from "../../database/src/evaluation-repos
 import { describe, expect, it } from "vitest";
 
 describe("evaluation input contract", () => {
-  it("releases the six approved fields while retaining all 15 unrelated fields", () => {
+  it("releases the six approved fields while retaining all 16 unrelated fields", () => {
     expect(fieldsWithheldFromEvaluator).toEqual([
       "remoteStatus",
       "seniority",
@@ -19,6 +19,8 @@ describe("evaluation input contract", () => {
       "workArrangements",
       "compensationTiers",
       "bonus",
+      // Explicitly classified as withheld (November 30, 2026).
+      "residencyExclusions",
     ]);
     expect(fieldsWithheldFromEvaluator).not.toEqual(
       expect.arrayContaining([

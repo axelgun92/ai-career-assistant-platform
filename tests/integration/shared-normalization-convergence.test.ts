@@ -130,7 +130,7 @@ describe("Healthie through both paths, persisted", () => {
 
       const subject = (await new PrismaEvaluationRepository().loadSubject({ opportunityId: id, userProfileId: null }))!;
       for (const field of fieldsWithheldFromEvaluator) {
-        expect(subject.opportunity[field]).toEqual(["residencyRegions", "workAuthorizationRegions", "employerOfRecordRegions", "workArrangements", "compensationTiers"].includes(field) ? [] : null);
+        expect(subject.opportunity[field]).toEqual(["residencyRegions", "residencyExclusions", "workAuthorizationRegions", "employerOfRecordRegions", "workArrangements", "compensationTiers"].includes(field) ? [] : null);
       }
       expect(subject.provenance.map((row) => row.fieldName)).not.toContain("workAuthorizationRequirement");
     }

@@ -44,7 +44,10 @@
     "normalization:field-audit": "tsx apps/web/src/server/normalization-field-audit-cli.ts",
     "normalization:reapply": "tsx apps/web/src/server/normalization-reapply-cli.ts",
     "triage:review-diagnostic": "tsx apps/web/src/server/needs-review-diagnostic-cli.ts",
-    "duplicates:history": "tsx apps/web/src/server/duplicate-history-cli.ts"
+    "duplicates:history": "tsx apps/web/src/server/duplicate-history-cli.ts",
+    "evaluator:resolve-attempt": "tsx apps/web/src/server/attempt-resolution-cli.ts",
+    "evaluator:cancel-unclaimed": "tsx apps/web/src/server/cancel-unclaimed-evaluation-cli.ts",
+    "triage:title-rules-dry-run": "tsx apps/web/src/server/triage-title-rules-dry-run-cli.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",

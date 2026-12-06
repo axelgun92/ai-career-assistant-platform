@@ -127,7 +127,7 @@ describe("Customer Success evaluation PostgreSQL integration", () => {
         status: "COMPLETED",
         evaluationVersion: "cs-evaluation-v1.2-m9",
         domainVersion: "customer-success-v1.2",
-        ruleVersion: "cs-rules-v1.2",
+        ruleVersion: "cs-rules-v1.4",
         promptVersion: "cs-m9-prompts-v1",
         userProfileVersion: 3,
         executionMetadata: { trigger: "milestone-eight-integration-test" },

@@ -1,5 +1,9 @@
 # AI Career Platform
 
+## Frozen evaluator and execution boundary (December 5, 2026)
+
+Policy v5 uses GPT-6.1 Terra for JD Reconstruction and Resume Match, GPT-5.6 Luna for Job Evaluation, Organizational Maturity, Alex Fit and Opportunity Priority, and GPT-6 Luna for Company Alignment and Burnout Risk. Organizational Maturity v8 and Burnout Risk v3 preserve semantic validation and evidence provenance. Ghost Job Risk stays deterministic when objective history is insufficient. Resume Match's 240-second deadline is covered by a 300-second worker lease. The durable pre-send fence, ceiling, batch reservation/reconciliation and audited pre-claim cancellation protect both individual and bulk work. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the full contract.
+
 **Last updated:** November 2, 2026
 
 A modular AI-assisted career platform for discovering, evaluating, and prioritizing opportunities using transparent, evidence-based reasoning.
@@ -159,16 +163,18 @@ Current accepted semantic model routing:
 | Operation | Execution |
 | --- | --- |
 | Hard Filters | Deterministic |
-| JD Reconstruction | GPT-5.6 Terra |
+| JD Reconstruction | GPT-6.1 Terra |
 | Job Evaluation | GPT-5.6 Luna |
 | Company Alignment | GPT-6 Luna |
 | Organizational Maturity | GPT-5.6 Luna |
 | Alex Fit | GPT-5.6 Luna |
 | Burnout Risk | GPT-6 Luna |
-| Resume Match | GPT-5.6 Terra |
+| Resume Match (including Effective Seniority) | GPT-6.1 Terra |
 | Opportunity Priority | GPT-5.6 Luna |
 | Ghost Job Risk | Deterministic Unknown when posting-history evidence is insufficient |
 | Final Recommendation | Deterministic application logic |
+
+Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` (November 30, 2026): JD Reconstruction and Resume Match (including Effective Seniority) run on GPT-6.1 Terra (`gpt-6.1-terra`, pricing `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write, $5 output per million tokens); every Luna assignment is unchanged. Adoption is provisional until integrated evaluator acceptance; earlier evaluations keep the model, pricing and policy they recorded.
 
 Model routing is treated as an execution detail. It does not change the meaning of the domain schemas, stage outputs, evidence rules, Unknown handling, contradictions, or recommendation behavior.
 
@@ -464,7 +470,7 @@ tests/
 - Semantic results use strict structured outputs, schema validation, evidence-reference validation, Unknown preservation, contradiction preservation, and bounded retry/call budgets.
 - Provider calls and retries persist model, prompt version, token usage, pricing version, estimated cost, status, and duration.
 - Production supports per-operation model routing with no automatic Luna-to-Terra fallback.
-- Current routing uses GPT-5.6 Terra for JD Reconstruction and Resume Match; GPT-5.6 Luna for Job Evaluation, Organizational Maturity, Alex Fit, and Opportunity Priority; and GPT-6 Luna for Company Alignment and Burnout Risk (the GPT-6 Luna routes are on `codex/evaluator-live-diagnostic` until final integration).
+- Current routing (policy v5, November 30, 2026) uses GPT-6.1 Terra for JD Reconstruction and Resume Match; GPT-5.6 Luna for Job Evaluation, Organizational Maturity, Alex Fit, and Opportunity Priority; and GPT-6 Luna for Company Alignment and Burnout Risk (the GPT-6 Luna routes are on `codex/evaluator-live-diagnostic` until final integration).
 - Ghost Job Risk remains deterministic `UNKNOWN` when objective posting-history evidence is unavailable.
 - Final Apply/Review/Skip recommendation logic is deterministic.
 - Unit tests and normal fake-provider integration flows do not require live OpenAI calls.

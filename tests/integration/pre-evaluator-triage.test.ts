@@ -201,3 +201,96 @@ describe("database-backed pre-evaluator triage", () => {
     }).toEqual(before);
   });
 });
+
+// The final recheck under the admission lock (November 30, 2026, C5): a job
+// that changed between its checks and its admission is never admitted.
+describe("final triage and eligibility recheck under the admission lock", () => {
+  // A triage gate whose assessment is followed, before admission, by a
+  // concurrent change to the job.
+  function serviceWithChangeAfterTriage(change: (opportunityId: string) => Promise<void>) {
+    return createEvaluationService({
+      queries: new PrismaEvaluationQueryRepository(),
+      evaluations: new PrismaEvaluationRepository(),
+      tasks: new PrismaEvaluationTaskRepository(),
+      semanticConfig,
+      jobMaxAttempts: 1,
+      admissionGate: budget.gate,
+      triageGate: {
+        ...triage.gate,
+        async assess(input) {
+          const view = await triage.gate.assess(input);
+          await change(input.opportunityId);
+          return view;
+        },
+      },
+    });
+  }
+
+  it("refuses a single request whose triage inputs changed after the assessment, writing nothing", async () => {
+    const profile = await createProfile(cleanup);
+    const opportunityId = await capture("compatible");
+    const changing = serviceWithChangeAfterTriage(async (id) => {
+      await database.opportunity.update({ where: { id }, data: { salaryMin: 45_000, salaryMax: 50_000, salaryText: "$45,000-$50,000" } });
+    });
+    await expect(changing.requestEvaluation(opportunityId, { userProfileId: profile.id })).rejects.toMatchObject({
+      code: "TRIAGE_CHANGED",
+      status: 409,
+    });
+    expect(await writeCounts(opportunityId)).toEqual({ evaluations: 0, tasks: 0, admissions: 0, deferrals: 0, attempts: 0 });
+  });
+
+  it("refuses a single request for a job archived after its checks", async () => {
+    const profile = await createProfile(cleanup);
+    const opportunityId = await capture("compatible");
+    const archiving = serviceWithChangeAfterTriage(async (id) => {
+      await database.opportunity.update({ where: { id }, data: { status: "ARCHIVED" } });
+    });
+    await expect(archiving.requestEvaluation(opportunityId, { userProfileId: profile.id })).rejects.toMatchObject({
+      code: "OPPORTUNITY_NOT_EVALUABLE",
+    });
+    expect(await writeCounts(opportunityId)).toEqual({ evaluations: 0, tasks: 0, admissions: 0, deferrals: 0, attempts: 0 });
+  });
+
+  it("keeps D6 unchanged: a manual Evaluate after the job was dismissed (Reject) is still admitted", async () => {
+    const profile = await createProfile(cleanup);
+    const opportunityId = await capture("compatible");
+    await database.opportunity.update({ where: { id: opportunityId }, data: { status: "REJECTED_BY_USER" } });
+    await expect(service.requestEvaluation(opportunityId, { userProfileId: profile.id })).resolves.toMatchObject({ outcome: "QUEUED" });
+    expect(await activeEvaluationCount(opportunityId)).toBe(1);
+  });
+
+  it("refuses a bulk batch, in full, when one job's triage changed after the preflight checks", async () => {
+    const profile = await createProfile(cleanup);
+    // Bulk evaluation uses the active profile; the global row is restored.
+    const before = await database.activeUserProfile.findUnique({ where: { domain: "customer-success" } });
+    await database.activeUserProfile.upsert({
+      where: { domain: "customer-success" },
+      create: { domain: "customer-success", userProfileId: profile.id },
+      update: { userProfileId: profile.id },
+    });
+    try {
+      const [first, second] = [await capture("compatible"), await capture("compatible")];
+      let changed = false;
+      const changing = serviceWithChangeAfterTriage(async (id) => {
+        if (id !== second || changed) return;
+        changed = true;
+        await database.opportunity.update({ where: { id }, data: { salaryMin: 45_000, salaryMax: 50_000, salaryText: "$45,000-$50,000" } });
+      });
+      const result = await changing.requestEvaluationBatch([first, second], { mode: "SUBMIT" });
+      expect(result).toEqual({ outcome: "INELIGIBLE", items: [{ opportunityId: second, reason: "TRIAGE_CHANGED" }] });
+      for (const opportunityId of [first, second]) {
+        expect((await writeCounts(opportunityId)).evaluations).toBe(0);
+      }
+    } finally {
+      if (before) {
+        await database.activeUserProfile.upsert({
+          where: { domain: "customer-success" },
+          create: before,
+          update: { userProfileId: before.userProfileId, activatedAt: before.activatedAt },
+        });
+      } else {
+        await database.activeUserProfile.deleteMany({ where: { domain: "customer-success" } });
+      }
+    }
+  });
+});

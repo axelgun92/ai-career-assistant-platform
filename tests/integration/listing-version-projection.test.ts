@@ -27,7 +27,7 @@ import { createExtensionApiHandlers } from "../../apps/web/src/server/extension-
 import { createExtensionCaptureService } from "../../apps/web/src/server/extension-capture";
 import { withOpportunityLifecycleSync } from "../../apps/web/src/server/opportunity-lifecycle-sync";
 import { createCustomerSuccessFixtureTransport } from "../fixtures/customer-success";
-import { createCleanup, createHarness, createProfile, database, semanticConfig, tasks } from "../support/budget-integration";
+import { createCleanup, createHarness, createProfile, database, semanticConfig, setBudget, tasks } from "../support/budget-integration";
 
 const cleanup = createCleanup();
 const repository = new PrismaManualOpportunityRepository();
@@ -497,5 +497,183 @@ describe("evaluations stay bound to the listing version they evaluated", () => {
     expect((await database.semanticOperationAttempt.findMany({ where: { evaluationId: v1Request.evaluationId } })).every((attempt) => attempt.sourceRecordId === first.sourceRecordId)).toBe(true);
     expect(await findListingVersionHint(opportunityId)).toBeNull();
     expect(await database.evaluation.count({ where: { opportunityId } })).toBe(2);
+  });
+});
+
+// D1 (November 30, 2026): an evaluation bound to a listing version receives
+// every evaluator-consumed fact of that version, never the current one.
+describe("a version-bound evaluator subject (D1)", () => {
+  function fixtureWorker(salaries: unknown[]) {
+    const fixture = createCustomerSuccessFixtureTransport();
+    const transport: SemanticProviderTransport = {
+      async execute(request) {
+        if (request.operationId === "customer-success.opportunity-priority") {
+          salaries.push((JSON.parse(request.input) as { trustedStructuredContext: { salary: unknown } }).trustedStructuredContext.salary);
+        }
+        return fixture.execute(request);
+      },
+    };
+    return createEvaluationWorker({
+      tasks,
+      leaseSeconds: 60,
+      processor: withOpportunityLifecycleSync(
+        createCustomerSuccessEvaluationProcessor({ evaluations, tasks, semanticConfig, transport }),
+        new PrismaOpportunityLifecycleRepository(),
+      ),
+    });
+  }
+
+  it("restores salary bounds, currency, basis and residency from as-of provenance, across a queued run and its retries", async () => {
+    const token = randomUUID().slice(0, 8);
+    const listing = job(token);
+    const v1Text = body(token, "Remote. Applicants must reside in the United States.", "Base salary $72,000-$88,000.");
+    const v2Text = body(token, "Remote. Applicants must reside in Canada.", "Salary CA$80,000-CA$96,000 OTE.");
+    const first = await listing.observe({ location: "Remote - United States", description: v1Text });
+    const opportunityId = first.opportunityId;
+    const profile = await createProfile(cleanup);
+    const { service } = createHarness({ now: new Date() });
+    // Queued against V1; the listing changes before the worker runs it.
+    const queued = await service.requestEvaluation(opportunityId, { userProfileId: profile.id });
+    const v1Current = await opportunityOf(opportunityId);
+    expect(await listing.observe({ location: "Remote - Canada", description: v2Text })).toMatchObject({ outcome: "CHANGED" });
+    const v2Current = await opportunityOf(opportunityId);
+    expect(v2Current.salaryMin?.toNumber()).not.toBe(v1Current.salaryMin?.toNumber());
+
+    const subject = (await evaluations.loadSubject({ opportunityId, userProfileId: profile.id, evaluationId: queued.evaluationId }))!;
+    expect(subject.subjectSourceRecordId).toBe(first.sourceRecordId);
+    expect(subject.opportunity).toMatchObject({
+      jobDescription: v1Text,
+      location: v1Current.location,
+      salaryText: v1Current.salaryText,
+      salaryMin: v1Current.salaryMin?.toNumber() ?? null,
+      salaryMax: v1Current.salaryMax?.toNumber() ?? null,
+      currency: v1Current.currency,
+      compensationBasis: v1Current.compensationBasis,
+      residencyRequirement: v1Current.residencyRequirement,
+      residencyRegions: v1Current.residencyRegions,
+      // Withheld from the evaluator (explicitly classified).
+      residencyExclusions: [],
+    });
+    // Every released fact's provenance is from V1 and was current at binding.
+    const released = ["salaryMin", "salaryMax", "currency", "salaryText", "residencyRequirement", "residencyRegions"];
+    const releasedRows = subject.provenance.filter((row) => released.includes(row.fieldName));
+    expect(releasedRows.length).toBeGreaterThan(0);
+    expect(releasedRows.every((row) => row.sourceRecordId === first.sourceRecordId)).toBe(true);
+    // Released provenance is complete for every non-null released fact.
+    for (const field of ["salaryMin", "salaryMax", "currency"] as const) {
+      if (subject.opportunity[field] !== null) expect(releasedRows.some((row) => row.fieldName === field)).toBe(true);
+    }
+    expect(subject.provenance.some((row) => row.fieldName === "residencyExclusions")).toBe(false);
+
+    // The worker evaluates V1's salary, and a reclaimed retry still does.
+    const salaries: unknown[] = [];
+    expect(await fixtureWorker(salaries).runOnce()).toMatchObject({ status: "COMPLETED" });
+    const range = (amount: number | undefined) => `$${amount!.toLocaleString("en-US")}`;
+    expect((salaries[0] as { explanation: string }).explanation).toContain(
+      `${range(v1Current.salaryMin?.toNumber())}–${range(v1Current.salaryMax?.toNumber())}`,
+    );
+    const evidence = await database.evidenceRecord.findMany({ where: { evaluationId: queued.evaluationId, provenanceId: { not: null } } });
+    const cited = await database.fieldProvenance.findMany({ where: { id: { in: evidence.map((record) => record.provenanceId!) } } });
+    expect(cited.every((row) => row.sourceRecordId === first.sourceRecordId)).toBe(true);
+    const retried = (await evaluations.loadSubject({ opportunityId, userProfileId: profile.id, evaluationId: queued.evaluationId }))!;
+    // Lifecycle status moves on; every listing fact stays V1's.
+    expect({ ...retried.opportunity, status: null }).toEqual({ ...subject.opportunity, status: null });
+  });
+
+  it("a same-version correction after binding does not change the bound subject", async () => {
+    const token = randomUUID().slice(0, 8);
+    const listing = job(token);
+    const v1Text = body(token, "Remote. Applicants must reside in the United States.", "Salary $72,000-$88,000.");
+    const first = await listing.observe({ location: "Remote - United States", description: v1Text });
+    const profile = await createProfile(cleanup);
+    const { service } = createHarness({ now: new Date() });
+    const queued = await service.requestEvaluation(first.opportunityId, { userProfileId: profile.id });
+    const before = (await evaluations.loadSubject({ opportunityId: first.opportunityId, userProfileId: profile.id, evaluationId: queued.evaluationId }))!;
+    // A later correction of the same version supersedes its salary provenance.
+    await database.fieldProvenance.updateMany({
+      where: { opportunityId: first.opportunityId, fieldName: { in: ["salaryMin", "salaryMax"] }, supersededAt: null },
+      data: { supersededAt: new Date(Date.now() + 1_000) },
+    });
+    await database.fieldProvenance.create({
+      data: {
+        opportunityId: first.opportunityId,
+        sourceRecordId: first.sourceRecordId,
+        fieldName: "salaryMin",
+        sourceField: "correction:salaryMin",
+        kind: "DETERMINISTIC",
+        normalizedValue: 99_000,
+        sourceReference: "test",
+        sourceText: "corrected",
+        createdAt: new Date(Date.now() + 1_000),
+      },
+    });
+    await database.opportunity.update({ where: { id: first.opportunityId }, data: { salaryMin: 99_000 } });
+    const after = (await evaluations.loadSubject({ opportunityId: first.opportunityId, userProfileId: profile.id, evaluationId: queued.evaluationId }))!;
+    expect(after.opportunity.salaryMin).toBe(before.opportunity.salaryMin);
+    expect(after.opportunity.salaryMax).toBe(before.opportunity.salaryMax);
+    // A new evaluation is bound to the corrected facts.
+    await tasks.fail({ taskId: (await tasks.getByEvaluationId(queued.evaluationId))!.id, code: "TEST", message: "test", retryable: false });
+    const current = await evaluations.loadSubject({ opportunityId: first.opportunityId, userProfileId: profile.id });
+    expect(current!.opportunity.salaryMin).toBe(99_000);
+  });
+
+  it("company attributes follow the company the bound version names", async () => {
+    const token = randomUUID().slice(0, 8);
+    const listing = job(token);
+    const first = await listing.observe({});
+    const v1Company = (await opportunityOf(first.opportunityId)).company!;
+    await database.company.update({ where: { id: v1Company.id }, data: { industry: "Nonprofit software", companySize: "51-200" } });
+    const profile = await createProfile(cleanup);
+    const { service } = createHarness({ now: new Date() });
+    const queued = await service.requestEvaluation(first.opportunityId, { userProfileId: profile.id });
+    expect(await listing.observe({ company: `Renamedco ${token}` })).toMatchObject({ outcome: "CHANGED" });
+    const renamed = (await opportunityOf(first.opportunityId)).company!;
+    if (renamed.id !== v1Company.id) {
+      await database.company.update({ where: { id: renamed.id }, data: { industry: "Fintech", companySize: "5000+" } });
+      cleanup.opportunityIds.push(first.opportunityId);
+    }
+    const subject = (await evaluations.loadSubject({ opportunityId: first.opportunityId, userProfileId: profile.id, evaluationId: queued.evaluationId }))!;
+    expect(subject.opportunity).toMatchObject({ companyName: v1Company.name, industry: "Nonprofit software", companySize: "51-200" });
+    if (renamed.id !== v1Company.id) await database.company.deleteMany({ where: { id: v1Company.id } }).catch(() => undefined);
+  });
+
+  it("a deferred request binds when it is resumed, to the version current then", async () => {
+    const token = randomUUID().slice(0, 8);
+    const listing = job(token);
+    const first = await listing.observe({ location: "Remote - United States", description: body(token, "Salary $72,000-$88,000.") });
+    const profile = await createProfile(cleanup);
+    const { service } = createHarness({ now: new Date() });
+    await setBudget({ amount: 0.5, reservePerEvaluation: 0.6 });
+    const deferred = await service.requestEvaluation(first.opportunityId, { userProfileId: profile.id });
+    if (deferred.outcome !== "DEFERRED") throw new Error("expected a deferral");
+    const second = await listing.observe({ location: "Remote - United States", description: body(token, "Salary $80,000-$96,000.") });
+    expect(second.outcome).toBe("CHANGED");
+    await setBudget({ amount: 10, reservePerEvaluation: 0.6 });
+    const resumed = await service.resumeDeferred(deferred.deferredEvaluationId);
+    if (resumed.outcome !== "QUEUED") throw new Error("expected the resume to queue");
+    expect(await database.evaluation.findUniqueOrThrow({ where: { id: resumed.evaluationId } })).toMatchObject({ sourceRecordId: second.sourceRecordId });
+    const subject = (await evaluations.loadSubject({ opportunityId: first.opportunityId, userProfileId: profile.id, evaluationId: resumed.evaluationId }))!;
+    expect(subject.opportunity).toMatchObject({ salaryMin: 80_000, salaryMax: 96_000 });
+  });
+
+  it("fails closed when the bound version can no longer be reconstructed", async () => {
+    const token = randomUUID().slice(0, 8);
+    const listing = job(token);
+    const v1Text = body(token, "Salary $72,000-$88,000.");
+    const first = await listing.observe({ description: v1Text });
+    const profile = await createProfile(cleanup);
+    const { service } = createHarness({ now: new Date() });
+    const queued = await service.requestEvaluation(first.opportunityId, { userProfileId: profile.id });
+    await listing.observe({ description: body(token, "Salary $80,000-$96,000.") });
+    // Test data: the bound version's description is gone.
+    await database.sourceRecord.update({ where: { id: first.sourceRecordId! }, data: { rawDescription: null } });
+    await database.fieldProvenance.deleteMany({ where: { opportunityId: first.opportunityId, fieldName: "jobDescription", sourceRecordId: first.sourceRecordId } });
+    await expect(
+      evaluations.loadSubject({ opportunityId: first.opportunityId, userProfileId: profile.id, evaluationId: queued.evaluationId }),
+    ).rejects.toMatchObject({ name: "EvaluationSubjectNotRepresentableError" });
+    const salaries: unknown[] = [];
+    expect(await fixtureWorker(salaries).runOnce()).toMatchObject({ status: "FAILED", errorCode: "EVALUATION_SUBJECT_NOT_REPRESENTABLE" });
+    expect(salaries).toEqual([]);
+    expect(await database.evaluation.findUniqueOrThrow({ where: { id: queued.evaluationId } })).toMatchObject({ status: "FAILED" });
   });
 });

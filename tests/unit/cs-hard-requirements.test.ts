@@ -25,7 +25,7 @@ const base: Opportunity = {
   seniority: null,
   seniorityLabel: null,
   employmentType: "FULL_TIME",
-  evidence: { peopleManagement: null, fullTimeSchedule: null },
+  evidence: { peopleManagement: null, peopleManagementAmbiguous: null, fullTimeSchedule: null },
   salaryMin: 70_000,
   salaryMax: 85_000,
   currency: "USD",
@@ -71,8 +71,9 @@ describe("seniority", () => {
     const evidence = readPositionEvidence({ title, description: "You will manage a team of 6 Customer Success Managers and run their performance reviews." });
     expect(evidence.peopleManagement?.sourceText).toContain("manage a team of 6");
     expect(codes({ title, evidence })).toEqual(["seniority-people-manager:REJECT"]);
-    // The individual-contributor title is never judged by such evidence.
-    expect(triage({ title: "Customer Success Manager", evidence }).outcome).toBe("EVALUATE");
+    // P2-b (November 30, 2026): explicit people-management duties reject a
+    // standard Customer Success Manager title too.
+    expect(codes({ title: "Customer Success Manager", evidence })).toEqual(["seniority-people-manager:REJECT"]);
   });
 
   it("never reads years of experience as seniority", () => {
@@ -203,5 +204,119 @@ describe("role fit is never a triage title filter", () => {
     "Technical Customer Success Manager",
   ])("passes %s on to evaluation", (title) => {
     expect(triage({ title }).outcome).toBe("EVALUATE");
+  });
+});
+
+// C2 (November 30, 2026): P2-a, P2-b, geography-aware tiers and the
+// minimum-based salary wording.
+describe("C2 title levels read from the role (P2-a)", () => {
+  it.each([
+    "Head, Customer Success",
+    "Head - Customer Success",
+    "Customer Success Head",
+    "AVP, Customer Success",
+    "SVP Customer Experience",
+    "Customer Success Manager (Senior)",
+    "Customer Success Manager, Sr.",
+    "Customer Success Manager - Lead",
+    "Onboarding Lead",
+    "Implementation Lead",
+    "Senior Customer Success Manager - Senior Living",
+  ])("rejects the genuine above-mid-level title %s", (title) => {
+    expect(codes({ title })).toContain("seniority-above-mid-level:REJECT");
+    expect(clearlyDisallowedCustomerSuccessTitle(title)).not.toBeNull();
+  });
+
+  it.each([
+    "Customer Success Manager — Senior Living",
+    "Customer Success Manager - Senior Living",
+    "Customer Success Manager, Lead Accounts",
+    "Customer Success Manager - CXO Accounts",
+    "Customer Success Manager (Senior Care)",
+    "Customer Success Manager II",
+    "Customer Success Manager, Enterprise",
+    "Customer Success Manager - EMEA",
+    "Customer Success Manager | SMB",
+    "Customer Success Manager for Healthcare",
+    "Lead Generation Specialist",
+  ])("does not reject the descriptive or suffixed title %s", (title) => {
+    expect(codes({ title }).filter((code) => code.startsWith("seniority-"))).toEqual([]);
+    expect(clearlyDisallowedCustomerSuccessTitle(title)).toBeNull();
+  });
+
+  it("removes Onboarding Lead and Implementation Lead from the default target titles", async () => {
+    const { customerSuccessAcceptedTitlePatterns } = await import("@ai-career/customer-success");
+    expect(customerSuccessAcceptedTitlePatterns).not.toContain("Onboarding Lead");
+    expect(customerSuccessAcceptedTitlePatterns).not.toContain("Implementation Lead");
+    expect(customerSuccessAcceptedTitlePatterns).toContain("Onboarding Specialist");
+  });
+});
+
+describe("C2 explicit people management (P2-b)", () => {
+  const read = (description: string) => readPositionEvidence({ title: "Customer Success Manager", description });
+
+  it.each([
+    "You will manage a team of 4 Customer Success Managers.",
+    "This role has 3 direct reports.",
+    "You will hire and coach CSMs as the team grows.",
+    "This is a people manager role.",
+    "Run performance reviews for your team.",
+  ])("rejects a standard CSM title when the description states %s", (description) => {
+    expect(codes({ evidence: read(description) })).toEqual(["seniority-people-manager:REJECT"]);
+  });
+
+  it.each([
+    "You will lead the onboarding team and set its priorities.",
+    "Act as team lead for the SMB pod.",
+    "Oversee junior CSMs on complex renewals.",
+  ])("reviews a statement that may establish people management: %s", (description) => {
+    expect(codes({ evidence: read(description) })).toEqual(["seniority-people-management-ambiguous:NEEDS_REVIEW"]);
+  });
+
+  it.each([
+    "Mentor new team members and share best practices.",
+    "Coach customers through adoption milestones.",
+    "Guide colleagues on our playbooks.",
+    "Lead initiatives that improve retention.",
+    "Lead the team through quarterly planning.",
+    "Partner with the team's product managers.",
+    "This is an individual contributor role with no direct reports.",
+    "There are no people-management responsibilities.",
+    "You bring 8+ years of experience.",
+  ])("keeps an individual-contributor CSM eligible: %s", (description) => {
+    const evidence = read(description);
+    expect(evidence.peopleManagement).toBeNull();
+    expect(evidence.peopleManagementAmbiguous).toBeNull();
+    expect(triage({ evidence }).outcome).toBe("EVALUATE");
+  });
+});
+
+describe("C2 geography-aware compensation tiers", () => {
+  const tier = (label: string, minimum: number, maximum: number) => ({ label, minimum, maximum, currency: "USD" });
+
+  it("never reads a two-letter state abbreviation as a country", () => {
+    const tiers = [tier("CA", 90_000, 110_000), tier("NY", 95_000, 115_000), tier("TX", 80_000, 100_000)];
+    expect(applicableCompensationTiers(tiers, { location: "Remote - Canada", residencyRegions: ["CA"] })).toEqual({ tiers, established: false });
+  });
+
+  it("matches location words whole, never inside another word", () => {
+    const tiers = [tier("US", 90_000, 110_000), tier("Austin", 80_000, 100_000), tier("Remote", 70_000, 90_000)];
+    expect(applicableCompensationTiers(tiers, { location: "Sydney, Australia", residencyRegions: ["AU"] }).established).toBe(false);
+    expect(applicableCompensationTiers(tiers, { location: "Austin, TX", residencyRegions: [] })).toEqual({ tiers: [tiers[1]], established: true });
+  });
+
+  it("still establishes an unambiguous country tier from the residency region", () => {
+    const tiers = [tier("UK", 60_000, 70_000), tier("Germany", 65_000, 75_000)];
+    expect(applicableCompensationTiers(tiers, { location: "Remote", residencyRegions: ["GB"] })).toEqual({ tiers: [tiers[0]], established: true });
+  });
+});
+
+describe("C2 salary wording names the bound that decided", () => {
+  it("says minimum when the minimum decided, ceiling only without a minimum", () => {
+    const byMinimum = triage({ salaryMin: 45_000, salaryMax: 70_000 }).reasons[0]!;
+    expect(byMinimum.message).toMatch(/^The base-salary minimum is below the U\.S\. hard minimum\./);
+    expect(byMinimum.message).not.toContain("ceiling");
+    const byCeiling = triage({ salaryMin: null, salaryMax: 50_000 }).reasons[0]!;
+    expect(byCeiling.message).toMatch(/^Only a base-salary ceiling is stated, and it is below the U\.S\. hard minimum\./);
   });
 });

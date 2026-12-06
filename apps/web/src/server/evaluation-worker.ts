@@ -20,6 +20,7 @@ export function createProductionEvaluationWorker() {
         evaluations: new PrismaEvaluationRepository(),
         tasks,
         semanticConfig: semanticExecutorConfigFromEnvironment(),
+        leaseSeconds: worker.EVALUATION_JOB_LEASE_SECONDS,
       }),
       new PrismaOpportunityLifecycleRepository(),
     ),

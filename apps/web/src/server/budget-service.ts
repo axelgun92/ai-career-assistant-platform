@@ -17,6 +17,8 @@ import {
   type UsageLimit,
 } from "@ai-career/core";
 import {
+  bulkAdmissionPhase,
+  bulkAdmissionPoint,
   PrismaBudgetRepository,
   PrismaDeferredEvaluationRepository,
   PrismaEvaluationAdmissionRepository,
@@ -24,7 +26,7 @@ import {
   type DeferredEvaluationRecord,
   type StoredBudgetSettings,
 } from "@ai-career/database";
-import { customerSuccessSemanticOperationIds } from "@ai-career/customer-success";
+import { customerSuccessProviderCallingOperationIds } from "@ai-career/customer-success";
 import { semanticExecutorConfigFromEnvironment } from "./semantic-execution-config";
 
 // Domains the evaluation worker can execute.
@@ -77,6 +79,10 @@ export type AdmitResult =
       evaluationCallLimit: number | null;
     }
   | { outcome: "ACTIVE" }
+  // The final recheck under the admission lock refused the request
+  // (November 30, 2026): the job changed after its checks (triage,
+  // lifecycle) and nothing was admitted or deferred.
+  | { outcome: "RECHECK_FAILED"; reason: BatchIneligibleReason }
   | { outcome: "DEFERRAL_EXISTS"; deferralId: string }
   | { outcome: "DEFERRAL_NOT_OPEN" }
   | { outcome: "DEFERRED" | "STILL_DEFERRED"; deferral: DeferredEvaluationRecord; budget: BudgetSnapshot };
@@ -92,6 +98,8 @@ export type BatchIneligibleReason =
   | "PROFILE_UNUSABLE"
   | "TRIAGE_NEEDS_REVIEW"
   | "TRIAGE_REJECTED"
+  // Its triage assessment changed (or became stale) after the checks.
+  | "TRIAGE_CHANGED"
   | "ALREADY_ACTIVE"
   | "ALREADY_EVALUATED"
   | "DEFERRED"
@@ -135,6 +143,14 @@ export interface EvaluationAdmissionGate {
     domain: string;
     profile: { id: string; version: number };
     resumeDeferralId?: string;
+    // The deployment's execution basis (November 30, 2026, P5-a): with it, a
+    // single request is admitted exactly as a batch of one, counting the
+    // month's committed output-token potential.
+    execution?: BatchExecutionBasis;
+    // The final eligibility recheck, on the admission transaction under its
+    // lock (November 30, 2026): a reason refuses the request, admitting and
+    // deferring nothing.
+    recheck?(transaction: AdmissionTransaction): Promise<BatchIneligibleReason | null>;
   }): Promise<AdmitResult>;
   // Releases an admission whose enqueue failed. A resume tied to it goes
   // back to the backlog.
@@ -308,6 +324,10 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
         ) {
           return { outcome: "ACTIVE" };
         }
+        if (input.recheck) {
+          const reason = await input.recheck(transaction);
+          if (reason) return { outcome: "RECHECK_FAILED", reason };
+        }
         const open = await deferrals.findOpenForOpportunity(input.opportunityId, transaction);
         if (input.resumeDeferralId) {
           if (!open || open.id !== input.resumeDeferralId) return { outcome: "DEFERRAL_NOT_OPEN" };
@@ -349,10 +369,37 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
           reserve: settings.reservePerEvaluation,
           enforced: settings.enforced,
         });
-        const reached: UsageLimit[] = [
-          ...(decision.allowed ? [] : ["BUDGET" as const]),
-          ...(settings.enforced ? throughputLimitsReached(settings, usage) : []),
-        ];
+        // P5-a (November 30, 2026): with the execution basis, one request is
+        // admitted exactly as a batch of one, the monthly output-token limit
+        // counting the committed potential (reported output plus the worst
+        // case still possible for admitted, queued and running work), so it
+        // may defer before the limit is literally reached.
+        let reached: UsageLimit[];
+        if (input.execution) {
+          const callBudget = Math.min(input.execution.callBudget, settings.evaluationCallLimit ?? input.execution.callBudget);
+          const perEvaluation = worstCaseOutputTokens({
+            callBudget,
+            maxOutputTokens: input.execution.maxOutputTokens,
+            operationMaximums: input.execution.operationMaximums,
+          });
+          const committedOutputTokens = settings.enforced && settings.monthlyOutputTokenLimit !== null
+            ? (await committedOutputTokenPotential({ budgets, period, execution: input.execution, perEvaluation, transaction })).total
+            : usage.outputTokens;
+          const capacity = batchCapacity({
+            requested: 1,
+            settings,
+            ledger,
+            usage,
+            committedOutputTokens,
+            outputTokensPerEvaluation: perEvaluation,
+          });
+          reached = capacity.fits ? [] : capacity.shortfalls.map((shortfall) => shortfall.limit);
+        } else {
+          reached = [
+            ...(decision.allowed ? [] : ["BUDGET" as const]),
+            ...(settings.enforced ? throughputLimitsReached(settings, usage) : []),
+          ];
+        }
         const budget = snapshot(
           settings, period, ledger, decision.available, at, limitSnapshot(settings, windows, usage, reached),
         );
@@ -399,7 +446,8 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
     async admitBatch(input) {
       const at = now();
       return admissions.withBatchAdmissionLocks(async (transaction): Promise<AdmitBatchResult> => {
-        await recover(at, transaction);
+        await bulkAdmissionPhase("recover.stale-admissions", () => recover(at, transaction));
+        bulkAdmissionPoint("eligibility.history-start");
         const ineligible: Array<{ opportunityId: string; reason: BatchIneligibleReason }> = [];
         for (const opportunityId of input.opportunityIds) {
           // The same order as single admission (a live admission is read
@@ -422,7 +470,8 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
           }
         }
         const flagged = new Set(ineligible.map((item) => item.opportunityId));
-        for (const item of await input.check(transaction, input.opportunityIds)) {
+        for (const item of await bulkAdmissionPhase("eligibility.final-recheck-and-duplicates", () =>
+          input.check(transaction, input.opportunityIds))) {
           if (!flagged.has(item.opportunityId)) {
             flagged.add(item.opportunityId);
             ineligible.push(item);
@@ -430,7 +479,8 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
         }
         if (ineligible.length) return { outcome: "INELIGIBLE", items: ineligible };
 
-        const settings = await budgets.getSettings(transaction);
+        bulkAdmissionPoint("budget.capacity-start");
+        const settings = await bulkAdmissionPhase("budget.settings", () => budgets.getSettings(transaction));
         const requested = input.opportunityIds.length;
         if (settings?.enforced) {
           const period = budgetPeriod(at, settings.timeZone);
@@ -466,6 +516,7 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
               currency: settings.currency,
             }
           : null;
+        bulkAdmissionPoint("budget.capacity-complete");
         if (input.mode === "PREFLIGHT") return { outcome: "READY", count: requested, reservation };
 
         const queued: Array<{ opportunityId: string; evaluationId: string; taskId: string }> = [];
@@ -473,18 +524,18 @@ export function createBudgetService(dependencies: BudgetServiceDependencies = {}
           // Exactly what single admission writes: one admission with its
           // reservation (when a budget is configured), then the evaluation
           // and task that consume it.
-          const admission = await admissions.insert(transaction, {
+          const admission = await bulkAdmissionPhase("write.admission-reservation", () => admissions.insert(transaction, {
             opportunityId,
             now: at,
             reservation: settings
               ? { amount: settings.reservePerEvaluation, currency: settings.currency, enforced: settings.enforced }
               : undefined,
-          });
-          const task = await input.enqueue(transaction, {
+          }));
+          const task = await bulkAdmissionPhase("write.evaluation-task", () => input.enqueue(transaction, {
             opportunityId,
             admissionId: admission.id,
             evaluationCallLimit: settings?.evaluationCallLimit ?? null,
-          });
+          }));
           queued.push({ opportunityId, evaluationId: task.evaluationId, taskId: task.id });
         }
         if (input.beforeCommit) await input.beforeCommit();
@@ -727,6 +778,14 @@ function reportCurrency(
 
 export type BudgetService = ReturnType<typeof createBudgetService>;
 
+// The per-evaluation AI call allowance a user may set: at least the calls a
+// normal evaluation sends to the provider (eight: Ghost Job Risk and the
+// Final Recommendation are deterministic), at most the deployment's
+// AI_CALL_BUDGET.
+export function evaluationCallLimitBounds(systemCallBudget: number) {
+  return { minimum: customerSuccessProviderCallingOperationIds.length, maximum: systemCallBudget };
+}
+
 let budgetService: BudgetService | undefined;
 
 export function getBudgetService(): BudgetService {
@@ -746,9 +805,7 @@ export function getBudgetService(): BudgetService {
     },
     callLimitBounds: () => {
       const current = config();
-      return current
-        ? { minimum: customerSuccessSemanticOperationIds.length, maximum: current.callBudget }
-        : null;
+      return current ? evaluationCallLimitBounds(current.callBudget) : null;
     },
     executionBasis: () => {
       const current = config();

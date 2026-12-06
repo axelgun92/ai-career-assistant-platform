@@ -438,6 +438,59 @@ export function budgetDecision(input: {
   };
 }
 
+// Pre-send spending ceiling (December 1, 2026). Admission reserves an
+// amount per evaluation, but a running evaluation can cost more than its
+// reservation (retries, a larger response than expected). Before every
+// provider request, under the admission lock, the request is sent only when
+// the month's exposure, with this request at its worst case, stays within the
+// enforced budget amount:
+//   known spend in the period
+//   + the holds of every OTHER reservation (each already the larger of its
+//     unspent remainder and its unresolved worst case, never both)
+//   + unresolved worst cases of attempts no reservation covers
+//   + this evaluation's own unresolved worst cases (its reservation
+//     remainder is a forecast of exactly these requests, so it is replaced,
+//     not added)
+//   + this request's worst case.
+// Known spend is counted once (from the attempts); an unresolved charge is
+// counted once (at its worst case). A charge that cannot be bounded, or a
+// request priced in another currency, refuses the send (fail closed).
+export type PresendCeilingRefusal = "CEILING_REACHED" | "UNBOUNDED_CHARGE" | "CURRENCY_MISMATCH";
+
+export type PresendCeilingDecision =
+  | { allowed: true; projected: number; remainingAfter: number }
+  | { allowed: false; reason: PresendCeilingRefusal; projected: number | null; amount: number };
+
+export function presendSpendingCeiling(input: {
+  amount: number;
+  knownSpent: number;
+  otherHeld: number;
+  uncoveredUnresolvedWorstCase: number;
+  ownUnresolvedWorstCase: number;
+  // Own attempts whose charge is unknown, unresolved and has no worst case
+  // in the budget currency.
+  ownUnboundedAttempts: number;
+  requestWorstCase: number;
+  requestCurrencyMatches: boolean;
+}): PresendCeilingDecision {
+  if (!input.requestCurrencyMatches || !Number.isFinite(input.requestWorstCase) || input.requestWorstCase < 0) {
+    return { allowed: false, reason: "CURRENCY_MISMATCH", projected: null, amount: input.amount };
+  }
+  if (input.ownUnboundedAttempts > 0) {
+    return { allowed: false, reason: "UNBOUNDED_CHARGE", projected: null, amount: input.amount };
+  }
+  const projected = roundMoney(
+    input.knownSpent +
+      input.otherHeld +
+      input.uncoveredUnresolvedWorstCase +
+      input.ownUnresolvedWorstCase +
+      input.requestWorstCase,
+  );
+  const amount = roundMoney(input.amount);
+  if (projected > amount) return { allowed: false, reason: "CEILING_REACHED", projected, amount };
+  return { allowed: true, projected, remainingAfter: roundMoney(amount - projected) };
+}
+
 const money = z
   .number({ error: "Enter an amount" })
   .finite("Enter an amount")

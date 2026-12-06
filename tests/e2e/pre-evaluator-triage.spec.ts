@@ -110,7 +110,8 @@ test("eligible, review-held, manually resolved, and rejected jobs stay on the co
   await page.goto(`/opportunities/${rejected}`);
   await page.getByRole("button", { name: "Evaluate Customer Success fit" }).click();
   await expect(page.getByRole("heading", { name: "Rejected before evaluation" })).toBeVisible();
-  await expect(page.getByText(/definite base-salary ceiling is below/)).toBeVisible();
+  // The minimum decides (November 30, 2026 wording correction).
+  await expect(page.getByText(/base-salary minimum is below the U.S. hard minimum/)).toBeVisible();
   await expectNoEvaluation(request, rejected);
 });
 

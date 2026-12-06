@@ -1,5 +1,17 @@
 # AI Career Platform
 
+## Evaluator release and operator controls
+
+Evaluator accepted and frozen; final product integration testing has not started. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the frozen policy v5 routes, contracts, and individual/bulk acceptance results. The worker lease must cover the longest active timeout plus the safety margin (240 seconds for Resume Match, 300-second lease on the accepted default policy).
+
+For an evaluation that has never been claimed or sent, a scoped operator can use:
+
+```sh
+pnpm evaluator:cancel-unclaimed --database <configured-db-name> --evaluation <uuid> --actor <name> --reason "<audit reason>"
+```
+
+Confirm the database and evaluation first; omit secrets and provider input from audit reasons. This preserves history, releases unused reservation atomically and does not requeue the evaluation. Ambiguous sends remain on hold until supported evidence permits an audited resolution. Keep diagnostic payloads outside version control.
+
 A modular AI-assisted career platform for discovering, evaluating, and prioritizing opportunities using transparent, evidence-based reasoning.
 
 The platform is designed to support multiple domain-specific assistants on top of a shared Core AI Framework. The first implemented domain is the **Customer Success AI Assistant**.
@@ -89,16 +101,18 @@ Current accepted semantic model routing:
 | Operation | Execution |
 | --- | --- |
 | Hard Filters | Deterministic |
-| JD Reconstruction | GPT-5.6 Terra |
+| JD Reconstruction | GPT-6.1 Terra |
 | Job Evaluation | GPT-5.6 Luna |
 | Company Alignment | GPT-6 Luna |
 | Organizational Maturity | GPT-5.6 Luna |
 | Alex Fit | GPT-5.6 Luna |
 | Burnout Risk | GPT-6 Luna |
-| Resume Match | GPT-5.6 Terra |
+| Resume Match (including Effective Seniority) | GPT-6.1 Terra |
 | Opportunity Priority | GPT-5.6 Luna |
 | Ghost Job Risk | Deterministic Unknown when posting-history evidence is insufficient |
 | Final Recommendation | Deterministic application logic |
+
+Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` (November 30, 2026): JD Reconstruction and Resume Match (including Effective Seniority) run on GPT-6.1 Terra (`gpt-6.1-terra`, pricing `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write, $5 output per million tokens); every Luna assignment is unchanged. Adoption is provisional until integrated evaluator acceptance; earlier evaluations keep the model, pricing and policy they recorded.
 
 The routing policy is locked (October 15, 2026). A GPT-6 Luna Job Evaluation benchmark was rejected because it regressed an established classification and omitted established evidence; the remaining GPT-6 benchmarks were skipped by product decision.
 

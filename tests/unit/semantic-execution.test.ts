@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   customerSuccessOrganizationalMaturityPromptVersion,
+  createSemanticOrganizationalMaturityContainedTransportSchema,
   createSemanticOrganizationalMaturityTransportSchema,
   customerSuccessOpportunityPriorityPromptVersion,
   customerSuccessProductionPromptVersion,
@@ -5629,7 +5630,8 @@ describe("production semantic execution", () => {
       semanticReconstructionTransportSchema,
       semanticJobEvaluationTransportSchema,
       semanticCompanyAlignmentTransportSchema,
-      createSemanticOrganizationalMaturityTransportSchema(
+      // v8 (December 1, 2026): contained impact evidence.
+      createSemanticOrganizationalMaturityContainedTransportSchema(
         semanticReconstructionFromTransport(validJdReconstructionTransport())
           .responsibilityMap,
         organizationalMaturityRelationshipCatalog(maturityReconstruction.ownershipMap, maturityReconstruction.evidence),

@@ -1,7 +1,17 @@
 import { z } from "zod";
 
+// The active Customer Success execution policy (November 30, 2026): v5
+// routes JD Reconstruction and Resume Match to GPT-6.1 Terra; every Luna
+// assignment and every other route setting is unchanged from v4.
 export const customerSuccessProductionSemanticPolicyVersion =
-  "customer-success-semantic-policy-v4-final-terra-luna-gpt6";
+  "customer-success-semantic-policy-v5-terra61-luna-gpt6";
+
+// Earlier production policies, kept so evaluations recorded under them stay
+// identifiable. A queued evaluation carrying one of them is never executed
+// under the active policy: the worker fails it closed.
+export const customerSuccessHistoricalSemanticPolicyVersions = [
+  "customer-success-semantic-policy-v4-final-terra-luna-gpt6",
+] as const;
 
 const postgresConnectionString = z.string().min(1).refine(
   (value) => {
@@ -68,6 +78,9 @@ export const semanticEnvironmentSchema = z.object({
     .number()
     .nonnegative()
     .default(12),
+  // The default route's prompt-cache write price, when it has one (November
+  // 30, 2026). Unset: writes cost the standard input price.
+  AI_CACHE_WRITE_COST_PER_MILLION_TOKENS: z.coerce.number().nonnegative().optional(),
   AI_LONG_CONTEXT_THRESHOLD_TOKENS: z.coerce
     .number()
     .int()
@@ -133,6 +146,8 @@ export function semanticPricingFromEnvironment(
       environment.AI_CACHED_INPUT_COST_PER_MILLION_TOKENS,
     outputCostPerMillionTokens:
       environment.AI_OUTPUT_COST_PER_MILLION_TOKENS,
+    cacheWriteCostPerMillionTokens:
+      environment.AI_CACHE_WRITE_COST_PER_MILLION_TOKENS ?? null,
     longContextThresholdTokens:
       environment.AI_LONG_CONTEXT_THRESHOLD_TOKENS,
     longContextInputMultiplier:
@@ -144,7 +159,10 @@ export function semanticPricingFromEnvironment(
   };
 }
 
-export const gpt56LunaPricingConfiguration = {
+// Luna standard pricing as first configured (no separate cache-write price):
+// kept for history only. Attempts recorded under these versions keep them;
+// nothing new is priced with them.
+export const historicalGpt56LunaPricingConfiguration = {
   provider: "openai",
   model: "gpt-5.6-luna",
   version: "openai-gpt-5.6-luna-standard-2026-08-26",
@@ -159,7 +177,7 @@ export const gpt56LunaPricingConfiguration = {
   effectiveTo: null,
 } as const;
 
-export const gpt6LunaPricingConfiguration = {
+export const historicalGpt6LunaPricingConfiguration = {
   provider: "openai",
   model: "gpt-6-luna",
   version: "openai-gpt-6-luna-standard-2026-09-22",
@@ -174,13 +192,77 @@ export const gpt6LunaPricingConfiguration = {
   effectiveTo: null,
 } as const;
 
+// Active Luna standard pricing (November 30, 2026): the same input, cached
+// input and output prices, plus the verified prompt-cache write price (1.25×
+// the uncached input price, per OpenAI's model documentation). A new version,
+// so the earlier pricing records keep their meaning.
+export const gpt56LunaPricingConfiguration = {
+  ...historicalGpt56LunaPricingConfiguration,
+  version: "openai-gpt-5.6-luna-standard-2026-11-30",
+  cacheWriteCostPerMillionTokens: 0.25,
+  effectiveFrom: new Date("2026-11-30T00:00:00.000Z"),
+} as const;
+
+export const gpt6LunaPricingConfiguration = {
+  ...historicalGpt6LunaPricingConfiguration,
+  version: "openai-gpt-6-luna-standard-2026-11-30",
+  cacheWriteCostPerMillionTokens: 0.125,
+  effectiveFrom: new Date("2026-11-30T00:00:00.000Z"),
+} as const;
+
+// GPT-6.1 Terra standard pricing (November 30, 2026), as verified in the
+// independent benchmark configuration of November 29, 2026 under the
+// production naming convention, including its $1.25 prompt-cache write
+// price: caching is automatic, so the provider can bill writes (reported as
+// input_tokens_details.cache_write_tokens) without any request option.
+export const gpt61TerraPricingConfiguration = {
+  provider: "openai",
+  model: "gpt-6.1-terra",
+  version: "openai-gpt-6.1-terra-standard-2026-11-29",
+  currency: "USD",
+  inputCostPerMillionTokens: 1,
+  cachedInputCostPerMillionTokens: 0.05,
+  outputCostPerMillionTokens: 5,
+  cacheWriteCostPerMillionTokens: 1.25,
+  longContextThresholdTokens: 272_000,
+  longContextInputMultiplier: 2,
+  longContextOutputMultiplier: 1.5,
+  effectiveFrom: new Date("2026-11-29T00:00:00.000Z"),
+  effectiveTo: null,
+} as const;
+
+const builtInPricingConfigurations = [
+  gpt56LunaPricingConfiguration,
+  gpt6LunaPricingConfiguration,
+  gpt61TerraPricingConfiguration,
+] as const;
+
+// The environment's default-route pricing plus every built-in configuration.
+// A built-in entry with the same provider, model and version as the
+// environment's is listed once only when every price matches it exactly;
+// otherwise both are kept and the pricing validation refuses the duplicate,
+// so a conflicting price can never be used silently.
 export function semanticPricingConfigurationsFromEnvironment(
   environment: SemanticEnvironment,
 ) {
+  const configured = semanticPricingFromEnvironment(environment);
+  const samePricing = (builtIn: (typeof builtInPricingConfigurations)[number]) =>
+    builtIn.provider === configured.provider &&
+    builtIn.model === configured.model &&
+    builtIn.version === configured.version &&
+    builtIn.currency === configured.currency &&
+    builtIn.inputCostPerMillionTokens === configured.inputCostPerMillionTokens &&
+    builtIn.cachedInputCostPerMillionTokens === configured.cachedInputCostPerMillionTokens &&
+    builtIn.outputCostPerMillionTokens === configured.outputCostPerMillionTokens &&
+    ("cacheWriteCostPerMillionTokens" in builtIn ? builtIn.cacheWriteCostPerMillionTokens : null) ===
+      configured.cacheWriteCostPerMillionTokens &&
+    builtIn.longContextThresholdTokens === configured.longContextThresholdTokens &&
+    builtIn.longContextInputMultiplier === configured.longContextInputMultiplier &&
+    builtIn.longContextOutputMultiplier === configured.longContextOutputMultiplier &&
+    builtIn.effectiveFrom.getTime() === configured.effectiveFrom.getTime();
   return [
-    semanticPricingFromEnvironment(environment),
-    gpt56LunaPricingConfiguration,
-    gpt6LunaPricingConfiguration,
+    configured,
+    ...builtInPricingConfigurations.filter((builtIn) => !samePricing(builtIn)),
   ];
 }
 

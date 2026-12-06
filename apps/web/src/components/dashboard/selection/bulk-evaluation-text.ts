@@ -31,6 +31,7 @@ export const ineligibleReasonText: Record<string, string> = {
   PROFILE_UNUSABLE: "Your active profile can't be used for evaluation",
   TRIAGE_NEEDS_REVIEW: "Held by triage for your review",
   TRIAGE_REJECTED: "Rejected by triage",
+  TRIAGE_CHANGED: "Its triage changed while it was being checked (review it, then try again)",
   ALREADY_ACTIVE: "Already queued or running",
   ALREADY_EVALUATED: "Already evaluated (re-evaluate it from its page)",
   DEFERRED: "Has a deferred request (resume or cancel it on Budget)",

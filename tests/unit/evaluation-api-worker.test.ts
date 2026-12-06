@@ -206,44 +206,44 @@ describe("evaluation API", () => {
           customerSuccessProductionSemanticPolicyVersion,
         semanticOperationExecutionPolicy: {
           "customer-success.jd-reconstruction": {
-            model: "gpt-5.6-terra",
+            model: "gpt-6.1-terra",
             pricingVersion:
-              "openai-gpt-5.6-terra-standard-2026-07-30",
+              "openai-gpt-6.1-terra-standard-2026-11-29",
           },
           "customer-success.job-evaluation": {
             model: "gpt-5.6-luna",
             pricingVersion:
-              "openai-gpt-5.6-luna-standard-2026-08-26",
+              "openai-gpt-5.6-luna-standard-2026-11-30",
           },
           "customer-success.company-alignment": {
             model: "gpt-6-luna",
             pricingVersion:
-              "openai-gpt-6-luna-standard-2026-09-22",
+              "openai-gpt-6-luna-standard-2026-11-30",
           },
           "customer-success.organizational-maturity": {
             model: "gpt-5.6-luna",
             pricingVersion:
-              "openai-gpt-5.6-luna-standard-2026-08-26",
+              "openai-gpt-5.6-luna-standard-2026-11-30",
           },
           "customer-success.alex-fit": {
             model: "gpt-5.6-luna",
             pricingVersion:
-              "openai-gpt-5.6-luna-standard-2026-08-26",
+              "openai-gpt-5.6-luna-standard-2026-11-30",
           },
           "customer-success.burnout-risk": {
             model: "gpt-6-luna",
             pricingVersion:
-              "openai-gpt-6-luna-standard-2026-09-22",
+              "openai-gpt-6-luna-standard-2026-11-30",
           },
           "customer-success.resume-match": {
-            model: "gpt-5.6-terra",
+            model: "gpt-6.1-terra",
             pricingVersion:
-              "openai-gpt-5.6-terra-standard-2026-07-30",
+              "openai-gpt-6.1-terra-standard-2026-11-29",
           },
           "customer-success.opportunity-priority": {
             model: "gpt-5.6-luna",
             pricingVersion:
-              "openai-gpt-5.6-luna-standard-2026-08-26",
+              "openai-gpt-5.6-luna-standard-2026-11-30",
           },
           "customer-success.ghost-job-risk": {
             model: "gpt-5.6-terra",

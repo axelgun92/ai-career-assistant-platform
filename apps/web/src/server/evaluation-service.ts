@@ -269,6 +269,62 @@ export function createEvaluationService(
     };
   }
 
+  const ineligibleReasonOf: Record<string, BatchIneligibleReason> = {
+    OPPORTUNITY_NOT_FOUND: "NOT_FOUND",
+    OPPORTUNITY_NOT_NORMALIZED: "NOT_NORMALIZED",
+    OPPORTUNITY_NOT_EVALUABLE: "NOT_EVALUABLE",
+    NORMALIZED_SOURCE_CONTENT_MISSING: "SOURCE_CONTENT_MISSING",
+    USER_PROFILE_NOT_FOUND: "PROFILE_UNUSABLE",
+    CUSTOMER_SUCCESS_CONFIGURATION_INVALID: "PROFILE_UNUSABLE",
+  };
+
+  // The final eligibility recheck under the admission lock (November 30,
+  // 2026), for single and bulk admission alike. The opportunity row, and its
+  // triage assessment, are share-locked on the admission transaction, so no
+  // dismissal, listing change or triage decision can commit before the
+  // admission does; then the job must still be evaluable and its triage the
+  // same EVALUATE assessment the checks read, still current for its inputs.
+  async function finalRecheck(
+    transaction: AdmissionTransaction,
+    opportunityId: string,
+    triage: PreEvaluatorTriageView | null,
+    profile: { id: string; version: number },
+  ): Promise<BatchIneligibleReason | null> {
+    const locked = await transaction.$queryRaw<Array<{ id: string }>>`
+      SELECT "id" FROM "Opportunity" WHERE "id" = ${opportunityId}::uuid FOR SHARE`;
+    if (locked.length === 0) return "NOT_FOUND";
+    try {
+      await loadEvaluableOpportunity(opportunityId);
+    } catch (error) {
+      const reason = error instanceof EvaluationApiError ? ineligibleReasonOf[error.code] : undefined;
+      if (reason) return reason;
+      throw error;
+    }
+    if (!triageGate || !triage) return null;
+    const stored = await transaction.$queryRaw<Array<{ id: string; assessedAt: Date }>>`
+      SELECT "id", "assessedAt" FROM "PreEvaluatorTriage" WHERE "opportunityId" = ${opportunityId}::uuid FOR SHARE`;
+    const row = stored[0];
+    if (!row || row.id !== triage.id || row.assessedAt.getTime() !== triage.assessedAt.getTime()) return "TRIAGE_CHANGED";
+    const current = await triageGate.get(opportunityId);
+    if (!current || current.outcome !== "EVALUATE") return "TRIAGE_CHANGED";
+    if (triageGate.staleness) {
+      const staleness = await triageGate.staleness({ opportunityId, domain: "customer-success", profile });
+      if (staleness !== "CURRENT") return "TRIAGE_CHANGED";
+    }
+    return null;
+  }
+
+  function executionBasis() {
+    const { semanticConfig } = execution();
+    return {
+      callBudget: semanticConfig.callBudget,
+      maxOutputTokens: semanticConfig.maxOutputTokens,
+      operationMaximums: Object.values(semanticConfig.executionPolicy?.operations ?? {}).map(
+        (operation) => operation.maximumOutputTokens,
+      ),
+    };
+  }
+
   // Every new request and every deferred resume ends here, so the
   // duplicate-spend check covers both (Core TDD §33: recheck duplicate state
   // before release). Under the lock, the check and the admission, evaluation
@@ -278,6 +334,7 @@ export function createEvaluationService(
     domain: string;
     profile: { id: string; version: number };
     resumeDeferralId?: string;
+    triage?: PreEvaluatorTriageView | null;
   }) {
     const duplicates = dependencies.duplicates;
     if (!duplicates) return admitAndEnqueueChecked(input);
@@ -297,6 +354,7 @@ export function createEvaluationService(
   }
 
   async function admitAndEnqueueChecked(input: {
+    triage?: PreEvaluatorTriageView | null;
     opportunityId: string;
     domain: string;
     profile: { id: string; version: number };
@@ -319,10 +377,27 @@ export function createEvaluationService(
       throw new Error("The admission gate requires a task repository with enqueueAdmitted");
     }
 
-    const admitted = await gate.admit(input);
+    const { triage, ...admission } = input;
+    const admitted = await gate.admit({
+      ...admission,
+      execution: executionBasis(),
+      recheck: (transaction) => finalRecheck(transaction, input.opportunityId, triage ?? null, input.profile),
+    });
     switch (admitted.outcome) {
       case "ACTIVE":
         throw alreadyActive();
+      case "RECHECK_FAILED":
+        throw admitted.reason === "TRIAGE_CHANGED"
+          ? new EvaluationApiError(
+              "TRIAGE_CHANGED",
+              "This job's pre-evaluator triage changed while the request was being checked; review it and request the evaluation again",
+              409,
+            )
+          : new EvaluationApiError(
+              "OPPORTUNITY_NOT_EVALUABLE",
+              "This job can no longer be evaluated; it changed while the request was being checked",
+              409,
+            );
       case "DEFERRAL_EXISTS":
         throw new EvaluationApiError(
           "DEFERRED_REQUEST_EXISTS",
@@ -392,6 +467,7 @@ export function createEvaluationService(
     });
     if (!subject?.userProfile) throw unavailable();
     validateCustomerSuccessProfile(subject);
+    let assessed: PreEvaluatorTriageView | null = null;
     if (triageGate) {
       const triage = await triageGate.assess({
         opportunityId: deferral.opportunityId,
@@ -409,8 +485,10 @@ export function createEvaluationService(
           triage,
         } as const;
       }
+      assessed = triage;
     }
     return admitAndEnqueue({
+      triage: assessed,
       opportunityId: deferral.opportunityId,
       domain: deferral.domain,
       profile: {
@@ -491,6 +569,7 @@ export function createEvaluationService(
       });
       validateCustomerSuccessProfile(subject);
 
+      let assessed: PreEvaluatorTriageView | null = null;
       if (triageGate) {
         const triage = await triageGate.assess({ opportunityId, domain, profile });
         if (triage.outcome !== "EVALUATE") {
@@ -501,9 +580,10 @@ export function createEvaluationService(
             triage,
           } as const;
         }
+        assessed = triage;
       }
 
-      return admitAndEnqueue({ opportunityId, domain, profile });
+      return admitAndEnqueue({ opportunityId, domain, profile, triage: assessed });
     },
 
     // Bulk evaluation (November 26, 2026): several jobs requested together,
@@ -531,14 +611,8 @@ export function createEvaluationService(
       }
 
       const ineligible: Array<{ opportunityId: string; reason: BatchIneligibleReason }> = [];
-      const reasonOf: Record<string, BatchIneligibleReason> = {
-        OPPORTUNITY_NOT_FOUND: "NOT_FOUND",
-        OPPORTUNITY_NOT_NORMALIZED: "NOT_NORMALIZED",
-        OPPORTUNITY_NOT_EVALUABLE: "NOT_EVALUABLE",
-        NORMALIZED_SOURCE_CONTENT_MISSING: "SOURCE_CONTENT_MISSING",
-        USER_PROFILE_NOT_FOUND: "PROFILE_UNUSABLE",
-        CUSTOMER_SUCCESS_CONFIGURATION_INVALID: "PROFILE_UNUSABLE",
-      };
+      const reasonOf = ineligibleReasonOf;
+      const assessedTriage = new Map<string, PreEvaluatorTriageView>();
       for (const opportunityId of opportunityIds) {
         try {
           const opportunity = await loadEvaluableOpportunity(opportunityId);
@@ -554,6 +628,8 @@ export function createEvaluationService(
             const triage = await triageGate.assess({ opportunityId, domain, profile });
             if (triage.outcome !== "EVALUATE") {
               ineligible.push({ opportunityId, reason: triage.outcome === "REJECT" ? "TRIAGE_REJECTED" : "TRIAGE_NEEDS_REVIEW" });
+            } else {
+              assessedTriage.set(opportunityId, triage);
             }
           }
         } catch (error) {
@@ -564,21 +640,24 @@ export function createEvaluationService(
       }
       if (ineligible.length) return { outcome: "INELIGIBLE", items: ineligible };
 
-      const operationMaximums = Object.values(semanticConfig.executionPolicy?.operations ?? {}).map(
-        (operation) => operation.maximumOutputTokens,
-      );
       const duplicates = dependencies.duplicates;
       return gate.admitBatch({
         opportunityIds,
         mode: options.mode,
-        execution: { callBudget: semanticConfig.callBudget, maxOutputTokens: semanticConfig.maxOutputTokens, operationMaximums },
+        execution: executionBasis(),
         // Duplicate spend, on the batch's transaction: a selected job whose
         // exact duplicate already has an evaluation or a pending request
         // (the individual rule, unchanged), and selected jobs that are the
         // same listing.
         check: async (transaction, ids) => {
-          if (!duplicates) return [];
           const found: Array<{ opportunityId: string; reason: BatchIneligibleReason }> = [];
+          // The final triage and eligibility recheck of every job, under the
+          // locks (November 30, 2026).
+          for (const opportunityId of ids) {
+            const reason = await finalRecheck(transaction, opportunityId, assessedTriage.get(opportunityId) ?? null, profile);
+            if (reason) found.push({ opportunityId, reason });
+          }
+          if (!duplicates) return found;
           for (const opportunityId of ids) {
             if (await duplicates.blockingTwin(opportunityId, transaction)) found.push({ opportunityId, reason: "DUPLICATE_OF_EVALUATED" });
           }

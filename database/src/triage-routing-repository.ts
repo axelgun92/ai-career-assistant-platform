@@ -92,9 +92,10 @@ export async function readAutomaticDismissalRows(client: { $queryRaw: Database["
 }
 
 export async function automaticDismissalSkip(transaction: Transaction, opportunityId: string): Promise<AutomaticDismissalSkip | null> {
-  // The row lock first, the facts after it.
+  // The row lock first, the facts after it. FOR NO KEY UPDATE (December 1,
+  // 2026): see lockOpportunity in application-repository.ts.
   const locked = await transaction.$queryRaw<Array<{ id: string }>>`
-    SELECT "id"::text AS "id" FROM "Opportunity" WHERE "id" = ${opportunityId}::uuid FOR UPDATE`;
+    SELECT "id"::text AS "id" FROM "Opportunity" WHERE "id" = ${opportunityId}::uuid FOR NO KEY UPDATE`;
   if (!locked.length) return "NOT_FOUND";
   const [row] = await readAutomaticDismissalRows(transaction, opportunityId);
   return automaticDismissalSkipFromFacts(row ?? null);

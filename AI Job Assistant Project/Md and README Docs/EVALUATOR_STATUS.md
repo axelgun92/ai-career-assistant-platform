@@ -1,12 +1,16 @@
 # AI Job Assistant — Evaluator Status
 
 **Domain:** Customer Success  
-**Status:** Final optimization and verification  
-**Last updated:** October 5, 2026
+**Status:** Evaluator accepted and frozen; final product integration testing has not started.
+
+**Last updated:** December 5, 2026
+**Current:** §22 is authoritative for the accepted implementation. Earlier dated entries are historical.
 **Addendum:** §19 (October 15, 2026) records the October 10–15 evaluator state: routing lock, GPT-6 Luna outcomes, and branch-specific work. §1–18 are preserved as written for October 5, 2026.
 **Addendum:** §20 (October 16, 2026) records the evaluator-branch semantic-contract history of October 10–13. It also covers current versus superseded contracts, residual risks and outstanding verification.
 **Playbook:** the §20 rules are in Semantic Evaluation Playbook v1.3 §14 (October 16, 2026).
 **Current-state addendum (November 2, 2026):** final evaluator/product integration is complete on `integration/final-evaluator-product` at `45d5fff`. That commit is the preserved pre-triage baseline. The later pre-evaluator triage enhancement (`5ac3c9d`) is deterministic product admission logic before the evaluator; it changes no evaluator route, prompt, stage schema, input-release contract, Ghost Job Risk behavior or Final Recommendation. Final paid/live acceptance and current-contract cost measurement still require separate explicit authorization.
+**Current-state addendum (November 30, 2026):** §21 records the final evaluator corrections (C1–C5) and policy v5 (GPT-6.1 Terra for JD Reconstruction and Resume Match), verified offline; integrated live acceptance is outstanding.
+**Current-state addendum (December 1, 2026):** after the November 30 live acceptance round, Organizational Maturity moved to prompt v8 (impact evidence contained in its assessment; evaluation 17f1f97b), a pre-send spending ceiling and a text-free rejected-output diagnostic were added, and the worker diagnostics were corrected. Routing, policy v5 and every other prompt and schema are unchanged. Verified offline (uncommitted); see CURRENT_PROGRESS.
 **Current status (October 16, 2026):**
 
 - Routing is locked and the semantic contracts were repaired on `codex/evaluator-live-diagnostic`; neither is merged.
@@ -877,3 +881,103 @@ All of these belong to the final evaluator/product integration, and no paid call
 - `7149563` appears in the evaluator-branch records as the identifier of a live run ("Live finding (Codex, `7149563`)"). It is also the hash of the October 12 commit. The records do not say which is meant.
 - The GPT-6 Luna routing code first appears in `ba95d76` (October 11). §19 records the routing-lock decision (October 15).
 - The evaluator branch's own progress file still shows GPT-5.6 Luna for Company Alignment and Burnout Risk, which predates the lock. Its records are carried into the canonical documents at final integration (`HANDOFFS.md`).
+
+
+## 21. Final Evaluator Corrections and GPT-6.1 Terra (November 30, 2026)
+
+Implemented and verified offline on top of `885890a` (uncommitted pending Alex's approval). §1–20 are preserved as written.
+
+### Routing and versions
+
+| Operation | Execution |
+| --- | --- |
+| JD Reconstruction | GPT-6.1 Terra |
+| Resume Match (including Effective Seniority) | GPT-6.1 Terra |
+| Company Alignment | GPT-6 Luna |
+| Job Evaluation | GPT-5.6 Luna |
+| Organizational Maturity | GPT-5.6 Luna |
+| Alex Fit | GPT-5.6 Luna |
+| Burnout Risk | GPT-6 Luna |
+| Opportunity Priority | GPT-5.6 Luna |
+| Ghost Job Risk | Deterministic (GJR-1 deferred to final integration) |
+| Final Recommendation | Deterministic |
+
+- Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6`. The v4 label is kept as historical.
+- Pricing `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write and $5 output per million tokens. Reported cache writes (`input_tokens_details.cache_write_tokens`) are billed at the write price. Luna pricing moved to versions `openai-gpt-5.6-luna-standard-2026-11-30` ($0.25 write) and `openai-gpt-6-luna-standard-2026-11-30` ($0.125 write); the earlier versions are kept for history.
+- Unchanged: `cs-evaluation-v1.2-m9`, `customer-success-v1.2`, `cs-m9-prompts-v1`, JD prompt v7, Resume Match prompt v4.
+- Rules `cs-rules-v1.3` and `cs-hard-filters-v4`: the country-restriction rule.
+
+### Benchmark basis (independent, provisional)
+
+- Mechanical pass rate: GPT-5.6 Terra 2/4, GPT-6.1 Terra 4/4. All four review pairs KEEP.
+- Combined JD and Resume Match cost: $0.32656100 → $0.14973950 (−54.1%). Total benchmark spend: $0.47630050.
+- Estimated full evaluation: $0.11–$0.16 (target $0.10–$0.15). It is unconfirmed until integrated acceptance.
+- Limitations: frozen profile v1, adjudicated reconstructions, hand-authored Case B context, a mid-level Case B.
+- The standalone bridge was BLOCKED (`BRIDGE_PRIOR_EVIDENCE_NOT_EXACTLY_REPRESENTABLE`), not passed. Its validation moves to integrated acceptance.
+
+### Findings disposition
+
+- A: fail-closed validation is kept (no canonicalization, no retry); monitored live.
+- B: characterized offline (`tests/unit/customer-success-alternative-qualifications.test.ts`). IDEAL alternatives keep IDEAL, carry no years threshold, and cannot be decisive. The semantic score is verified live.
+- C–E: monitored live. One versioned Resume Match prompt revision follows only if a material problem reproduces.
+
+### Outstanding
+
+- Integrated live acceptance, with the bridge cases and actual end-to-end cost.
+- The private replay run.
+- Final evaluator acceptance.
+
+### December 2, 2026: two acceptance blockers
+
+- **Work arrangement (`cs-rules-v1.4`, `cs-hard-filters-v5`):** read first with the shared job-text reader; optional or incidental office mentions are no longer On-site.
+- **Stage-save contention:** opportunity writer locks now take `FOR NO KEY UPDATE`, so a running evaluation's evidence inserts are never blocked. Details and remaining live verification are in `CURRENT_PROGRESS.md`.
+
+## 22. Final Evaluator Baseline and Acceptance (December 5, 2026)
+
+[Final Evaluator PRD/TDD Addendum](FINAL_EVALUATOR_SPEC_ADDENDUM.md) records the accepted technical and product status alongside the current Word specs.
+
+Alex approved both technical and semantic evaluator acceptance and froze this baseline on `integration/final-evaluator-product`. This is the evaluator gate, not final product acceptance. No additional evaluator acceptance runs or changes were requested.
+
+| Paid semantic operation | Frozen route |
+| --- | --- |
+| JD Reconstruction (`cs-jd-reconstruction-v7`), Resume Match (`cs-resume-match-v4`) | GPT-6.1 Terra |
+| Job Evaluation, Organizational Maturity (`cs-organizational-maturity-v8`), Alex Fit (`cs-alex-fit-v2`), Opportunity Priority (`cs-opportunity-priority-v2`) | GPT-5.6 Luna |
+| Company Alignment, Burnout Risk (`cs-burnout-risk-v3`) | GPT-6 Luna |
+
+Policy: `customer-success-semantic-policy-v5-terra61-luna-gpt6`. Resume Match uses a 240-second request timeout; the worker lease is 300 seconds. The original Job Evaluation and Company Alignment evidence-reference mechanisms remain in use. Organizational Maturity v8 contains impact citations within their assessment; Burnout Risk v3 bounds narrative, Unknown and contradiction references to the supplied evidence catalog without changing the affirmative scoring catalog. Ghost Job Risk remains deterministic Unknown with insufficient objective history; final recommendation remains deterministic. No thresholds, weights, evaluator input releases, or decision rules changed in the closeout.
+
+### Accepted technical corrections and operational limits
+
+- Bind evaluation to the admitted source version and its own available salary, currency, compensation-basis and residency facts; fail closed on an unrepresentable subject. The deterministic work-arrangement reader uses position evidence, not incidental office mentions. Required pathways remain distinguishable from ideal or preferred context and alternatives; missing evidence is not a disqualification.
+- Pin the complete operation-specific policy and call budget; preflight effective routing, attempt limits and the lease. Record a fenced, durable attempt before the send (migration 32), retain ambiguous holds, refuse automatic resends of ambiguous requests and account for cache writes and reported usage at versioned rates. The operator can resolve an attempt only with an evidence-backed, audited decision.
+- Protect stage and opportunity writes with ownership fencing. Batch evidence saves inside the transaction; compatible writer locks avoid unnecessary conflicts without weakening deletion protection, rollback or claim safety. Retain opt-in, sanitized timing and diagnostic outputs; raw provider, posting and candidate evidence remain private.
+- Individual and all-or-nothing bulk admission honor the same configured limits and reserve atomically. The permanent pre-send ceiling compares charged and held spend plus the next conservative maximum against budget. The separate, opt-in local acceptance hard cap and private benchmark carry-forward do not replace normal product budget enforcement.
+- An operator may cancel only an unclaimed evaluation with no send attempts. Cancellation and unused-budget release are atomic; original timestamps, reservation and audit rows are retained, the same request is idempotent, and cancellation does not enqueue a replacement. Use the documented `evaluator:cancel-unclaimed` command.
+
+### Acceptance and accounting
+
+| Accepted case | Mode | Completed stages / paid calls | Resume Match | Recommendation | Recorded cost (USD) |
+| --- | --- | ---: | ---: | --- | ---: |
+| Instrumentl | Individual | 9 / 8 | 70 | REVIEW | 0.130086225 |
+| Mandatory direct SaaS comparison | Individual | 9 / 8 | 48 | REVIEW | 0.085702175 |
+| Representative profile v2 | Individual | 9 / 8 | 56 | REVIEW | 0.129127575 |
+| DeepJudge | Final bulk | 9 / 8 | 72 | REVIEW | 0.133765250 |
+| JDA TSG | Final bulk | 9 / 8 | 39 | REVIEW | 0.139962400 |
+
+The final batch passed one preflight and submission, processed each job independently, preserved evidence ownership, and ended with no active tasks or reservations. Both Resume Match responses completed inside the 240-second bound. The 16 paid calls matched recorded usage and versioned rates. Private diagnostic and acceptance records remain outside Git.
+
+| Acceptance ledger | USD |
+| --- | ---: |
+| Final bulk | 0.273727650 |
+| Private comparative benchmark | 0.026275500 |
+| Confirmed cumulative expenditure, including benchmark | 1.000809175 |
+| Existing unresolved billing holds | 0.492635000 |
+| Remaining under the 3.00 cumulative authorization | 1.506555825 |
+
+Carry the private benchmark expenditure into every future cumulative acceptance ceiling check; it was not posted to the production usage ledger. Do not release historical holds without supporting billing evidence.
+
+### Benchmark, monitoring and change control
+
+Ten isolated calls completed with no validation rejection. Bounded Job Evaluation lost a supported Strategic Bridge Value conclusion; bounded Company Alignment used valid but insufficient evidence for a product classification. Both candidates were rejected and were not activated. Burnout Risk v3 retained its evidence safeguard; one paired output omitted a process-building duty that was available and was correctly cited in the accepted bulk run. Monitor material workload coverage during normal use. JDA TSG's SaaS evidence establishes the role's product exposure, not the employer's overall model; the explanation and Unknown preserve the distinction, and Alex accepted the result. These are monitoring observations, not acceptance blockers.
+
+Changes should address general weaknesses or yield material product-wide improvements, not fit an individual job description. Compare material enhancements against this baseline before adoption. Give semantic quality and evidence integrity precedence over reliability, then speed and cost; do not tune scoring on isolated disagreements. Monitor calibration patterns in normal use. Final product integration testing remains the next separate phase and is not authorized by this freeze.

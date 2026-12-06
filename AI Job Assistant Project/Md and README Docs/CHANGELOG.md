@@ -1,5 +1,11 @@
 # Changelog
 
+## December 5, 2026: final evaluator baseline
+
+- Accepted and froze the integrated Customer Success evaluator. Three individual cases and both jobs in the final atomic bulk run completed; no resend, fallback, outstanding task or unreconciled new reservation.
+- Retained policy v5, Organizational Maturity v8, Burnout Risk v3 and the 240-second Resume Match/300-second lease configuration. Rejected the bounded Job Evaluation and Company Alignment benchmark candidates.
+- Includes version-bound inputs and deterministic work-arrangement handling, durable send state and versioned pricing, fenced batch persistence and compatible writer locks, all-or-nothing budget safeguards, audited pre-claim cancellation and sanitized diagnostics. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for details and monitoring notes.
+
 All notable project changes for the AI Job Assistant are documented here.
 
 This changelog summarizes major implementation milestones and evaluator evolution. Detailed historical implementation records live in `MILESTONES_1_10.md` and `EVALUATOR_STATUS.md`.
@@ -9,6 +15,25 @@ This changelog summarizes major implementation milestones and evaluator evolutio
 ## Unreleased
 
 Entries are newest first. The October 15 entries below describe the project as of October 15, 2026. The entries marked "added October 16, 2026" were recovered from Git history and the branch records. The Task 9 entry was added when Task 9 closed on October 16, 2026. The Features 1–10 Gap Closure entry was added at its closeout on October 17, 2026. The Feature 11A entry was added at its closeout on October 18, 2026. The Feature 11B entry was added at its closeout on October 18, 2026. The Feature 12 entry was added when Feature 12 was implemented and verified, awaiting review, on October 18, 2026. The Feature 13 entry was added when Feature 13 was implemented and verified, awaiting review, on October 19, 2026. The Feature 14 entry was added when Feature 14 was implemented and verified, awaiting review, on October 19, 2026. The Feature 14B correction entry was added when it was implemented and verified, awaiting review, on October 23, 2026. The Feature 14B cross-source correction entry was added on October 26, 2026. The Feature 14B final cross-source batch and currency symbol correction entries were added on October 27, 2026. The Feature 14B live acceptance batch and round 2 entries were added on October 29, 2026. The Feature 15 entry was added when Feature 15 was implemented and verified, awaiting review, on October 31, 2026.
+
+### Consolidated Final Evaluator Corrections Following Live Acceptance (December 1, 2026; verified offline on top of the v2 corrected implementation and `8b1cc24`; uncommitted pending approval)
+
+- Organizational Maturity prompt `cs-organizational-maturity-v8`: an established assessment's evidence is its impact's affirmative references plus additional supporting references, so impact evidence cannot fall outside its assessment (evaluation 17f1f97b). Fail-closed validation is unchanged; v7 outputs still fail closed.
+- Budget page: the minimum per-evaluation call allowance is 8 (provider-calling operations), not 9. With `AI_CALL_BUDGET=8` no call limit could be saved before.
+- Worker: the lease warning compares the lease with the longest request timeout plus 60 seconds (renewed before every request), replacing call budget × timeout. The startup log shows the effective routing as `pnpm app:doctor` does.
+- Pre-send spending ceiling: every provider request is checked under the admission lock against the enforced monthly budget at its worst case. A refusal sends nothing and fails the evaluation non-retryably (`AI_BUDGET_CEILING_REACHED`, `AI_BUDGET_UNBOUNDED_CHARGE`, `AI_BUDGET_CURRENCY_MISMATCH`). No migration.
+- Converter rejections of transport-valid provider outputs store the output's text-free, bounded structure on the stage failure message.
+
+### Final Evaluator Corrections and GPT-6.1 Terra Integration (November 30, 2026; verified offline on top of `885890a`; uncommitted pending approval)
+
+- Routing policy v5 (`customer-success-semantic-policy-v5-terra61-luna-gpt6`): GPT-6.1 Terra for JD Reconstruction and Resume Match; Luna assignments unchanged; pricing `openai-gpt-6.1-terra-standard-2026-11-29`, including the $1.25 prompt-cache write price applied to reported cache-write tokens; Luna pricing versions `…-2026-11-30` add the verified $0.25 and $0.125 write prices.
+- C1: version-bound evaluator subject for every released fact; `residencyExclusions` withheld.
+- C2: title levels from the role (P2-a); explicit people management rejects any CSM title, ambiguity is reviewed (P2-b); geography-aware tiers; salary wording; triage `cs-triage-2026-11-30`.
+- C3: full queued-versus-worker policy verification; consistent terminal states; doctor routing and queued-policy checks.
+- C4: migration 32; durable pre-send attempts; SEND_AMBIGUOUS never resent; claim fencing; audited `pnpm evaluator:resolve-attempt`.
+- C5: single admission equals a batch of one (P5-a); final triage and eligibility recheck under the admission lock.
+- Country restrictions (`cs-rules-v1.3`, `cs-hard-filters-v4`).
+- Benchmark characterization (finding B) and the corrected replay fixture.
 
 ### New Opportunity Automatic Field Extraction (November 30, 2026; post-Feature 18 product improvement; verified offline on top of `885890a`; approved by Alex and committed)
 

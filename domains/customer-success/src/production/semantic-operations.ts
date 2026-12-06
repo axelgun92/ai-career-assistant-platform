@@ -33,7 +33,7 @@ import {
   semanticOpportunityPriorityTransportSchema,
 } from "../schemas/opportunity-priority";
 import {
-  createSemanticOrganizationalMaturityTransportSchema,
+  createSemanticOrganizationalMaturityContainedTransportSchema,
   customerSuccessOrganizationalMaturityPromptVersion,
   organizationalMaturitySemanticInstructions,
   organizationalMaturityRelationshipCatalog,
@@ -56,6 +56,7 @@ import {
   customerSuccessProfileLimitationsByEvidenceReference,
   profileLimitationEvidenceType,
 } from "../profile/user-profile";
+import { convertWithRejectedOutputDiagnostic } from "@ai-career/evaluation";
 
 export const customerSuccessProductionPromptVersion = "cs-m9-prompts-v1";
 export const customerSuccessJdReconstructionPromptVersion =
@@ -78,6 +79,16 @@ export const customerSuccessSemanticOperationIds = [
 export type CustomerSuccessSemanticOperationId =
   (typeof customerSuccessSemanticOperationIds)[number];
 
+// The operations a normal evaluation sends to the provider: eight. Ghost Job
+// Risk is deterministic Unknown in production (its semantic branch runs only
+// for posting-history facts no current capture path records), and the Final
+// Recommendation is deterministic. A normal evaluation's call allowance must
+// cover these (December 1, 2026: the Budget page and its validation counted
+// all nine operation IDs and required nine calls).
+export const customerSuccessProviderCallingOperationIds = customerSuccessSemanticOperationIds.filter(
+  (operationId) => operationId !== "customer-success.ghost-job-risk",
+);
+
 const systemRules = [
   "You are a bounded semantic-analysis component in the AI Career Platform.",
   "Use only supplied evidence. Preserve Unknown when evidence is insufficient.",
@@ -85,6 +96,12 @@ const systemRules = [
   "Every substantive conclusion must cite an available evidence reference.",
   "Do not calculate or choose the final Apply, Review, or Skip recommendation.",
 ].join(" ");
+
+// A domain converter whose contract rejection of a transport-valid output
+// carries the output's structural skeleton (rejected-output-diagnostic.ts).
+function diagnosed<TArgs extends [unknown, ...unknown[]], TResult>(convert: (...args: TArgs) => TResult) {
+  return (...args: TArgs) => convertWithRejectedOutputDiagnostic(args[0], () => convert(...args));
+}
 
 function operation<TContext, TOutput>(
   executor: SemanticExecutor,
@@ -121,7 +138,7 @@ export function createProductionCustomerSuccessSemanticOperations(
         sourceReference,
         ...trustedContext
       } = input;
-      return semanticReconstructionFromTransport(
+      return diagnosed(semanticReconstructionFromTransport)(
         await operation(executor, {
           operationId: "customer-success.jd-reconstruction",
           promptVersion: customerSuccessJdReconstructionPromptVersion,
@@ -143,7 +160,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateJob(input) {
       const { availableEvidence, ...trustedContext } = input;
-      return semanticJobEvaluationFromTransport(
+      return diagnosed(semanticJobEvaluationFromTransport)(
         await operation(executor, {
           operationId: "customer-success.job-evaluation",
           schema: semanticJobEvaluationTransportSchema,
@@ -156,7 +173,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateCompanyAlignment(input) {
       const { preferences, ...trustedContext } = input;
-      return semanticCompanyAlignmentFromTransport(
+      return diagnosed(semanticCompanyAlignmentFromTransport)(
         await operation(executor, {
           operationId: "customer-success.company-alignment",
           schema: semanticCompanyAlignmentTransportSchema,
@@ -174,11 +191,12 @@ export function createProductionCustomerSuccessSemanticOperations(
           input.ownershipMap,
           input.availableEvidence,
         );
-      return semanticOrganizationalMaturityFromTransport(
+      return diagnosed(semanticOrganizationalMaturityFromTransport)(
         await operation(executor, {
           operationId: "customer-success.organizational-maturity",
           promptVersion: customerSuccessOrganizationalMaturityPromptVersion,
-          schema: createSemanticOrganizationalMaturityTransportSchema(
+          // v8: impact evidence is contained in its assessment's evidence.
+          schema: createSemanticOrganizationalMaturityContainedTransportSchema(
             input.responsibilityMap,
             crossFunctionalRelationshipCatalog,
           ),
@@ -192,7 +210,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateAlexFit(input) {
       const { preferences, availableEvidence, ...trustedContext } = input;
-      return semanticAlexFitFromIndexedTransport(
+      return diagnosed(semanticAlexFitFromIndexedTransport)(
         await operation(executor, {
           operationId: "customer-success.alex-fit",
           promptVersion: customerSuccessAlexFitPromptVersion,
@@ -206,17 +224,21 @@ export function createProductionCustomerSuccessSemanticOperations(
       );
     },
     async evaluateBurnoutRisk(input) {
-      const { preferences, ...trustedContext } = input;
-      return semanticBurnoutRiskFromAffirmativeTransport(
+      const { preferences, availableEvidence, ...trustedContext } = input;
+      return diagnosed(semanticBurnoutRiskFromAffirmativeTransport)(
         await operation(executor, {
           operationId: "customer-success.burnout-risk",
           promptVersion: customerSuccessBurnoutRiskPromptVersion,
-          schema: createSemanticBurnoutRiskTransportSchema(input.availableEvidence),
+          schema: createSemanticBurnoutRiskTransportSchema(availableEvidence),
           instructions: burnoutRiskSemanticInstructions,
           userConfiguration: preferences,
-          trustedContext: { ...trustedContext, affirmativeFactCatalog: burnoutRiskAffirmativeFactCatalog(input.availableEvidence) },
+          trustedContext: {
+            ...trustedContext,
+            availableEvidence: availableEvidence.map((evidence, evidenceIndex) => ({ ...evidence, evidenceIndex })),
+            affirmativeFactCatalog: burnoutRiskAffirmativeFactCatalog(availableEvidence),
+          },
         }),
-        input.availableEvidence,
+        availableEvidence,
       );
     },
     async evaluateResumeMatch(input) {
@@ -251,7 +273,7 @@ export function createProductionCustomerSuccessSemanticOperations(
       );
       const jobEvidenceCatalog =
         semanticResumeMatchJobEvidenceCatalog(availableEvidence);
-      return semanticResumeMatchFromTransport(
+      return diagnosed(semanticResumeMatchFromTransport)(
         await operation(executor, {
           operationId: "customer-success.resume-match",
           promptVersion: customerSuccessResumeMatchPromptVersion,
@@ -284,7 +306,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateOpportunityPriority(input) {
       const { availableEvidence, ...validatedFactors } = input;
-      return semanticOpportunityPriorityFromTransport(
+      return diagnosed(semanticOpportunityPriorityFromTransport)(
         await operation(executor, {
           operationId: "customer-success.opportunity-priority",
           promptVersion: customerSuccessOpportunityPriorityPromptVersion,
@@ -305,7 +327,7 @@ export function createProductionCustomerSuccessSemanticOperations(
       );
     },
     async evaluateGhostJobRisk(input) {
-      return semanticGhostJobRiskFromTransport(
+      return diagnosed(semanticGhostJobRiskFromTransport)(
         await operation(executor, {
           operationId: "customer-success.ghost-job-risk",
           schema: semanticGhostJobRiskTransportSchema,

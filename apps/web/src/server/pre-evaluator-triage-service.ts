@@ -140,6 +140,11 @@ export function createPreEvaluatorTriageService(dependencies: {
   };
   return {
     gate,
+    // The assessment the current rules would make, without saving anything
+    // (November 30, 2026: the read-only title-rules dry run).
+    async preview(input: { opportunityId: string; domain: string; profile: { id: string; version: number } }) {
+      return (await prepare(input)).assessment;
+    },
     async listNeedsReview() {
       return (await dependencies.repository.listNeedsReview()).map((record) => ({
         ...viewOf(record),

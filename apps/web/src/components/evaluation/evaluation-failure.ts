@@ -14,6 +14,12 @@ const messagesByCode: Record<string, string> = {
     "An AI response did not pass validation, so it was not accepted.",
   SEMANTIC_CALL_BUDGET_EXHAUSTED:
     "The evaluation reached its AI call limit before it could finish.",
+  AI_BUDGET_CEILING_REACHED:
+    "The evaluation stopped before its next AI request because that request could have taken this month's AI spending past your budget. Nothing more was sent. Raise the budget on the Budget page, or wait for the next budget period, then request another evaluation.",
+  AI_BUDGET_UNBOUNDED_CHARGE:
+    "The evaluation stopped because an earlier AI request has a charge that cannot be bounded. Nothing more was sent. Resolve that charge before requesting another evaluation.",
+  AI_BUDGET_CURRENCY_MISMATCH:
+    "The evaluation stopped because its AI pricing is not in your budget currency, so its cost could not be checked against the budget. Nothing was sent.",
   SEMANTIC_EXECUTION_POLICY_MISMATCH:
     "The evaluation worker is running a different AI configuration than the one this evaluation was queued with.",
   SEMANTIC_PRICING_CONFIGURATION_MISMATCH:

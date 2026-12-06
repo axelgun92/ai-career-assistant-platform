@@ -22,6 +22,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { alexandraNugentCustomerSuccessProfile } from "../../apps/web/src/server/profile-import/alexandra-nugent-customer-success-profile";
 import { toRequirementStatementTransport } from "../fixtures/customer-success";
+import { createManualOpportunityNormalizer } from "@ai-career/normalization";
 
 // Offline replay of preserved live checkpoint artifacts (request + raw
 // response). The artifacts contain personal profile and job data, so they stay
@@ -419,12 +420,37 @@ function v6Split(output: any) {
 }
 
 // The production JD assembly (semantic reconstruction + deterministic facts +
-// reconciliation), driven by a restored semantic result.
+// reconciliation), driven by a restored semantic result. The original
+// recovered fixture: it supplies no normalized salary facts, so the
+// deterministic salary reading falls back to the whole job description.
 async function assembled(restored: unknown, source: ReturnType<typeof sourceOf>) {
   return reconstructCustomerSuccessJob({
     opportunity: {
       id: "replay", jobDescription: source.sourceContent, title: null, companyName: null, sourceType: "MANUAL",
       salaryText: null, salaryMin: null, salaryMax: null, currency: null, location: null,
+    },
+    rawSources: [{ id: source.sourceRecordId, sourceType: "MANUAL", sourceUrl: null, rawDescription: source.sourceContent }],
+    provenance: [{ id: source.provenanceId, fieldName: "jobDescription", sourceReference: "manual-submission" }],
+    domainData: { semanticOperations: { reconstructJobDescription: async () => restored } },
+  } as never);
+}
+
+// The corrected fixture (November 30, 2026), separately identified: the same
+// snapshot with the normalized salary facts production normalization gives
+// it (the manual normalizer over the same text), as a production evaluation
+// receives them. The original fixture and its recorded result are kept.
+async function assembledWithProductionNormalization(restored: unknown, source: ReturnType<typeof sourceOf>) {
+  const normalizedSnapshot = (await createManualOpportunityNormalizer().normalize({
+    source: "manual-input", sourceType: "MANUAL", sourceUrl: null, applicationUrl: null, domain: "customer-success", externalId: null,
+    requisitionId: null, title: null, company: null, location: null, description: source.sourceContent, salaryText: null,
+    employmentType: null, postingDate: null, sourceMetadata: null, rawPayload: null, discoveredAt: new Date("2026-11-29T00:00:00.000Z"),
+  } as never)).opportunity;
+  return reconstructCustomerSuccessJob({
+    opportunity: {
+      id: "replay-corrected", jobDescription: source.sourceContent, title: null, companyName: null, sourceType: "MANUAL",
+      salaryText: normalizedSnapshot.salaryText, salaryMin: normalizedSnapshot.salaryMin, salaryMax: normalizedSnapshot.salaryMax,
+      currency: normalizedSnapshot.currency, compensationBasis: normalizedSnapshot.compensationBasis,
+      residencyRequirement: normalizedSnapshot.residencyRequirement, residencyRegions: normalizedSnapshot.residencyRegions, location: null,
     },
     rawSources: [{ id: source.sourceRecordId, sourceType: "MANUAL", sourceUrl: null, rawDescription: source.sourceContent }],
     provenance: [{ id: source.provenanceId, fieldName: "jobDescription", sourceReference: "manual-submission" }],
@@ -509,8 +535,14 @@ describe.skipIf(!corpus)("JD Reconstruction replay corpus v3, v5, v6", () => {
       expect(reconstruction.evidence.some((item) => item.criterionId === "candidate-requirement")).toBe(false);
       // Every REQUIRED entry is assessable: none is withheld as ambiguous.
       expect(reconstruction.requirements.filter((requirement) => requirement.strength === "REQUIRED")).toHaveLength(version === "v3" ? 9 : 9);
-      // Legitimate deterministic job facts are untouched.
-      expect([reconstruction.salary.minimum, reconstruction.salary.maximum, reconstruction.salary.disclosure]).toEqual([70_000, 85_000, "DISCLOSED"]);
+      // Legitimate deterministic job facts. The original fixture supplies no
+      // normalized salary facts; its whole-description fallback does not
+      // establish the disclosed range (the recorded replay-fixture fidelity
+      // finding, not D1). The corrected fixture, with the facts production
+      // normalization gives the same snapshot, does.
+      expect([reconstruction.salary.minimum, reconstruction.salary.maximum, reconstruction.salary.disclosure]).not.toEqual([70_000, 85_000, "DISCLOSED"]);
+      const corrected = await assembledWithProductionNormalization(restored, source);
+      expect([corrected.salary.minimum, corrected.salary.maximum, corrected.salary.disclosure]).toEqual([70_000, 85_000, "DISCLOSED"]);
       // Unchanged deterministic location parsing (the live 7149563 facts).
       expect([reconstruction.location.remoteStatus, reconstruction.evidence.find((item) => item.referenceId === "location-facts")?.sourceText])
         .toEqual(["UNKNOWN", "Experience working remotely"]);

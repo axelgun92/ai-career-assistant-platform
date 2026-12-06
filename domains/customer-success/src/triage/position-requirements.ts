@@ -30,6 +30,9 @@ export interface PositionRequirementInput {
   // Explicit statements in the listing's own text (readPositionEvidence).
   evidence: {
     peopleManagement: { sourceText: string } | null;
+    // A statement that may or may not establish people management (November
+    // 30, 2026, P2-b): sent to review, never rejected.
+    peopleManagementAmbiguous?: { sourceText: string } | null;
     fullTimeSchedule: { sourceText: string } | null;
   };
 }
@@ -43,10 +46,33 @@ const aboveMidTitle: Array<[string, RegExp]> = [
   ["Lead", /\b(?:lead|team\s+lead|tech\s+lead)\b(?!\s+(?:generation|gen)\b)/i],
   ["Principal", /\bprincipal\b/i],
   ["Director", /\b(?:director|directeur|directrice)\b/i],
-  ["Head", /\bhead\s+of\b/i],
-  ["VP", /\b(?:vice[- ]president|s?vp|evp)\b/i],
+  // "Head of Customer Success", "Head, Customer Success", "Customer Success
+  // Head" (November 30, 2026).
+  ["Head", /\bhead\s+of\b|^\s*head\b|\bhead\s*$/i],
+  ["VP", /\b(?:vice[- ]president|[ase]?vp)\b/i],
   ["Chief", /\b(?:chief|c[a-z]o)\b/i],
 ];
+
+// A title's role and its qualifiers (November 30, 2026, P2-a): the text
+// before the first separator ("Customer Success Manager") names the role and
+// its level; what follows (" - Senior Living", ", Lead Accounts", "(CXO
+// Accounts)") usually describes the segment, region or accounts. A level
+// word counts in the role; in a qualifier only when the qualifier is that
+// level and nothing else ("Customer Success Manager (Senior)", ", Sr.").
+const titleSeparator = /\s+[-–—|:/]\s+|\s*[,(|)]\s*|\s+[–—]\s*|\s*[–—]\s+/;
+const levelOnlyQualifier = /^(?:level\s*:?\s*)?(?:senior|sr\.?|lead|team\s+lead|principal|director|head|vp|avp|svp|evp|chief)(?:\s+level)?\.?$/i;
+
+function titleLevel(title: string): [string, RegExp] | undefined {
+  const [role = "", ...qualifiers] = title.split(titleSeparator).map((part) => part.trim()).filter((part) => part.length > 0);
+  const inRole = aboveMidTitle.find(([, pattern]) => pattern.test(role));
+  if (inRole) return inRole;
+  for (const qualifier of qualifiers) {
+    if (!levelOnlyQualifier.test(qualifier)) continue;
+    const level = aboveMidTitle.find(([, pattern]) => pattern.test(qualifier));
+    if (level) return level;
+  }
+  return undefined;
+}
 // Allowed level words (never a reason on their own).
 const allowedTitleLevel = /\b(?:entry[- ]level|associate|junior|jr|mid[- ]level|intermediate)\b/i;
 // "Executive" as a title noun ("Customer Success Executive") names an
@@ -54,8 +80,10 @@ const allowedTitleLevel = /\b(?:entry[- ]level|associate|junior|jr|mid[- ]level|
 const executiveNoun = /\bexecutive\b/i;
 // A manager-of title ("Manager, Customer Success", "Customer Success Team
 // Manager", "Manager of Onboarding"), unlike the individual-contributor
-// "Customer Success Manager".
-const managerOf = /^\s*manager\b|\bmanager\s*(?:,|-|–|—|of\b|for\b|\|)|\bteam\s+manager\b|\bgroup\s+manager\b/i;
+// "Customer Success Manager" with or without a suffix ("Customer Success
+// Manager II", "Customer Success Manager, Enterprise", "Customer Success
+// Manager - EMEA"; November 30, 2026: a suffix never makes it manager-of).
+const managerOf = /^\s*(?:the\s+)?manager\b|\b(?:team|group|people)\s+manager\b|\bmanager\s+of\s+(?:the\s+)?(?:customer\s+(?:success|education|support|experience|onboarding)|cs|onboarding|implementation|support|account\s+management)\b/i;
 // Employment types a title states outright.
 const titleEmployment: Array<[string, RegExp]> = [
   ["internship", /\b(?:intern|internship|stagiaire)\b|\bstage\b(?!\s*\d)/i],
@@ -69,13 +97,13 @@ const employmentFields = ["employmentType", "title"];
 
 export function seniorityReasons(input: PositionRequirementInput): PreEvaluatorTriageReason[] {
   const title = input.title ?? "";
-  const titleLevel = aboveMidTitle.find(([, pattern]) => pattern.test(title));
-  if (titleLevel) {
+  const statedLevel = titleLevel(title);
+  if (statedLevel) {
     return [{
       code: "seniority-above-mid-level",
       fields: seniorityFields,
       disposition: "REJECT",
-      message: `The title states a level above mid-level (${titleLevel[0]}: "${title}"); Customer Success roles must be entry to mid-level.`,
+      message: `The title states a level above mid-level (${statedLevel[0]}: "${title}"); Customer Success roles must be entry to mid-level.`,
     }];
   }
   if (input.seniority && aboveMidLevels.has(input.seniority)) {
@@ -87,15 +115,27 @@ export function seniorityReasons(input: PositionRequirementInput): PreEvaluatorT
     }];
   }
   const allowed = (input.seniority !== null && allowedLevels.has(input.seniority)) || allowedTitleLevel.test(title);
+  // P2-b (November 30, 2026): explicit people-management duties reject any
+  // Customer Success title, a standard "Customer Success Manager" included;
+  // a statement that may establish them is reviewed. A title alone, and
+  // mentoring, coaching or leading initiatives, never establish them.
+  if (input.evidence.peopleManagement) {
+    return [{
+      code: "seniority-people-manager",
+      fields: [...seniorityFields, "jobDescription"],
+      disposition: "REJECT",
+      message: `The description states people-management duties ("${input.evidence.peopleManagement.sourceText}"); Customer Success roles must be individual contributors up to mid-level.`,
+    }];
+  }
+  if (input.evidence.peopleManagementAmbiguous) {
+    return [{
+      code: "seniority-people-management-ambiguous",
+      fields: [...seniorityFields, "jobDescription"],
+      disposition: "NEEDS_REVIEW",
+      message: `The description may describe people-management duties ("${input.evidence.peopleManagementAmbiguous.sourceText}"); it does not settle whether the role manages people.`,
+    }];
+  }
   if (managerOf.test(title)) {
-    if (input.evidence.peopleManagement) {
-      return [{
-        code: "seniority-people-manager",
-        fields: [...seniorityFields, "jobDescription"],
-        disposition: "REJECT",
-        message: `A manager-of title with stated people-management duties ("${input.evidence.peopleManagement.sourceText}"); Customer Success roles must be individual contributors up to mid-level.`,
-      }];
-    }
     if (!allowed) {
       return [{
         code: "seniority-manager-title-ambiguous",
@@ -169,7 +209,8 @@ export function employmentReasons(input: PositionRequirementInput): PreEvaluator
 // job that is captured.
 export function clearlyDisallowedCustomerSuccessTitle(title: string | null | undefined): string | null {
   if (!title) return null;
-  const level = aboveMidTitle.find(([, pattern]) => pattern.test(title));
+  // The same title reading as triage (a descriptive qualifier is not a level).
+  const level = titleLevel(title);
   if (level) return `${level[0]} level`;
   const employment = titleEmployment.find(([, pattern]) => pattern.test(title));
   return employment ? employment[0] : null;

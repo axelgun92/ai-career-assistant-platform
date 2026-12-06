@@ -37,11 +37,17 @@ const productionGpt6LunaOperationIds = [
   "customer-success.burnout-risk",
 ] as const satisfies readonly CustomerSuccessSemanticOperationId[];
 
-const productionTerraOperationIds = [
+// Policy v5 (November 30, 2026): JD Reconstruction and Resume Match
+// (including Effective Seniority) run on GPT-6.1 Terra.
+const productionGpt61TerraOperationIds = [
   "customer-success.jd-reconstruction",
   "customer-success.resume-match",
-  // The no-history Ghost Job Risk branch is deterministic. Its unchanged
-  // evidence-backed semantic branch retains the default Terra route.
+] as const satisfies readonly CustomerSuccessSemanticOperationId[];
+
+const productionTerraOperationIds = [
+  // The no-history Ghost Job Risk branch is deterministic (no provider
+  // call). Its dormant evidence-backed semantic branch keeps the default
+  // route.
   "customer-success.ghost-job-risk",
 ] as const satisfies readonly CustomerSuccessSemanticOperationId[];
 
@@ -116,8 +122,44 @@ describe("per-semantic-operation execution routing", () => {
       customerSuccessProductionSemanticPolicyVersion,
     );
     expect(customerSuccessProductionSemanticPolicyVersion).toBe(
-      "customer-success-semantic-policy-v4-final-terra-luna-gpt6",
+      "customer-success-semantic-policy-v5-terra61-luna-gpt6",
     );
+    for (const operationId of productionGpt61TerraOperationIds) {
+      expect(config.executionPolicy?.operations[operationId]).toEqual({
+        provider: "openai",
+        model: "gpt-6.1-terra",
+        pricingVersion: "openai-gpt-6.1-terra-standard-2026-11-29",
+        reasoningEffort: "medium",
+        maximumOutputTokens: 12_000,
+        timeoutMs: operationId === "customer-success.resume-match" ? 240_000 : 120_000,
+        semanticRetryLimit: 1,
+      });
+    }
+    expect(
+      config.pricingConfigurations?.find(
+        (pricing) => pricing.model === "gpt-6.1-terra",
+      ),
+    ).toEqual({
+      provider: "openai",
+      model: "gpt-6.1-terra",
+      version: "openai-gpt-6.1-terra-standard-2026-11-29",
+      currency: "USD",
+      inputCostPerMillionTokens: 1,
+      cachedInputCostPerMillionTokens: 0.05,
+      outputCostPerMillionTokens: 5,
+      cacheWriteCostPerMillionTokens: 1.25,
+      longContextThresholdTokens: 272_000,
+      longContextInputMultiplier: 2,
+      longContextOutputMultiplier: 1.5,
+      effectiveFrom: new Date("2026-11-29T00:00:00.000Z"),
+      effectiveTo: null,
+    });
+    // No active provider-calling operation uses GPT-5.6 Terra.
+    expect(
+      Object.entries(config.executionPolicy?.operations ?? {})
+        .filter(([, route]) => route.model === "gpt-5.6-terra")
+        .map(([operationId]) => operationId),
+    ).toEqual(["customer-success.ghost-job-risk"]);
     expect(Object.keys(config.executionPolicy?.operations ?? {})).toEqual(
       customerSuccessSemanticOperationIds,
     );
@@ -125,7 +167,7 @@ describe("per-semantic-operation execution routing", () => {
       expect(config.executionPolicy?.operations[operationId]).toEqual({
         provider: "openai",
         model: "gpt-5.6-luna",
-        pricingVersion: "openai-gpt-5.6-luna-standard-2026-08-26",
+        pricingVersion: "openai-gpt-5.6-luna-standard-2026-11-30",
         reasoningEffort: "medium",
         maximumOutputTokens: 12_000,
         timeoutMs: 120_000,
@@ -136,7 +178,7 @@ describe("per-semantic-operation execution routing", () => {
       expect(config.executionPolicy?.operations[operationId]).toEqual({
         provider: "openai",
         model: "gpt-6-luna",
-        pricingVersion: "openai-gpt-6-luna-standard-2026-09-22",
+        pricingVersion: "openai-gpt-6-luna-standard-2026-11-30",
         reasoningEffort: "medium",
         maximumOutputTokens: 12_000,
         timeoutMs: 120_000,
@@ -160,10 +202,12 @@ describe("per-semantic-operation execution routing", () => {
       ),
     ).toMatchObject({
       provider: "openai",
-      version: "openai-gpt-5.6-luna-standard-2026-08-26",
+      version: "openai-gpt-5.6-luna-standard-2026-11-30",
       inputCostPerMillionTokens: 0.2,
       cachedInputCostPerMillionTokens: 0.02,
+      cacheWriteCostPerMillionTokens: 0.25,
       outputCostPerMillionTokens: 1.2,
+      effectiveFrom: new Date("2026-11-30T00:00:00.000Z"),
     });
     expect(
       config.pricingConfigurations?.find(
@@ -171,22 +215,31 @@ describe("per-semantic-operation execution routing", () => {
       ),
     ).toMatchObject({
       provider: "openai",
-      version: "openai-gpt-6-luna-standard-2026-09-22",
+      version: "openai-gpt-6-luna-standard-2026-11-30",
       inputCostPerMillionTokens: 0.1,
       cachedInputCostPerMillionTokens: 0.01,
+      cacheWriteCostPerMillionTokens: 0.125,
       outputCostPerMillionTokens: 0.5,
+      effectiveFrom: new Date("2026-11-30T00:00:00.000Z"),
     });
+    // The earlier Luna versions are not active pricing.
+    expect(config.pricingConfigurations?.map((pricing) => pricing.version)).not.toContain(
+      "openai-gpt-5.6-luna-standard-2026-08-26",
+    );
+    expect(config.pricingConfigurations?.map((pricing) => pricing.version)).not.toContain(
+      "openai-gpt-6-luna-standard-2026-09-22",
+    );
   });
 
   it("uses the versioned Organizational Maturity local-impact prompt", () => {
     expect(customerSuccessOrganizationalMaturityPromptVersion).toBe(
-      "cs-organizational-maturity-v7",
+      "cs-organizational-maturity-v8",
     );
     expect(
       createCustomerSuccessEvaluator().stages.find(
         (stage) => stage.id === "organizational-maturity",
       )?.promptVersion,
-    ).toBe("cs-organizational-maturity-v7");
+    ).toBe("cs-organizational-maturity-v8");
   });
 
   it.each([
@@ -195,7 +248,7 @@ describe("per-semantic-operation execution routing", () => {
         [
           operationId,
           "gpt-5.6-luna",
-          "openai-gpt-5.6-luna-standard-2026-08-26",
+          "openai-gpt-5.6-luna-standard-2026-11-30",
           0.000782,
         ] as const,
     ),
@@ -204,12 +257,23 @@ describe("per-semantic-operation execution routing", () => {
         [
           operationId,
           "gpt-6-luna",
-          "openai-gpt-6-luna-standard-2026-09-22",
+          "openai-gpt-6-luna-standard-2026-11-30",
           0.000341,
         ] as const,
     ),
+    // 900 uncached input at $1, 100 cached at $0.05 and 500 output at $5
+    // per million tokens.
+    ...productionGpt61TerraOperationIds.map(
+      (operationId) =>
+        [
+          operationId,
+          "gpt-6.1-terra",
+          "openai-gpt-6.1-terra-standard-2026-11-29",
+          0.003405,
+        ] as const,
+    ),
   ])(
-    "records production %s retries only on its selected Luna route and pricing",
+    "records production %s retries only on its selected route and pricing",
     async (operationId, expectedModel, expectedPricingVersion, expectedCost) => {
       const attempts: SemanticOperationAttempt[] = [];
       const models: string[] = [];
@@ -265,7 +329,7 @@ describe("per-semantic-operation execution routing", () => {
         AI_OPERATION_EXECUTION_OVERRIDES_JSON: JSON.stringify({
           "customer-success.resume-match": {
             model: "gpt-5.6-luna",
-            pricingVersion: "openai-gpt-5.6-luna-standard-2026-08-26",
+            pricingVersion: "openai-gpt-5.6-luna-standard-2026-11-30",
             reasoningEffort: "high",
             maximumOutputTokens: 4_000,
             timeoutMs: 45_000,
@@ -319,7 +383,7 @@ describe("per-semantic-operation execution routing", () => {
       model: "gpt-5.6-luna",
       pricingConfiguration: {
         model: "gpt-5.6-luna",
-        version: "openai-gpt-5.6-luna-standard-2026-08-26",
+        version: "openai-gpt-5.6-luna-standard-2026-11-30",
       },
       estimatedCost: 0.000782,
     });

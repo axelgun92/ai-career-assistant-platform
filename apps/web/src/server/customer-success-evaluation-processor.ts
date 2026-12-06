@@ -10,6 +10,7 @@ import {
   EvaluationWorkerError,
   createEvaluationExecutor,
   createSemanticExecutor,
+  executionPolicyDiscrepancies,
   type EvaluationTask,
   type EvaluationTaskRepository,
   type EvaluationRepository,
@@ -56,11 +57,21 @@ export function createCustomerSuccessEvaluationProcessor(input: {
   tasks: EvaluationTaskRepository;
   semanticConfig: SemanticExecutorConfig;
   transport?: SemanticProviderTransport;
+  // The worker's lease, renewed by every fenced write and pre-send record.
+  leaseSeconds?: number;
 }) {
   return {
     async process(task: EvaluationTask) {
       const evaluator = createCustomerSuccessEvaluator();
-      let snapshot = await input.evaluations.getEvaluationSnapshot(
+      // Every write for this task, and every provider send, is conditional on
+      // this claim still owning it (November 30, 2026).
+      const fence = {
+        taskId: task.id,
+        claimAttempt: task.attempt,
+        leaseSeconds: input.leaseSeconds ?? null,
+      };
+      const evaluations = input.evaluations.withFence?.(fence) ?? input.evaluations;
+      let snapshot = await evaluations.getEvaluationSnapshot(
         task.evaluationId,
       );
       if (!snapshot) {
@@ -82,13 +93,31 @@ export function createCustomerSuccessEvaluationProcessor(input: {
         snapshot.executionMetadata?.pricingConfigurationVersion;
       const queuedPolicyVersion =
         snapshot.executionMetadata?.semanticExecutionPolicyVersion;
+      const queuedOperations =
+        snapshot.executionMetadata?.semanticOperationExecutionPolicy;
+      // Policy integrity (November 30, 2026): the label and, when the
+      // evaluation recorded them, every per-operation route setting must
+      // match the worker's active policy, or the evaluation fails closed
+      // before any provider call. Work queued under an earlier policy is
+      // never executed under the new one.
+      const activePolicy = input.semanticConfig.executionPolicy;
+      const routeDiscrepancies =
+        typeof queuedPolicyVersion === "string" &&
+        queuedOperations !== undefined &&
+        queuedOperations !== null &&
+        activePolicy
+          ? executionPolicyDiscrepancies({ queuedOperations, activePolicy })
+          : [];
       if (
         typeof queuedPolicyVersion === "string" &&
-        queuedPolicyVersion !== input.semanticConfig.executionPolicy?.version
+        (queuedPolicyVersion !== activePolicy?.version ||
+          routeDiscrepancies.length > 0)
       ) {
         throw new EvaluationWorkerError(
           "SEMANTIC_EXECUTION_POLICY_MISMATCH",
-          "The queued evaluation execution policy does not match the worker configuration",
+          routeDiscrepancies.length > 0
+            ? `The queued evaluation execution policy does not match the worker configuration (${routeDiscrepancies.slice(0, 6).join(", ")}${routeDiscrepancies.length > 6 ? `, +${routeDiscrepancies.length - 6} more` : ""})`
+            : "The queued evaluation execution policy does not match the worker configuration",
           false,
         );
       }
@@ -103,13 +132,27 @@ export function createCustomerSuccessEvaluationProcessor(input: {
           false,
         );
       }
-      const subject = await input.evaluations.loadSubject({
-        opportunityId: snapshot.opportunityId,
-        userProfileId: snapshot.userProfileId,
-        evaluationId: snapshot.id,
-      });
+      let subject;
+      try {
+        subject = await evaluations.loadSubject({
+          opportunityId: snapshot.opportunityId,
+          userProfileId: snapshot.userProfileId,
+          evaluationId: snapshot.id,
+        });
+      } catch (error) {
+        // The bound listing version cannot be reconstructed (November 30,
+        // 2026): fail closed, never evaluate the current listing instead.
+        if (error instanceof Error && error.name === "EvaluationSubjectNotRepresentableError") {
+          throw new EvaluationWorkerError(
+            "EVALUATION_SUBJECT_NOT_REPRESENTABLE",
+            "The evaluated listing version can no longer be reconstructed",
+            false,
+          );
+        }
+        throw error;
+      }
       if (!subject?.userProfile) {
-        await input.evaluations.finishEvaluation({
+        await evaluations.finishEvaluation({
           evaluationId: snapshot.id,
           status: "FAILED",
           errorMessage: "A usable versioned user profile is required",
@@ -132,7 +175,7 @@ export function createCustomerSuccessEvaluationProcessor(input: {
             .domainPreferences,
         );
       } catch {
-        await input.evaluations.finishEvaluation({
+        await evaluations.finishEvaluation({
           evaluationId: snapshot.id,
           status: "FAILED",
           errorMessage: "The Customer Success profile configuration is invalid",
@@ -162,6 +205,27 @@ export function createCustomerSuccessEvaluationProcessor(input: {
         recorder: {
           record: (attempt) =>
             input.tasks.recordSemanticOperation(snapshot!.id, attempt),
+          // Durable send state: each attempt is committed before its send,
+          // under this claim, and its outcome written to that record.
+          ...(input.tasks.beginSemanticOperation && input.tasks.finishSemanticOperation
+            ? {
+                begin: async (pending) => {
+                  const begun = await input.tasks.beginSemanticOperation!({
+                    evaluationId: snapshot!.id,
+                    fence,
+                    attempt: pending,
+                  });
+                  return {
+                    attempt: begun.attempt,
+                    finish: (attempt) =>
+                      input.tasks.finishSemanticOperation!({
+                        attemptId: begun.attemptId,
+                        attempt,
+                      }),
+                  };
+                },
+              }
+            : {}),
         },
       });
       const domainData = createCustomerSuccessDomainData({
@@ -182,9 +246,9 @@ export function createCustomerSuccessEvaluationProcessor(input: {
       domainData.derivedEvidence = asDraftEvidence(snapshot.evidenceRecords)
         .filter((evidence) => evidence.origin === "DERIVED");
 
-      const executor = createEvaluationExecutor(input.evaluations);
+      const executor = createEvaluationExecutor(evaluations);
       for (let pass = 0; pass <= evaluator.stages.length; pass += 1) {
-        snapshot = await input.evaluations.getEvaluationSnapshot(task.evaluationId);
+        snapshot = await evaluations.getEvaluationSnapshot(task.evaluationId);
         if (!snapshot) {
           throw new EvaluationWorkerError(
             "EVALUATION_NOT_FOUND",
@@ -230,7 +294,7 @@ export function createCustomerSuccessEvaluationProcessor(input: {
         if (result.evaluation.status === "COMPLETED") return;
       }
 
-      snapshot = await input.evaluations.getEvaluationSnapshot(task.evaluationId);
+      snapshot = await evaluations.getEvaluationSnapshot(task.evaluationId);
       const failedStage = snapshot?.stageResults.find(
         (stage) => stage.status === "FAILED",
       );

@@ -31,7 +31,8 @@ export const customerSuccessAcceptedTitlePatterns = [
   "Onboarding Manager",
   "Onboarding Coordinator",
   "Onboarding Consultant",
-  "Onboarding Lead",
+  // (Onboarding Lead and Implementation Lead were removed on November 30,
+  // 2026, P2-a: Lead is an above-mid-level title, rejected by triage.)
   "Customer Onboarding",
   "Client Onboarding",
   // Customer education (Customer Education Specialist is a high-priority
@@ -50,7 +51,6 @@ export const customerSuccessAcceptedTitlePatterns = [
   "Implementation Specialist",
   "Implementation Manager",
   "Implementation Consultant",
-  "Implementation Lead",
   "Implementation Coordinator",
   "Implementation Project Manager",
   "Customer Implementation",

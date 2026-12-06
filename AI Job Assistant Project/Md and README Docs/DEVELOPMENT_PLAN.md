@@ -1,5 +1,9 @@
 # Development Plan
 
+## Current roadmap checkpoint (December 5, 2026)
+
+Evaluator accepted and frozen; final product integration testing has not started. The next phase, after separate approval, is end-to-end testing of the integrated product: capture and source handling, normalized opportunity and triage workflows, single/bulk admission, worker and budget operations, dashboard/recommendation/lifecycle views, and application and analytics flows. Keep features 19–23 deferred. Compare any later material evaluator change to [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026); monitor calibration from ordinary use rather than tuning against individual acceptance postings.
+
 **Project:** AI Career Platform / AI Job Assistant  
 **Last updated:** November 2, 2026
 
@@ -64,7 +68,7 @@ The evaluator should remain stable while only demonstrated correctness/contract 
 - The accepted cost figures (`EVALUATOR_STATUS.md` §13) belong to those baselines. The evaluator branch has since changed the JD Reconstruction and Resume Match contracts (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`). The cost of the current contracts is unmeasured until an authorized run at final integration.
 - Final routing policy is locked:
   - **Deterministic:** Hard Filters; Ghost Job Risk when objective posting-history evidence is unavailable; Final Recommendation.
-  - **GPT-5.6 Terra:** JD Reconstruction; Resume Match.
+  - **GPT-6.1 Terra (policy v5, November 30, 2026; provisional until integrated acceptance):** JD Reconstruction; Resume Match. GPT-5.6 Terra served both until then.
   - **GPT-5.6 Luna:** Job Evaluation; Organizational Maturity; Alex Fit; Opportunity Priority.
   - **GPT-6 Luna:** Company Alignment; Burnout Risk.
 - Milestone 4 now consumes the Task 7 salary/currency/residency contract and, on the evaluator worktree (October 25, 2026), the Feature 14B `compensationBasis`: an OTE-only range keeps its numbers but is Unknown for confirmed base-salary eligibility.

@@ -223,8 +223,13 @@ function travelResult(data: CustomerSuccessDomainData): Criterion {
 export function createHardFiltersStage() {
   return defineEvaluationStage<CustomerSuccessDomainData, HardFiltersData>({
     id: "hard-filters",
-    version: "cs-hard-filters-v3",
-    ruleVersion: "cs-rules-v1.2",
+    // November 30, 2026: explicit job-level country restrictions (and the
+    // version-bound normalized residency facts) are recognized.
+    // December 1, 2026: the work arrangement is read with the shared
+    // job-text reader; optional or incidental office mentions are not
+    // on-site (cs-rules-v1.4).
+    version: "cs-hard-filters-v5",
+    ruleVersion: "cs-rules-v1.4",
     promptVersion: "cs-jd-reconstruction-v1",
     onFailure: "STOP",
     maxAttempts: 2,

@@ -345,6 +345,63 @@ describe("pnpm app:doctor checks", () => {
     expect(stale?.detail).toContain("Remove it from .env");
   });
 
+  // November 30, 2026: effective routing, queued work on another policy, and
+  // unresolved AI charges.
+  it("reports the effective routing by model without printing secrets", async () => {
+    const configured = {
+      ...environment,
+      OPENAI_API_KEY: "sk-test-not-real-1234567890",
+      AI_MODEL: "gpt-5.6-terra",
+      AI_MAX_OUTPUT_TOKENS: "12000",
+      AI_RETRY_LIMIT: "1",
+      AI_CALL_BUDGET: "16",
+      AI_REQUEST_TIMEOUT_MS: "120000",
+    };
+    const checks = await runDoctorChecks({ environment: configured, nodeVersion: "22.1.0", migrationFolders: [], prismaClientGenerated: true, reads: null, now });
+    const routing = checks.find((check) => check.label === "Evaluation routing");
+    expect(routing).toMatchObject({ level: "PASS" });
+    expect(routing?.detail).toContain("customer-success-semantic-policy-v5-terra61-luna-gpt6");
+    expect(routing?.detail).toContain("gpt-6.1-terra: jd-reconstruction, resume-match");
+    expect(routing?.detail).toContain("gpt-6-luna: company-alignment, burnout-risk");
+    expect(routing?.detail).toContain("gpt-5.6-luna: job-evaluation, organizational-maturity, alex-fit, opportunity-priority");
+    expect(routing?.detail).toContain("ghost-job-risk makes no provider call");
+    expect(formatDoctorChecks(checks)).not.toContain("sk-test-not-real");
+    const conflicting = await runDoctorChecks({
+      environment: { ...configured, AI_OPERATION_EXECUTION_OVERRIDES_JSON: JSON.stringify({ "customer-success.alex-fit": { pricingVersion: "unknown-pricing" } }) },
+      nodeVersion: "22.1.0", migrationFolders: [], prismaClientGenerated: true, reads: null, now,
+    });
+    // An invalid route is already reported by the configuration check, and no
+    // routing is claimed for it.
+    expect(conflicting.find((check) => check.label === "AI evaluation configuration")).toMatchObject({ level: "WARN" });
+    expect(conflicting.find((check) => check.label === "Evaluation routing" && check.level === "PASS")).toBeUndefined();
+  });
+
+  it("warns about queued work on another execution policy and about unresolved AI charges", async () => {
+    const text = formatDoctorChecks(await runDoctorChecks({
+      environment, nodeVersion: "22.1.0", migrationFolders: ["001_init"], prismaClientGenerated: true, now,
+      reads: reads({
+        queueSnapshot: async () => ({
+          pending: 2, oldestPendingAt: null, running: 0, expiredReclaimable: 0, expiredExhausted: 0,
+          activePolicyVersions: [
+            { version: "customer-success-semantic-policy-v4-final-terra-luna-gpt6", count: 2 },
+            { version: customerSuccessProductionSemanticPolicyVersion, count: 1 },
+          ],
+        }),
+        unresolvedAttempts: async () => ({ count: 2, ambiguous: 1, oldest: new Date(now.getTime() - 10 * 60_000) }),
+      }),
+    }));
+    expect(text).toContain("WARN  Queued execution policy: 2 queued or running evaluation(s) carry another execution policy");
+    expect(text).toContain("customer-success-semantic-policy-v4-final-terra-luna-gpt6: 2");
+    expect(text).toContain("WARN  Unresolved AI charges: 2 attempt(s) have an unknown, unresolved charge (1 ambiguous send(s), oldest 10 min ago)");
+    expect(text).toContain("pnpm evaluator:resolve-attempt");
+    const clean = formatDoctorChecks(await runDoctorChecks({
+      environment, nodeVersion: "22.1.0", migrationFolders: ["001_init"], prismaClientGenerated: true, now,
+      reads: reads({ unresolvedAttempts: async () => ({ count: 0, ambiguous: 0, oldest: null }) }),
+    }));
+    expect(clean).toContain("PASS  Unresolved AI charges: none");
+    expect(clean).not.toContain("Queued execution policy");
+  });
+
   it("shows the active version, whether it stores limitations, and deferrals pinned to another version", async () => {
     const checks = await runDoctorChecks({
       environment, nodeVersion: "22.1.0", migrationFolders: ["001_init"], prismaClientGenerated: true, now,

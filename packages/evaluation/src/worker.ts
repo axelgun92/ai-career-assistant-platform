@@ -1,3 +1,4 @@
+import { EvaluationOwnershipLostError } from "./errors";
 import type { EvaluationTask, EvaluationTaskRepository } from "./workflow-contracts";
 
 export class EvaluationWorkerError extends Error {
@@ -27,23 +28,32 @@ export function createEvaluationWorker(input: {
       });
       if (!task) return null;
 
+      // Completion and failure are conditional on this claim (task.attempt):
+      // a claim superseded by a reclaim changes nothing (November 30, 2026).
       try {
         await input.processor.process(task);
-        return input.tasks.complete(task.id);
+        return input.tasks.complete(task.id, task.attempt);
       } catch (error) {
         const failure =
           error instanceof EvaluationWorkerError
             ? error
-            : new EvaluationWorkerError(
-                "EVALUATION_WORKER_FAILED",
-                "Evaluation worker execution failed",
-                false,
-              );
+            : error instanceof EvaluationOwnershipLostError
+              ? new EvaluationWorkerError(
+                  "EVALUATION_OWNERSHIP_LOST",
+                  "The evaluation task was reclaimed from this worker",
+                  false,
+                )
+              : new EvaluationWorkerError(
+                  "EVALUATION_WORKER_FAILED",
+                  "Evaluation worker execution failed",
+                  false,
+                );
         return input.tasks.fail({
           taskId: task.id,
           code: failure.code,
           message: failure.message,
           retryable: failure.retryable,
+          claimAttempt: task.attempt,
         });
       }
     },

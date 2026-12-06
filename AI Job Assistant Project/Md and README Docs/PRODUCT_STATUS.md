@@ -1,9 +1,15 @@
 # Product Status
 
+## Current release gate (December 5, 2026)
+
+Evaluator accepted and frozen; final product integration testing has not started. The Customer Success evaluator passed technical and semantic acceptance in three individual cases and the full two-job bulk path. No further evaluator acceptance or paid tests are required. Proceed to the separately authorized final integrated product workflow, not new features or scorer changes. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026).
+
 **Project:** AI Career Platform / AI Job Assistant  
 **Primary implemented domain:** Customer Success  
 **Status:** Active development; pre-evaluator triage complete; extension Mode B committed, LinkedIn enabled (awaiting end-to-end acceptance), Welcome to the Jungle / Otta P2 committed (awaiting live acceptance; not complete); workstreams C–E and Workstream B capture correctness committed; Workstream B Mode B live-round fixes (worker resilience, selective re-observation, evidence-based updates, LinkedIn listing fallback, residency exclusions, country salary tiers) and every E4-independent gap implemented and verified offline; committed as `58ef504`; Mode B Rev 3 final review committed as `4847751`; **WTTJ Mode B Rev 3 accepted by Alex in the November 7 live round**; LinkedIn Mode B not yet accepted (three jobs read, then LinkedIn answered HTTP 429 to its fourth logged-out page in five minutes); the November 7 follow-up fixes (no Retry per job when the worker has no browser; TENEX.AI Hybrid with remote only by exception; Nearmap Remote within the continental U.S.; Thomson Reuters target total cash; WTTJ refresh dates) implemented, verified offline and approved (not LinkedIn acceptance); a controlled LinkedIn live round pending separate authorization; **November 15: normalization fixes F1–F7 and continuous Mode B (LinkedIn and Welcome to the Jungle) implemented and verified offline on top of `eacf5c2`, live-accepted November 17–18 (LinkedIn after one Resume) and committed as `05cb9c6`; the November 18 follow-up (bounded LinkedIn loading, Mode B role-family title check, apply-link evidence) committed as `e881b4c`**; **November 22: universal pre-capture target job titles and opportunity management (Move to, bulk actions, Dismissed restore and permanent deletion) implemented and verified offline on top of `85727dd`, approved and committed as `eaa0297`**; **November 23: automatic triage of configured-source jobs after ingestion and processing-status visibility (dashboard triage badge and summary, opportunity-page breakdown) implemented and verified offline, approved and committed with it as `eaa0297`; next: the read-only triage coverage audit of Alex's opportunities, then a separate backfill decision**; **November 25: Feature 14B final corrections (triage-to-lifecycle routing and the historical cleanup command, dashboard triage results, Possible Duplicates review, the duplicate-notice fix, identifier-first duplicate lookup, the stale-client doctor check; migration 30) implemented and verified offline, approved by Alex and committed (with the per-listing Keep/Dismiss correction); next: Alex's dry run of `pnpm triage:route-historical` on the acceptance database**
-**Last updated:** November 25, 2026
+**Last updated:** December 1, 2026
+**Current (December 1, 2026):** the consolidated corrections after the November 30 live acceptance are implemented and verified offline (uncommitted): Organizational Maturity prompt v8, the 8-call Budget page minimum, the worker lease and routing diagnostics, a pre-send spending ceiling and the rejected-output diagnostic. Live re-acceptance needs separate authorization.
+**Current (November 30, 2026):** final evaluator corrections C1–C5 and the GPT-6.1 Terra routing (policy v5) are implemented and verified offline (uncommitted); integrated evaluator acceptance, including the bridge validation, migration 32 on the acceptance database and closeout each await separate approval.
 
 ## Purpose
 
@@ -352,16 +358,18 @@ Unknown stays Unknown. Raw text and provenance remain preserved. Salary amounts 
 | Operation | Execution |
 | --- | --- |
 | Hard Filters | Deterministic |
-| JD Reconstruction | GPT-5.6 Terra |
+| JD Reconstruction | GPT-6.1 Terra |
 | Job Evaluation | GPT-5.6 Luna |
 | Company Alignment | GPT-6 Luna |
 | Organizational Maturity | GPT-5.6 Luna |
 | Alex Fit | GPT-5.6 Luna |
 | Burnout Risk | GPT-6 Luna |
-| Resume Match | GPT-5.6 Terra |
+| Resume Match (including Effective Seniority) | GPT-6.1 Terra |
 | Opportunity Priority | GPT-5.6 Luna |
 | Ghost Job Risk | Deterministic when posting-history evidence is insufficient |
 | Final Recommendation | Deterministic application logic |
+
+Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` (November 30, 2026): JD Reconstruction and Resume Match (including Effective Seniority) run on GPT-6.1 Terra (`gpt-6.1-terra`, pricing `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write, $5 output per million tokens); every Luna assignment is unchanged. Adoption is provisional until integrated evaluator acceptance; earlier evaluations keep the model, pricing and policy they recorded.
 
 Routing is an execution detail and does not change stage semantics or recommendation rules.
 
