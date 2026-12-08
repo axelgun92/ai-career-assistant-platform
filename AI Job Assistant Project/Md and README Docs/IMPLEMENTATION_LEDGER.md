@@ -25,7 +25,7 @@ Read this first after any context compaction, session interruption or usage-limi
 | 1 | WP-C1 coverage infrastructure (INTERIM) | complete (commit below) |
 | 2 | WP-L1 detection / interpretation / comparison | complete |
 | 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (f770950; backup pushed) |
-| 4 | WP-L3 triage / fingerprints | complete (pending full integration run + commit) |
+| 4 | WP-L3 triage / fingerprints | complete (23c8785; integration 630/630) |
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | pending |
 | 6 | WP0 reconcile | pending |
 | 7 | WP1 Adzuna removal | pending |
@@ -71,4 +71,4 @@ Read this first after any context compaction, session interruption or usage-limi
 - None.
 
 ## Next action
-- Commit WP-L3 after the full integration run; then WP-L4: semantic parity across the 8 paths (PATH_INTEGRATION cells), the 25-item mixed-language Mode B batch, update matrix cell statuses and set INTERIM enforcement to "enforce", full gate (unit, integration, E2E retries 0, typecheck, lint, build, extension build, prisma validate), Codex verification handoff, documentation incl. the 4 Word docs, Alex approval checkpoint before pushing to integration/final-evaluator-product.
+- WP-L4: semantic parity across the 8 paths (PATH_INTEGRATION cells), the 25-item mixed-language Mode B batch, update matrix cell statuses and set INTERIM enforcement to "enforce", full gate (unit, integration, E2E retries 0, typecheck, lint, build, extension build, prisma validate), Codex verification handoff, documentation incl. the 4 Word docs, Alex approval checkpoint before pushing to integration/final-evaluator-product.
