@@ -145,9 +145,10 @@ describe("verified adapters: common contract", () => {
     for (const key of Object.keys(configs)) expect(meta(key).sanitization).toEqual([]);
   });
 
-  it("registers SmartRecruiters (verified against BoschGroup) and keeps Adzuna unverified", () => {
+  it("registers SmartRecruiters (verified against BoschGroup); Adzuna is no longer a source (removed December 8, 2026)", () => {
     expect(defaultAdapterRegistry.get("smartrecruiters")?.verified).toBe(true);
-    expect(defaultAdapterRegistry.get("adzuna")?.verified).toBe(false);
+    expect(defaultAdapterRegistry.get("adzuna")).toBeUndefined();
+    expect(defaultAdapterRegistry.list().map((adapter) => adapter.key)).not.toContain("adzuna");
   });
 });
 

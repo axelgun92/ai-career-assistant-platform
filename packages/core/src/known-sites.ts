@@ -34,7 +34,6 @@ export const knownSites: readonly KnownSite[] = [
   { key: "himalayas", name: "Himalayas", category: "JOB_BOARD", matches: within("himalayas.app") },
   { key: "working-nomads", name: "Working Nomads", category: "JOB_BOARD", matches: within("workingnomads.com") },
   { key: "wellfound", name: "Wellfound", category: "MARKETPLACE", matches: within("wellfound.com") },
-  { key: "adzuna", name: "Adzuna", category: "AGGREGATOR", matches: (host) => /(^|\.)adzuna\.[a-z.]+$/.test(host) },
 ];
 
 export const normalizedSiteHost = (hostname: string) => hostname.toLowerCase().replace(/^www\./, "");

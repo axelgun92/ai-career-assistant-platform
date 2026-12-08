@@ -1,6 +1,6 @@
 // Every implemented source adapter against the shared normalization contract
 // (Feature 14B correction, October 25, 2026). Each adapter's committed
-// fixture (synthetic for the unverified LinkedIn and Adzuna adapters) is
+// fixture (synthetic for the unverified LinkedIn adapter) is
 // collected and every listing followed through the shared retrieved
 // normalizer: what the source states survives, in its own currency, with its
 // compensation basis, application link basis and identifiers; nothing absent
@@ -206,10 +206,6 @@ describe("each adapter: the facts its source states survive normalization", () =
     expect((await find("linkedin", "4100000002")).opportunity).toMatchObject({ applicationUrl: null, remoteStatus: "REMOTE" });
   });
 
-  it("Adzuna (unverified): a stated GBP salary stays GBP, a predicted one is never taken, and its redirect is not an application URL", async () => {
-    expect((await find("adzuna", "5001")).opportunity).toMatchObject({ salaryMin: 45000, salaryMax: 55000, currency: "GBP", employmentType: "FULL_TIME", applicationUrl: null });
-    expect((await find("adzuna", "5002")).opportunity).toMatchObject({ salaryMin: null, salaryMax: null, currency: null });
-  });
 });
 
 describe("the changed application-URL behavior, by basis", () => {

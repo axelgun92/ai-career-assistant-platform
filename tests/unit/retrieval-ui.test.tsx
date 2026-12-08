@@ -57,7 +57,7 @@ const setValue = (element: HTMLInputElement | HTMLSelectElement, value: string) 
 const boardField = { name: "board", label: "Board", help: "The board name.", required: true };
 const adapters: AdapterView[] = [
   { key: "test-board", name: "Test Board", retrievalType: "OFFICIAL_PUBLIC_API_FEED", sourceCategory: "ATS", verified: true, missingEnvironment: [], attribution: null, configFields: [boardField] },
-  { key: "adzuna", name: "Adzuna", retrievalType: "OFFICIAL_PUBLIC_API_FEED", sourceCategory: "AGGREGATOR", verified: false, missingEnvironment: ["ADZUNA_APP_ID", "ADZUNA_APP_KEY"], attribution: "Jobs by Adzuna", configFields: [] },
+  { key: "example-feed", name: "Example Feed", retrievalType: "OFFICIAL_PUBLIC_API_FEED", sourceCategory: "AGGREGATOR", verified: false, missingEnvironment: ["EXAMPLE_FEED_KEY"], attribution: "Jobs by Example Feed", configFields: [] },
 ];
 
 function source(overrides: Partial<SourceView> = {}): SourceView {
@@ -113,7 +113,7 @@ describe("sources manager", () => {
     expect(html).toContain("40 fetched, 3 matched the role terms: 1 new (1 possible duplicate), 1 added to existing, 1 changed, 0 unchanged");
     expect(html).toContain("rate-limited retrieval");
     expect(html).toContain("Archived sources (1)");
-    expect(html).toContain("Adzuna (awaiting verification)");
+    expect(html).toContain("Example Feed (awaiting verification)");
   });
 
   it("enables a source, queues Run now and confirms removal", async () => {
@@ -141,7 +141,7 @@ describe("sources manager", () => {
 
   it("explains why a source cannot be enabled and shows server refusals", async () => {
     fetchMock.mockReturnValue(json({ error: "This source is awaiting verification and cannot be enabled yet", code: "ADAPTER_UNVERIFIED" }, 409));
-    render(<SourcesManager adapters={adapters} sources={[source({ adapterKey: "adzuna", enableBlockedReason: "Awaiting verification against a real response." })]} />);
+    render(<SourcesManager adapters={adapters} sources={[source({ adapterKey: "example-feed", enableBlockedReason: "Awaiting verification against a real response." })]} />);
     expect(container.textContent).toContain("Cannot be enabled: Awaiting verification against a real response.");
     expect(button("Enable").disabled).toBe(true);
     render(<SourcesManager adapters={adapters} sources={[source({ runs: [] })]} />);

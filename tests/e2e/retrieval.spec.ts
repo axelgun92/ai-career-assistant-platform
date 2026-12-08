@@ -138,8 +138,10 @@ test("a changed listing is kept as a linked observation and flagged; a source wi
   await page.getByText(/^Archived sources \(\d+\)$/).click();
   await expect(page.getByRole("region", { name })).toContainText("Archived");
 
-  // Adzuna is listed but cannot be enabled until verified and configured.
-  await expect(page.getByRole("form", { name: "Add a source" }).getByLabel("Source type")).toContainText("Adzuna (awaiting verification)");
+  // Adzuna was removed (December 8, 2026); an unverified adapter is listed but cannot be enabled.
+  const sourceType = page.getByRole("form", { name: "Add a source" }).getByLabel("Source type");
+  await expect(sourceType).not.toContainText("Adzuna");
+  await expect(sourceType).toContainText("LinkedIn (awaiting verification)");
 });
 
 async function addSource(page: Page, adapterKey: string, name: string, fields: Record<string, string> = {}) {

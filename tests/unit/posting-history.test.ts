@@ -145,7 +145,7 @@ describe("listing coverage", () => {
   it("declares removal capability only for Greenhouse, Lever, Ashby, Workday and SmartRecruiters", () => {
     const capable = defaultAdapterRegistry.list().filter(isRemovalCapable).map((adapter) => adapter.key).sort();
     expect(capable).toEqual(["ashby", "greenhouse", "lever", "smartrecruiters", "workday"]);
-    for (const key of ["wellfound", "himalayas", "remote-ok", "working-nomads", "workable", "we-work-remotely", "adzuna", "welcome-to-the-jungle"]) {
+    for (const key of ["wellfound", "himalayas", "remote-ok", "working-nomads", "workable", "we-work-remotely", "welcome-to-the-jungle"]) {
       expect(isRemovalCapable(defaultAdapterRegistry.get(key)!)).toBe(false);
     }
   });

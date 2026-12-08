@@ -7,7 +7,6 @@ import { customerSuccessDiscoveryConfiguration } from "@ai-career/customer-succe
 import { compareListings, scopedListingId } from "@ai-career/deduplication";
 import {
   AdapterError,
-  adzunaAdapter,
   buildRetrievedListing,
   createFetchTransport,
   createFixtureTransport,
@@ -361,8 +360,8 @@ describe("transport and politeness", () => {
   });
 
   it("redacts credentials from URLs in errors", () => {
-    expect(redactUrl("https://api.adzuna.com/v1/api/jobs/us/search/1?app_id=abc&app_key=secret&what=cs")).toBe(
-      "https://api.adzuna.com/v1/api/jobs/us/search/1?app_id=REDACTED&app_key=REDACTED&what=cs",
+    expect(redactUrl("https://api.example.com/v1/jobs/us/search/1?app_id=abc&app_key=secret&what=cs")).toBe(
+      "https://api.example.com/v1/jobs/us/search/1?app_id=REDACTED&app_key=REDACTED&what=cs",
     );
     const error = new AdapterError("HTTP_STATUS", "x", { url: "https://h.example.com/?api_key=secret" });
     expect(error.details.url).not.toContain("secret");
@@ -547,13 +546,8 @@ describe("canonical application link precedence", () => {
 });
 
 describe("adapter registry", () => {
-  it("lists Adzuna as unverified and requiring its credentials", async () => {
-    const adzuna = defaultAdapterRegistry.get("adzuna")!;
-    expect(adzuna).toBe(adzunaAdapter);
-    expect(adzuna.verified).toBe(false);
-    expect(adzuna.requiredEnv).toEqual(["ADZUNA_APP_ID", "ADZUNA_APP_KEY"]);
-    await expect(adzuna.collect(context({}), adzuna.configSchema.parse({}))).rejects.toMatchObject({ code: "CONFIG" });
-    // Credentials are placeholders filled in only by pnpm sources:verify.
-    expect(adzuna.verificationUrl(adzuna.configSchema.parse({}))).toContain("app_key=%7BADZUNA_APP_KEY%7D");
+  it("no longer lists Adzuna (removed December 8, 2026; WP1)", () => {
+    expect(defaultAdapterRegistry.get("adzuna")).toBeUndefined();
+    expect(defaultAdapterRegistry.list().some((adapter) => /adzuna/i.test(`${adapter.key} ${adapter.name}`))).toBe(false);
   });
 });

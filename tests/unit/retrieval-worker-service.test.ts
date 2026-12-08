@@ -6,7 +6,7 @@ import { type RawOpportunity, type RetrievedListingResult } from "@ai-career/cor
 import { customerSuccessDiscoveryConfiguration } from "@ai-career/customer-success";
 import type { RetrievalRunRecord, RetrievalSourceRecord } from "@ai-career/database";
 import { RetrievalSourceError } from "@ai-career/database";
-import { createAdapterRegistry, createFixtureTransport } from "@ai-career/discovery";
+import { createAdapterRegistry, createFixtureTransport, defaultAdapterRegistry } from "@ai-career/discovery";
 import { createRetrievalService, RetrievalServiceError, type RetrievalStore } from "../../apps/web/src/server/retrieval-service";
 import { createRetrievalWorker, runRetrievalWorkerLoop, type RetrievalRunStore } from "../../apps/web/src/server/retrieval-worker";
 import { createTestAdapter, jsonResponse, testBoardUrl } from "../support/retrieval-test-adapter";
@@ -277,6 +277,19 @@ describe("retrieval sources service", () => {
     await expect(service.create({ adapterKey: "test-board", config: {} })).rejects.toMatchObject({ code: "CONFIG_INVALID" });
     await expect(service.create({ adapterKey: "nope", config: {} })).rejects.toMatchObject({ code: "ADAPTER_UNKNOWN" });
     await expect(service.create({ adapterKey: "test-board", config: { board: "a" }, scheduleMinutes: 5 })).rejects.toMatchObject({ code: "REQUEST_INVALID" });
+  });
+
+  it("Adzuna (removed December 8, 2026): cannot be added; an existing row shows as an unknown type and cannot be enabled", async () => {
+    const stored = sourceRecord({ id: "1a2b3c4d-0000-4000-8000-00000000ad21", adapterKey: "adzuna", enabled: false, config: { country: "gb" } });
+    const store = fakeSourceStore([stored]);
+    const service = createRetrievalService({ store, registry: defaultAdapterRegistry, env: () => ({}) });
+    await expect(service.create({ adapterKey: "adzuna", config: { country: "gb" } })).rejects.toMatchObject({ code: "ADAPTER_UNKNOWN", status: 400 });
+    const summary = await service.get(stored.id);
+    expect(summary.adapter).toBeNull();
+    expect(summary.enableBlockedReason).toBe("This source's adapter is no longer available.");
+    await expect(service.update(stored.id, { enabled: true })).rejects.toMatchObject({ code: "ADAPTER_UNVERIFIED" });
+    // Nothing about the stored row is transformed or removed.
+    expect(store.update).not.toHaveBeenCalled();
   });
 
   it("refuses to enable an unverified adapter or one missing its environment", async () => {

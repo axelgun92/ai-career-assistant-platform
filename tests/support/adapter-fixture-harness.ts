@@ -21,10 +21,10 @@ import { createFixtureBrowser, jobPage, parsePage, searchPage } from "./linkedin
 // Every source adapter that produces listings, collected from its committed
 // fixture (trimmed from the real verification response; see each meta.json),
 // with the same follow-up responses its own suite uses, so the listings can
-// be followed through the shared normalizer and persistence. LinkedIn and
-// Adzuna (implemented, unverified and disabled) use synthetic pages and a
-// synthetic response in the shape their parsers read. Nothing reaches the
-// network.
+// be followed through the shared normalizer and persistence. LinkedIn
+// (implemented, unverified and disabled) uses synthetic pages in the shape
+// its parser reads. Nothing reaches the network. (Adzuna was removed on
+// December 8, 2026, WP1.)
 
 const fixtures = path.resolve("tests/fixtures/sources");
 const read = (adapter: string, file: string) => readFileSync(path.join(fixtures, adapter, file), "utf8");
@@ -37,7 +37,7 @@ const html = (body: string): Omit<TransportResponse, "url"> => ({ status: 200, c
 
 export const fixtureAdapterKeys = [
   "greenhouse", "lever", "ashby", "smartrecruiters", "remote-ok", "we-work-remotely", "himalayas", "working-nomads",
-  "workday", "workable", "wellfound", "linkedin", "adzuna",
+  "workday", "workable", "wellfound", "linkedin",
 ] as const;
 export type FixtureAdapterKey = (typeof fixtureAdapterKeys)[number];
 
@@ -54,29 +54,8 @@ const configs: Record<FixtureAdapterKey, unknown> = {
   workable: {},
   wellfound: {},
   linkedin: {},
-  adzuna: { country: "gb", query: "customer success" },
 };
 
-// A synthetic Adzuna search response (the adapter is unverified: no real
-// response was ever captured): one advert with a stated (not predicted) GBP
-// salary and one with a predicted salary, which is never taken.
-export const adzunaSynthetic = {
-  count: 2,
-  results: [
-    {
-      id: "5001", title: "Customer Success Manager", description: "Own onboarding and renewals for UK customers.",
-      redirect_url: "https://www.adzuna.co.uk/jobs/land/ad/5001?se=abc", created: "2026-10-15T09:00:00Z",
-      company: { display_name: "Britco" }, location: { display_name: "London, UK" },
-      salary_min: 45000, salary_max: 55000, salary_is_predicted: "0", contract_time: "full_time",
-    },
-    {
-      id: "5002", title: "Customer Success Lead", description: "Lead a customer success team.",
-      redirect_url: "https://www.adzuna.co.uk/jobs/land/ad/5002", created: "2026-10-16T09:00:00Z",
-      company: { display_name: "Predictco" }, location: { display_name: "Leeds, UK" },
-      salary_min: 50000, salary_max: 60000, salary_is_predicted: "1", contract_time: "full_time",
-    },
-  ],
-};
 
 export const keepAll = () => true;
 
@@ -96,10 +75,6 @@ export async function collectFixture(key: FixtureAdapterKey): Promise<RawOpportu
     responses[adapter.verificationUrl(config)] = html(read("wellfound", "response.html"));
   } else if (key === "we-work-remotely") {
     responses[adapter.verificationUrl(config)] = { status: 200, contentType: "application/rss+xml", body: read("we-work-remotely", "response.rss") };
-  } else if (key === "adzuna") {
-    responses[adapter.verificationUrl(config).replace("%7BADZUNA_APP_ID%7D", "id").replace("%7BADZUNA_APP_KEY%7D", "key").replace("results_per_page=5", "results_per_page=50")] =
-      json(adzunaSynthetic);
-    context.env = { ADZUNA_APP_ID: "id", ADZUNA_APP_KEY: "key" };
   } else if (key !== "linkedin") {
     responses[adapter.verificationUrl(config)] = json(read(key, "response.json"));
   }
