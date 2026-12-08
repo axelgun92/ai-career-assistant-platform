@@ -96,11 +96,15 @@ function topScript(value: string): string | null {
   return best;
 }
 
+// Shares of the text's letters per script. Only letters are counted on both
+// sides: franc's script ranges also match combining marks (Devanagari vowel
+// signs, Hebrew points), which are not letters, so counting them made a
+// share exceed 1 and the facts invalid (found by the WP-L4 Mode B batch).
 export function scriptShares(text: string): Array<{ script: string; share: number }> {
   const total = letters(text) || 1;
   const shares: Array<{ script: string; share: number }> = [];
   for (const [script, expression] of Object.entries(francExpressions)) {
-    const count = (text.match(expression) ?? []).length;
+    const count = (text.match(expression) ?? []).filter((match) => /^\p{L}+$/u.test(match)).length;
     if (count) shares.push({ script: scriptCodes[script] ?? script, share: Math.round((count / total) * 100) / 100 });
   }
   return shares.filter((entry) => entry.share > 0).sort((a, b) => b.share - a.share);

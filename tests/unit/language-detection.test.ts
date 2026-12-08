@@ -5,6 +5,7 @@
 // languages and constructed bilingual / partial / boilerplate cases.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { assessedJdLanguageSchema } from "@ai-career/core";
 import { detectJdLanguages, francTopLanguage, htmlToText, jdLanguageDetectionParameters, rankedDistances } from "@ai-career/normalization";
 
 const real = (file: string) => readFileSync(`tests/fixtures/real-evidence/language/${file}`, "utf8");
@@ -147,5 +148,22 @@ describe("complete versus partial versions (role coverage)", () => {
     // coverage: *.*.jdLanguage.UI_LOCALE_NOT_EVIDENCE
     expect(detectJdLanguages(withUrl).languages.map((language) => language.code)).toEqual(["fr"]);
     expect(detectJdLanguages.length).toBe(1);
+  });
+});
+
+describe("facts are always valid", () => {
+  // Regression (WP-L4 Mode B batch): franc's script ranges also match
+  // combining marks, which made Devanagari and Hebrew script shares exceed 1
+  // and the posting fail normalization as unreadable.
+  it("every unsupported-language text gives schema-valid facts with script shares within 0–1", () => {
+    const texts = JSON.parse(readFileSync("tests/fixtures/synthetic/language/unsupported.json", "utf8")) as Record<string, string>;
+    for (const [code, text] of Object.entries(texts)) {
+      const facts = detectJdLanguages(text);
+      expect(assessedJdLanguageSchema.safeParse(facts).success, code).toBe(true);
+      for (const script of facts.scripts) expect(script.share, `${code} ${script.script}`).toBeLessThanOrEqual(1);
+    }
+    const marathi = detectJdLanguages(texts.mar!);
+    expect(marathi.scripts).toEqual([{ script: "Deva", share: 1 }]);
+    expect(marathi.state).toBe("UNRECOGNIZED");
   });
 });
