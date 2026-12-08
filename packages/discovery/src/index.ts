@@ -8,7 +8,6 @@ export * from "./collection";
 export * from "./embedded-state";
 export * from "./browser";
 export * from "./registry";
-export { adzunaAdapter } from "./adapters/adzuna";
 export { ashbyAdapter, ashbySalaryText, ashbyStructuredSalary } from "./adapters/ashby";
 export { greenhouseAdapter } from "./adapters/greenhouse";
 export { himalayasAdapter, himalayasPageUrl } from "./adapters/himalayas";

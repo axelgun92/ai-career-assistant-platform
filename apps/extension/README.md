@@ -262,7 +262,7 @@ A real evaluation is optional. If you want one, restart the app with your own AI
 - Greenhouse, Lever, Ashby and SmartRecruiters;
 - Remote OK, We Work Remotely, Himalayas and Working Nomads;
 - Workday, Workable, Wellfound, LinkedIn (logged out, as before) and Welcome to the Jungle / Otta;
-- Adzuna, only from a genuine Adzuna-hosted page; otherwise record it as not retested.
+- (Adzuna was part of this October 26 retest; it was removed as a source on December 8, 2026, and an Adzuna page is now an ordinary capture.)
 
 On each opportunity, check both the fields fixed in this batch and the fields that already worked:
 - title, company and location (a remote role shows where it may be done from, never only an optional office);

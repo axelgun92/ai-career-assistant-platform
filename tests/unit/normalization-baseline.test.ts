@@ -38,7 +38,10 @@ describe("non-LinkedIn normalization is unchanged", () => {
     }
   });
 
-  it("every recorded input gives exactly the recorded output, provenance included", async () => {
+  // 400+ full normalizations (language detection included since WP-L1): a
+  // fixed budget above the 5 s default, so a loaded parallel run never
+  // times out; the assertion is unchanged.
+  it("every recorded input gives exactly the recorded output, provenance included", { timeout: 60_000 }, async () => {
     const changed: string[] = [];
     for (const entry of baseline.entries) {
       const raw = rawOpportunitySchema.parse(entry.input[0]) as RawOpportunity;

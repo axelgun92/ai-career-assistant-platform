@@ -28,7 +28,7 @@ Read this first after any context compaction, session interruption or usage-limi
 | 4 | WP-L3 triage / fingerprints | complete (23c8785; integration 630/630) |
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | implemented; full gate green; STOPPED at the checkpoint for Alex approval and Codex verification |
 | 6 | WP0 reconcile | complete (plan updated in place: "WP0 reconciliation") |
-| 7 | WP1 Adzuna removal | pending |
+| 7 | WP1 Adzuna removal | complete |
 | 8 | WP2 coverage PRODUCT_WIDE | pending |
 | 9 | WP3 shared corrections (Codex verification) | pending |
 | 10 | WP4 source mappings (V4 gate) | pending |
@@ -71,10 +71,12 @@ Read this first after any context compaction, session interruption or usage-limi
 
 - WP-L4: `tests/unit/language-path-parity.test.ts` (6: 5 postings × every source × path + structured language); `tests/integration/language-mode-b-batch.test.ts` (25 jobs: 12 EVALUATE, 3 NEEDS_REVIEW, 10 REJECT; 25 page reads; 0 admissions for rejects; all rejects dismissed TRIAGE_REJECT; 0 semantic-operation attempts). Coverage: all 64 pending INTERIM cells now RT; INTERIM_WORKSTREAM enforced; 0 UV/PROPOSED_DEFER in INTERIM scope. Differential vs d876351 re-run: 1,672 INTENDED, 0 UNINTENDED, triage unchanged. Static gate: typecheck, lint, prisma validate, db:verify-migrations (33), extension build, web build — all pass. Unit 3043 passed / 1 known worktree failure; integration 631/631; E2E 81/81 (retries 0, 13.9 min). Evaluator-related diff since d876351: only triage files and the subject omission in `evaluation-repository.ts`; no evaluator package, prompt, routing or budget file.
 
+- WP1: adapter file, registry entry/export, known-sites host and `.env.example` variables removed; harness key, synthetic response and the 2 `content-hashes-e6bacc6.json` keys removed; tests changed to removal regressions (`ADAPTER_UNKNOWN` on create; stored row `adapter: null`, "no longer available", enable refused, no store write; Adzuna URL generic capture; registry lacks it); UI and redaction tests use neutral adapters/hosts; evaluator-subject regression ignores only the baseline's 2 Adzuna listings (all other subjects still byte-identical). `platformNames` keeps "adzuna" (generic list, approved). `normalization-baseline` replay given a 60 s budget (it timed out at the 5 s default under full parallel load; assertion unchanged). Unit 3042 passed / 1 known worktree failure; typecheck, lint, retrieval E2E 5/5 (first attempt: dev-server cold-start timeout, not a test failure).
+
 - WP-L1: detector on 75 real documents: all CONFIDENT, correct language; 35 unsupported languages: 33 caught (residual Occitan, Scots as documented). Language unit tests: detection 16, requirements 16, eligibility/proficiency 40, posting-language facts 4. Differential vs d876351: 1,672 INTENDED (new fields + their provenance), 0 UNINTENDED, triage unchanged. Frozen baseline `non-linkedin.json.gz` regenerated with a guard that fails on any non-language change. Unit suite 3008 passed / 1 known worktree failure; typecheck and lint clean. Coverage: 64 interim cells pending (path integration and WP-L2–L4 cells).
 
 ## Open blockers
 - None.
 
 ## Next action
-- Language closeout push still awaits Alex's approval and Codex verification (HANDOFFS.md); Workstream B continues on the backup branch. Now WP1: Adzuna removal per plan section G (adapter, registry, known-sites host, .env.example, harness/tests/E2E/hash keys, docs status lines; keep the generic platform-name list; unknown adapter keys already handled).
+- Language closeout push still awaits Alex's approval and Codex verification (HANDOFFS.md). Workstream B continues on the backup branch: WP2 — extend the coverage matrix to every remaining field, source and path; PRODUCT_WIDE completeness (enforcement on at the end of WP2).

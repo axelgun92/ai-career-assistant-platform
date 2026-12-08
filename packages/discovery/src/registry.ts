@@ -1,4 +1,3 @@
-import { adzunaAdapter } from "./adapters/adzuna";
 import { ashbyAdapter } from "./adapters/ashby";
 import { greenhouseAdapter } from "./adapters/greenhouse";
 import { himalayasAdapter } from "./adapters/himalayas";
@@ -45,7 +44,6 @@ export const sourceAdapters: readonly AnySourceAdapter[] = [
   workableAdapter,
   wellfoundAdapter,
   linkedinAdapter,
-  adzunaAdapter,
   welcomeToTheJungleAdapter,
 ];
 

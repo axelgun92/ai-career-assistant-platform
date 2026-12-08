@@ -492,7 +492,7 @@ Each source uses the least intrusive method that works. The labels below describ
 
 | Method | Sources | Notes |
 | --- | --- | --- |
-| Official API or feed | Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, We Work Remotely, Adzuna | We Work Remotely: the all-jobs RSS feed (`remote-jobs.rss`) with the local title filter; Adzuna only once credentials exist and it is verified (disabled) |
+| Official API or feed | Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, We Work Remotely | We Work Remotely: the all-jobs RSS feed (`remote-jobs.rss`) with the local title filter; Adzuna only once credentials exist and it is verified (disabled) |
 | Public feed | Working Nomads | The public `exposed_jobs` JSON feed (labelled an official public feed in code); the site's internal `/jobsapi/_search` is not used, intercepted or replayed |
 | Public structured data, no browser | Workday, Workable | Workday tenant career-site JSON; Workable's anonymous search JSON (not its large XML feed) |
 | Public data embedded in a webpage | Wellfound | The role page's embedded state; at least 12 seconds between requests, sequential |

@@ -2,8 +2,6 @@
   "note": "Content hashes of every fixture listing, produced by the adapters at commit e6bacc68d9b1af77f69947f41b0475d76b347890 (before the Feature 14B normalization corrections), through tests/support/adapter-fixture-harness.ts. The shared-normalization changes must not change any of them.",
   "commit": "e6bacc68d9b1af77f69947f41b0475d76b347890",
   "hashes": {
-    "adzuna:5001": "4a75114badbf42bf0b74a65b70a8a30bdbd3bd1b0cc80f6649cc3e10b5b3f6fa",
-    "adzuna:5002": "e94d76121c518c213362f678bef37f377f5badc8998e9cfd43b2954f88301c52",
     "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "0cece916cff7cb7c07626c47d91d7604b6c638e7acfa16574cc844e3635498e8",
     "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "3fb698591c81b588824e055bd5ad4647efcf61e7204a2065b4441cde44c635d5",
     "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "be6fb7d82ff2a8465ee22c67edeaaeaf1e58468ae5aa0e12ca154ab934acfbf9",

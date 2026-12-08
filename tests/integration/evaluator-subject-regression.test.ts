@@ -93,7 +93,12 @@ describe("evaluator subjects are byte-identical to the accepted baseline", () =>
       writeFileSync(process.env.RECORD_EVALUATOR_SUBJECTS, `${JSON.stringify(subjects, null, 1)}\n`);
       return;
     }
-    const expected = JSON.parse(gunzipSync(readFileSync(expectedFile)).toString("utf8")) as Record<string, string>;
+    // Listings of sources removed since the baseline (Adzuna, December 8,
+    // 2026, WP1) are no longer collected; every other subject must match.
+    const removedSources = ["adzuna"];
+    const recorded = JSON.parse(gunzipSync(readFileSync(expectedFile)).toString("utf8")) as Record<string, string>;
+    const expected = Object.fromEntries(Object.entries(recorded).filter(([label]) => !removedSources.includes(label.split(":")[0]!)));
+    expect(Object.keys(recorded).length - Object.keys(expected).length).toBe(2);
     expect(Object.keys(subjects).sort()).toEqual(Object.keys(expected).sort());
     for (const [label, subject] of Object.entries(subjects)) {
       // coverage: *.*.eligibility:language.EVALUATOR_SUBJECT_UNCHANGED

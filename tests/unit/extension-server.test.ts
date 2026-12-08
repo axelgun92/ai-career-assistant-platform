@@ -57,9 +57,12 @@ describe("capture site classification", () => {
     ["https://himalayas.app/companies/x/jobs/y", "himalayas", "JOB_BOARD"],
     ["https://www.workingnomads.com/jobs/x", "working-nomads", "JOB_BOARD"],
     ["https://wellfound.com/jobs/1-csm", "wellfound", "MARKETPLACE"],
-    ["https://www.adzuna.co.uk/jobs/details/1", "adzuna", "AGGREGATOR"],
   ] as const)("%s is %s (%s)", (url, key, category) => {
     expect(classifyCaptureSite(url)).toMatchObject({ key, category, knownHost: true });
+  });
+
+  it("treats an Adzuna page as a generic capture now that Adzuna is no longer a source (December 8, 2026)", () => {
+    expect(classifyCaptureSite("https://www.adzuna.co.uk/jobs/details/1")).toMatchObject({ host: "adzuna.co.uk", key: "adzuna.co.uk", category: "AGGREGATOR", knownHost: false });
   });
 
   it("treats any other host as an aggregator, the lowest link precedence, and keeps the real host", () => {

@@ -487,7 +487,7 @@ How each source is read (least intrusive method that works):
 
 | Method | Sources |
 | --- | --- |
-| Official API or feed | Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, We Work Remotely (RSS), Adzuna (once credentials exist and it is verified) |
+| Official API or feed | Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, We Work Remotely (RSS) |
 | Public feed | Working Nomads (`exposed_jobs` JSON) |
 | Public structured data, no browser | Workday (tenant career-site JSON), Workable (anonymous search JSON) |
 | Public data embedded in a webpage | Wellfound (conservative 12-second cadence) |
