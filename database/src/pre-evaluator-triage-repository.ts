@@ -10,6 +10,7 @@ import {
 import { Prisma } from "../generated/prisma/client";
 import { getDatabaseClient } from "./client";
 import { activeConfirmedFacts } from "./confirmed-fact-repository";
+import { storedLanguageProfile } from "./user-eligibility-repository";
 import {
   residencyRequirement,
   storedEligibilityFacts,
@@ -92,6 +93,10 @@ export class PrismaPreEvaluatorTriageRepository {
           jobDescription: true,
           responsibilities: true,
           requirements: true,
+          // Amendment L: the profile-independent language facts ({} = not
+          // assessed). Triage reads them separately (see the service).
+          jdLanguage: true,
+          languageRequirements: true,
           fieldProvenance: {
             where: { fieldName: "remoteStatus", supersededAt: null, normalizedValue: { equals: "REMOTE_BY_EXCEPTION" } },
             select: { id: true },
@@ -126,6 +131,8 @@ export class PrismaPreEvaluatorTriageRepository {
         compensationTiers: compensationTierSchema.array().catch([]).parse(opportunity.compensationTiers),
         remoteByException: opportunity.fieldProvenance.length > 0,
         fullTimeScheduleConfirmed: false,
+        jdLanguage: opportunity.jdLanguage as unknown,
+        languageRequirements: opportunity.languageRequirements as unknown,
     };
     return {
       opportunity: applyConfirmedFacts(captured, confirmed),
@@ -136,12 +143,16 @@ export class PrismaPreEvaluatorTriageRepository {
       text: [opportunity.jobDescription, opportunity.responsibilities, opportunity.requirements].filter(Boolean).join("\n\n"),
       domain: opportunity.domain,
       profile,
+      // Exactly the two geographic lists, as before Amendment L: the
+      // language profile is loaded separately, so it never enters the
+      // original fingerprint component.
       eligibility: eligibility
         ? {
             authorizedRegions: eligibility.authorizedRegions,
             citizenshipRegions: eligibility.citizenshipRegions,
           }
         : null,
+      languageProfile: storedLanguageProfile(eligibility?.languageProfile ?? null),
     };
   }
 

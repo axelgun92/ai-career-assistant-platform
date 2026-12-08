@@ -1,4 +1,4 @@
-import type { NormalizedOpportunity, PreEvaluatorTriageReason, UserWorkEligibility } from "@ai-career/core";
+import { isAssessedJdLanguage, isAssessedLanguageRequirements, type LanguageProfile, type NormalizedOpportunity, type PreEvaluatorTriageReason, type UserWorkEligibility } from "@ai-career/core";
 import { loadCustomerSuccessPreferencesFromProfile, triageCustomerSuccessOpportunity } from "@ai-career/customer-success";
 import {
   readOnlyTransaction,
@@ -6,6 +6,7 @@ import {
   residencyRequirement,
   storedCompensationTiers,
   storedEligibilityFacts,
+  storedLanguageProfile,
   storedWorkArrangements,
   type StoredOpportunityFacts,
   type StoredSourceVersion,
@@ -35,7 +36,7 @@ import { renormalizeStoredSourceVersion } from "./source-version-check";
 // database, fetched from a site or sent to a provider.
 
 type Outcome = "EVALUATE" | "NEEDS_REVIEW" | "REJECT";
-type Family = "salary" | "residency" | "workArrangement" | "workAuthorization" | "other";
+type Family = "salary" | "residency" | "workArrangement" | "workAuthorization" | "language" | "other";
 type Kind = "MISSING" | "PRESENT_UNDECIDED" | "CONFIG";
 export type ReasonClass = "STALE" | "B_CURRENT_NORMALIZATION" | "B_OTHER_OBSERVATION" | "CONFIG" | "D_EVIDENCE_INCOMPLETE" | "POSSIBLE_CURRENT_GAP" | "A_ABSENT" | "C_AMBIGUOUS";
 type TriageFacts = Parameters<typeof triageCustomerSuccessOpportunity>[0]["opportunity"];
@@ -66,6 +67,16 @@ const reasonCatalog: Record<string, { family: Family; kind: Kind; signal?: Famil
   // region is outside the user's); present-but-undecided otherwise.
   "work-authorization-unresolved": { family: "workAuthorization", kind: "MISSING", signal: "workAuthorization" },
   "work-eligibility-not-configured": { family: "workAuthorization", kind: "CONFIG" },
+  // Amendment L (December 8, 2026): language reasons. The facts are present;
+  // the posting's language or wording does not decide.
+  "language-detection-uncertain": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-detection-insufficient": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-jd-unrecognized": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-jd-unsupported": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-requirement-unmet": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-requirement-ambiguous": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-requirement-condition-unresolved": { family: "language", kind: "PRESENT_UNDECIDED" },
+  "language-requirements-not-interpreted": { family: "language", kind: "PRESENT_UNDECIDED" },
 };
 
 export const reasonInfo = (code: string) => reasonCatalog[code] ?? { family: "other" as Family, kind: "PRESENT_UNDECIDED" as Kind };
@@ -122,6 +133,8 @@ export interface ReviewCase {
   reasons: PreEvaluatorTriageReason[];
   assessedProfileVersion: number | null;
   stored: TriageFacts;
+  // Amendment L: the stored, profile-independent language facts ({} = not assessed).
+  storedLanguage?: { jdLanguage: unknown; languageRequirements: unknown };
   versions: ReviewVersion[];
   duplicates: ReviewDuplicate[];
 }
@@ -129,6 +142,7 @@ export interface ReviewCase {
 export interface ReviewContext {
   activeProfile: { id: string; version: number; domainPreferences: unknown } | null;
   eligibility: UserWorkEligibility | null;
+  languageProfile?: LanguageProfile | null;
 }
 
 export type Renormalize = (version: StoredSourceVersion) => Promise<{ opportunity: NormalizedOpportunity }>;
@@ -178,6 +192,7 @@ type ReadOnlyClient = Pick<ReturnType<typeof createReadOnlyDatabaseClient>, "$tr
 type SummaryRow = {
   id: string; title: string | null; company: string | null; status: string; source: string; sourceType: string | null; createdAt: Date;
   site: string | null; method: string | null; readQuality: string | null; reasons: unknown; assessedProfileVersion: number | null;
+  jdLanguage: unknown; languageRequirements: unknown;
 };
 
 // Every effective NEEDS_REVIEW opportunity with its stored facts, source
@@ -192,7 +207,7 @@ export async function readNeedsReviewCases(
         (SELECT s."sourceMetadata"->'capture'->>'site' FROM "SourceRecord" s WHERE s."opportunityId" = o."id" ORDER BY s."createdAt" ASC LIMIT 1) AS "site",
         (SELECT s."sourceMetadata"->'capture'->>'method' FROM "SourceRecord" s WHERE s."opportunityId" = o."id" ORDER BY s."createdAt" ASC LIMIT 1) AS "method",
         (SELECT s."sourceMetadata"->'capture'->>'readQuality' FROM "SourceRecord" s WHERE s."opportunityId" = o."id" ORDER BY s."createdAt" DESC LIMIT 1) AS "readQuality",
-        t."reasons", t."userProfileVersion" AS "assessedProfileVersion"
+        t."reasons", t."userProfileVersion" AS "assessedProfileVersion", o."jdLanguage", o."languageRequirements"
       FROM "PreEvaluatorTriage" t
       JOIN "Opportunity" o ON o."id" = t."opportunityId"
       LEFT JOIN "Company" c ON c."id" = o."companyId"
@@ -200,13 +215,14 @@ export async function readNeedsReviewCases(
       ORDER BY o."createdAt" ASC, o."id" ASC`;
     const [profile] = await transaction.$queryRaw<Array<{ id: string; version: number; domainPreferences: unknown }>>`
       SELECT p."id", p."version", p."domainPreferences" FROM "ActiveUserProfile" a JOIN "UserProfile" p ON p."id" = a."userProfileId" WHERE a."domain" = 'customer-success'`;
-    const [eligibility] = await transaction.$queryRaw<Array<{ authorizedRegions: string[]; citizenshipRegions: string[] }>>`
-      SELECT "authorizedRegions", "citizenshipRegions" FROM "UserEligibility" WHERE "id" = 'user'`;
+    const [eligibility] = await transaction.$queryRaw<Array<{ authorizedRegions: string[]; citizenshipRegions: string[]; languageProfile: unknown }>>`
+      SELECT "authorizedRegions", "citizenshipRegions", "languageProfile" FROM "UserEligibility" WHERE "id" = 'user'`;
     return {
       rows,
       context: {
         activeProfile: profile ? { id: profile.id, version: Number(profile.version), domainPreferences: profile.domainPreferences } : null,
         eligibility: eligibility ? { authorizedRegions: eligibility.authorizedRegions, citizenshipRegions: eligibility.citizenshipRegions } : null,
+        languageProfile: storedLanguageProfile(eligibility?.languageProfile ?? null),
       } satisfies ReviewContext,
     };
   });
@@ -262,6 +278,7 @@ export async function readNeedsReviewCases(
       reasons: Array.isArray(row.reasons) ? (row.reasons as PreEvaluatorTriageReason[]) : [],
       assessedProfileVersion: row.assessedProfileVersion === null ? null : Number(row.assessedProfileVersion),
       stored: triageFactsOf(latest.opportunity),
+      storedLanguage: { jdLanguage: row.jdLanguage ?? {}, languageRequirements: row.languageRequirements ?? {} },
       versions,
       duplicates,
     });
@@ -299,6 +316,8 @@ const familyFields: Record<Family, (facts: TriageFacts) => Record<string, unknow
     workAuthorizationRequirement: f.workAuthorizationRequirement, workAuthorizationRegions: f.workAuthorizationRegions,
     visaSponsorship: f.visaSponsorship, relocationSupport: f.relocationSupport, employerOfRecordRegions: f.employerOfRecordRegions, location: f.location,
   }),
+  // The language facts are kept beside the triage facts (see ReviewCase).
+  language: () => ({}),
   other: () => ({}),
 };
 
@@ -378,12 +397,18 @@ export async function analyzeNeedsReview(
   renormalize: Renormalize = renormalizeStoredSourceVersion,
 ): Promise<CaseFinding[]> {
   const preferences = context.activeProfile ? loadCustomerSuccessPreferencesFromProfile(context.activeProfile.domainPreferences) : null;
-  const triage = (facts: TriageFacts) =>
-    preferences ? triageCustomerSuccessOpportunity({ opportunity: facts, preferences, eligibility: context.eligibility }) : null;
+  // Language reasons exactly as the triage service adds them: only for
+  // language-assessable facts (the diagnostic does not read confirmed facts).
+  const languageOf = (language: { jdLanguage: unknown; languageRequirements: unknown } | undefined) =>
+    language && (isAssessedJdLanguage(language.jdLanguage) || isAssessedLanguageRequirements(language.languageRequirements))
+      ? { ...language, profile: context.languageProfile ?? null }
+      : null;
+  const triage = (facts: TriageFacts, language?: { jdLanguage: unknown; languageRequirements: unknown }) =>
+    preferences ? triageCustomerSuccessOpportunity({ opportunity: facts, preferences, eligibility: context.eligibility, language: languageOf(language) }) : null;
   const findings: CaseFinding[] = [];
   for (const item of cases) {
     const codes = sorted(item.reasons.map((reason) => reason.code));
-    const storedNow = triage(item.stored);
+    const storedNow = triage(item.stored, item.storedLanguage);
     const storedNowCodes = new Set(storedNow?.reasons.map((reason) => reason.code) ?? codes);
     const storedReproduces = storedNow !== null && storedNow.outcome === "NEEDS_REVIEW" && sorted(storedNowCodes).join() === codes.join();
     // Each version through the current normalization, then triage.
@@ -402,7 +427,7 @@ export async function analyzeNeedsReview(
           visaSponsorship: opportunity.visaSponsorship ?? null, relocationSupport: opportunity.relocationSupport ?? null,
           employerOfRecordRegions: opportunity.employerOfRecordRegions ?? [],
         };
-        const result = triage(facts);
+        const result = triage(facts, { jdLanguage: opportunity.jdLanguage ?? {}, languageRequirements: opportunity.languageRequirements ?? {} });
         current.push(result ? { version, facts, codes: new Set(result.reasons.map((reason) => reason.code)), outcome: result.outcome } : null);
       } catch {
         renormalizationFailed = true;

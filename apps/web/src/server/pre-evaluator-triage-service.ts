@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import {
   effectivePreEvaluatorTriageOutcome,
+  isAssessedJdLanguage,
+  isAssessedLanguageRequirements,
+  languageEligibility,
+  languageEligibilityRulesVersion,
   type PreEvaluatorTriageManualDecision,
   type PreEvaluatorTriageReason,
 } from "@ai-career/core";
@@ -81,23 +85,40 @@ export function createPreEvaluatorTriageService(dependencies: {
       throw new Error("Pre-evaluator triage input is unavailable");
     }
     const preferences = loadCustomerSuccessPreferencesFromProfile(loaded.profile.domainPreferences);
+    // Amendment L (Language Eligibility Plan §3.6): the language facts (with
+    // confirmed language facts applied) leave the opportunity object before
+    // the existing triage and fingerprint, so those stay exactly as before.
+    const { jdLanguage, languageRequirements, ...facts } = loaded.opportunity;
     // The explicit position evidence in the listing's own title and stored
     // description (people-management duties, a full-time schedule); a
     // full-time schedule the user confirmed counts as stated.
-    const evidence = readPositionEvidence({ title: loaded.opportunity.title, description: loaded.text });
+    const evidence = readPositionEvidence({ title: facts.title, description: loaded.text });
     const opportunity = {
-      ...loaded.opportunity,
-      evidence: loaded.opportunity.fullTimeScheduleConfirmed
+      ...facts,
+      evidence: facts.fullTimeScheduleConfirmed
         ? { ...evidence, fullTimeSchedule: { sourceText: "Full-time schedule confirmed by you" } }
         : evidence,
     };
-    const assessment = triageCustomerSuccessOpportunity({ opportunity, preferences, eligibility: loaded.eligibility });
+    const confirmedLanguage = loaded.confirmed.filter((fact) => fact.fieldName === "jdLanguages" || fact.fieldName === "languageRequirements");
+    // A job is language-assessable when its facts are assessed or the user
+    // confirmed language facts. Only then does the language component join
+    // the fingerprint: an unassessed job's fingerprint is byte-identical to
+    // the one before Amendment L, whatever the language profile.
+    const assessable = isAssessedJdLanguage(jdLanguage) || isAssessedLanguageRequirements(languageRequirements) || confirmedLanguage.length > 0;
+    const language = { jdLanguage, languageRequirements, profile: loaded.languageProfile };
+    const assessment = triageCustomerSuccessOpportunity({ opportunity, preferences, eligibility: loaded.eligibility, language: assessable ? language : null });
     const inputFingerprint = fingerprint({
       rules: customerSuccessTriageRulesVersion,
       opportunity,
       preferences: { salary: preferences.salary, location: preferences.location, workArrangement: preferences.workArrangement },
       eligibility: loaded.eligibility,
       profile: input.profile,
+      // The language assessment itself (statuses and reasons, from the
+      // facts with confirmed facts applied and the profile), not the raw
+      // detector output: evidence excerpts and character counts change with
+      // any edit to the description, and must not make a job stale when its
+      // language assessment is unchanged.
+      ...(assessable ? { language: { rules: languageEligibilityRulesVersion, result: languageEligibility(language) } } : {}),
     });
     return { assessment, inputFingerprint };
   }

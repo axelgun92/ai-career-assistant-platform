@@ -2,10 +2,12 @@ import {
   geographyCountryNames,
   geographyRegionNames,
   geographySubdivisionNames,
+  languageEligibility,
   parseGeographyList,
   preEvaluatorTriageAssessmentSchema,
   residencyRequirementFor,
   workAuthorizationRelevance,
+  type LanguageProfile,
   type NormalizedOpportunity,
   type PreEvaluatorTriageAssessment,
   type PreEvaluatorTriageReason,
@@ -358,10 +360,28 @@ function authorizationReasons(
 // reviewed); geography-aware salary tiers; the minimum-based salary wording.
 export const customerSuccessTriageRulesVersion = "cs-triage-2026-11-30";
 
+// Amendment L (December 8, 2026): the language reasons, from the
+// profile-independent language facts (confirmed facts applied) and the
+// platform-level language profile. Nothing when the profile is not
+// configured or the facts are not assessed. The language rules have their
+// own version (languageEligibilityRulesVersion); the reasons of the other
+// families, and customerSuccessTriageRulesVersion, are unchanged.
+export interface TriageLanguageInput {
+  jdLanguage: unknown;
+  languageRequirements: unknown;
+  profile: LanguageProfile | null;
+}
+
+export function languageReasons(language: TriageLanguageInput | null | undefined): PreEvaluatorTriageReason[] {
+  if (!language) return [];
+  return languageEligibility(language).reasons.map((reason) => ({ code: reason.code, fields: [...reason.fields], disposition: reason.disposition, message: reason.message }));
+}
+
 export function triageCustomerSuccessOpportunity(input: {
   opportunity: TriageOpportunity;
   preferences: CustomerSuccessPreferences;
   eligibility: UserWorkEligibility | null;
+  language?: TriageLanguageInput | null;
 }): PreEvaluatorTriageAssessment {
   const position: PositionRequirementInput = {
     title: input.opportunity.title ?? null,
@@ -377,6 +397,7 @@ export function triageCustomerSuccessOpportunity(input: {
     ...residencyReasons(input.opportunity, input.preferences),
     ...arrangementReasons(input.opportunity),
     ...authorizationReasons(input.opportunity, input.eligibility),
+    ...languageReasons(input.language),
   ];
   const outcome = reasons.some((reason) => reason.disposition === "REJECT")
     ? "REJECT"
