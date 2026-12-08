@@ -1,4 +1,5 @@
 {
+  "evidence": "real",
   "adapter": "workable",
   "request": "GET https://jobs.workable.com/api/v1/jobs?query=customer%20success",
   "httpStatus": 200,

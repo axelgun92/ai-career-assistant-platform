@@ -1,0 +1,11 @@
+{
+  "description": "Reference triage context for the normalization differential (test tooling only; not Alex's saved data). US-based, US citizen, US work rights, remote-only Customer Success search with the product's default salary thresholds.",
+  "preferences": {
+    "salary": { "currency": "USD", "passMinimum": 60000, "reviewMinimum": 55000 },
+    "location": { "allowedCountries": ["US"], "disallowedCountries": [], "allowUnitedStatesOnlyRoles": true },
+    "travel": {},
+    "workArrangement": { "allowed": ["REMOTE"], "unknownResult": "REVIEW" },
+    "roleFamilies": { "continuingClassifications": ["CORE_CS", "CS_ADJACENT"] }
+  },
+  "eligibility": { "authorizedRegions": ["US"], "citizenshipRegions": ["US"] }
+}

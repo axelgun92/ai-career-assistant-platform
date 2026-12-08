@@ -44,6 +44,12 @@ Project documentation lives in the folders below. There is no `docs/` folder; us
 | `CHANGELOG.md` | `AI Job Assistant Project/Md and README Docs/CHANGELOG.md` |
 | AI Career Platform README | `AI Job Assistant Project/Md and README Docs/AI_Career_Platform_README.md` |
 | AI Architecture README | `AI Job Assistant Project/Md and README Docs/AI_Architecture_README.md` |
+| Source Technical Schema Inventory | `AI Job Assistant Project/Md and README Docs/SOURCE_SCHEMA_INVENTORY.md` |
+| JD Language-Pattern Inventory | `AI Job Assistant Project/Md and README Docs/JD_LANGUAGE_PATTERNS.md` |
+| Source Coverage (generated) | `AI Job Assistant Project/Md and README Docs/SOURCE_COVERAGE.md` |
+| Normalization Implementation Plan (approved Dec 8, 2026) | `AI Job Assistant Project/Md and README Docs/NORMALIZATION_IMPLEMENTATION_PLAN.md` |
+| Language Eligibility Implementation Plan (rev 2.1) | `AI Job Assistant Project/Md and README Docs/LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md` |
+| Implementation ledger (current workstream recovery record) | `AI Job Assistant Project/Md and README Docs/IMPLEMENTATION_LEDGER.md` |
 | Repository README | `README.md` (repository root) |
 
 Freelance Writing PRD/TDD documents also live in the PRD and TDD folders above; they are not current implementation targets.
@@ -278,6 +284,25 @@ Retrieval (feature 11) follows these rules:
 - each source uses the least intrusive method that works (feature 14): an official API or feed first, then public structured data without a browser, then public data embedded in a webpage, and a browser only where the public data needs one. Browser-assisted retrieval (LinkedIn only) is public and logged-out: a fresh browser context per run with no account, cookies, profile or stored state; it only opens and reads pages, sequentially and at least 5 seconds apart within bounded page budgets, and any 403, 429, 999, login wall, authwall, checkpoint, CAPTCHA or challenge stops the run for Feature 12 backoff. No login, account actions, proxy rotation, stealth, fingerprint changes, CAPTCHA solving or access-control bypass, and no query splitting to get around a source's result caps.
 
 Once a job source has enough evidence to classify it under an established retrieval category, stop investigating that source unless more detail is actually required.
+
+## Extraction / Normalization Change Workflow
+
+Applies to every change to source adapters, extension readers, capture site rules, shared normalization (`packages/normalization`), normalized fields or pre-evaluator eligibility (Normalization Implementation Plan §D; December 8, 2026).
+
+1. **List the affected coverage cells** in `tests/fixtures/coverage/source-coverage.json` (source × acquisition path × field × semantic class).
+2. **Consult both inventories**: `SOURCE_SCHEMA_INVENTORY.md` (what each source actually provides and means) and `JD_LANGUAGE_PATTERNS.md` (semantic classes with positive and negative examples).
+3. **Assess cross-source effects.** Shared readers affect every source and path; prefer one shared semantic rule over adapter-specific or employer-specific phrase patches. Never preserve incorrect behaviour because an existing test expects it.
+4. **Add or update meaningful asserting tests**: positive, negative, paraphrased, conditional, alternative and cross-source cases. Put `// coverage: <cellId>` on the line directly above the `expect(` that asserts the cell's normalized value or eligibility outcome. A fixture that merely contains the text is not coverage.
+5. **Update the cells**: status (RT needs real evidence plus an annotated assertion; SY is synthetic only), evidence paths with `real`/`synthetic` (sources `meta.json` "evidence", or `tests/fixtures/coverage/fixture-evidence.json`), limitations. A deferral is `PROPOSED_DEFER` until Alex approves it; `DEFER` records approver, date and limitation. Never mark an unverified case supported.
+6. **Run the checks**: `pnpm vitest run tests/unit/source-coverage-matrix.test.ts`, `pnpm coverage:report` (regenerates `SOURCE_COVERAGE.md`), and the real-corpus differential:
+   - `pnpm normalization:differential record --corpus tests/fixtures/normalization-differential/corpus-d876351.json.gz --context tests/fixtures/normalization-differential/reference-context.json --out <scratch>/after.json`
+   - `pnpm normalization:differential compare tests/fixtures/normalization-differential/records-d876351.json.gz <scratch>/after.json --intended <intended.json>`
+   Every change must match an intended entry citing a confirmed defect (S-id / DEF cell), an approved decision or a new-field cell; anything else is UNINTENDED and blocking. Baselines are never regenerated automatically.
+7. **Document** limitations and decisions in the inventories, CURRENT_PROGRESS and the ledger.
+
+- **Adding a source:** a real sample per class, a schema-inventory entry and matrix cells before enabling it.
+- **Removing a source:** delete its cells; keep historical records readable.
+- Content hashes may change only for listings named by an approved correction (larger plan §D rule 6).
 
 ## Safety Against Architectural Drift
 

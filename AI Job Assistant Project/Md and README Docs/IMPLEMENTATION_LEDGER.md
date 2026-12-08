@@ -1,0 +1,52 @@
+# Unified Normalization and Language Eligibility — Implementation Ledger
+
+Durable recovery record for the coordinated implementation authorized by Alex on December 8, 2026.
+Read this first after any context compaction, session interruption or usage-limit pause.
+
+## Authority
+- `NORMALIZATION_IMPLEMENTATION_PLAN.md` (master plan; Dec 8 consolidated revision) — this folder.
+- `LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md` (revision 2.1, Dec 8 reconciliation) — this folder.
+- Both are authoritative in their scopes. Do not reopen approved decisions (D1–D4, D6–D11, X1(a), WTTJ tags, Q-L1–Q-L8, R1–R5 with revised R3).
+
+## Environment (Claude cloud session — NOT Alex's local checkout)
+- Implementation worktree: `/home/user/aija-impl`, branch `impl/unified-normalization-language`, created from `d87635111a6340490af8bbd18cfacf3cfe3c4ab0`.
+- Primary checkout `/home/user/ai-career-assistant-platform` (branch `claude/gallant-pasteur-y1ou3i` @ 8b1cc24) holds pre-existing uncommitted evaluator patches. Never touch, stash or merge it.
+- Remote backup branch for work-in-progress: `claude/gallant-pasteur-y1ou3i` (fast-forward from 8b1cc24). Integration branch `integration/final-evaluator-product` is pushed only at approved closeouts.
+- Test DB: local Postgres 16, `ai_career_assistant_test`, credentials in the worktree `.env` (gitignored). 32 migrations applied.
+- Alex's Ubuntu/WSL checkout (`/home/khaleesi-zandra/aija/mode-b-rev3-acceptance`) and `ai_career_assistant_acceptance` are NOT accessible from here; provide commands or a Codex handoff.
+
+## Baseline verification (December 8, 2026)
+- `origin/integration/final-evaluator-product` = d87635111a6340490af8bbd18cfacf3cfe3c4ab0. 32 migrations.
+- Baseline unit suite in the worktree: 2920 passed, 8 skipped, 1 failed — `tests/unit/mode-b-diagnostics.test.ts > names the checked-out commit without running git`. Cause: `gitHead()` reads `.git/HEAD` directly; in a git worktree `.git` is a file. Environment-only (worktree), not a product defect; expected to pass in a normal checkout.
+
+## Sequence and status
+| # | Work package | Status |
+|---|---|---|
+| 1 | WP-C1 coverage infrastructure (INTERIM) | complete (commit below) |
+| 2 | WP-L1 detection / interpretation / comparison | in progress |
+| 3 | WP-L2 persistence / profile / evaluator omission / UI | pending |
+| 4 | WP-L3 triage / fingerprints | pending |
+| 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | pending |
+| 6 | WP0 reconcile | pending |
+| 7 | WP1 Adzuna removal | pending |
+| 8 | WP2 coverage PRODUCT_WIDE | pending |
+| 9 | WP3 shared corrections (Codex verification) | pending |
+| 10 | WP4 source mappings (V4 gate) | pending |
+| 11 | WP5 alternatives / downstream eligibility (Codex verification) | pending |
+| 12 | WP6 D1/D3/D4/D6 profile+salary/D11/WTTJ | pending |
+| 13–16 | Combined acceptance, docs, closeout, handoff | pending |
+
+## Decisions taken during implementation (within approved scope)
+- WP-C1: semantic class cells for the language fields are shared (`source "*"`, `path "*"`) because the readers are source-independent by design (one shared implementation, no source parsers); every retained source × path carries `PATH_INTEGRATION` cells (asserted by the semantic parity tests) and Greenhouse/SmartRecruiters/Workable API carry `STRUCTURED_POSTING_LANGUAGE` cells.
+- WP-C1: an approved real-evidence deferral is recorded as status `DEFER` with `deferral {state: DEFER, approver: Alex, date: 2026-12-07, limitation}` and still requires annotated synthetic regression tests.
+- WP-C1: the matrix `enforcement` switches gate scopes: INTERIM_WORKSTREAM → "enforce" at WP-L4; PRODUCT_WIDE → "enforce" at the end of WP2. Structural rules always block.
+- WP-C1: differential corpus = every distinct normalizer input recorded by the d876351 unit suite (506 entries; 119 tagged real by matching committed real fixtures). Baseline records committed as `tests/fixtures/normalization-differential/records-d876351.json.gz` (deliberate, documented; the CLI itself never writes fixtures). Triage replay uses `reference-context.json` (test tooling, not Alex's saved data).
+
+## Tests and acceptance evidence
+- WP-C1: d876351 differential baseline recorded twice, 0 differences between runs (506 records; triage 414 NEEDS_REVIEW / 63 REJECT / 29 EVALUATE under the reference context). New tests: source-coverage-matrix (9), normalization-differential (4). Unit suite 2934 passed / 1 known worktree failure; typecheck and lint clean.
+
+## Open blockers
+- None.
+
+## Next action
+- WP-L1: add franc@6.2.0; core/language.ts (codes, scales, schemas, comparison, recursive evaluation, eligibility); language-detection.ts; language-roles.ts; language-requirements.ts; helper exports; normalizer wiring; three adapter posting-language mappings; tests with coverage annotations; differential against records-d876351.

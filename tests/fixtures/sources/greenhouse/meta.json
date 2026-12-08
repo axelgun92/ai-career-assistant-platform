@@ -1,4 +1,5 @@
 {
+  "evidence": "real",
   "adapter": "greenhouse",
   "request": "GET https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true",
   "httpStatus": 200,

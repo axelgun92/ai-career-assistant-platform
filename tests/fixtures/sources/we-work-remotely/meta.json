@@ -1,4 +1,5 @@
 {
+  "evidence": "real",
   "adapter": "we-work-remotely",
   "request": "GET https://weworkremotely.com/remote-jobs.rss",
   "requestNote": "Captured for feature 14 from WWR's official all-jobs feed with the production adapter's single request. It replaces the October 17, 2026 fixture taken from the Customer Support category feed (same RSS item format).",

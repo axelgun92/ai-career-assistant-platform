@@ -1,4 +1,5 @@
 {
+  "evidence": "real",
   "adapter": "smartrecruiters",
   "request": "GET https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=10",
   "httpStatus": 200,
