@@ -1,7 +1,7 @@
 # AI Job Assistant — Evaluator Status
 
 **Domain:** Customer Success  
-**Status:** Evaluator accepted and frozen; final product integration testing has not started.
+**Status:** Evaluator accepted and frozen; final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending.
 
 **Last updated:** December 5, 2026
 **Current:** §22 is authoritative for the accepted implementation. Earlier dated entries are historical.

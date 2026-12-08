@@ -1,5 +1,11 @@
 # Changelog
 
+## December 8, 2026: formal PRD/TDD reconciliation
+
+- New formal versions: Core AI Framework PRD v1.21, Core Platform TDD v1.24, Customer Success AI Assistant PRD v1.18 and Customer Success Assistant TDD v1.18. They incorporate the December 5 evaluator freeze addendum, the November 15–18 normalization and continuous Mode B contracts, and the corrected current-state statements.
+- Archived the previous repository versions and added the six intermediate Desktop editions (Core PRD v1.19–v1.20, Core TDD v1.22–v1.23, CS PRD v1.17, CS TDD v1.17) to `Archive/` unchanged.
+- Documentation only. Final product integration testing is underway; its final acceptance is pending.
+
 ## December 5, 2026: final evaluator baseline
 
 - Accepted and froze the integrated Customer Success evaluator. Three individual cases and both jobs in the final atomic bulk run completed; no resend, fallback, outstanding task or unreconciled new reservation.

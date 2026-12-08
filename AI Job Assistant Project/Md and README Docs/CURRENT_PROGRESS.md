@@ -1,5 +1,44 @@
 # Current Progress
 
+## Formal PRD/TDD documentation reconciliation (December 8, 2026; documentation only; approved December 8, 2026)
+
+Final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending. This task changed documentation only: no product or evaluator code, prompts, routing, schema, migration, database record, paid call, live retrieval or extension run.
+
+- **New formal versions** (built from the latest Desktop editions, formatting preserved):
+  - Core AI Framework PRD v1.21 (from v1.20)
+  - Core Platform TDD v1.24 (from v1.23)
+  - Customer Success AI Assistant PRD v1.18 (from v1.17)
+  - Customer Success Assistant TDD v1.18 (from v1.17)
+- **What they incorporate:** they incorporate the December 5 Final Evaluator PRD/TDD Addendum. They correct the stale statements:
+  - the routing: GPT-6.1 Terra, policy v5;
+  - Organizational Maturity v8 and Burnout Risk v3;
+  - sixteen withheld fields;
+  - evaluator acceptance status.
+
+  They also document:
+  - the November 15–18 normalization rules F1–F7, with their implemented differences;
+  - the continuous Mode B contracts and acceptance status;
+  - the implemented bonus/equity behavior;
+  - the November 30 triage refinements (`cs-triage-2026-11-30`).
+- **Archived:**
+  - Repo v1.18, v1.21, v1.16 and v1.16 were moved to `Archive/`.
+  - The six previously uncommitted Desktop editions (Core PRD v1.19 and v1.20, Core TDD v1.22 and v1.23, CS PRD v1.17, CS TDD v1.17) were added to `Archive/` byte-for-byte.
+- **Markdown:** current-version pointers (AGENTS.md, CLAUDE.md, including Playbook v1.4) and the status lines no longer say integration testing "has not started". Stale branch-era statements are marked historical.
+
+### Recorded for final product integration review (not documentation blockers)
+
+- **Worker lease enforcement:**
+  - The addendum says workers with insufficient lease coverage are rejected.
+  - The implementation only logs a warning at worker start (`apps/web/src/server/worker-lease.ts`). A short lease still fails closed through claim fencing.
+  - Core Platform TDD v1.24 §53 documents the implemented behavior.
+- **WTTJ continuation `verified: false`:**
+  - The page-capture registry (`packages/core/src/page-capture.ts`) still marks the Welcome to the Jungle continuation unverified, although its continuous run passed live on November 17–18, 2026.
+  - Documented as-is. The registry is unchanged.
+- **Stage-record prompt-version labels:**
+  - The Hard Filters stage record still labels `promptVersion: "cs-jd-reconstruction-v1"` (`domains/customer-success/src/evaluation/hard-filters.ts`).
+  - The per-stage label constants in `domains/customer-success/src/evaluation/*.ts` are older than the operation prompt ids (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`, `cs-organizational-maturity-v8`, `cs-burnout-risk-v3`, `cs-alex-fit-v2`, `cs-opportunity-priority-v2`).
+  - Not a documented contract.
+
 ## Final evaluator accepted and frozen (December 5, 2026)
 
 Evaluator accepted and frozen; final product integration testing has not started. Alex approved both individual and bulk paths and the JDA TSG Company Alignment caveat. The accepted baseline retains policy v5, Organizational Maturity v8, Burnout Risk v3, the 240-second Resume Match deadline and the 300-second lease. The final bulk completed 18 stages and 16 calls across two independent evaluations; both recommendations persisted, evidence stayed isolated, and all reservations reconciled. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for contracts, individual outcomes, spending, and monitoring notes. Earlier dated sections below are historical.

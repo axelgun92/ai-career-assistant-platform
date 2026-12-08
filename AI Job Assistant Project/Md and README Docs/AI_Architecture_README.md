@@ -102,7 +102,7 @@ The Core package owns the outcome/reason/manual-decision contract. The Customer 
 
 This boundary does not parse source prose, call an LLM, create a parallel evaluator, or alter normalized facts. Unknown/conflicting/incomplete prerequisites become Needs Review. Only a definite structured hard-policy conflict becomes Reject. Manual choices remain effective across reassessment; new observations refresh the automatic outcome in the same row without changing opportunity identity, source/provenance history or `firstSeenAt`.
 
-The evaluator remains downstream and unchanged: exactly six normalized fields are released, fifteen remain withheld, Ghost Job Risk stays deterministic Unknown when evidence is insufficient, and Final Recommendation remains deterministic Apply / Review / Skip logic.
+The evaluator remains downstream and unchanged: exactly six normalized fields are released, sixteen remain withheld (fifteen before `residencyExclusions` was classified on November 30, 2026), Ghost Job Risk stays deterministic Unknown when evidence is insufficient, and Final Recommendation remains deterministic Apply / Review / Skip logic.
 
 ## Normalized Opportunity and Evaluator Boundary
 
@@ -146,7 +146,7 @@ Work authorization is a normalized fact (October 25, 2026): the stated requireme
 
 Customer Success salary thresholds, affordability policy, and recommendation consequences remain inside `domains/customer-success`; they are not Core rules. With Customer Success Milestone 4 (`267124f` on `codex/evaluator-live-diagnostic`), the evaluator consumes salary minimum/maximum, currency, residency requirement, and residency regions. Work arrangement, seniority, department, employment type, and closing date remain withheld from the evaluator until separately adopted through a coordinated contract change.
 
-**Branch state:** that release is not yet merged. On `claude/gallant-pasteur-y1ou3i`, `fieldsWithheldFromEvaluator` in `loadSubject()` still withholds all ten Task 7 fields; the five released fields are removed from that list (and its tests updated) at final branch combination.
+**Branch state (historical; the release was integrated at `45d5fff` and accepted on December 5, 2026):** that release is not yet merged. On `claude/gallant-pasteur-y1ou3i`, `fieldsWithheldFromEvaluator` in `loadSubject()` still withholds all ten Task 7 fields; the five released fields are removed from that list (and its tests updated) at final branch combination.
 
 **Compensation basis (October 25, 2026; Codex, uncommitted on `codex/evaluator-live-diagnostic`, not merged):** the evaluator side of the Feature 14B contract is complete there, as Hard Filters `cs-hard-filters-v3` and salary policy `cs-salary-policy-v3-ecb-2026-10-14`, with thresholds, prompts, models and routing unchanged.
 - **Basis:** it consumes `compensationBasis` (exactly `BASE` | `OTE` | `null`). `BASE` and `null` are evaluated normally; `OTE` keeps its normalized bounds but makes salary eligibility Unknown unless separate base-salary evidence exists.
@@ -204,6 +204,7 @@ The GPT-6 Luna routes for Company Alignment and Burnout Risk are implemented on 
 - Task 7 normalized salary/currency/position/residency contract;
 - Customer Success nine-stage evaluator plus deterministic Final Recommendation;
 - Resume Match Optimization #2 and JD Reconstruction State2 accepted;
+- *(The next three items are historical; superseded by the December 5, 2026 evaluator freeze: policy v5, integrated and accepted, with Organizational Maturity v8 and Burnout Risk v3.)*
 - final routing policy locked (GPT-6 Luna routes on `codex/evaluator-live-diagnostic`; not yet merged);
 - Customer Success Milestone 4 aligned to Task 7 salary/currency/residency facts at commit `267124f` on `codex/evaluator-live-diagnostic` (not yet merged), with the October 25 compensation-basis correction (`cs-hard-filters-v3`, `cs-salary-policy-v3-ecb-2026-10-14`) completed uncommitted on that branch's worktree;
 - evaluator semantic-contract repairs of October 10–13 (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`, `cs-organizational-maturity-v7`) on `codex/evaluator-live-diagnostic` (not yet merged; the main-product branch still runs `cs-jd-reconstruction-v3`, `cs-resume-match-v2` and `cs-organizational-maturity-v6`).
