@@ -11,6 +11,11 @@ export const semanticPricingConfigurationSchema = z
     inputCostPerMillionTokens: z.number().finite().nonnegative(),
     cachedInputCostPerMillionTokens: z.number().finite().nonnegative(),
     outputCostPerMillionTokens: z.number().finite().nonnegative(),
+    // The price of input tokens the provider reports as prompt-cache writes
+    // (November 30, 2026). Caching is automatic, so writes are billed without
+    // any request option. Null or absent: writes cost the standard input price
+    // (configurations without a separate write price).
+    cacheWriteCostPerMillionTokens: z.number().finite().nonnegative().nullable().optional(),
     longContextThresholdTokens: z.number().int().positive().nullable(),
     longContextInputMultiplier: z.number().finite().positive(),
     longContextOutputMultiplier: z.number().finite().positive(),
@@ -23,6 +28,9 @@ export interface SemanticTokenUsage {
   inputTokens: number | null;
   outputTokens: number | null;
   cachedInputTokens: number | null;
+  // Input tokens reported as prompt-cache writes (a part of inputTokens,
+  // disjoint from cachedInputTokens). Absent or null: none reported.
+  cacheWriteInputTokens?: number | null;
   reasoningTokens: number | null;
   totalTokens: number | null;
 }
@@ -32,11 +40,12 @@ export function estimateSemanticOperationCost(input: {
   pricing: SemanticPricingConfiguration;
 }): number | null {
   const { inputTokens, outputTokens, cachedInputTokens } = input.usage;
+  const cacheWriteInputTokens = input.usage.cacheWriteInputTokens ?? 0;
   if (
     inputTokens === null ||
     outputTokens === null ||
     cachedInputTokens === null ||
-    cachedInputTokens > inputTokens
+    cachedInputTokens + cacheWriteInputTokens > inputTokens
   ) {
     return null;
   }
@@ -50,11 +59,14 @@ export function estimateSemanticOperationCost(input: {
   const outputMultiplier = longContext
     ? input.pricing.longContextOutputMultiplier
     : 1;
-  const uncachedInputTokens = inputTokens - cachedInputTokens;
+  const uncachedInputTokens = inputTokens - cachedInputTokens - cacheWriteInputTokens;
+  const cacheWriteCost =
+    input.pricing.cacheWriteCostPerMillionTokens ?? input.pricing.inputCostPerMillionTokens;
   const cost =
     (uncachedInputTokens / 1_000_000) *
       input.pricing.inputCostPerMillionTokens *
       inputMultiplier +
+    (cacheWriteInputTokens / 1_000_000) * cacheWriteCost * inputMultiplier +
     (cachedInputTokens / 1_000_000) *
       input.pricing.cachedInputCostPerMillionTokens *
       inputMultiplier +
@@ -136,3 +148,33 @@ export function summarizeSemanticUsage(
 export type SemanticPricingConfiguration = z.infer<
   typeof semanticPricingConfigurationSchema
 >;
+
+// Fixed allowance for request framing beyond the measured request text.
+const requestFramingTokenAllowance = 1_024;
+
+// The most an attempt can cost before its usage is known (November 30, 2026):
+// every request byte counted as an input token at the higher of the input and
+// cache-write prices (no token is shorter than one byte), plus a framing
+// allowance, and the route's full output maximum, with long-context pricing
+// whenever that input bound exceeds the threshold. Used to hold budget for, and to resolve, attempts whose charge
+// was never reported.
+export function worstCaseSemanticOperationCost(input: {
+  maximumOutputTokens: number;
+  requestInputBytes: number;
+  pricing: SemanticPricingConfiguration;
+}): number {
+  const inputTokens = input.requestInputBytes + requestFramingTokenAllowance;
+  const writesCostMore =
+    (input.pricing.cacheWriteCostPerMillionTokens ?? 0) > input.pricing.inputCostPerMillionTokens;
+  return estimateSemanticOperationCost({
+    usage: {
+      inputTokens,
+      outputTokens: input.maximumOutputTokens,
+      cachedInputTokens: 0,
+      cacheWriteInputTokens: writesCostMore ? inputTokens : 0,
+      reasoningTokens: null,
+      totalTokens: null,
+    },
+    pricing: input.pricing,
+  }) as number;
+}

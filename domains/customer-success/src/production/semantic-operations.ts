@@ -33,7 +33,7 @@ import {
   semanticOpportunityPriorityTransportSchema,
 } from "../schemas/opportunity-priority";
 import {
-  createSemanticOrganizationalMaturityTransportSchema,
+  createSemanticOrganizationalMaturityContainedTransportSchema,
   customerSuccessOrganizationalMaturityPromptVersion,
   organizationalMaturitySemanticInstructions,
   organizationalMaturityRelationshipCatalog,
@@ -52,12 +52,17 @@ import {
   semanticJobEvaluationFromTransport,
   semanticJobEvaluationTransportSchema,
 } from "../schemas/results";
+import {
+  customerSuccessProfileLimitationsByEvidenceReference,
+  profileLimitationEvidenceType,
+} from "../profile/user-profile";
+import { convertWithRejectedOutputDiagnostic } from "@ai-career/evaluation";
 
 export const customerSuccessProductionPromptVersion = "cs-m9-prompts-v1";
 export const customerSuccessJdReconstructionPromptVersion =
-  "cs-jd-reconstruction-v3";
+  "cs-jd-reconstruction-v7";
 export const customerSuccessJdReconstructionInstructions =
-  "Reconstruct actual Customer Success work into the Responsibility, Requirement, Ownership, and role-metadata maps. Do not treat isolated titles or buzzwords as proof. Missing responsibility information must remain UNKNOWN: omission, unrelated positive work, and general role framing do not establish ABSENT. Use ABSENT only when the source explicitly excludes the responsibility; cite source-grounded EXPLICIT/CONFIRMED evidence with evidenceType responsibilityAbsence and absenceBasis EXPLICIT_EXCLUSION. Keep independently assessable candidate qualifications as separate INDEPENDENT_QUALIFICATION requirements even when listed in one bullet. Use SINGLE_COMPOUND_CONCEPT only when the elements form one concept that cannot be assessed meaningfully on their own, and explain why. Each requirement must cite exactly one atomic requirement evidence record. Create semantic evidence only from the supplied job description. Every evidence item must use sourceIndex 0; the application restores canonical source and provenance metadata. Preserve semantic claims, source quotations, section-level source fields, evidence types, origin, and evidence level.";
+  "Reconstruct actual Customer Success work into the Responsibility, Requirement, Ownership, and role-metadata maps. Do not treat isolated titles or buzzwords as proof. Missing responsibility information must remain UNKNOWN: omission, unrelated positive work, and general role framing do not establish ABSENT. Use ABSENT only when the source explicitly excludes the responsibility; cite source-grounded EXPLICIT/CONFIRMED evidence with evidenceType responsibilityAbsence and absenceBasis EXPLICIT_EXCLUSION. Record each candidate requirement statement (bullet or sentence) once, citing one evidence record that quotes it verbatim, and decompose it into qualifications: independently assessable qualifications are separate INDEPENDENT_QUALIFICATION entries, and a different strength or level is always a separate qualification. Use SINGLE_COMPOUND_CONCEPT only when the elements form one concept that cannot be assessed meaningfully on their own, and explain why. Use AMBIGUOUS only when the statement states no strength. Create semantic evidence only from the supplied job description. Every evidence item must use sourceIndex 0; the application restores canonical source and provenance metadata. Preserve semantic claims, source quotations, section-level source fields, evidence types, origin, and evidence level.";
 
 export const customerSuccessSemanticOperationIds = [
   "customer-success.jd-reconstruction",
@@ -74,6 +79,16 @@ export const customerSuccessSemanticOperationIds = [
 export type CustomerSuccessSemanticOperationId =
   (typeof customerSuccessSemanticOperationIds)[number];
 
+// The operations a normal evaluation sends to the provider: eight. Ghost Job
+// Risk is deterministic Unknown in production (its semantic branch runs only
+// for posting-history facts no current capture path records), and the Final
+// Recommendation is deterministic. A normal evaluation's call allowance must
+// cover these (December 1, 2026: the Budget page and its validation counted
+// all nine operation IDs and required nine calls).
+export const customerSuccessProviderCallingOperationIds = customerSuccessSemanticOperationIds.filter(
+  (operationId) => operationId !== "customer-success.ghost-job-risk",
+);
+
 const systemRules = [
   "You are a bounded semantic-analysis component in the AI Career Platform.",
   "Use only supplied evidence. Preserve Unknown when evidence is insufficient.",
@@ -81,6 +96,12 @@ const systemRules = [
   "Every substantive conclusion must cite an available evidence reference.",
   "Do not calculate or choose the final Apply, Review, or Skip recommendation.",
 ].join(" ");
+
+// A domain converter whose contract rejection of a transport-valid output
+// carries the output's structural skeleton (rejected-output-diagnostic.ts).
+function diagnosed<TArgs extends [unknown, ...unknown[]], TResult>(convert: (...args: TArgs) => TResult) {
+  return (...args: TArgs) => convertWithRejectedOutputDiagnostic(args[0], () => convert(...args));
+}
 
 function operation<TContext, TOutput>(
   executor: SemanticExecutor,
@@ -117,7 +138,7 @@ export function createProductionCustomerSuccessSemanticOperations(
         sourceReference,
         ...trustedContext
       } = input;
-      return semanticReconstructionFromTransport(
+      return diagnosed(semanticReconstructionFromTransport)(
         await operation(executor, {
           operationId: "customer-success.jd-reconstruction",
           promptVersion: customerSuccessJdReconstructionPromptVersion,
@@ -139,7 +160,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateJob(input) {
       const { availableEvidence, ...trustedContext } = input;
-      return semanticJobEvaluationFromTransport(
+      return diagnosed(semanticJobEvaluationFromTransport)(
         await operation(executor, {
           operationId: "customer-success.job-evaluation",
           schema: semanticJobEvaluationTransportSchema,
@@ -152,7 +173,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateCompanyAlignment(input) {
       const { preferences, ...trustedContext } = input;
-      return semanticCompanyAlignmentFromTransport(
+      return diagnosed(semanticCompanyAlignmentFromTransport)(
         await operation(executor, {
           operationId: "customer-success.company-alignment",
           schema: semanticCompanyAlignmentTransportSchema,
@@ -170,11 +191,12 @@ export function createProductionCustomerSuccessSemanticOperations(
           input.ownershipMap,
           input.availableEvidence,
         );
-      return semanticOrganizationalMaturityFromTransport(
+      return diagnosed(semanticOrganizationalMaturityFromTransport)(
         await operation(executor, {
           operationId: "customer-success.organizational-maturity",
           promptVersion: customerSuccessOrganizationalMaturityPromptVersion,
-          schema: createSemanticOrganizationalMaturityTransportSchema(
+          // v8: impact evidence is contained in its assessment's evidence.
+          schema: createSemanticOrganizationalMaturityContainedTransportSchema(
             input.responsibilityMap,
             crossFunctionalRelationshipCatalog,
           ),
@@ -188,7 +210,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateAlexFit(input) {
       const { preferences, availableEvidence, ...trustedContext } = input;
-      return semanticAlexFitFromIndexedTransport(
+      return diagnosed(semanticAlexFitFromIndexedTransport)(
         await operation(executor, {
           operationId: "customer-success.alex-fit",
           promptVersion: customerSuccessAlexFitPromptVersion,
@@ -202,33 +224,56 @@ export function createProductionCustomerSuccessSemanticOperations(
       );
     },
     async evaluateBurnoutRisk(input) {
-      const { preferences, ...trustedContext } = input;
-      return semanticBurnoutRiskFromAffirmativeTransport(
+      const { preferences, availableEvidence, ...trustedContext } = input;
+      return diagnosed(semanticBurnoutRiskFromAffirmativeTransport)(
         await operation(executor, {
           operationId: "customer-success.burnout-risk",
           promptVersion: customerSuccessBurnoutRiskPromptVersion,
-          schema: createSemanticBurnoutRiskTransportSchema(input.availableEvidence),
+          schema: createSemanticBurnoutRiskTransportSchema(availableEvidence),
           instructions: burnoutRiskSemanticInstructions,
           userConfiguration: preferences,
-          trustedContext: { ...trustedContext, affirmativeFactCatalog: burnoutRiskAffirmativeFactCatalog(input.availableEvidence) },
+          trustedContext: {
+            ...trustedContext,
+            availableEvidence: availableEvidence.map((evidence, evidenceIndex) => ({ ...evidence, evidenceIndex })),
+            affirmativeFactCatalog: burnoutRiskAffirmativeFactCatalog(availableEvidence),
+          },
         }),
-        input.availableEvidence,
+        availableEvidence,
       );
     },
     async evaluateResumeMatch(input) {
       const {
         preferences,
         requirementMap,
-        availableEvidence,
-        userProfile: _userProfile,
+        availableEvidence: profileAndJobEvidence,
+        userProfile,
         ...trustedContext
       } = input;
+      // Limitation semantics come from the structured profile, keyed by the
+      // evidence identity that carries each limitation statement.
+      const limitations =
+        customerSuccessProfileLimitationsByEvidenceReference(userProfile);
+      const availableEvidence = profileAndJobEvidence.map((evidence) => {
+        const limitation = limitations.get(evidence.referenceId);
+        return limitation &&
+          evidence.sourceType === "USER_PROFILE" &&
+          evidence.evidenceType === profileLimitationEvidenceType
+          ? {
+              ...evidence,
+              limitation: {
+                category: limitation.category,
+                disclaimedExperienceSpecificity:
+                  limitation.disclaimedExperienceSpecificity,
+              },
+            }
+          : evidence;
+      });
       const providerInput = createResumeMatchProviderInputProjection(
         availableEvidence,
       );
       const jobEvidenceCatalog =
         semanticResumeMatchJobEvidenceCatalog(availableEvidence);
-      return semanticResumeMatchFromTransport(
+      return diagnosed(semanticResumeMatchFromTransport)(
         await operation(executor, {
           operationId: "customer-success.resume-match",
           promptVersion: customerSuccessResumeMatchPromptVersion,
@@ -237,7 +282,7 @@ export function createProductionCustomerSuccessSemanticOperations(
             requirementMap,
           ),
           instructions:
-            "Compare every supplied Requirement Map entry to the separately identified jdEvidenceCatalog and profileEvidenceCatalog. Use their provider-local evidenceReference values for evidence-reference fields. Preserve requirement metadata and order. Actual Responsibility Seniority answers only what level of responsibility the job carries: use the zero-based evidenceIndex values in jdEvidenceCatalog and never candidate/profile evidence for its classification or signals. Distinguish direct, partial, transferable, and genuine gaps. For a specialized industry or direct-work-experience requirement, generic customer-facing work, certifications, coursework, tools, self-study, or readiness do not establish the specialization or direct employment experience; they may be positioning context only. Declare the experienceEvidenceBasis truthfully. A required gap is decisive only with JD and profile evidence proving it is a true must-have disqualifier; preferred, ideal, and nice-to-have gaps remain non-decisive unless the authoritative contract says otherwise. Missing evidence remains Unknown unless the supplied profile explicitly establishes the gap.",
+            "Compare every supplied Requirement Map entry to the separately identified jdEvidenceCatalog and profileEvidenceCatalog. Use their provider-local evidenceReference values for evidence-reference fields. Within each requirement and source, list an evidenceReference at most once in evidenceAssignments and give it exactly one purpose: DECISION_IMPACT only when it changes the requirement's decision impact, otherwise ASSESSMENT_ONLY. Never duplicate or reassign one identity across purposes. Preserve requirement metadata and order. Actual Responsibility Seniority answers only what level of responsibility the job carries: use the zero-based evidenceIndex values in jdEvidenceCatalog and never candidate/profile evidence for its classification or signals. Distinguish direct, partial, transferable, and genuine gaps. An EXPERIENCE requirement's minimumExperienceSpecificity is the least specific Customer Success experience that satisfies it: a strong match must reach it, and less specific evidence may support only a partial or transferable match where the schema allows. Use REQUIREMENT_SPECIFIC when evidence directly demonstrates a requirement whose subject is not a Customer Success level. An INDUSTRY requirement is matched as REQUIREMENT_SPECIFIC: actual work in that industry establishes it whatever its relation to Customer Success; work outside the industry, certifications, coursework, tools, self-study, or readiness do not, and may be positioning context only. Declare the experienceEvidenceBasis truthfully. A Genuine Gap requires a PROFILE_LIMITATION record offered as gap evidence for that requirement; its category and disclaimed experience level must cover the requirement. A required gap is decisive only with JD and profile evidence proving it is a true must-have disqualifier; preferred, ideal, and nice-to-have gaps remain non-decisive unless the authoritative contract says otherwise. Missing evidence remains Unknown unless the supplied profile explicitly establishes the gap. An Unknown assessment has no supported or unsupported portion; partial support is a PARTIAL_MATCH.",
           userConfiguration: preferences,
           trustedContext: {
             ...(projectResumeMatchContextForProvider(
@@ -261,7 +306,7 @@ export function createProductionCustomerSuccessSemanticOperations(
     },
     async evaluateOpportunityPriority(input) {
       const { availableEvidence, ...validatedFactors } = input;
-      return semanticOpportunityPriorityFromTransport(
+      return diagnosed(semanticOpportunityPriorityFromTransport)(
         await operation(executor, {
           operationId: "customer-success.opportunity-priority",
           promptVersion: customerSuccessOpportunityPriorityPromptVersion,
@@ -282,7 +327,7 @@ export function createProductionCustomerSuccessSemanticOperations(
       );
     },
     async evaluateGhostJobRisk(input) {
-      return semanticGhostJobRiskFromTransport(
+      return diagnosed(semanticGhostJobRiskFromTransport)(
         await operation(executor, {
           operationId: "customer-success.ghost-job-risk",
           schema: semanticGhostJobRiskTransportSchema,

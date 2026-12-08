@@ -57,9 +57,11 @@ export function createCustomerSuccessDomainData(input: {
 export function createCustomerSuccessEvaluator() {
   return defineDomainEvaluator({
     domain: "customer-success",
-    evaluationVersion: "cs-evaluation-v1.1-m9",
-    domainVersion: "customer-success-v1.1",
-    ruleVersion: "cs-rules-v1.1",
+    evaluationVersion: "cs-evaluation-v1.2-m9",
+    domainVersion: "customer-success-v1.2",
+    // cs-rules-v1.3 (November 30, 2026): the hard-filter location rule.
+    // cs-rules-v1.4 (December 1, 2026): the evidence-grounded work arrangement.
+    ruleVersion: "cs-rules-v1.4",
     promptVersion: "cs-m9-prompts-v1",
     stages: [
       createHardFiltersStage(),

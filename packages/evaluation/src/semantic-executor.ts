@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { StageExecutionError } from "./errors";
+import { EvaluationOwnershipLostError, SpendingCeilingReachedError, StageExecutionError } from "./errors";
 import {
   resolveSemanticOperationExecution,
   validateSemanticExecutionPolicyPricing,
@@ -9,15 +9,46 @@ import {
 import {
   estimateSemanticOperationCost,
   semanticPricingConfigurationSchema,
+  worstCaseSemanticOperationCost,
   type SemanticPricingConfiguration,
   type SemanticTokenUsage,
 } from "./semantic-pricing";
 
+// Opt-in, local acceptance diagnostics. This side channel never changes the
+// request, deadline, retry policy, response parsing, or persisted accounting.
+type ApiTiming = { start: number; id: number; operationId: string; model: string; attempt: number; deadlineFired: boolean };
+const apiTimings = new WeakMap<AbortSignal, ApiTiming>();
+let apiTimingSequence = 0;
+function apiTimingMark(trace: ApiTiming | undefined, event: string, detail: Record<string, string | number | boolean | null> = {}) {
+  if (!trace) return;
+  try {
+    console.info("[evaluator-api-timing] " + JSON.stringify({
+      utc: new Date().toISOString(), pid: process.pid, traceId: trace.id, operationId: trace.operationId,
+      model: trace.model, attempt: trace.attempt, event,
+      elapsedMs: Number((performance.now() - trace.start).toFixed(2)), ...detail,
+    }));
+  } catch {
+    // Logging must not interfere with a paid attempt or its accounting.
+  }
+}
+function apiTimingError(error: unknown, signal: AbortSignal, trace?: ApiTiming) {
+  const abortError = error instanceof Error && error.name === "AbortError";
+  return {
+    errorKind: abortError ? "abort" : error instanceof SyntaxError ? "invalid-json" : "other",
+    abortSource: trace?.deadlineFired ? "executor-deadline" : signal.aborted ? "other-signal" : abortError ? "transport-or-runtime" : null,
+  };
+}
+
+// SEND_AMBIGUOUS (November 30, 2026): the request was handed to the
+// transport and no HTTP response confirmed what happened (a timeout or a lost
+// connection). It may have been billed and is never sent again automatically.
+// TIMEOUT is kept for attempts recorded before; new timeouts are ambiguous.
 export const semanticOperationOutcomeSchema = z.enum([
   "SUCCESS",
   "VALIDATION_FAILURE",
   "PROVIDER_FAILURE",
   "TIMEOUT",
+  "SEND_AMBIGUOUS",
 ]);
 
 export interface SemanticUsage extends SemanticTokenUsage {}
@@ -37,6 +68,13 @@ export interface SemanticOperationAttempt {
   errorCode: string | null;
   errorMessage: string | null;
 }
+
+// Failure codes of a send the pre-send spending ceiling refused.
+export const spendingCeilingCodes = {
+  CEILING_REACHED: "AI_BUDGET_CEILING_REACHED",
+  UNBOUNDED_CHARGE: "AI_BUDGET_UNBOUNDED_CHARGE",
+  CURRENCY_MISMATCH: "AI_BUDGET_CURRENCY_MISMATCH",
+} as const;
 
 export const semanticOperationPersistenceCategories = [
   "PRICING_CONFIGURATION_MISMATCH",
@@ -59,8 +97,33 @@ export class SemanticOperationPersistenceError extends Error {
   }
 }
 
+// An attempt as recorded before its request is sent: what it will run on
+// and the bounds of what it can cost.
+export interface PendingSemanticOperationAttempt {
+  operationId: string;
+  promptVersion: string;
+  provider: "openai";
+  model: string;
+  pricingConfiguration: SemanticPricingConfiguration;
+  maximumOutputTokens: number;
+  requestInputBytes: number;
+  worstCaseCost: number;
+}
+
+export interface RecordedSemanticOperationAttempt {
+  attempt: number;
+  finish(attempt: SemanticOperationAttempt): Promise<void>;
+}
+
+// With begin (the production recorder, November 30, 2026) every attempt is
+// recorded durably before its request is sent and its outcome is written to
+// that same record; no request is sent unless begin succeeded. Without it
+// (recorders that keep attempts in memory) record writes each outcome once.
 export interface SemanticOperationRecorder {
   record(attempt: SemanticOperationAttempt): Promise<void>;
+  begin?(
+    attempt: PendingSemanticOperationAttempt,
+  ): Promise<RecordedSemanticOperationAttempt>;
 }
 
 export interface SemanticProviderRequest {
@@ -147,7 +210,7 @@ function responseUsage(body: unknown): SemanticUsage {
     input_tokens?: unknown;
     output_tokens?: unknown;
     total_tokens?: unknown;
-    input_tokens_details?: { cached_tokens?: unknown } | null;
+    input_tokens_details?: { cached_tokens?: unknown; cache_write_tokens?: unknown } | null;
     output_tokens_details?: { reasoning_tokens?: unknown } | null;
   };
   return {
@@ -155,6 +218,11 @@ function responseUsage(body: unknown): SemanticUsage {
     outputTokens: reportedToken(record.output_tokens),
     cachedInputTokens: reportedToken(
       record.input_tokens_details?.cached_tokens,
+    ),
+    // Prompt-cache writes (November 30, 2026): billed at the cache-write
+    // price where the pricing has one; absent when none are reported.
+    cacheWriteInputTokens: reportedToken(
+      record.input_tokens_details?.cache_write_tokens,
     ),
     reasoningTokens: reportedToken(
       record.output_tokens_details?.reasoning_tokens,
@@ -209,6 +277,8 @@ export function createOpenAiResponsesTransport(
 ): SemanticProviderTransport {
   return {
     async execute(request) {
+      const trace = apiTimings.get(request.signal);
+      apiTimingMark(trace, "fetch-start");
       const response = await fetchImplementation(
         "https://api.openai.com/v1/responses",
         {
@@ -238,10 +308,20 @@ export function createOpenAiResponsesTransport(
         },
       );
       const providerRequestId = response.headers.get("x-request-id");
+      if (trace) {
+        const processingMs = response.headers.get("openai-processing-ms");
+        apiTimingMark(trace, "response-headers", {
+          httpStatus: response.status,
+          requestId: providerRequestId && /^[A-Za-z0-9_-]{1,128}$/.test(providerRequestId) ? providerRequestId : null,
+          providerProcessingMs: processingMs && /^\d{1,9}(\.\d{1,3})?$/.test(processingMs) ? Number(processingMs) : null,
+        });
+      }
       let body: unknown;
       try {
         body = await response.json();
-      } catch {
+        apiTimingMark(trace, "body-json-complete");
+      } catch (error) {
+        if (trace) apiTimingMark(trace, "body-json-failed", apiTimingError(error, request.signal, trace));
         body = null;
       }
       const usage = responseUsage(body);
@@ -367,9 +447,53 @@ export function createSemanticExecutor(input: {
   const attemptsByOperation = new Map<string, number>();
   let callsUsed = Math.max(0, Math.floor(input.initialCallsUsed ?? 0));
 
-  async function record(attempt: SemanticOperationAttempt) {
+  function persistenceFailure(error: unknown, prefix: string, label: string) {
+    const category =
+      error instanceof SemanticOperationPersistenceError
+        ? error.category
+        : "UNKNOWN_DATABASE_ERROR";
+    return new StageExecutionError({
+      code: `${prefix}_${category}`,
+      message: `${label} (${category})`,
+      retryable: false,
+    });
+  }
+
+  // Before a send: a failure here means nothing was sent (NOT_SENT) and no
+  // attempt exists. A lost claim stops the task without any write.
+  async function begin(
+    pending: PendingSemanticOperationAttempt,
+  ): Promise<RecordedSemanticOperationAttempt | null> {
+    if (!input.recorder.begin) return null;
     try {
-      await input.recorder.record(attempt);
+      return await input.recorder.begin(pending);
+    } catch (error) {
+      if (error instanceof EvaluationOwnershipLostError) throw error;
+      // The pre-send spending ceiling refused the request (December 1,
+      // 2026): nothing was recorded or sent, and retrying cannot help until
+      // the budget changes.
+      if (error instanceof SpendingCeilingReachedError) {
+        throw new StageExecutionError({
+          code: spendingCeilingCodes[error.reason],
+          message: error.message,
+          retryable: false,
+        });
+      }
+      throw persistenceFailure(
+        error,
+        "OPERATION_PRESEND_PERSISTENCE",
+        "The semantic operation could not be recorded before sending; it was not sent",
+      );
+    }
+  }
+
+  async function record(
+    attempt: SemanticOperationAttempt,
+    recorded: RecordedSemanticOperationAttempt | null,
+  ) {
+    try {
+      if (recorded) await recorded.finish(attempt);
+      else await input.recorder.record(attempt);
     } catch (error) {
       const category =
         error instanceof SemanticOperationPersistenceError
@@ -416,6 +540,13 @@ export function createSemanticExecutor(input: {
       ].join("\n\n");
       const maximumAttempts = route.semanticRetryLimit + 1;
       let lastFailure: StageExecutionError | null = null;
+      const requestInput = promptInput(operation as StructuredSemanticOperation<unknown>);
+      const requestSchemaName = schemaName(operation.operationId);
+      // An upper bound on the request's input tokens: its UTF-8 size (no
+      // token is shorter than one byte), with the schema it carries.
+      const requestInputBytes = new TextEncoder().encode(
+        instructions + requestInput + JSON.stringify(jsonSchema),
+      ).length;
 
       for (let localAttempt = 1; localAttempt <= maximumAttempts; localAttempt += 1) {
         if (callsUsed >= input.config.callBudget) {
@@ -425,14 +556,41 @@ export function createSemanticExecutor(input: {
             retryable: false,
           });
         }
+        // Durable pre-send record (renews the claim's lease); no request is
+        // sent without it.
+        const recorded = await begin({
+          operationId: operation.operationId,
+          promptVersion: operation.promptVersion,
+          provider: route.provider,
+          model: route.model,
+          pricingConfiguration: pricing,
+          maximumOutputTokens: route.maximumOutputTokens,
+          requestInputBytes,
+          worstCaseCost: worstCaseSemanticOperationCost({
+            maximumOutputTokens: route.maximumOutputTokens,
+            requestInputBytes,
+            pricing,
+          }),
+        });
         callsUsed += 1;
-        const attempt = (attemptsByOperation.get(operation.operationId) ?? 0) + 1;
+        const attempt =
+          recorded?.attempt ??
+          (attemptsByOperation.get(operation.operationId) ?? 0) + 1;
         attemptsByOperation.set(operation.operationId, attempt);
         const startedAt = now();
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), route.timeoutMs);
+        const trace = process.env.AI_API_TIMING_DIAGNOSTICS === "1"
+          ? { start: performance.now(), id: ++apiTimingSequence, operationId: operation.operationId, model: route.model, attempt, deadlineFired: false }
+          : undefined;
+        if (trace) apiTimings.set(controller.signal, trace);
+        const timeout = setTimeout(() => {
+          if (trace) trace.deadlineFired = true;
+          controller.abort();
+          apiTimingMark(trace, "deadline-fired");
+        }, route.timeoutMs);
 
         try {
+          apiTimingMark(trace, "transport-dispatched", { timeoutMs: route.timeoutMs, requestInputBytes, maximumOutputTokens: route.maximumOutputTokens });
           const response = await transport.execute({
             apiKey: input.config.apiKey,
             model: route.model,
@@ -440,11 +598,12 @@ export function createSemanticExecutor(input: {
             reasoningEffort: route.reasoningEffort,
             operationId: operation.operationId,
             instructions,
-            input: promptInput(operation as StructuredSemanticOperation<unknown>),
-            schemaName: schemaName(operation.operationId),
+            input: requestInput,
+            schemaName: requestSchemaName,
             jsonSchema,
             signal: controller.signal,
           });
+          apiTimingMark(trace, "transport-returned");
           let parsed: T;
           try {
             parsed = operation.schema.parse(JSON.parse(response.outputText));
@@ -468,7 +627,7 @@ export function createSemanticExecutor(input: {
               providerRequestId: response.providerRequestId,
               errorCode: "STRUCTURED_OUTPUT_INVALID",
               errorMessage,
-            });
+            }, recorded);
             lastFailure = new StageExecutionError({
               code: "STRUCTURED_OUTPUT_INVALID",
               message: errorMessage,
@@ -493,30 +652,41 @@ export function createSemanticExecutor(input: {
             providerRequestId: response.providerRequestId,
             errorCode: null,
             errorMessage: null,
-          });
+          }, recorded);
           return parsed;
         } catch (error) {
+          if (trace) apiTimingMark(trace, "attempt-error", apiTimingError(error, controller.signal, trace));
           if (error instanceof StageExecutionError) {
             lastFailure = error;
             if (!error.retryable) throw error;
             continue;
           }
+          if (error instanceof EvaluationOwnershipLostError) throw error;
           const timedOut = error instanceof Error && error.name === "AbortError";
+          // Only an HTTP response confirms what happened to a sent request.
+          // Anything else after the request reached the transport (a
+          // timeout, a lost connection) is ambiguous: it may have been billed
+          // and is never resent automatically, in this call, by a stage retry
+          // or by a task reclaim (November 30, 2026).
           const providerError = error instanceof ProviderResponseError ? error : null;
-          const retryable = timedOut || providerError?.retryable === true;
-          const code = timedOut
+          const ambiguous = providerError === null;
+          const retryable = !ambiguous && providerError.retryable === true;
+          const attemptCode = timedOut
             ? "PROVIDER_TIMEOUT"
             : providerError?.code ?? "PROVIDER_REQUEST_FAILED";
-          const message = timedOut
-            ? "The semantic provider request timed out"
-            : providerError?.message ?? "The semantic provider request failed";
+          const code = ambiguous ? "PROVIDER_SEND_AMBIGUOUS" : attemptCode;
+          const message = ambiguous
+            ? timedOut
+              ? "The semantic provider request timed out after it was sent; whether it was processed is unknown, so it is not sent again"
+              : "The semantic provider request failed after it was sent; whether it was processed is unknown, so it is not sent again"
+            : providerError.message;
           await record({
             operationId: operation.operationId,
             promptVersion: operation.promptVersion,
             attempt,
             provider: route.provider,
             model: route.model,
-            status: timedOut ? "TIMEOUT" : "PROVIDER_FAILURE",
+            status: ambiguous ? "SEND_AMBIGUOUS" : "PROVIDER_FAILURE",
             usage: providerError?.usage ?? emptyUsage(),
             estimatedCost: estimateSemanticOperationCost({
               usage: providerError?.usage ?? emptyUsage(),
@@ -525,13 +695,14 @@ export function createSemanticExecutor(input: {
             pricingConfiguration: pricing,
             durationMs: Math.max(0, now() - startedAt),
             providerRequestId: providerError?.providerRequestId ?? null,
-            errorCode: code,
+            errorCode: attemptCode,
             errorMessage: providerError?.diagnosticMessage ?? message,
-          });
+          }, recorded);
           lastFailure = new StageExecutionError({ code, message, retryable });
           if (!retryable) throw lastFailure;
         } finally {
           clearTimeout(timeout);
+          if (trace) apiTimings.delete(controller.signal);
         }
       }
 
