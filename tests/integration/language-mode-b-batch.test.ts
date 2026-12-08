@@ -199,7 +199,9 @@ describe("a 25-item mixed-language Mode B batch", () => {
       if (entry.expected.outcome === "REJECT") {
         // Rejected with no click: never admitted, moved to Dismissed, kept.
         expect(item.handoffOutcome, entry.name).toBe("REJECT");
+        // coverage: *.*.eligibility:language.REJECT_NOT_ADMITTED
         expect(admissions, entry.name).toBe(0);
+        // coverage: *.*.eligibility:language.REJECT_RETAINED
         expect(opportunity.status, entry.name).toBe("REJECTED_BY_USER");
         expect(await routing.automaticDismissal(opportunityId), entry.name).toMatchObject({ reason: "TRIAGE_REJECT" });
       } else if (entry.expected.outcome === "NEEDS_REVIEW") {

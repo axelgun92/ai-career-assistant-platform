@@ -3,6 +3,8 @@ node_modules/
 .next/
 out/
 coverage/
+# The committed source coverage matrix (WP-C1) is not test-coverage output.
+!tests/fixtures/coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo

@@ -1,0 +1,54 @@
+{
+  "tests/fixtures/real-captures": {
+    "evidence": "real",
+    "note": "Real page captures exported read-only from Alex's acceptance runs (personal data removed)."
+  },
+  "tests/fixtures/pages": {
+    "evidence": "real",
+    "note": "Real public job pages saved for extension reader tests."
+  },
+  "tests/fixtures/page-capture": {
+    "evidence": "real",
+    "note": "Real search-result card captures (LinkedIn, WTTJ)."
+  },
+  "tests/fixtures/real-evidence": {
+    "evidence": "real",
+    "note": "Curated, redacted real job descriptions retained from acceptance evidence (December 2026)."
+  },
+  "tests/fixtures/manual-postings": {
+    "evidence": "synthetic",
+    "note": "Reconstruction of a private posting; not the original text."
+  },
+  "tests/fixtures/synthetic": {
+    "evidence": "synthetic",
+    "note": "Constructed or model-written texts used for class-level regression tests."
+  },
+  "tests/support/healthie-fixture.ts": {
+    "evidence": "synthetic",
+    "note": "Synthetic JSON-LD convergence fixture."
+  },
+  "tests/support/extension-pages.ts": {
+    "evidence": "synthetic",
+    "note": "Modelled extension test pages."
+  },
+  "tests/support/page-capture-pages.ts": {
+    "evidence": "synthetic",
+    "note": "Modelled page-capture test pages."
+  },
+  "tests/fixtures/normalization-differential": {
+    "evidence": "synthetic",
+    "note": "Differential corpus: mixed inputs; each corpus entry carries its own real/synthetic tag."
+  },
+  "tests/unit/language-detection.test.ts": {
+    "evidence": "synthetic",
+    "note": "Inline constructed posting texts (EN/DE/abridged) used by the detection tests."
+  },
+  "tests/unit/language-requirements.test.ts": {
+    "evidence": "synthetic",
+    "note": "Inline synthetic requirement sentences (class tests)."
+  },
+  "tests/unit/language-eligibility.test.ts": {
+    "evidence": "synthetic",
+    "note": "Inline synthetic facts, expressions and postings (rule tests)."
+  }
+}

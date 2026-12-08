@@ -150,7 +150,7 @@ describe("language facts are identical on every path (§7)", () => {
         // coverage: linkedin.EXT_B.jdLanguage.PATH_INTEGRATION, linkedin.EXT_B.languageRequirements.PATH_INTEGRATION, welcome-to-the-jungle.EXT_B.jdLanguage.PATH_INTEGRATION, welcome-to-the-jungle.EXT_B.languageRequirements.PATH_INTEGRATION
         expect(await projection(extensionRaw(site, posting.text, "batch")), `${site} Mode B`).toEqual(reference);
       }
-      // coverage: manual.MANUAL.jdLanguage.PATH_INTEGRATION, manual.MANUAL.languageRequirements.PATH_INTEGRATION, manual.PASTE.jdLanguage.PATH_INTEGRATION, manual.PASTE.languageRequirements.PATH_INTEGRATION
+      // coverage: manual.MANUAL.jdLanguage.PATH_INTEGRATION, manual.MANUAL.languageRequirements.PATH_INTEGRATION, manual.PASTE.jdLanguage.PATH_INTEGRATION, manual.PASTE.languageRequirements.PATH_INTEGRATION, *.*.eligibility:language.SEMANTIC_PARITY
       expect(await projection(manualRaw(`Customer Success Manager\nParityco\n\n${posting.text}`), manual), "pasted posting").toEqual(reference);
     });
   }

@@ -8,18 +8,20 @@
 // kept. No provider, no evaluator call.
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createTitlePolicy, languageProfileSchema, type LanguageProfile } from "@ai-career/core";
+import { createRetrievalIngestionService, createTitlePolicy, languageProfileSchema, type LanguageProfile } from "@ai-career/core";
 import { customerSuccessDefaultTitlePolicy } from "@ai-career/customer-success";
 import {
   PrismaConfirmedFactRepository,
   PrismaEvaluationQueryRepository,
   PrismaEvaluationRepository,
   PrismaEvaluationTaskRepository,
+  PrismaManualOpportunityRepository,
   PrismaPreEvaluatorTriageRepository,
   PrismaTriageRoutingRepository,
   PrismaUserEligibilityRepository,
 } from "@ai-career/database";
-import { readLanguageFacts } from "@ai-career/normalization";
+import { createRetrievedOpportunityNormalizer, readLanguageFacts } from "@ai-career/normalization";
+import { collectFixture } from "../support/adapter-fixture-harness";
 import { createBudgetService } from "../../apps/web/src/server/budget-service";
 import { createConfirmedFactHandlers } from "../../apps/web/src/server/confirmed-fact-service";
 import { createEvaluationService } from "../../apps/web/src/server/evaluation-service";
@@ -74,6 +76,12 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  const ids = [...cleanup.opportunityIds];
+  for (;;) {
+    const leaves = await database.sourceRecord.findMany({ where: { opportunityId: { in: ids }, laterObservations: { none: {} } }, select: { id: true } });
+    if (!leaves.length) break;
+    await database.sourceRecord.deleteMany({ where: { id: { in: leaves.map((leaf) => leaf.id) } } });
+  }
   if (activeBefore) await database.activeUserProfile.update({ where: { domain: "customer-success" }, data: { userProfileId: activeBefore.userProfileId } });
   else await database.activeUserProfile.deleteMany({ where: { domain: "customer-success" } });
   if (eligibilityBefore) {
@@ -104,26 +112,46 @@ async function job(description: string, assessed: boolean) {
   cleanup.opportunityIds.push(opportunity.id);
   return opportunity.id;
 }
+// Real retrieved jobs (the committed Greenhouse and Workable API fixtures,
+// including a real Russian posting), stored by the production ingestion and
+// then made to look as jobs saved before language assessment existed ({}).
+const ingestion = createRetrievalIngestionService({ repository: new PrismaManualOpportunityRepository(), normalizer: createRetrievedOpportunityNormalizer() });
+async function realJobs(options: { unassessed: boolean }) {
+  const ids: string[] = [];
+  for (const key of ["greenhouse", "workable"] as const) {
+    for (const listing of await collectFixture(key)) {
+      const result = await ingestion.ingest({ ...listing, externalId: `${listing.externalId}-${token}-${randomUUID().slice(0, 4)}`, company: `${listing.company} ${token}` });
+      cleanup.opportunityIds.push(result.opportunityId);
+      if (options.unassessed) await database.opportunity.update({ where: { id: result.opportunityId }, data: { jdLanguage: {}, languageRequirements: {} } });
+      ids.push(result.opportunityId);
+    }
+  }
+  return ids;
+}
 const stored = async (id: string) => (await triageRepository.get(id))!;
 const reassessAll = () => reassessStaleTriage({ assess: (opportunityId) => evaluation.assessTriage(opportunityId, { onlyIfStale: true }) });
 const staleness = (id: string, version: number) => triageService.gate.staleness!({ opportunityId: id, domain: "customer-success", profile: { id: profileId, version } });
 
 describe("fingerprint neutrality for jobs never assessed for language", () => {
-  it("keeps the fingerprint and writes nothing when the language profile is saved, changed or cleared, or at worker start", async () => {
-    const id = await job(`${englishText} ${frenchText}`, false);
-    await evaluation.assessTriage(id);
-    const first = await stored(id);
-    expect(first.outcome).toBe("EVALUATE");
-    const histories = async () => (await triageRepository.history(id)).length;
+  it("keeps every fingerprint and writes nothing when the language profile is saved, changed or cleared, or at worker start", async () => {
+    await eligibility.save({ languageProfile: null });
+    const ids = [await job(`${englishText} ${frenchText}`, false), ...(await realJobs({ unassessed: true }))];
+    for (const id of ids) await evaluation.assessTriage(id);
+    const first = new Map(await Promise.all(ids.map(async (id) => [id, (await stored(id)).inputFingerprint] as const)));
+    const histories = async () => Promise.all(ids.map(async (id) => (await triageRepository.history(id)).length));
     for (const languageProfile of [alex, { ...alex, rejectUnsupportedJdLanguage: false }, null]) {
       await eligibility.save({ languageProfile });
-      // coverage: *.*.eligibility:language.FINGERPRINT_NEUTRAL_SAVE
-      expect(await staleness(id, 1)).toBe("CURRENT");
+      for (const id of ids) {
+        // coverage: *.*.eligibility:language.FINGERPRINT_NEUTRAL_SAVE
+        expect(await staleness(id, 1), id).toBe("CURRENT");
+      }
       await reassessAll();
-      // coverage: *.*.eligibility:language.FINGERPRINT_NEUTRAL_WORKER
-      expect((await stored(id)).inputFingerprint).toBe(first.inputFingerprint);
+      for (const id of ids) {
+        // coverage: *.*.eligibility:language.FINGERPRINT_NEUTRAL_WORKER
+        expect((await stored(id)).inputFingerprint, id).toBe(first.get(id));
+      }
     }
-    expect(await histories()).toBe(1);
+    expect((await histories()).every((count) => count === 1)).toBe(true);
   });
 });
 
@@ -197,6 +225,17 @@ describe("confirmed language facts", () => {
     expect((await stored(id)).inputFingerprint).not.toBe(before.inputFingerprint);
     // The normalized facts were not written.
     expect(await database.opportunity.findUniqueOrThrow({ where: { id }, select: { jdLanguage: true, languageRequirements: true } })).toEqual({ jdLanguage: {}, languageRequirements: {} });
+    // The same on a real stored job saved before language assessment.
+    const [real] = await realJobs({ unassessed: true });
+    await evaluation.assessTriage(real!);
+    const realBefore = (await stored(real!)).outcome;
+    const realResponse = await facts.save(
+      new Request("http://test", { method: "POST", body: JSON.stringify({ fieldName: "languageRequirements", value: { none: false, requirements: [{ language: "de", strength: "REQUIRED", native: true, proficiency: null, modality: "SPOKEN" }] } }) }),
+      real!,
+    );
+    // coverage: *.*.eligibility:language.CONFIRMED_OVERRIDE
+    expect(((await realResponse.json()) as { triage: unknown }).triage).toEqual({ outcome: "REJECT" });
+    expect(realBefore).not.toBe("REJECT");
     // Posting languages alone: requirements stay not assessed (no reason).
     await facts.undo(new Request(`http://test?field=languageRequirements`, { method: "DELETE" }), id);
     await post({ fieldName: "jdLanguages", value: { completeVersions: ["en"] } });
