@@ -30,6 +30,12 @@ Amendment L (Language Eligibility Implementation Plan rev 2.1) is implemented as
   - Script shares exceeded 1 for Devanagari and Hebrew text, so such postings failed normalization as unreadable.
   - `.gitignore`'s `coverage/` rule hid the committed coverage matrix.
   - The differential's record command wrote `.gz` files uncompressed.
+- **Verification (offline, isolated test database):**
+  - unit 3,043 passed (the one failure is the known worktree-only `gitHead` case);
+  - integration 631/631; E2E 81/81 with retries 0;
+  - typecheck, lint, prisma validate, migration verification (33), extension build and web build all pass;
+  - real-corpus differential vs `d876351`: 1,672 INTENDED, 0 UNINTENDED, triage unchanged;
+  - every INTERIM coverage cell is RT or an approved DEFER, with enforcement on.
 - **Not changed:** Adzuna and the geographic and salary work (Workstream B, WP0–WP6) follow after approval.
 
 ## Final evaluator accepted and frozen (December 5, 2026)
