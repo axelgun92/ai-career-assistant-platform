@@ -8,7 +8,9 @@ Technical and semantic acceptance is approved; the evaluator is frozen. Preserve
 
 **State:** WP-C1 and WP-L1 to WP-L4 implemented and verified offline in the cloud session on top of `d876351`; commits on the backup branch `claude/gallant-pasteur-y1ou3i`. Not yet pushed to `integration/final-evaluator-product`; Alex's checkout `~/aija/mode-b-rev3-acceptance` and database `ai_career_assistant_acceptance` are untouched (no migration applied there). Recovery record: `AI Job Assistant Project/Md and README Docs/IMPLEMENTATION_LEDGER.md`.
 
-**Waiting on:** (1) Alex's approval of the language closeout; (2) independent Codex verification below. Workstream B (WP0–WP6) starts only after the checkpoint.
+**Waiting on:** (1) Alex's approval of the language closeout; (2) independent Codex verification below. Workstream B (WP0–WP6) continues on the backup branch meanwhile; nothing is pushed to `integration/final-evaluator-product` before the approval.
+
+**Documentation:** no PRD/TDD Word revision is part of this checkpoint. The language amendments are provisional references in `AI Job Assistant Project/Md and README Docs/PENDING_SPEC_AMENDMENTS.md`, consolidated into the reconciled authoritative documents (provisionally Core PRD v1.22, Core TDD v1.25, CS PRD v1.19, CS TDD v1.19) only after both workstreams are accepted, coordinated with ChatGPT and Alex before closeout.
 
 **Codex verification request (read-only; no paid call, no live capture, no write to the acceptance database).** Check out the backup branch in a separate worktree and, against an isolated test database only:
 

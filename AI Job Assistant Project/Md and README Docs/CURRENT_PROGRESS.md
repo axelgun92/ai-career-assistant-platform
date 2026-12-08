@@ -36,7 +36,8 @@ Amendment L (Language Eligibility Implementation Plan rev 2.1) is implemented as
   - typecheck, lint, prisma validate, migration verification (33), extension build and web build all pass;
   - real-corpus differential vs `d876351`: 1,672 INTENDED, 0 UNINTENDED, triage unchanged;
   - every INTERIM coverage cell is RT or an approved DEFER, with enforcement on.
-- **Not changed:** Adzuna and the geographic and salary work (Workstream B, WP0–WP6) follow after approval.
+- **Specifications:** no PRD/TDD revision yet. The amendments are kept as provisional references in [Pending Spec Amendments](PENDING_SPEC_AMENDMENTS.md) for consolidation into the reconciled authoritative documents once both workstreams are accepted.
+- **Not changed:** Adzuna and the geographic and salary work (Workstream B, WP0–WP6) are next.
 
 ## Final evaluator accepted and frozen (December 5, 2026)
 

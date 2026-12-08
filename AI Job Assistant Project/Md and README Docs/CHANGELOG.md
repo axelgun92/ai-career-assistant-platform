@@ -6,6 +6,7 @@
 - Permanent coverage infrastructure (source coverage matrix, completeness check, real-corpus differential `pnpm normalization:differential`, `pnpm coverage:report`, `pnpm language:names`) and the Extraction / Normalization Change Workflow in AGENTS.md.
 - Evaluator unchanged: language facts are omitted from the evaluation subject; subjects byte-identical to `d876351`.
 - Fixed: Devanagari and Hebrew script shares above 1 (postings failed as unreadable); the coverage matrix hidden by `.gitignore`; uncompressed `.gz` differential records.
+- Specifications: amendments recorded provisionally in `PENDING_SPEC_AMENDMENTS.md`; no PRD/TDD revision until the combined consolidation.
 
 ## December 5, 2026: final evaluator baseline
 

@@ -1,0 +1,101 @@
+# Pending Specification Amendments (provisional)
+
+**Status:** provisional, implementation-specific amendment references. **Not** authoritative PRD/TDD revisions.
+
+## Purpose and rules
+
+A separate documentation reconciliation is producing the authoritative baseline. Its expected versions are:
+
+- Core AI Framework PRD v1.21;
+- Core Platform TDD v1.24;
+- Customer Success AI Assistant PRD v1.18;
+- Customer Success Assistant TDD v1.18.
+
+This file holds every amendment the unified implementation needs. It covers Workstream A (language eligibility) and Workstream B (the remaining normalization), which are two parts of one implementation task. The amendments are consolidated into the reconciled documents only after both workstreams are complete and accepted.
+
+**Provisional target versions after that combined update** (confirm against the authoritative baseline at that time):
+
+- Core AI Framework PRD v1.22;
+- Core Platform TDD v1.25;
+- Customer Success AI Assistant PRD v1.19;
+- Customer Success Assistant TDD v1.19.
+
+**Rules:**
+
+- Never overwrite a historical or current PRD/TDD with these texts.
+- Keep every previously documented requirement and the accepted December 5 final evaluator freeze.
+- Align internal version fields, dependencies, section references, revision histories, Markdown documentation and repository version pointers in the consolidation.
+- Coordinate the final documentation update with ChatGPT and Alex before repository closeout.
+
+**History:** on December 8, 2026, Word files numbered PRD v1.19, TDD v1.22, CS PRD v1.17 and CS TDD v1.17 were generated from the then-current repository versions. Those numbers belong to distinct documents in the reconciliation, so the files were withdrawn from the official folders; the original documents were restored unchanged. Their full content is kept below, with the intended placement of each part.
+
+## Workstream A — Language eligibility (Amendment L; implemented and verified December 8, 2026; awaiting approval)
+
+### Core AI Framework PRD — Current Product Status: "Configurable Language Eligibility"
+
+- Requirement: the user configures, platform-wide and outside the evaluation profile, the languages a job description may be written in and the languages they work in. Each working language has a native-speaker flag (a category, never a level) and an optional proficiency kept on its own scale (CEFR, ILR, ILR named levels or ACTFL), with optional written and spoken levels and the user's own wording. Two switches decide whether an established mismatch rejects the job or holds it for review: a job description written only in other languages, and a required language the user does not have at the required level. Nothing is inferred; a new configuration starts with both switches off.
+
+- Normalized facts: every opportunity, on every acquisition path, records two profile-independent facts. The job-description language records the substantive languages, which of them form a complete version of the role (its responsibilities or qualifications) and which are partial or incidental, mixed or uncertain content, and the posting language a source states (corroboration only). The professional language requirements record per-language strength, proficiency and modality, simultaneous and alternative requirements with nesting, conditions, company working-language and geography notes, and uncertainty, without flattening. Not assessed is distinct from any outcome. Headquarters, location, market, customers, hiring region and the page's interface language never create a language fact.
+
+- Eligibility: before any paid evaluation, the facts are compared with the user's preferences. An established mismatch rejects the job when the matching switch is on and holds it for review otherwise; uncertain detection or an ambiguous or conditional mandatory requirement is always held for review; preferred, optional and not-required languages never reject. A compatible result never bypasses any other requirement. A rejected job is never admitted to evaluation, is moved to Dismissed with its reasons kept and can be restored. Changing the preferences needs no re-normalization; jobs never assessed are unaffected.
+
+- Historical opportunities: there is no backfill or mass re-normalization. A job is assessed on its next legitimate re-observation, or when the user confirms its language facts under Add missing information, where a suggestion read from the stored description is shown and nothing is saved until the user confirms.
+
+- Limitations: only English text is interpreted for requirements; text in other languages is recorded with the languages it mentions and reviewed when it could matter. The offline detector covers 54 languages; closely related languages that cannot be told apart are reviewed, and a few unsupported languages (for example Occitan and Scots) may be misread. Several requirement classes are validated on synthetic text only, as approved deferrals until real samples appear. Comprehensive multilingual requirement parsing and translation are out of scope. Status: implemented and verified offline on December 8, 2026 on top of the accepted baseline d876351; awaiting Alex's approval.
+
+### Core Platform TDD — Section 51: "Language Eligibility (Amendment L)" (before "Per-Operation Model Routing")
+
+- Scope and status (December 8, 2026): Amendment L, the Language Eligibility Implementation Plan rev 2.1, implemented as WP-C1 and WP-L1 to WP-L4 on top of d876351 and verified offline; awaiting Alex's approval. The normalized contract grows from 41 to 43 fields. Migration 20261208090000_language_eligibility is additive: Opportunity.jdLanguage Json default {}, Opportunity.languageRequirements Json default {} ({} = not assessed) and UserEligibility.languageProfile Json (null = not configured).
+
+- jdLanguage (schemaVersion 2): packages/normalization/src/language-detection.ts, parameters jd-language/2, franc 6.2.0 over a 54-language allowlist (46 trigram, 8 script). Safeguards: S1 an unrestricted sentinel; S2 a model-fit floor of 0.30; S3 confusable groups reviewed when the in-group gap is below 0.010 or group agreement below 0.75; S4 inseparable sets {Croatian, Bosnian, Serbian} and {Indonesian, Malay} reported as alternatives; S5 script shares (letters only), so wholly non-accepted scripts can be excluded. Boilerplate (legal, EEO, benefits) and URLs are excluded. Role coverage: a language version is COMPLETE only when it carries the role's responsibilities or qualifications; a role-less minority below a 0.30 share is incidental. States: CONFIDENT, AMBIGUOUS, MIXED, UNRECOGNIZED, UNCERTAIN, INSUFFICIENT. The posting language stated by Greenhouse, SmartRecruiters and Workable is mapped to sourceFacts.postingLanguage (in the hashed material: the listed fixture listings changed hash, X1) and only corroborates; disagreement is recorded and reviewed. Provenance: detector:jd-language, source.postingLanguage.
+
+- languageRequirements (schemaVersion 2): language-requirements.ts, reader language-requirements/2, shared by every path. Only English text is interpreted (English sections, heading-like lines, and short segments when English is complete). The result has a summary (NONE_STATED, STATED, AMBIGUOUS, CONFLICTING) and an expression tree of ALL_OF / ANY_OF groups whose LANGUAGE leaves carry strength (REQUIRED, PREFERRED, OPTIONAL, NOT_REQUIRED), basis (explicit, role working language, duty, labelled list), proficiency (the stated text, scale and level or employer term, minimum flag, ILR-axis interval, mapping), modality (any, written, spoken, both) and an optional condition; uninterpretable or conflicting parts are UNCERTAIN nodes kept in the tree. Company working language and geography or nationality references are notes, never requirements; a language-defined customer population tied to the role's own duties is a REQUIRED duty (R3). Non-English content is recorded with its coverage, whether it is the counterpart of a complete English version, and the languages and CEFR codes it mentions (ICU names table). Provenance: rawText:language-requirement.
+
+- Proficiency model and eligibility: packages/core/src/language.ts (rules language-eligibility-2026-12-08). Same-scale levels compare on their own order; cross-scale comparisons use an ILR axis and are UNMET only beyond a 1.0 gap, otherwise uncertain; native is a category and C2 is never native; employer terms stay distinct and fluent maps only in a professional context. evaluateRequirementExpression resolves ANY_OF by any met alternative and ALL_OF by any unmet child; uncertainty decides only when the whole expression does. languageEligibility applies the §6.1 job-description rows and §6.2 requirement rows with both profile switches.
+
+- Profile contract: LanguageProfile schemaVersion 2 {acceptedJdLanguages (at least one), languages[{code, native, proficiency|null, written?, spoken?}] (a native flag or a proficiency), rejectUnsupportedJdLanguage, rejectUnmetMandatory}, validated against the language table. /api/eligibility accepts any of authorizedRegions, citizenshipRegions and languageProfile: an absent key keeps the stored value, null clears the profile, so geographic and language saves never overwrite each other.
+
+- Persistence and confirmed facts: two projection groups; extension re-reads follow the evidence-only rule (a read finding no requirement never erases stated ones, an explicit not-required replaces them, an unassessed job is assessed); API sources replace. X1(a): re-observation assesses language like any other field; no backfill. Confirmed facts jdLanguages {completeVersions} and languageRequirements {none, requirements[] | expression} overlay triage and the opportunity page only, never normalized fields or the evaluator. GET /api/opportunities/{id}/language-suggestion runs both readers over the stored description of the originating listing's newest observation and persists nothing.
+
+- Fingerprint neutrality and evaluator omission: loadAssessmentInput keeps the eligibility projection exactly {authorizedRegions, citizenshipRegions} and loads languageProfile separately; the triage service removes the language fields before the existing triage and fingerprint, and adds the language component {rules, result} only for language-assessable jobs (assessed facts or confirmed language facts), so unassessed jobs keep byte-identical fingerprints and description edits that change no language decision leave a job current. Both fields are in fieldsExcludedFromEvaluatorSubject and absent from the explicit subject mapping; serialized evaluation subjects are byte-identical to d876351 for every adapter fixture listing and manual entries (tests/integration/evaluator-subject-regression.test.ts). Coverage: tests/fixtures/coverage/source-coverage.json, INTERIM scope enforced; real-corpus differential 1,672 intended changes, 0 unintended.
+
+### Customer Success AI Assistant PRD — Current Product Status: "Language Eligibility in Pre-Evaluator Triage"
+
+- Language eligibility (December 8, 2026; implemented and verified offline, awaiting approval) adds language reasons to the deterministic pre-evaluator triage. The reasons name the field, the language and the level. A job is rejected only when the result is established and the user's matching switch is on; otherwise it is held for review. A rejected job is never evaluated and moves to Dismissed with its reasons. Outcomes with Alex's initial configuration (English accepted; English native; both switches on):
+
+- Compatible: an English job description from a German or Polish company; German preferred; Dutch a plus; English required and Polish desirable; English or German required; no language requirement; an English job description with foreign boilerplate; a bilingual job description with a complete English version; German preferred when supporting DACH customers; supporting German customers in English; supporting customers throughout Germany (no requirement); a company working language or headquarters statement.
+
+- Rejected: a French-only job description; fluent German required; French B2 required; English and German required; must speak German to support assigned DACH customers; all work in the position conducted in German; supporting the company's German-speaking customers as a duty of the role.
+
+- Needs Review: an ambiguous or hedged mandatory requirement; German required for one of several optional market assignments when the assignment is unresolved; occasionally being assigned German-speaking customers; uncertain detection, closely related languages that cannot be told apart, a posting whose stated language disagrees with its text, and foreign-language text that mentions languages the English version does not.
+
+- Reasons: language-jd-unsupported, language-jd-unrecognized, language-detection-uncertain, language-detection-insufficient, language-requirement-unmet, language-requirement-ambiguous, language-requirement-condition-unresolved and language-requirements-not-interpreted. Without a language profile, or for jobs not yet assessed, no language reason is added. The evaluator, its stages, scoring and Final Recommendation are unchanged.
+
+### Customer Success Assistant TDD — Current Implementation Status: "Language Eligibility in Pre-Evaluator Triage"
+
+- Language reasons in triage (December 8, 2026; implemented and verified offline, awaiting approval): triageCustomerSuccessOpportunity takes an optional language input {jdLanguage, languageRequirements, profile}; languageReasons() returns the reasons of languageEligibility (packages/core/src/language.ts). Absent input, no profile or unassessed facts add nothing. customerSuccessTriageRulesVersion stays cs-triage-2026-11-30; the language rules carry their own version language-eligibility-2026-12-08.
+
+- Switch semantics: rejectUnsupportedJdLanguage turns an established unsupported job-description language (no complete version in an accepted language; or a wholly non-accepted script for unrecognized text) from Needs Review into Reject; rejectUnmetMandatory does the same for a mandatory requirement whose whole expression is unmet. Uncertain detection, ambiguous or conflicting strength, unresolved conditions, structured-language disagreement and material uninterpreted foreign text are Needs Review with either switch. Reject reasons join the other families' reasons; a compatible language result never removes another reason.
+
+- Evaluator boundary: the language facts and confirmed language facts never reach the evaluation subject (fieldsExcludedFromEvaluatorSubject); subjects are byte-identical to d876351. A language REJECT creates no admission, evaluation, task or semantic-operation row and is routed to Dismissed (TRIAGE_REJECT) by the existing triage routing; a 25-item mixed-language Mode B batch is processed in one pass with one page read per job and no provider call. The NEEDS_REVIEW diagnostic has a language family.
+
+### Verification and limitations to carry into the consolidated documents
+
+- **Verification:**
+  - unit 3,043 passed (the one failure is the worktree-only `gitHead` case);
+  - integration 631/631; E2E 81/81 with retries 0;
+  - typecheck, lint, prisma validate, migration verification (33 migrations), extension and web builds;
+  - real-corpus differential vs `d876351`: 1,672 INTENDED, 0 UNINTENDED, triage unchanged;
+  - evaluation subjects byte-identical to `d876351`;
+  - 25-item mixed-language Mode B batch;
+  - every INTERIM coverage cell RT or approved DEFER, with enforcement on.
+- **Limitations:**
+  - approved DEFER cells (Q-L6) for requirement classes validated on synthetic text only;
+  - detector residuals (Occitan, Scots);
+  - a real Workable posting in Russian is stated as `en` and is reviewed;
+  - comprehensive multilingual requirement parsing and translation are out of scope.
+- **Approved decisions applied:** L-D1 to L-D7, X1(a) (re-observation, no backfill), Q-L6 deferrals.
+
+## Workstream B — Remaining normalization (WP0–WP6)
+
+To be added as each work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; Adzuna removal; S1–S7 corrections. Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.
