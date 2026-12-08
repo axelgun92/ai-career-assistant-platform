@@ -15,7 +15,7 @@
   - the Dec 6 audits.
 - **Not changed:** no code, test, fixture, document or database. The evaluator stays frozen.
 - **Evidence references:** `B:` = bundle path; `T:` = test at d876351; `C:` = code at d876351.
-- **Status:** all decision-register items approved by Alex on December 8. Consolidated roadmap ready for final review and explicit implementation authorization; no implementation performed.
+- **Status:** all decision-register items approved by Alex on December 8. Implementation authorized on December 8 (unified with the Language Eligibility Plan rev 2.1). Step 5 (WP-C1, WP-L1 to WP-L4) is implemented and verified; the language closeout awaits Alex's approval and Codex verification before the push to `integration/final-evaluator-product`. Step 6 continues on the backup branch from WP0 (see "WP0 reconciliation" after section H). Progress: `IMPLEMENTATION_LEDGER.md`.
 
 ### Integrated technical clarifications (Alex-directed revision)
 1. Conditional language requirements preserve source-established conditions; user-dependent applicability is computed only during eligibility assessment.
@@ -786,6 +786,88 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
 - **Gate:** full unit, integration and E2E (retries 0), typecheck, lint, build, prisma validate.
 
 ---
+
+### WP0 reconciliation (December 8, 2026)
+
+Recorded in place, per Language Eligibility Plan §13. Approved scope is not reopened.
+
+**Baseline**
+
+- Workstream A is complete on the backup branch `claude/gallant-pasteur-y1ou3i`. Work packages and commits on top of `d876351`:
+  - WP-C1 `0059040`; WP-L1 `ecdca50`; WP-L2 `f770950`; WP-L3 `23c8785`;
+  - WP-L4 `2735ebf`, `270238e`, `9e5fd96`; documentation `7fc5693`.
+- The language closeout SHA on `integration/final-evaluator-product` is assigned at the approved push. Workstream B builds on the backup branch until then.
+- The fingerprint-neutrality gate remains measured against `d876351`. Later geographic rule versioning is tested separately and is not a language regression.
+
+**Final contracts (43 normalized fields)**
+
+- `jdLanguage` v2 and `languageRequirements` v2 (`{}` = not assessed).
+- `LanguageProfile` v2 in `UserEligibility.languageProfile`. It sits beside the existing `authorizedRegions` and `citizenshipRegions`, which keep their API semantics.
+- `/api/eligibility`: every key is optional. A save keeps the keys it does not send, and `null` clears the language profile.
+- Migration `20261208090000_language_eligibility` (additive; 33 migrations).
+
+**New modules and exports reusable by WP3–WP6**
+
+- `packages/core/src/language.ts`:
+  - language tables `supportedLanguages`, `additionalLanguages`, `languageByCode`;
+  - the schemas;
+  - `compareProficiency`, `evaluateRequirementExpression`, `languageEligibility`.
+- `packages/normalization/src/`:
+  - `language-detection.ts`: `detectJdLanguages`, `languageSegments`, `scriptShares`, `boilerplatePattern`;
+  - `language-roles.ts`: `postingRoles`;
+  - `language-requirements.ts`: `readLanguageRequirements`, `languageMentions`;
+  - `language-facts.ts`: `readLanguageFacts`.
+- Tooling:
+  - `tests/support/coverage-matrix.ts`;
+  - `apps/web/src/server/normalization-differential(-cli).ts`;
+  - `tests/integration/evaluator-subject-regression.test.ts`.
+- Triage: the `language` input of `triageCustomerSuccessOpportunity`. The language fingerprint component is the language assessment result, added only for language-assessable jobs.
+
+**Coverage**
+
+- `tests/fixtures/coverage/source-coverage.json` (tracked since `270238e`, after a `.gitignore` fix).
+- All INTERIM_WORKSTREAM cells are RT or DEFER (Q-L6, approver Alex, 2026-12-07), and INTERIM enforcement is on.
+- PRODUCT_WIDE stays in "report" mode until the end of WP2. WP2 extends the same matrix.
+
+**Inventory additions**
+
+- The three posting-language fields: Greenhouse `language`, SmartRecruiters `language.code`, Workable `language`.
+- UI and URL-locale exclusions.
+- Language classes: company vs role working language, duty and speaker population, geography and nationality notes.
+- Confusable groups and the `sco`→`eng` sentinel alias; role-coverage lexicons.
+- Recorded in `SOURCE_SCHEMA_INVENTORY.md` and `JD_LANGUAGE_PATTERNS.md`.
+
+**Evidence**
+
+- Differential vs `d876351`: 1,672 INTENDED, 0 UNINTENDED, triage unchanged.
+- Evaluation subjects byte-identical. Fingerprints of jobs never assessed are byte-identical on profile save, profile change, profile clear and worker start.
+- Gate: unit 3,043 passed (one known worktree-only failure), integration 631/631, E2E 81/81 with retries 0.
+- X1(a) applied. Hash changes are limited to the 7 listed listings in `tests/fixtures/sources/content-hash-changes.json`.
+
+**Residual limitations**
+
+- Detector residuals (Occitan, Scots).
+- The real Workable posting written in Russian but stated as `en` is reviewed.
+- Q-L6 synthetic-only classes.
+
+**Implementation findings relevant to Workstream B**
+
+1. Combining marks are not letters. Any new script- or letter-share computation must count letters only.
+2. `.gitignore`'s bare `coverage/` rule hid the matrix; new fixture directories must be checked with `git check-ignore`.
+3. The differential's `record` command now gzips `.gz` outputs.
+4. Description edits that change no decision must not make a job stale. WP5 and WP6 fingerprint components should hold decision results or decision-relevant projections, not raw evidence.
+
+**Dependency notes**
+
+- WP1 removes the Adzuna adapter, its harness key and the Adzuna fixture cells; the matrix's source list already excludes Adzuna.
+- WP2 extends the matrix to PRODUCT_WIDE.
+- WP3 reuses the shared helpers above.
+- D6 profile fields (residence, structured permits) extend `UserEligibility` and its explicit triage projection, with their own fingerprint handling.
+
+**Documentation**
+
+- PRD/TDD Word revisions are not produced per work package.
+- All amendments accumulate in `PENDING_SPEC_AMENDMENTS.md`. They are consolidated into the reconciled authoritative documents (expected baseline Core PRD v1.21, Core TDD v1.24, CS PRD v1.18, CS TDD v1.18; provisional targets v1.22, v1.25, v1.19, v1.19) after both workstreams are accepted, coordinated with ChatGPT and Alex.
 
 ## I. Permanent resource locations
 - `AI Job Assistant Project/Md and README Docs/SOURCE_SCHEMA_INVENTORY.md`

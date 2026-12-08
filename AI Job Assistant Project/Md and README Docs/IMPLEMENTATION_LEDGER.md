@@ -27,7 +27,7 @@ Read this first after any context compaction, session interruption or usage-limi
 | 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (f770950; backup pushed) |
 | 4 | WP-L3 triage / fingerprints | complete (23c8785; integration 630/630) |
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | implemented; full gate green; STOPPED at the checkpoint for Alex approval and Codex verification |
-| 6 | WP0 reconcile | pending |
+| 6 | WP0 reconcile | complete (plan updated in place: "WP0 reconciliation") |
 | 7 | WP1 Adzuna removal | pending |
 | 8 | WP2 coverage PRODUCT_WIDE | pending |
 | 9 | WP3 shared corrections (Codex verification) | pending |
@@ -77,4 +77,4 @@ Read this first after any context compaction, session interruption or usage-limi
 - None.
 
 ## Next action
-- STOP at the language closeout checkpoint (required approval): Alex approves; Codex verifies per HANDOFFS.md. Then push to `integration/final-evaluator-product`, verify the remote SHA, give Alex the local sync commands, and start Workstream B at WP0.
+- Language closeout push still awaits Alex's approval and Codex verification (HANDOFFS.md); Workstream B continues on the backup branch. Now WP1: Adzuna removal per plan section G (adapter, registry, known-sites host, .env.example, harness/tests/E2E/hash keys, docs status lines; keep the generic platform-name list; unknown adapter keys already handled).
