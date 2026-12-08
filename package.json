@@ -46,6 +46,7 @@
     "normalization:differential": "tsx apps/web/src/server/normalization-differential-cli.ts",
     "coverage:report": "tsx tests/support/coverage-matrix.ts report",
     "coverage:scaffold": "tsx tests/support/coverage-matrix.ts scaffold",
+    "language:names": "tsx packages/core/scripts/generate-language-names.ts",
     "triage:review-diagnostic": "tsx apps/web/src/server/needs-review-diagnostic-cli.ts",
     "duplicates:history": "tsx apps/web/src/server/duplicate-history-cli.ts",
     "evaluator:resolve-attempt": "tsx apps/web/src/server/attempt-resolution-cli.ts",

@@ -78,12 +78,22 @@ describe("every implemented adapter: the invariants of the shared contract", () 
     }
   });
 
-  it("no adapter's content hash changed: every fixture listing hashes as it did at e6bacc6", async () => {
+  it("no adapter's content hash changed: every fixture listing hashes as it did at e6bacc6, except the approved, listed changes", async () => {
     const recorded = JSON.parse(readFileSync(path.resolve("tests/fixtures/sources/content-hashes-e6bacc6.json"), "utf8")).hashes as Record<string, string>;
+    // Normalization Implementation Plan §D rule 6: only listings named by an
+    // approved correction may change (each listed with its new hash).
+    const approved = (JSON.parse(readFileSync(path.resolve("tests/fixtures/sources/content-hash-changes.json"), "utf8")) as { changes: Array<{ key: string; recorded: string; current: string; reference: string }> }).changes;
+    const expected = { ...recorded };
+    for (const change of approved) {
+      expect(recorded[change.key], change.key).toBe(change.recorded);
+      expected[change.key] = change.current;
+    }
     const now: Record<string, string> = {};
     for (const key of fixtureAdapterKeys) for (const { raw } of await normalized(key)) now[`${key}:${raw.externalId}`] = raw.retrieval!.contentHash;
     expect(Object.keys(now).sort()).toEqual(Object.keys(recorded).sort());
-    expect(now).toEqual(recorded);
+    expect(now).toEqual(expected);
+    // The approved posting-language change touches only the three sources that state one.
+    expect([...new Set(approved.filter((change) => change.reference === "X1").map((change) => change.key.split(":")[0]))].sort()).toEqual(["greenhouse", "smartrecruiters", "workable"]);
   });
 
   it("Welcome to the Jungle is registered but produces no listings (no verified listing page)", async () => {

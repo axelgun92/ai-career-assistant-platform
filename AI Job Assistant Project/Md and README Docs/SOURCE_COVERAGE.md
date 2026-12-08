@@ -8,7 +8,7 @@ Enforcement: INTERIM_WORKSTREAM=report, PRODUCT_WIDE=report
 
 | Scope | Cells | Pending | RT | DEFER | SY | EXP/EXT/NA | UV | DEF | Other |
 |---|---|---|---|---|---|---|---|---|---|
-| INTERIM_WORKSTREAM | 119 | 119 | 0 | 0 | 0 | 0 | 119 | 0 | 0 |
+| INTERIM_WORKSTREAM | 119 | 64 | 9 | 46 | 0 | 0 | 64 | 0 | 0 |
 | PRODUCT_WIDE | 1148 | 1148 | 0 | 0 | 0 | 0 | 1148 | 0 | 0 |
 
 ## Workstream and non-placeholder cells
@@ -71,65 +71,65 @@ Enforcement: INTERIM_WORKSTREAM=report, PRODUCT_WIDE=report
 | `manual.MANUAL.languageRequirements.PATH_INTEGRATION` | manual | MANUAL | languageRequirements | PATH_INTEGRATION | pending (UV) | — |  |
 | `manual.PASTE.jdLanguage.PATH_INTEGRATION` | manual | PASTE | jdLanguage | PATH_INTEGRATION | pending (UV) | — |  |
 | `manual.PASTE.languageRequirements.PATH_INTEGRATION` | manual | PASTE | languageRequirements | PATH_INTEGRATION | pending (UV) | — |  |
-| `greenhouse.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | greenhouse | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | pending (UV) | — |  |
-| `smartrecruiters.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | smartrecruiters | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | pending (UV) | — |  |
-| `workable.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | workable | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | pending (UV) | — |  |
-| `*.*.jdLanguage.REAL_SINGLE_LANGUAGE` | * | * | jdLanguage | REAL_SINGLE_LANGUAGE | pending (UV) | — |  |
-| `*.*.jdLanguage.BREADTH_31_LANGUAGES` | * | * | jdLanguage | BREADTH_31_LANGUAGES | pending (UV) | — |  |
-| `*.*.jdLanguage.SHORT_TEXT_BANDS` | * | * | jdLanguage | SHORT_TEXT_BANDS | pending (UV) | — |  |
-| `*.*.jdLanguage.INSUFFICIENT_TEXT` | * | * | jdLanguage | INSUFFICIENT_TEXT | pending (UV) | — |  |
-| `*.*.jdLanguage.COMPLETE_BILINGUAL` | * | * | jdLanguage | COMPLETE_BILINGUAL | pending (UV) | — | DEFER (Alex, 2026-12-07): Complete bilingual postings: constructed from real paragraphs; no real posting. |
-| `*.*.jdLanguage.PARTIAL_TRANSLATION` | * | * | jdLanguage | PARTIAL_TRANSLATION | pending (UV) | — | DEFER (Alex, 2026-12-07): Partial translations: constructed from real paragraphs; no real posting. |
-| `*.*.jdLanguage.SPLIT_ROLES` | * | * | jdLanguage | SPLIT_ROLES | pending (UV) | — | DEFER (Alex, 2026-12-07): Partial translations: constructed from real paragraphs; no real posting. |
-| `*.*.jdLanguage.INCIDENTAL_CONTENT` | * | * | jdLanguage | INCIDENTAL_CONTENT | pending (UV) | — | DEFER (Alex, 2026-12-07): Foreign boilerplate/incidental content: constructed from real paragraphs; no real posting. |
-| `*.*.jdLanguage.BOILERPLATE_EXCLUDED` | * | * | jdLanguage | BOILERPLATE_EXCLUDED | pending (UV) | — | DEFER (Alex, 2026-12-07): Foreign boilerplate: constructed from real paragraphs; no real posting. |
-| `*.*.jdLanguage.UNRECOGNIZED_LANGUAGE` | * | * | jdLanguage | UNRECOGNIZED_LANGUAGE | pending (UV) | — | DEFER (Alex, 2026-12-07): Unsupported and unrecognized languages: model-written texts, not native-verified; residuals in plan §2.1.4. |
-| `*.*.jdLanguage.RELATED_LANGUAGE_AMBIGUOUS` | * | * | jdLanguage | RELATED_LANGUAGE_AMBIGUOUS | pending (UV) | — | DEFER (Alex, 2026-12-07): Related-language ambiguity: model-written texts, not native-verified. |
-| `*.*.jdLanguage.INSEPARABLE_SETS` | * | * | jdLanguage | INSEPARABLE_SETS | pending (UV) | — | DEFER (Alex, 2026-12-07): Related-language ambiguity: model-written texts, not native-verified. |
-| `*.*.jdLanguage.SCRIPT_RECORDED` | * | * | jdLanguage | SCRIPT_RECORDED | pending (UV) | — |  |
-| `*.*.jdLanguage.STRUCTURED_DISAGREEMENT` | * | * | jdLanguage | STRUCTURED_DISAGREEMENT | pending (UV) | — |  |
-| `*.*.jdLanguage.UI_LOCALE_NOT_EVIDENCE` | * | * | jdLanguage | UI_LOCALE_NOT_EVIDENCE | pending (UV) | — |  |
-| `*.*.languageRequirements.MANDATORY` | * | * | languageRequirements | MANDATORY | pending (UV) | — |  |
-| `*.*.languageRequirements.ANY_OF_REAL` | * | * | languageRequirements | ANY_OF_REAL | pending (UV) | — |  |
-| `*.*.languageRequirements.MODALITY_BOTH_REAL` | * | * | languageRequirements | MODALITY_BOTH_REAL | pending (UV) | — |  |
-| `*.*.languageRequirements.MINIMUM_LEVEL_SCALES` | * | * | languageRequirements | MINIMUM_LEVEL_SCALES | pending (UV) | — | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: level parsing validated on synthetic text only. |
-| `*.*.languageRequirements.NATIVE_CATEGORY` | * | * | languageRequirements | NATIVE_CATEGORY | pending (UV) | — | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: synthetic only. |
-| `*.*.languageRequirements.EMPLOYER_TERMS` | * | * | languageRequirements | EMPLOYER_TERMS | pending (UV) | — | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: synthetic only. |
-| `*.*.languageRequirements.PREFERRED_OPTIONAL` | * | * | languageRequirements | PREFERRED_OPTIONAL | pending (UV) | — |  |
-| `*.*.languageRequirements.NOT_REQUIRED` | * | * | languageRequirements | NOT_REQUIRED | pending (UV) | — | DEFER (Alex, 2026-12-07): Explicitly not required: synthetic only. |
-| `*.*.languageRequirements.ALL_OF` | * | * | languageRequirements | ALL_OF | pending (UV) | — |  |
-| `*.*.languageRequirements.NESTED_L1` | * | * | languageRequirements | NESTED_L1 | pending (UV) | — |  |
-| `*.*.languageRequirements.COMPANY_WORKING_LANGUAGE` | * | * | languageRequirements | COMPANY_WORKING_LANGUAGE | pending (UV) | — | DEFER (Alex, 2026-12-07): Company and role working language: synthetic only. |
-| `*.*.languageRequirements.ROLE_WORKING_LANGUAGE` | * | * | languageRequirements | ROLE_WORKING_LANGUAGE | pending (UV) | — | DEFER (Alex, 2026-12-07): Company and role working language: synthetic only. |
-| `*.*.languageRequirements.CUSTOMER_FACING_DUTY` | * | * | languageRequirements | CUSTOMER_FACING_DUTY | pending (UV) | — | DEFER (Alex, 2026-12-07): Customer-facing duty: synthetic only. |
-| `*.*.languageRequirements.SPEAKER_POPULATION_DUTY` | * | * | languageRequirements | SPEAKER_POPULATION_DUTY | pending (UV) | — | DEFER (Alex, 2026-12-07): Speaker-population references: synthetic only. |
-| `*.*.languageRequirements.CONDITIONAL_ASSIGNMENT` | * | * | languageRequirements | CONDITIONAL_ASSIGNMENT | pending (UV) | — | DEFER (Alex, 2026-12-07): Conditional assignment: synthetic only. |
-| `*.*.languageRequirements.GEOGRAPHY_NATIONALITY` | * | * | languageRequirements | GEOGRAPHY_NATIONALITY | pending (UV) | — |  |
-| `*.*.languageRequirements.AMBIGUOUS_UNPARSED` | * | * | languageRequirements | AMBIGUOUS_UNPARSED | pending (UV) | — |  |
-| `*.*.languageRequirements.CONFLICT` | * | * | languageRequirements | CONFLICT | pending (UV) | — |  |
-| `*.*.languageRequirements.BOILERPLATE_REQUIREMENT` | * | * | languageRequirements | BOILERPLATE_REQUIREMENT | pending (UV) | — |  |
-| `*.*.languageRequirements.UNINTERPRETED_SIGNATURE` | * | * | languageRequirements | UNINTERPRETED_SIGNATURE | pending (UV) | — | DEFER (Alex, 2026-12-07): Non-English counterpart mentions: ICU names validated; no real bilingual posting. |
-| `*.*.eligibility:language.JD_ROW0` | * | * | eligibility:language | JD_ROW0 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW1` | * | * | eligibility:language | JD_ROW1 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW2` | * | * | eligibility:language | JD_ROW2 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW3` | * | * | eligibility:language | JD_ROW3 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW4` | * | * | eligibility:language | JD_ROW4 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW5` | * | * | eligibility:language | JD_ROW5 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW6` | * | * | eligibility:language | JD_ROW6 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW7` | * | * | eligibility:language | JD_ROW7 | pending (UV) | — |  |
-| `*.*.eligibility:language.JD_ROW8` | * | * | eligibility:language | JD_ROW8 | pending (UV) | — |  |
-| `*.*.eligibility:language.REQ_ROOT` | * | * | eligibility:language | REQ_ROOT | pending (UV) | — |  |
-| `*.*.eligibility:language.REQ_UNINTERPRETED_A` | * | * | eligibility:language | REQ_UNINTERPRETED_A | pending (UV) | — |  |
-| `*.*.eligibility:language.REQ_UNINTERPRETED_B` | * | * | eligibility:language | REQ_UNINTERPRETED_B | pending (UV) | — |  |
-| `*.*.eligibility:language.PROFICIENCY_COMPARISON` | * | * | eligibility:language | PROFICIENCY_COMPARISON | pending (UV) | — |  |
-| `*.*.eligibility:language.RECURSIVE_EVALUATION` | * | * | eligibility:language | RECURSIVE_EVALUATION | pending (UV) | — |  |
-| `*.*.eligibility:language.OUTCOMES_6_4` | * | * | eligibility:language | OUTCOMES_6_4 | pending (UV) | — |  |
-| `*.*.eligibility:language.PROFILE_INDEPENDENCE` | * | * | eligibility:language | PROFILE_INDEPENDENCE | pending (UV) | — |  |
+| `greenhouse.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | greenhouse | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | RT | real |  |
+| `smartrecruiters.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | smartrecruiters | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | RT | real |  |
+| `workable.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | workable | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | RT | real |  |
+| `*.*.jdLanguage.REAL_SINGLE_LANGUAGE` | * | * | jdLanguage | REAL_SINGLE_LANGUAGE | RT | real, real |  |
+| `*.*.jdLanguage.BREADTH_31_LANGUAGES` | * | * | jdLanguage | BREADTH_31_LANGUAGES | DEFER | synthetic | DEFER (Alex, 2026-12-07): 31-language breadth validated on one written job sentence per language; real postings exist only for English, French and Russian. |
+| `*.*.jdLanguage.SHORT_TEXT_BANDS` | * | * | jdLanguage | SHORT_TEXT_BANDS | DEFER | synthetic | DEFER (Alex, 2026-12-07): Short-text bands validated on constructed and sampled text; few real short postings. |
+| `*.*.jdLanguage.INSUFFICIENT_TEXT` | * | * | jdLanguage | INSUFFICIENT_TEXT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Very short descriptions are synthetic. |
+| `*.*.jdLanguage.COMPLETE_BILINGUAL` | * | * | jdLanguage | COMPLETE_BILINGUAL | DEFER | synthetic | DEFER (Alex, 2026-12-07): Complete bilingual postings: constructed from real paragraphs; no real posting. |
+| `*.*.jdLanguage.PARTIAL_TRANSLATION` | * | * | jdLanguage | PARTIAL_TRANSLATION | DEFER | synthetic | DEFER (Alex, 2026-12-07): Partial translations: constructed from real paragraphs; no real posting. |
+| `*.*.jdLanguage.SPLIT_ROLES` | * | * | jdLanguage | SPLIT_ROLES | DEFER | synthetic | DEFER (Alex, 2026-12-07): Partial translations: constructed from real paragraphs; no real posting. |
+| `*.*.jdLanguage.INCIDENTAL_CONTENT` | * | * | jdLanguage | INCIDENTAL_CONTENT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Foreign boilerplate/incidental content: constructed from real paragraphs; no real posting. |
+| `*.*.jdLanguage.BOILERPLATE_EXCLUDED` | * | * | jdLanguage | BOILERPLATE_EXCLUDED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Foreign boilerplate: constructed from real paragraphs; no real posting. |
+| `*.*.jdLanguage.UNRECOGNIZED_LANGUAGE` | * | * | jdLanguage | UNRECOGNIZED_LANGUAGE | DEFER | synthetic | DEFER (Alex, 2026-12-07): Unsupported and unrecognized languages: model-written texts, not native-verified; residuals in plan §2.1.4. |
+| `*.*.jdLanguage.RELATED_LANGUAGE_AMBIGUOUS` | * | * | jdLanguage | RELATED_LANGUAGE_AMBIGUOUS | DEFER | synthetic | DEFER (Alex, 2026-12-07): Related-language ambiguity: model-written texts, not native-verified. |
+| `*.*.jdLanguage.INSEPARABLE_SETS` | * | * | jdLanguage | INSEPARABLE_SETS | DEFER | synthetic | DEFER (Alex, 2026-12-07): Related-language ambiguity: model-written texts, not native-verified. |
+| `*.*.jdLanguage.SCRIPT_RECORDED` | * | * | jdLanguage | SCRIPT_RECORDED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Script shares validated on synthetic non-Latin texts. |
+| `*.*.jdLanguage.STRUCTURED_DISAGREEMENT` | * | * | jdLanguage | STRUCTURED_DISAGREEMENT | RT | real |  |
+| `*.*.jdLanguage.UI_LOCALE_NOT_EVIDENCE` | * | * | jdLanguage | UI_LOCALE_NOT_EVIDENCE | DEFER | synthetic | DEFER (Alex, 2026-12-07): Locale exclusion validated on constructed text with a WTTJ /en/ URL. |
+| `*.*.languageRequirements.MANDATORY` | * | * | languageRequirements | MANDATORY | RT | real |  |
+| `*.*.languageRequirements.ANY_OF_REAL` | * | * | languageRequirements | ANY_OF_REAL | RT | real |  |
+| `*.*.languageRequirements.MODALITY_BOTH_REAL` | * | * | languageRequirements | MODALITY_BOTH_REAL | RT | real |  |
+| `*.*.languageRequirements.MINIMUM_LEVEL_SCALES` | * | * | languageRequirements | MINIMUM_LEVEL_SCALES | DEFER | synthetic | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: level parsing validated on synthetic text only. |
+| `*.*.languageRequirements.NATIVE_CATEGORY` | * | * | languageRequirements | NATIVE_CATEGORY | DEFER | synthetic | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: synthetic only. |
+| `*.*.languageRequirements.EMPLOYER_TERMS` | * | * | languageRequirements | EMPLOYER_TERMS | DEFER | synthetic | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: synthetic only. |
+| `*.*.languageRequirements.PREFERRED_OPTIONAL` | * | * | languageRequirements | PREFERRED_OPTIONAL | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.NOT_REQUIRED` | * | * | languageRequirements | NOT_REQUIRED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Explicitly not required: synthetic only. |
+| `*.*.languageRequirements.ALL_OF` | * | * | languageRequirements | ALL_OF | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.NESTED_L1` | * | * | languageRequirements | NESTED_L1 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.COMPANY_WORKING_LANGUAGE` | * | * | languageRequirements | COMPANY_WORKING_LANGUAGE | DEFER | synthetic | DEFER (Alex, 2026-12-07): Company and role working language: synthetic only. |
+| `*.*.languageRequirements.ROLE_WORKING_LANGUAGE` | * | * | languageRequirements | ROLE_WORKING_LANGUAGE | DEFER | synthetic | DEFER (Alex, 2026-12-07): Company and role working language: synthetic only. |
+| `*.*.languageRequirements.CUSTOMER_FACING_DUTY` | * | * | languageRequirements | CUSTOMER_FACING_DUTY | DEFER | synthetic | DEFER (Alex, 2026-12-07): Customer-facing duty: synthetic only. |
+| `*.*.languageRequirements.SPEAKER_POPULATION_DUTY` | * | * | languageRequirements | SPEAKER_POPULATION_DUTY | DEFER | synthetic | DEFER (Alex, 2026-12-07): Speaker-population references: synthetic only. |
+| `*.*.languageRequirements.CONDITIONAL_ASSIGNMENT` | * | * | languageRequirements | CONDITIONAL_ASSIGNMENT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Conditional assignment: synthetic only. |
+| `*.*.languageRequirements.GEOGRAPHY_NATIONALITY` | * | * | languageRequirements | GEOGRAPHY_NATIONALITY | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.AMBIGUOUS_UNPARSED` | * | * | languageRequirements | AMBIGUOUS_UNPARSED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.CONFLICT` | * | * | languageRequirements | CONFLICT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.BOILERPLATE_REQUIREMENT` | * | * | languageRequirements | BOILERPLATE_REQUIREMENT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.UNINTERPRETED_SIGNATURE` | * | * | languageRequirements | UNINTERPRETED_SIGNATURE | DEFER | real | DEFER (Alex, 2026-12-07): Non-English counterpart mentions: ICU names validated; no real bilingual posting. |
+| `*.*.eligibility:language.JD_ROW0` | * | * | eligibility:language | JD_ROW0 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW1` | * | * | eligibility:language | JD_ROW1 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW2` | * | * | eligibility:language | JD_ROW2 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW3` | * | * | eligibility:language | JD_ROW3 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW4` | * | * | eligibility:language | JD_ROW4 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW5` | * | * | eligibility:language | JD_ROW5 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW6` | * | * | eligibility:language | JD_ROW6 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW7` | * | * | eligibility:language | JD_ROW7 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.JD_ROW8` | * | * | eligibility:language | JD_ROW8 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.REQ_ROOT` | * | * | eligibility:language | REQ_ROOT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.REQ_UNINTERPRETED_A` | * | * | eligibility:language | REQ_UNINTERPRETED_A | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.REQ_UNINTERPRETED_B` | * | * | eligibility:language | REQ_UNINTERPRETED_B | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.PROFICIENCY_COMPARISON` | * | * | eligibility:language | PROFICIENCY_COMPARISON | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.RECURSIVE_EVALUATION` | * | * | eligibility:language | RECURSIVE_EVALUATION | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.OUTCOMES_6_4` | * | * | eligibility:language | OUTCOMES_6_4 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
+| `*.*.eligibility:language.PROFILE_INDEPENDENCE` | * | * | eligibility:language | PROFILE_INDEPENDENCE | RT | real |  |
 | `*.*.eligibility:language.CONFIRMED_OVERRIDE` | * | * | eligibility:language | CONFIRMED_OVERRIDE | pending (UV) | — |  |
 | `*.*.eligibility:language.FINGERPRINT_NEUTRAL_SAVE` | * | * | eligibility:language | FINGERPRINT_NEUTRAL_SAVE | pending (UV) | — |  |
 | `*.*.eligibility:language.FINGERPRINT_NEUTRAL_WORKER` | * | * | eligibility:language | FINGERPRINT_NEUTRAL_WORKER | pending (UV) | — |  |
 | `*.*.eligibility:language.SEMANTIC_PARITY` | * | * | eligibility:language | SEMANTIC_PARITY | pending (UV) | — |  |
-| `*.*.eligibility:language.NOT_CONFIGURED` | * | * | eligibility:language | NOT_CONFIGURED | pending (UV) | — |  |
+| `*.*.eligibility:language.NOT_CONFIGURED` | * | * | eligibility:language | NOT_CONFIGURED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
 | `*.*.eligibility:language.EVALUATOR_SUBJECT_UNCHANGED` | * | * | eligibility:language | EVALUATOR_SUBJECT_UNCHANGED | pending (UV) | — |  |
 | `*.*.eligibility:language.REJECT_NOT_ADMITTED` | * | * | eligibility:language | REJECT_NOT_ADMITTED | pending (UV) | — |  |
 | `*.*.eligibility:language.REJECT_RETAINED` | * | * | eligibility:language | REJECT_RETAINED | pending (UV) | — |  |
@@ -138,6 +138,6 @@ Enforcement: INTERIM_WORKSTREAM=report, PRODUCT_WIDE=report
 ## Open problems
 
 - Structural: 0
-- Interim workstream: 119
+- Interim workstream: 64
 - Product-wide: 1148
 

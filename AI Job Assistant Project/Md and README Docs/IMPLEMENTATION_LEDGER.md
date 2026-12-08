@@ -23,8 +23,8 @@ Read this first after any context compaction, session interruption or usage-limi
 | # | Work package | Status |
 |---|---|---|
 | 1 | WP-C1 coverage infrastructure (INTERIM) | complete (commit below) |
-| 2 | WP-L1 detection / interpretation / comparison | in progress |
-| 3 | WP-L2 persistence / profile / evaluator omission / UI | pending |
+| 2 | WP-L1 detection / interpretation / comparison | complete |
+| 3 | WP-L2 persistence / profile / evaluator omission / UI | in progress |
 | 4 | WP-L3 triage / fingerprints | pending |
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | pending |
 | 6 | WP0 reconcile | pending |
@@ -42,11 +42,20 @@ Read this first after any context compaction, session interruption or usage-limi
 - WP-C1: the matrix `enforcement` switches gate scopes: INTERIM_WORKSTREAM → "enforce" at WP-L4; PRODUCT_WIDE → "enforce" at the end of WP2. Structural rules always block.
 - WP-C1: differential corpus = every distinct normalizer input recorded by the d876351 unit suite (506 entries; 119 tagged real by matching committed real fixtures). Baseline records committed as `tests/fixtures/normalization-differential/records-d876351.json.gz` (deliberate, documented; the CLI itself never writes fixtures). Triage replay uses `reference-context.json` (test tooling, not Alex's saved data).
 
+- WP-L1: the validated allowlist has 54 languages (46 trigram + 8 script); the plan's "55" is a counting slip in the prose — the list itself is identical to the L-V2 list.
+- WP-L1: requirement-only languages (Basque, Icelandic, Maltese, Khmer, Burmese, Irish, Welsh, … 22 in `additionalLanguages`) are valid in requirements and profiles but never detected facts, so a requirement for them is never dropped (e.g. iMerit's Burmese/Khmer/Maltese).
+- WP-L1: heading-like short lines (bullet lists) are read by the requirement reader; segments too short for their own language take the posting's complete language (English).
+- WP-L1: a statement with both a mandatory and a preference cue, or hedged ("may be required"), has ambiguous strength (both readings kept); comma clauses that each name a language and a strength are separate statements.
+- WP-L1: content-hash changes are listed explicitly in `tests/fixtures/sources/content-hash-changes.json` (7 listings: Greenhouse ×3, SmartRecruiters ×1, Workable ×3; reference X1); the e6bacc6 snapshot itself is unchanged.
+- WP-L1: real structured disagreement exists in the committed Workable fixture (Russian posting stated as "en") → Review under L-D5.
+
 ## Tests and acceptance evidence
 - WP-C1: d876351 differential baseline recorded twice, 0 differences between runs (506 records; triage 414 NEEDS_REVIEW / 63 REJECT / 29 EVALUATE under the reference context). New tests: source-coverage-matrix (9), normalization-differential (4). Unit suite 2934 passed / 1 known worktree failure; typecheck and lint clean.
+
+- WP-L1: detector on 75 real documents: all CONFIDENT, correct language; 35 unsupported languages: 33 caught (residual Occitan, Scots as documented). Language unit tests: detection 16, requirements 16, eligibility/proficiency 40, posting-language facts 4. Differential vs d876351: 1,672 INTENDED (new fields + their provenance), 0 UNINTENDED, triage unchanged. Frozen baseline `non-linkedin.json.gz` regenerated with a guard that fails on any non-language change. Unit suite 3008 passed / 1 known worktree failure; typecheck and lint clean. Coverage: 64 interim cells pending (path integration and WP-L2–L4 cells).
 
 ## Open blockers
 - None.
 
 ## Next action
-- WP-L1: add franc@6.2.0; core/language.ts (codes, scales, schemas, comparison, recursive evaluation, eligibility); language-detection.ts; language-roles.ts; language-requirements.ts; helper exports; normalizer wiring; three adapter posting-language mappings; tests with coverage annotations; differential against records-d876351.
+- WP-L2: forward migration (Opportunity.jdLanguage / languageRequirements Json default {}; UserEligibility.languageProfile Json?), persistence + projection groups, provenance, confirmed facts (jdLanguages, languageRequirements) + read-only suggestion endpoint, evaluator-subject omission (fieldsExcludedFromEvaluatorSubject) with byte-identical regression, eligibility API (optional languageProfile; keep on geographic-only saves), Work eligibility → Languages UI, opportunity rows, missing information.

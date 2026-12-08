@@ -50,7 +50,7 @@ export interface IntendedChange {
   entryIds?: string[];
 }
 
-const referencePattern = /^(S\d+|D\d+|X\d+|R\d+|Q-L\d+|WTTJ|cell:[A-Za-z0-9._:-]+|DEF:[A-Za-z0-9._:-]+|L-[A-Z0-9-]+)$/;
+const referencePattern = /^(S\d+|D\d+|X\d+|R\d+|Q-L\d+|WTTJ|cell:[A-Za-z0-9._:*-]+|DEF:[A-Za-z0-9._:-]+|L-[A-Z0-9-]+)$/;
 
 export function validateIntended(changes: IntendedChange[]): string[] {
   return changes.flatMap((change, index) => [
@@ -148,6 +148,15 @@ export interface DifferentialReport {
   unintended: number;
 }
 
+// Provenance rows grouped by field, so a change is attributed to its field
+// ("provenance.jdLanguage") rather than to the whole list.
+function byField(output: unknown): unknown {
+  if (!output || typeof output !== "object" || !Array.isArray((output as { provenance?: unknown }).provenance)) return output;
+  const grouped: Record<string, unknown[]> = {};
+  for (const row of (output as { provenance: Array<{ fieldName?: string }> }).provenance) (grouped[row.fieldName ?? "?"] ??= []).push(row);
+  return { ...(output as object), provenance: grouped };
+}
+
 export function compareRecords(before: DifferentialRecord[], after: DifferentialRecord[], intended: IntendedChange[]): DifferentialReport {
   const afterById = new Map(after.map((record) => [record.id, record]));
   const beforeIds = new Set(before.map((record) => record.id));
@@ -162,7 +171,7 @@ export function compareRecords(before: DifferentialRecord[], after: Differential
     }
     compared += 1;
     const paths = [
-      ...differingPaths(record.output, next.output),
+      ...differingPaths(byField(record.output), byField(next.output)),
       ...differingPaths(record.triage, next.triage, "triage"),
     ];
     for (const path of paths) {

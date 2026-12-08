@@ -1,0 +1,41 @@
+{
+  "evidence": "real",
+  "note": "Curated real job descriptions retained from Alex acceptance runs (read-only export). Used by the language detection and requirement tests.",
+  "files": [
+    {
+      "file": "wttj-fr-1c491864.txt",
+      "language": "fr",
+      "source": "welcome-to-the-jungle",
+      "captureMethod": "EXT_B (Mode B batch)",
+      "origin": "Retained acceptance evidence (Codex bundle 2026-12-07, source record 1c491864); description only; emails, links and phone numbers removed."
+    },
+    {
+      "file": "wttj-fr-84d432df.txt",
+      "language": "fr",
+      "source": "welcome-to-the-jungle",
+      "captureMethod": "EXT_B (Mode B batch)",
+      "origin": "Retained acceptance evidence (Codex bundle 2026-12-07, source record 84d432df); description only; emails, links and phone numbers removed."
+    },
+    {
+      "file": "wttj-fr-8793a9f3.txt",
+      "language": "fr",
+      "source": "welcome-to-the-jungle",
+      "captureMethod": "EXT_B (Mode B batch)",
+      "origin": "Retained acceptance evidence (Codex bundle 2026-12-07, source record 8793a9f3); description only; emails, links and phone numbers removed."
+    },
+    {
+      "file": "wttj-fr-93cde265.txt",
+      "language": "fr",
+      "source": "welcome-to-the-jungle",
+      "captureMethod": "EXT_B (Mode B batch)",
+      "origin": "Retained acceptance evidence (Codex bundle 2026-12-07, source record 93cde265); description only; emails, links and phone numbers removed."
+    },
+    {
+      "file": "wttj-fr-a84a569f.txt",
+      "language": "fr",
+      "source": "welcome-to-the-jungle",
+      "captureMethod": "EXT_B (Mode B batch)",
+      "origin": "Retained acceptance evidence (Codex bundle 2026-12-07, source record a84a569f); description only; emails, links and phone numbers removed."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { readLanguageFacts } from "./language-facts";
 import {
   applicationUrlProvenance,
   compensationArrangement,
@@ -631,6 +632,16 @@ export function createRetrievedOpportunityNormalizer(options: RetrievedNormalize
         additionalNotes: null,
         status: "DISCOVERED",
       });
+      // Amendment L: JD language and professional language requirements,
+      // from the stored description only (page context is never read).
+      const language = readLanguageFacts({
+        description: rawOpportunity.description,
+        structuredPostingLanguage: sourceFacts.postingLanguage ?? null,
+        observedAt: rawOpportunity.discoveredAt,
+      });
+      opportunity.jdLanguage = language.jdLanguage;
+      opportunity.languageRequirements = language.languageRequirements;
+      provenance.push(...language.provenance);
       return { opportunity, provenance };
     },
   };

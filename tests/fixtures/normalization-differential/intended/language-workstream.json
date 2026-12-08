@@ -1,1 +1,6 @@
-[]
+[
+  { "reference": "cell:*.*.jdLanguage.REAL_SINGLE_LANGUAGE", "description": "Amendment L new normalized field jdLanguage on every normalized opportunity", "fieldPrefix": "opportunity.jdLanguage" },
+  { "reference": "cell:*.*.languageRequirements.MANDATORY", "description": "Amendment L new normalized field languageRequirements on every normalized opportunity", "fieldPrefix": "opportunity.languageRequirements" },
+  { "reference": "cell:*.*.jdLanguage.REAL_SINGLE_LANGUAGE", "description": "Provenance rows of the new jdLanguage field (detector, source posting language)", "fieldPrefix": "provenance.jdLanguage" },
+  { "reference": "cell:*.*.languageRequirements.MANDATORY", "description": "Provenance rows of the new languageRequirements field", "fieldPrefix": "provenance.languageRequirements" }
+]

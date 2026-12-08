@@ -1,0 +1,54 @@
+{
+  "note": "Approved, listed content-hash changes since the e6bacc6 snapshot (Normalization Implementation Plan §D rule 6). Any other change fails the adapter contract test.",
+  "changes": [
+    {
+      "key": "greenhouse:8877426002",
+      "recorded": "6d9b59dea32afc4efcad3fd3fd5295c54b33308c0de1f35c165c47a81c452160",
+      "current": "20587fb0f6cf0f495faf55f9ba1eeee22406e292cc7a7a57781139d01c9cafe8",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    },
+    {
+      "key": "greenhouse:8860302002",
+      "recorded": "4173e3b66a1bc22cf4a32f3094735a092262bf18581008f052fe87c83d7e1ee5",
+      "current": "af16e75f6c0aecd76b9c9a5129563ced136791d20b3ac5084fb77fb6bb92bfb0",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    },
+    {
+      "key": "greenhouse:8716179002",
+      "recorded": "30e009f43a8acdc444a9b8811b15fc701762c2ddde0b2d4e5382e5a14bb6e24c",
+      "current": "54eb32d9cf9cdb9acbc2ee85a4db4c26a68600ad8fbdfac63943f0622af3a822",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    },
+    {
+      "key": "smartrecruiters:744000156080369",
+      "recorded": "7b9c6587c8ffd13fbc82d44e7864cc7062818042fcefeef926a192df15ac3175",
+      "current": "1fb6dc8c4f894d63c78633ec09b95c394d12dc94dad2e5e144618a64ef3f6967",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    },
+    {
+      "key": "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd",
+      "recorded": "feb0dedc61b511b64b99e07c4b1228fb6ff94cc0044ef44ef6b03c1ceda50877",
+      "current": "b9645f28e0fc2affc590a1a5a3121828397799cd51b2403370cd1957f2cab418",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    },
+    {
+      "key": "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2",
+      "recorded": "2636cf12e653e380398fc47ef20b0030a27ee57e504360908ef30446f6e89482",
+      "current": "9efa92e49ec950c284c8518a5e97d603125395d4cca9c0ca53ebe581936bb356",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    },
+    {
+      "key": "workable:87fe7050-1014-4a7f-abdf-d982fed59223",
+      "recorded": "0acc546c2ab79e73a7c1d657b3819192bc64857b106f398b9a2b8876670a69f2",
+      "current": "a192fbeeff1bef9fca5f782eb33b306a4b1b46f898a03867636cf0788023aad4",
+      "reference": "X1",
+      "reason": "Amendment L: the source's stated posting language is now a source fact and therefore part of the hashed material (Normalization Plan §D rule 6; X1(a) approved December 8, 2026)."
+    }
+  ]
+}

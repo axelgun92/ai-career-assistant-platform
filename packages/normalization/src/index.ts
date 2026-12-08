@@ -1,3 +1,4 @@
+import { readLanguageFacts } from "./language-facts";
 import {
   manualStatedDetailsSchema,
   normalizedOpportunitySchema,
@@ -564,7 +565,31 @@ export function createManualOpportunityNormalizer(): OpportunityNormalizer {
         }
       }
 
+      // Amendment L: JD language and professional language requirements,
+      // from the entered or pasted description (the same shared readers).
+      const language = readLanguageFacts({ description: rawOpportunity.description, structuredPostingLanguage: null, observedAt: rawOpportunity.discoveredAt });
+      opportunity.jdLanguage = language.jdLanguage;
+      opportunity.languageRequirements = language.languageRequirements;
+      provenance.push(...language.provenance);
+
       return { opportunity, provenance };
     },
   };
 }
+export {
+  boilerplatePattern,
+  confusableGroups,
+  detectJdLanguages,
+  francTopLanguage,
+  inseparableSets,
+  jdLanguageDetectionParameters,
+  languageSegments,
+  modelFit,
+  normalizePostingLanguage,
+  rankedDistances,
+  scriptShares,
+} from "./language-detection";
+export { postingRoles, type PostingRole } from "./language-roles";
+export { languageProvenanceSourceFields, readLanguageFacts } from "./language-facts";
+export { languageMentions, readLanguageRequirements } from "./language-requirements";
+export type { LanguageSegment } from "./language-detection";

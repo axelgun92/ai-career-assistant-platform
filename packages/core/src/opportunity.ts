@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { jdLanguageFactsSchema, languageRequirementFactsSchema } from "./language";
 import { residencyRequirementValues } from "./geography";
 
 export const opportunityLifecycleStateSchema = z.enum([
@@ -190,6 +191,12 @@ export const normalizedOpportunitySchema = z.object({
   additionalNotes: nullableText,
 
   status: opportunityLifecycleStateSchema,
+
+  // Amendment L (language eligibility). Profile-independent facts; optional
+  // with no default so objects that never carried them (the evaluator
+  // subject, historical records) keep their exact shape. `{}` = UNASSESSED.
+  jdLanguage: jdLanguageFactsSchema.optional(),
+  languageRequirements: languageRequirementFactsSchema.optional(),
 });
 
 export type NormalizedOpportunity = z.infer<typeof normalizedOpportunitySchema>;

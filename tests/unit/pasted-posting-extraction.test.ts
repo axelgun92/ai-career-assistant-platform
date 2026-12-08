@@ -176,7 +176,8 @@ describe("other raw posting formats", () => {
     const text = "You will partner with Sales and Support to keep customers healthy. 3+ years of SaaS experience preferred.";
     const { opportunity, provenance } = await normalize(raw(text));
     expect(opportunity).toMatchObject({ title: null, companyName: null, salaryMin: null, equity: null, canonicalUrl: null, applicationUrl: null, seniority: null });
-    expect(provenance.map((row) => row.fieldName).sort()).toEqual(["domain", "jobDescription"]);
+    // Amendment L (December 2026): every description is assessed for its language.
+    expect(provenance.map((row) => row.fieldName).sort()).toEqual(["domain", "jdLanguage", "jobDescription"]);
   });
 
   it("never reads a reporting line, another role or a passing mention as the title or company", () => {

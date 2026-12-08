@@ -31,6 +31,8 @@ const jobSchema = z
     updated_at: z.string().nullish(),
     departments: z.array(named).nullish(),
     offices: z.array(named).nullish(),
+    // The employer-selected posting language (ISO 639-1), when stated.
+    language: z.string().nullish(),
   })
   .passthrough();
 const responseSchema = z.object({ jobs: z.array(z.unknown()), meta: z.object({ total: z.number() }).passthrough().nullish() }).passthrough();
@@ -85,6 +87,8 @@ export const greenhouseAdapter: SourceAdapter<GreenhouseConfig> = {
             departments: names(job.departments),
             offices: names(job.offices),
             ...(job.application_deadline ? { applicationDeadline: job.application_deadline } : {}),
+            // Amendment L: material only when stated (corroboration only).
+            ...(job.language?.trim() ? { postingLanguage: job.language.trim() } : {}),
           },
           // As stated, for the shared normalizer: a single department only.
           // The posting page (absolute_url) hosts the application form.
@@ -92,6 +96,7 @@ export const greenhouseAdapter: SourceAdapter<GreenhouseConfig> = {
             department: names(job.departments).length === 1 ? names(job.departments)[0]! : null,
             closingDate: job.application_deadline ?? null,
             applicationUrlBasis: job.absolute_url ? "SOURCE_POSTING_PAGE" : null,
+            ...(job.language?.trim() ? { postingLanguage: job.language.trim() } : {}),
           },
           metadata: {
             board: config.board,

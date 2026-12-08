@@ -126,8 +126,10 @@ export const workableAdapter: SourceAdapter<WorkableConfig> = {
               department: job.department?.trim() || null,
               // A jobs.workable.com listing page, which links on to the application.
               applicationUrlBasis: job.url ? "SOURCE_LISTING_PAGE" : null,
+              ...(job.language?.trim() ? { postingLanguage: job.language.trim() } : {}),
             },
-            material: { department: job.department ?? null, workplace: job.workplace ?? null, locations },
+            // Amendment L: the posting language is material only when stated.
+            material: { department: job.department ?? null, workplace: job.workplace ?? null, locations, ...(job.language?.trim() ? { postingLanguage: job.language.trim() } : {}) },
             metadata: {
               companyId: job.company?.id === null || job.company?.id === undefined ? null : String(job.company.id),
               companyWebsite: job.company?.website ?? null,

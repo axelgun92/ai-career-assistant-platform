@@ -49,6 +49,8 @@ const detailSchema = z
     function: labelled.nullish(),
     department: labelled.nullish(),
     industry: labelled.nullish(),
+    // The employer-selected posting language, when stated.
+    language: z.object({ code: z.string().nullish() }).passthrough().nullish(),
     jobAd: z
       .object({
         sections: z.record(z.string(), z.object({ title: z.string().nullish(), text: z.string().nullish() }).passthrough()),
@@ -198,11 +200,14 @@ export const smartRecruitersAdapter: SourceAdapter<SmartRecruitersConfig> = {
           seniority: detail.experienceLevel?.label?.trim() ? [detail.experienceLevel.label.trim()] : [],
           // A stated apply address; else the ATS posting page, which hosts the application.
           applicationUrlBasis: detail.applyUrl ? "SOURCE_APPLY_URL" : detail.postingUrl ? "SOURCE_POSTING_PAGE" : null,
+          ...(detail.language?.code?.trim() ? { postingLanguage: detail.language.code.trim() } : {}),
         },
         material: {
           experienceLevel: detail.experienceLevel?.label ?? null,
           function: detail.function?.label ?? null,
           department: detail.department?.label ?? null,
+          // Amendment L: material only when stated (corroboration only).
+          ...(detail.language?.code?.trim() ? { postingLanguage: detail.language.code.trim() } : {}),
         },
         metadata: {
           companyIdentifier: detail.company?.identifier ?? config.company,

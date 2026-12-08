@@ -1,0 +1,4 @@
+{
+  "evidence": "synthetic",
+  "note": "multilingual.json: one job sentence per supported language (written for L-V2). unsupported.json: ~400-character job texts in 35 unsupported languages, model-written, NOT native-verified. constructed.json: constructed cases from real paragraphs (short English posting and its French translation, German EEO, French benefits, English intro, tiny texts)."
+}

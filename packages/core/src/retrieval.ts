@@ -189,6 +189,10 @@ export const retrievedSourceFactsSchema = z
     // exact shape.)
     employmentTypeBasis: z.enum(["criteria", "json-ld"]).nullable().optional(),
     searchWorkplaceFilter: z.enum(["REMOTE", "HYBRID", "ONSITE"]).nullable().optional(),
+    // The source's own posting-language field (Greenhouse, SmartRecruiters,
+    // Workable): corroboration only for JD language detection, never the
+    // fact itself (Amendment L, L-D5). Optional with no default.
+    postingLanguage: z.string().trim().min(1).max(20).nullable().optional(),
   })
   .strict();
 export type RetrievedSourceFacts = z.infer<typeof retrievedSourceFactsSchema>;
