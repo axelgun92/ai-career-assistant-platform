@@ -1,5 +1,12 @@
 # Changelog
 
+## December 8, 2026: language eligibility (Amendment L), awaiting approval
+
+- Added configurable language eligibility: Profile → Work eligibility → Languages; the profile-independent normalized facts `jdLanguage` and `languageRequirements` on every acquisition path; language reasons in pre-evaluator triage; opportunity-page rows and note; confirmed language facts with a read-only suggestion. Migration `20261208090000_language_eligibility` (additive).
+- Permanent coverage infrastructure (source coverage matrix, completeness check, real-corpus differential `pnpm normalization:differential`, `pnpm coverage:report`, `pnpm language:names`) and the Extraction / Normalization Change Workflow in AGENTS.md.
+- Evaluator unchanged: language facts are omitted from the evaluation subject; subjects byte-identical to `d876351`.
+- Fixed: Devanagari and Hebrew script shares above 1 (postings failed as unreadable); the coverage matrix hidden by `.gitignore`; uncompressed `.gz` differential records.
+
 ## December 5, 2026: final evaluator baseline
 
 - Accepted and froze the integrated Customer Success evaluator. Three individual cases and both jobs in the final atomic bulk run completed; no resend, fallback, outstanding task or unreconciled new reservation.

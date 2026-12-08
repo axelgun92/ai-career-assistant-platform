@@ -1,11 +1,43 @@
 # Current Progress
 
+## Language eligibility implemented and verified offline (December 8, 2026; awaiting Alex's approval; not yet on `integration/final-evaluator-product`)
+
+Amendment L (Language Eligibility Implementation Plan rev 2.1) is implemented as WP-C1 and WP-L1 to WP-L4 on top of the frozen baseline `d876351`. The evaluator is untouched. The work sits on the backup branch `claude/gallant-pasteur-y1ou3i` until Alex approves; nothing ran against Alex's acceptance database, and no paid call or live capture was made. The step-by-step record is [Implementation Ledger](IMPLEMENTATION_LEDGER.md).
+
+- **Profile (Profile → Work eligibility → Languages):**
+  - It records the languages a job description may be written in, separately from the languages you work in. Each working language has a "Native speaker" flag (a flag, never a level) and an optional level on the CEFR, ILR, ILR-named or ACTFL scale, kept on its own scale, plus optional written and spoken levels.
+  - Two switches decide between rejecting and holding for review: one for a job description written only in other languages, one for a required language you do not have at the required level.
+  - It is platform-level and outside the evaluation profile. A new configuration starts with both switches off. Saving countries keeps the language preferences, and the reverse.
+- **Normalized facts (profile-independent):**
+  - `jdLanguage`: an offline detector (franc 6.2.0, 54 allowlisted languages, safeguards S1–S5, role coverage).
+  - `languageRequirements`: requirement trees with ALL_OF / ANY_OF alternatives, per-language levels and modality, duties, conditions, company working-language and geography notes, uncertain parts, and uninterpreted foreign text with the languages it mentions.
+  - Both are written on every acquisition path. `{}` means not assessed.
+  - The posting language stated by Greenhouse, SmartRecruiters and Workable is corroboration only. Seven listed fixture listings change content hash (X1).
+- **Triage:**
+  - Language reasons are added to Customer Success pre-evaluator triage.
+  - A job is rejected only when the result is established and the matching switch is on; otherwise it is held for review.
+  - A rejected job is never admitted to evaluation and moves to Dismissed (`TRIAGE_REJECT`) with its reasons kept.
+  - Jobs never assessed keep byte-identical triage fingerprints whatever the profile. Description edits that change no language decision do not make a job stale.
+- **Opportunity page:** "Posting language" and "Language requirements" rows ("Not assessed" for older jobs) and a language note.
+- **Add missing information:** you can confirm posting languages and requirements. "Suggest from the job description" reads the stored description and saves nothing until you confirm. Alternatives are confirmed as read, never flattened.
+- **Historical jobs:** no backfill and no mass renormalization (X1(a)). A job is assessed on its next legitimate re-observation, or when you confirm its language facts.
+- **Evaluator protection:**
+  - Both fields are omitted from the evaluation subject.
+  - Subjects for every adapter fixture listing and two manual entries are byte-identical to `d876351`.
+  - Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6`, prompts, routing, scoring, stages and budgets are unchanged.
+- **Migration:** `20261208090000_language_eligibility`, additive only (33 migrations). It has not been applied to Alex's databases.
+- **Defects found and fixed during WP-L4:**
+  - Script shares exceeded 1 for Devanagari and Hebrew text, so such postings failed normalization as unreadable.
+  - `.gitignore`'s `coverage/` rule hid the committed coverage matrix.
+  - The differential's record command wrote `.gz` files uncompressed.
+- **Not changed:** Adzuna and the geographic and salary work (Workstream B, WP0–WP6) follow after approval.
+
 ## Final evaluator accepted and frozen (December 5, 2026)
 
 Evaluator accepted and frozen; final product integration testing has not started. Alex approved both individual and bulk paths and the JDA TSG Company Alignment caveat. The accepted baseline retains policy v5, Organizational Maturity v8, Burnout Risk v3, the 240-second Resume Match deadline and the 300-second lease. The final bulk completed 18 stages and 16 calls across two independent evaluations; both recommendations persisted, evidence stayed isolated, and all reservations reconciled. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for contracts, individual outcomes, spending, and monitoring notes. Earlier dated sections below are historical.
 
 **Project:** AI Career Platform / AI Job Assistant  
-**Last updated:** December 5, 2026
+**Last updated:** December 8, 2026
 
 ## Evaluator Acceptance: Burnout Risk v3 Evidence Boundary (December 5, 2026; uncommitted)
 

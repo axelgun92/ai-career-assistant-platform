@@ -118,6 +118,10 @@ Normalized and deduplicated opportunities now pass through a conservative determ
 
 Model routing is treated as an execution detail. It does not change the meaning of the domain schemas, stage outputs, evidence rules, Unknown handling, contradictions, or recommendation behavior.
 
+### Language eligibility (December 8, 2026; awaiting approval)
+
+Set the languages a job description may be written in and the languages you work in (with a native-speaker flag and levels on their own scales) in Profile → Work eligibility → Languages. Before any paid evaluation, a job written only in other languages, or one requiring a language you do not have, is rejected when you turn on the matching switch and held for review otherwise; uncertain cases are always held for review. Each opportunity shows its posting language and language requirements ("Not assessed" for jobs saved before December 8), and you can confirm them under Add missing information. The evaluator is unchanged.
+
 ## Current Development Status
 
 ### Implemented / established

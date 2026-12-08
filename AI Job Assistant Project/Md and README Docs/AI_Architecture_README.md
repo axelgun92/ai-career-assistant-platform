@@ -104,6 +104,15 @@ This boundary does not parse source prose, call an LLM, create a parallel evalua
 
 The evaluator remains downstream and unchanged: exactly six normalized fields are released, fifteen remain withheld, Ghost Job Risk stays deterministic Unknown when evidence is insufficient, and Final Recommendation remains deterministic Apply / Review / Skip logic.
 
+### Language eligibility (Amendment L, December 8, 2026)
+
+Two profile-independent normalized facts are written by both shared normalizers on every acquisition path (no source-specific parser, no extra page request):
+
+- `jdLanguage` (`packages/normalization/src/language-detection.ts`, parameters `jd-language/2`): an offline franc 6.2.0 detector over a 54-language allowlist with safeguards S1–S5 (sentinel, fit floor, confusable groups, inseparable sets, script shares), section-aware boilerplate handling and role coverage (a version is COMPLETE only when it carries the role's responsibilities or qualifications). The posting language stated by Greenhouse, SmartRecruiters and Workable is corroboration only; disagreement is reviewed. UI and URL locale, headquarters and location are never evidence.
+- `languageRequirements` (`language-requirements.ts`, `language-requirements/2`): only English text is interpreted; requirements are an ALL_OF / ANY_OF tree of per-language leaves with strength, proficiency on its own scale (CEFR, ILR, ILR named levels, ACTFL, employer terms; native is a category, never C2), modality and conditions; company working language and geography or nationality references are notes, never requirements; uninterpretable parts are kept as UNCERTAIN nodes; non-English text is recorded with the languages it mentions.
+
+`{}` means not assessed. The comparison with the user's platform-level language profile (`UserEligibility.languageProfile`, outside the evaluation profile) happens at triage time in `packages/core/src/language.ts` (`languageEligibility`, rules `language-eligibility-2026-12-08`), so a profile change never needs re-normalization. Triage adds the language reasons (`language-jd-unsupported`, `language-jd-unrecognized`, `language-detection-uncertain`, `language-detection-insufficient`, `language-requirement-unmet`, `language-requirement-ambiguous`, `language-requirement-condition-unresolved`, `language-requirements-not-interpreted`); a REJECT needs an established result and the matching profile switch, and is otherwise Needs Review. The eligibility projection the existing triage reads stays exactly the two geographic lists; the language component joins the input fingerprint only for language-assessable jobs (assessed facts or confirmed language facts) and holds the language assessment result, so jobs never assessed keep byte-identical fingerprints. Both fields are omitted from the evaluation subject (`fieldsExcludedFromEvaluatorSubject`); subjects are byte-identical to `d876351` (`tests/integration/evaluator-subject-regression.test.ts`).
+
 ## Normalized Opportunity and Evaluator Boundary
 
 Core owns factual collection, normalization, persistence, and provenance. Domain modules decide how those facts affect recommendations.

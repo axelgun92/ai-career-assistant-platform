@@ -5,7 +5,16 @@
 Evaluator accepted and frozen; final product integration testing has not started. The next phase, after separate approval, is end-to-end testing of the integrated product: capture and source handling, normalized opportunity and triage workflows, single/bulk admission, worker and budget operations, dashboard/recommendation/lifecycle views, and application and analytics flows. Keep features 19–23 deferred. Compare any later material evaluator change to [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026); monitor calibration from ordinary use rather than tuning against individual acceptance postings.
 
 **Project:** AI Career Platform / AI Job Assistant  
-**Last updated:** November 2, 2026
+**Last updated:** December 8, 2026
+
+## Unified normalization and language eligibility (December 8, 2026)
+
+Approved roadmap: [Normalization Implementation Plan](NORMALIZATION_IMPLEMENTATION_PLAN.md) (December 8 consolidated revision) and [Language Eligibility Implementation Plan](LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md) (rev 2.1), implemented as one coordinated assignment. Progress is recorded in the [Implementation Ledger](IMPLEMENTATION_LEDGER.md).
+
+- **Workstream A (language):** WP-C1, WP-L1, WP-L2, WP-L3 and WP-L4 implemented and verified offline; awaiting Alex's approval at the language closeout checkpoint before the push to `integration/final-evaluator-product`.
+- **Workstream B (remaining normalization), after that checkpoint:** WP0 reconcile → WP1 Adzuna removal → WP2 coverage PRODUCT_WIDE → WP3 shared corrections (S1–S3) → WP4 source mappings (S5 after V4, S6) → WP5 alternatives and downstream eligibility (S7, D2) → WP6 decision-gated items (D1, D3, D4, D6 profile/geography/salary, D11, WTTJ tags).
+- **Then:** combined acceptance, documentation reconciliation, closeout with local sync, and handoff to final product integration testing (features 1–18).
+- Deferred: D8 (attached-source complement), comprehensive multilingual requirement parsing, translation.
 
 ## Goal
 

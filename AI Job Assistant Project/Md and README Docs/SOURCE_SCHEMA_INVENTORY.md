@@ -23,7 +23,7 @@ Status at creation (December 8, 2026, WP-C1): content carried from the approved 
    - `workAuthorizationRelevance` (`C:packages/core/src/eligibility.ts:83`; S7 at :93 and :101);
    - the evaluator subject excludes `fieldsWithheldFromEvaluator` (`C:database/src/evaluation-repository.ts:29`).
 5. **Precedence:** user-confirmed > structured > dedicated field > page title > text fallback.
-6. **Contract:** 41 fields at the d876351 baseline (`B:normalized-field-coverage.csv`). The future contract is 43, adding `jdLanguage` and `languageRequirements` (Amendment L).
+6. **Contract:** 41 fields at the d876351 baseline (`B:normalized-field-coverage.csv`); 43 since the language workstream (December 8, 2026), adding `jdLanguage` and `languageRequirements` (Amendment L), written by both shared normalizers on every path. The posting language stated by Greenhouse (`language`), SmartRecruiters (`language.code`) and Workable (`language`) is now mapped to `sourceFacts.postingLanguage` (corroboration only; also in the hashed `material`, so the 7 listed fixture listings in `tests/fixtures/sources/content-hash-changes.json` changed hash, X1). Every other source: JD text only; page UI and URL locale are never evidence.
 
 The questions per source: (Q1) structured fields; (Q2) meaning; (Q3) multiple values; (Q4) alternative structures; (Q5) API vs page; (Q6) JD-only facts. Then the mapping, evidence, tests and status.
 

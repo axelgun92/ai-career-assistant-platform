@@ -387,6 +387,10 @@ DATABASE_URL=<the acceptance database URL> pnpm diagnostics:package --database a
 ```
 (or `--capture-session <id>` for a particular save). It writes a new owner-only folder with `manifest.json`, the capture session, its jobs, their source records (including any not linked to a job), the jobs saved and their triage outcome, a combined timeline, the worker's diagnostics for the window and the page evidence for those jobs. It reads in one read-only transaction, only from a database whose name says test or acceptance (never the normal database), and reruns nothing, contacts no site and calls no provider. Share the folder only as Alex decides; it may contain job and page data.
 
+## Language facts (December 8, 2026)
+
+The extension is unchanged. Jobs saved with Single Capture (Mode A) or from a results page (Mode B) get the same posting-language and language-requirement facts, eligibility outcome and reasons as the same posting from any other path (`tests/unit/language-path-parity.test.ts`); Mode B reads no extra page for them (`tests/integration/language-mode-b-batch.test.ts`: 25 jobs, one read each). The page's interface language and URL locale are never evidence of the posting's language.
+
 ## Known limits
 
 - **LinkedIn:** the logged-in markup changes often. If the job-detail reader stops finding the job, select the description text and read again. The extension does not change or work around Feature 14A's automated LinkedIn adapter, which stays unverified and disabled after its HTTP 429.

@@ -4,6 +4,25 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility closeout checkpoint and Codex verification request (December 8, 2026)
+
+**State:** WP-C1 and WP-L1 to WP-L4 implemented and verified offline in the cloud session on top of `d876351`; commits on the backup branch `claude/gallant-pasteur-y1ou3i`. Not yet pushed to `integration/final-evaluator-product`; Alex's checkout `~/aija/mode-b-rev3-acceptance` and database `ai_career_assistant_acceptance` are untouched (no migration applied there). Recovery record: `AI Job Assistant Project/Md and README Docs/IMPLEMENTATION_LEDGER.md`.
+
+**Waiting on:** (1) Alex's approval of the language closeout; (2) independent Codex verification below. Workstream B (WP0–WP6) starts only after the checkpoint.
+
+**Codex verification request (read-only; no paid call, no live capture, no write to the acceptance database).** Check out the backup branch in a separate worktree and, against an isolated test database only:
+
+1. *Evaluator boundary.* `fieldsExcludedFromEvaluatorSubject` and the explicit `mapOpportunity` field list in `database/src/evaluation-repository.ts`; run `tests/integration/evaluator-subject-regression.test.ts` (subjects byte-identical to `d876351`); confirm no diff under `packages/evaluation`, `domains/customer-success/src/evaluator*` or the prompts, and policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` unchanged.
+2. *Interpretation.* `packages/normalization/src/language-requirements.ts` against plan §3.3 (company vs role working language, duty and speaker population, conditional assignment, geography and nationality notes, ALL_OF / ANY_OF, uncertain and conflict nodes); `tests/unit/language-requirements.test.ts`.
+3. *Proficiency and expression comparison.* `compareProficiency`, `evaluateRequirementExpression`, `languageEligibility` in `packages/core/src/language.ts` (native is a category, never C2; cross-scale UNMET only beyond a 1.0 ILR gap); `tests/unit/language-eligibility.test.ts`.
+4. *Unsupported-language safeguards.* `language-detection.ts` S1–S5, role coverage and the WP-L4 script-share fix; `tests/unit/language-detection.test.ts`.
+5. *Migration and fingerprint neutrality.* `database/prisma/migrations/20261208090000_language_eligibility` (additive); `loadAssessmentInput` keeps the eligibility projection exactly `{authorizedRegions, citizenshipRegions}`; the conditional language component in `apps/web/src/server/pre-evaluator-triage-service.ts`; `tests/integration/language-triage.test.ts`.
+6. *Rejection, admission and retention.* `tests/integration/language-mode-b-batch.test.ts` (25 jobs, one read each, REJECT never admitted, dismissed with `TRIAGE_REJECT`).
+7. *Semantic parity.* `tests/unit/language-path-parity.test.ts` (every source × path).
+8. *Local database checks (read-only, Alex's machine):* after Alex approves and syncs, `pnpm app:doctor` and a count of opportunities whose `jdLanguage` is `{}` (expected: all historical rows; no backfill).
+
+Report findings in this file; a blocking finding stops the push.
+
 # AI Job Assistant — Agent Handoffs
 
 ## Purpose
