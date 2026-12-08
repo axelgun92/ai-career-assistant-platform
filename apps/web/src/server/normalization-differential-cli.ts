@@ -12,7 +12,7 @@
 // output path inside tests/fixtures is refused.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import type { StoredSourceVersion } from "@ai-career/database";
 import {
   compareRecords,
@@ -56,7 +56,9 @@ async function main() {
       : [];
     const context = contextFile ? (JSON.parse(readFileSync(contextFile, "utf8")) as TriageReferenceContext) : null;
     const records = await recordCorpus(corpora.flatMap(readCorpus), stored, context);
-    writeFileSync(out, JSON.stringify({ recordedAt: new Date().toISOString(), records }));
+    // A ".gz" name is written compressed, as compare reads it.
+    const json = JSON.stringify({ recordedAt: new Date().toISOString(), records });
+    writeFileSync(out, out.endsWith(".gz") ? gzipSync(json) : json);
     console.log(`recorded ${records.length} records (${stored.length} stored versions) -> ${out}`);
     return;
   }
