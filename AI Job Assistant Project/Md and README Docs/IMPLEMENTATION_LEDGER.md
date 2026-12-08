@@ -24,7 +24,7 @@ Read this first after any context compaction, session interruption or usage-limi
 |---|---|---|
 | 1 | WP-C1 coverage infrastructure (INTERIM) | complete (commit below) |
 | 2 | WP-L1 detection / interpretation / comparison | complete |
-| 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (pending commit) |
+| 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (f770950; backup pushed) |
 | 4 | WP-L3 triage / fingerprints | pending |
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | pending |
 | 6 | WP0 reconcile | pending |
@@ -58,7 +58,7 @@ Read this first after any context compaction, session interruption or usage-limi
 ## Tests and acceptance evidence
 - WP-C1: d876351 differential baseline recorded twice, 0 differences between runs (506 records; triage 414 NEEDS_REVIEW / 63 REJECT / 29 EVALUATE under the reference context). New tests: source-coverage-matrix (9), normalization-differential (4). Unit suite 2934 passed / 1 known worktree failure; typecheck and lint clean.
 
-- WP-L2: evaluator subjects for every adapter fixture listing + 2 manual entries byte-identical to d876351 (after canonicalizing ids, timestamps and same-transaction provenance order, which varies between two baseline runs too) — `tests/integration/evaluator-subject-regression.test.ts`. New: `tests/unit/language-profile-ui.test.tsx` (16), `tests/integration/language-persistence.test.ts` (4; evidence-only re-read, X1(a) assessment on re-observation, API posting language, manual, profile partial saves), E2E `tests/e2e/language-eligibility.spec.ts` (2). Unit suite 3024 passed / 1 known worktree failure; typecheck and lint clean; `db:verify-migrations` 33 migrations.
+- WP-L2: evaluator subjects for every adapter fixture listing + 2 manual entries byte-identical to d876351 (after canonicalizing ids, timestamps and same-transaction provenance order, which varies between two baseline runs too) — `tests/integration/evaluator-subject-regression.test.ts`. New: `tests/unit/language-profile-ui.test.tsx` (16), `tests/integration/language-persistence.test.ts` (4; evidence-only re-read, X1(a) assessment on re-observation, API posting language, manual, profile partial saves), E2E `tests/e2e/language-eligibility.spec.ts` (2). Integration suite 625/625 (the 13 browser-driver tests need `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium` in this container: the pinned Playwright expects chromium-1234, the container ships 1243 — environment only). Unit suite 3024 passed / 1 known worktree failure; typecheck and lint clean; `db:verify-migrations` 33 migrations.
 
 - WP-L1: detector on 75 real documents: all CONFIDENT, correct language; 35 unsupported languages: 33 caught (residual Occitan, Scots as documented). Language unit tests: detection 16, requirements 16, eligibility/proficiency 40, posting-language facts 4. Differential vs d876351: 1,672 INTENDED (new fields + their provenance), 0 UNINTENDED, triage unchanged. Frozen baseline `non-linkedin.json.gz` regenerated with a guard that fails on any non-language change. Unit suite 3008 passed / 1 known worktree failure; typecheck and lint clean. Coverage: 64 interim cells pending (path integration and WP-L2–L4 cells).
 
@@ -66,4 +66,4 @@ Read this first after any context compaction, session interruption or usage-limi
 - None.
 
 ## Next action
-- Commit WP-L2 and back up to `claude/gallant-pasteur-y1ou3i`; then WP-L3: `languageReasons` in CS triage (explicit eligibility projection kept; `languageProfile` and language confirmed facts loaded separately), conditional `language` fingerprint component (ASSESSED facts or confirmed language facts only), `needs-review-diagnostic` language family, §6 tests with both switch states, fingerprint neutrality on profile save and worker start, admission/retention tests.
+- WP-L3: `languageReasons` in CS triage (explicit eligibility projection kept; `languageProfile` and language confirmed facts loaded separately), conditional `language` fingerprint component (ASSESSED facts or confirmed language facts only), `needs-review-diagnostic` language family, §6 tests with both switch states, fingerprint neutrality on profile save and worker start, admission/retention tests.
