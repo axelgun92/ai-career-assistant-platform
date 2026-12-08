@@ -66,6 +66,7 @@ export class PrismaConfirmedFactRepository {
         salaryMin: true, salaryMax: true, currency: true, compensationBasis: true, compensationTiers: true,
         residencyRequirement: true, residencyRegions: true, remoteStatus: true, workArrangements: true,
         employmentType: true, workAuthorizationRequirement: true, workAuthorizationRegions: true, visaSponsorship: true, seniority: true,
+        jdLanguage: true, languageRequirements: true,
       },
     });
     if (!row) return null;
@@ -74,6 +75,27 @@ export class PrismaConfirmedFactRepository {
       salaryMin: row.salaryMin?.toNumber() ?? null,
       salaryMax: row.salaryMax?.toNumber() ?? null,
       compensationTiers: compensationTierSchema.array().catch([]).parse(row.compensationTiers),
+    };
+  }
+
+  // The stored description the current facts were read from (the newest
+  // observation of the originating listing), for the read-only language
+  // suggestion on an opportunity saved before language assessment existed
+  // (Language Eligibility Plan §3.4). Nothing is written.
+  async languageSuggestionInput(opportunityId: string): Promise<{ description: string | null; postingLanguage: string | null; observedAt: Date } | null> {
+    const records = await this.database.sourceRecord.findMany({
+      where: { opportunityId, duplicateDecision: null, laterObservations: { none: {} } },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      take: 1,
+      select: { rawDescription: true, sourceMetadata: true, createdAt: true },
+    });
+    const record = records[0];
+    if (!record) return null;
+    const facts = (record.sourceMetadata as { sourceFacts?: { postingLanguage?: unknown } } | null)?.sourceFacts;
+    return {
+      description: record.rawDescription,
+      postingLanguage: typeof facts?.postingLanguage === "string" ? facts.postingLanguage : null,
+      observedAt: record.createdAt,
     };
   }
 

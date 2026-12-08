@@ -7,6 +7,7 @@ import {
   type ConfirmedFactField,
 } from "@ai-career/core";
 import { PrismaConfirmedFactRepository, type ConfirmedFactEventRecord, type ConfirmedFactRecord } from "@ai-career/database";
+import { readLanguageFacts } from "@ai-career/normalization";
 import { z } from "zod";
 import { getEvaluationService } from "./evaluation-service";
 
@@ -40,6 +41,8 @@ export interface ConfirmedFactDependencies {
   captured(opportunityId: string): Promise<ConfirmableFacts | null>;
   // Triage assessed again after a change; its outcome for the response.
   reassess(opportunityId: string): Promise<{ outcome: string } | null>;
+  // The stored description for the read-only language suggestion.
+  languageSuggestionInput?(opportunityId: string): Promise<{ description: string | null; postingLanguage: string | null; observedAt: Date } | null>;
   now?: () => Date;
 }
 
@@ -131,6 +134,25 @@ export function createConfirmedFactHandlers(dependencies: ConfirmedFactDependenc
       return Response.json({ ...(await state(id.data)), triage });
     },
 
+    // GET language suggestion (Language Eligibility Plan §3.4): both
+    // language readers run over the stored description on request. Nothing
+    // is persisted; only what the user then confirms is stored.
+    async languageSuggestion(opportunityIdValue: string) {
+      const id = z.uuid().safeParse(opportunityIdValue);
+      if (!id.success || !dependencies.languageSuggestionInput) return notFound();
+      const input = await dependencies.languageSuggestionInput(id.data);
+      if (!input) return notFound();
+      if (!input.description?.trim()) {
+        return Response.json({ error: "This job has no stored description to read", code: "NO_DESCRIPTION" }, { status: 422 });
+      }
+      const { jdLanguage, languageRequirements } = readLanguageFacts({
+        description: input.description,
+        structuredPostingLanguage: input.postingLanguage,
+        observedAt: input.observedAt,
+      });
+      return Response.json({ jdLanguage, languageRequirements, persisted: false });
+    },
+
     // DELETE ?field=<name>: undo a confirmation (its history stays).
     async undo(request: Request, opportunityIdValue: string) {
       const id = z.uuid().safeParse(opportunityIdValue);
@@ -150,6 +172,7 @@ export function getConfirmedFactHandlers() {
   return createConfirmedFactHandlers({
     store,
     captured: (opportunityId) => store.capturedFacts(opportunityId),
+    languageSuggestionInput: (opportunityId) => store.languageSuggestionInput(opportunityId),
     reassess: async (opportunityId) => {
       const result = await getEvaluationService().assessTriage(opportunityId, { trigger: "USER_CORRECTION" });
       return result.status === "ASSESSED" ? { outcome: result.triage.outcome } : null;

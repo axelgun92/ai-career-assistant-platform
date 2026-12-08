@@ -13,6 +13,9 @@ const reasonFields: Array<[RegExp, ConfirmedFactField]> = [
   [/^employment-type-/, "employmentType"],
   [/^work-(authorization|eligibility)-/, "workAuthorization"],
   [/^seniority-.*-ambiguous$/, "seniority"],
+  // Amendment L: a held language reason asks for the language facts.
+  [/^language-(jd-|detection-)/, "jdLanguages"],
+  [/^language-requirement/, "languageRequirements"],
 ];
 
 export function suggestedConfirmableFields(reasonCodes: readonly string[]): ConfirmedFactField[] {

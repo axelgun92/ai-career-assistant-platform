@@ -19,6 +19,8 @@ import { MissingInformation } from "@/components/confirmed-facts/missing-informa
 import { suggestedConfirmableFields } from "@/components/confirmed-facts/suggested-fields";
 import { confirmedFactView } from "@/server/confirmed-fact-service";
 import { WorkEligibilityNote } from "@/components/eligibility/work-eligibility-note";
+import { LanguageEligibilityNote } from "@/components/eligibility/language-eligibility-note";
+import { formatJdLanguage, formatLanguageRequirements } from "@/components/language-facts";
 import { getProfileService } from "@/server/profile-service";
 import { getBudgetService } from "@/server/budget-service";
 import { toDeferralView } from "@/components/budget/deferral-view";
@@ -46,6 +48,7 @@ import {
 import {
   applicationCreationModes,
   geographyName,
+  languageEligibility,
   reopenRefusal,
   workAuthorizationRelevance,
   reopenTarget,
@@ -97,6 +100,8 @@ const confirmedRowOf: Record<ConfirmedFactField, string> = {
   employmentType: "Employment type",
   workAuthorization: "Work authorization",
   seniority: "Seniority (as stated)",
+  jdLanguages: "Posting language",
+  languageRequirements: "Language requirements",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -296,6 +301,10 @@ export default async function OpportunityPage({
     ["Employment type", marked("Employment type", shown.employmentType ? `${employmentTypeLabel(shown.employmentType)}${shown.fullTimeScheduleConfirmed ? " (full-time schedule)" : ""}` : null)],
     // A requirement or a stated preference, in the posting's own words.
     ["Time zone", detail.opportunity.timeZoneRequirements],
+    // Amendment L: profile-independent language facts ("Not assessed" when
+    // the job was saved before language assessment existed).
+    ["Posting language", marked("Posting language", formatJdLanguage(shown.jdLanguage))],
+    ["Language requirements", marked("Language requirements", formatLanguageRequirements(shown.languageRequirements))],
   ] as const;
   const urlFields = [
     ["Source URL", detail.opportunity.canonicalUrl],
@@ -309,6 +318,11 @@ export default async function OpportunityPage({
   ] ?? null;
   const eligibility = await new PrismaUserEligibilityRepository().get().catch(() => null);
   const workEligibility = workAuthorizationRelevance(detail.opportunity, eligibility);
+  const languageResult = languageEligibility({
+    jdLanguage: shown.jdLanguage,
+    languageRequirements: shown.languageRequirements,
+    profile: eligibility?.languageProfile ?? null,
+  });
   const applicationUrl = safeExternalUrl(detail.opportunity.applicationUrl);
   const sourceUrl = safeExternalUrl(detail.opportunity.canonicalUrl);
 
@@ -383,6 +397,7 @@ export default async function OpportunityPage({
       <ProfileVersionHint hint={profileHint} />
       <ListingVersionHint hint={listingHint} />
       <WorkEligibilityNote relevance={workEligibility} />
+      <LanguageEligibilityNote result={languageResult} />
 
       {detail.opportunity.domain === "customer-success" ? (
         <MissingInformation

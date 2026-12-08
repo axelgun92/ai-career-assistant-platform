@@ -1,4 +1,6 @@
 import {
+  jdLanguageFactsSchema,
+  languageRequirementFactsSchema,
   applicationUrlBasisOf,
   listingPageFallbackSourceField,
   applicationUrlProvenance,
@@ -13,6 +15,8 @@ import {
   type ResidencyRequirement,
 } from "@ai-career/core";
 import type {
+  JdLanguageFacts,
+  LanguageRequirementFacts,
   DeduplicationOutcome,
   DuplicateCheckResult,
   DuplicateResolutionChoice,
@@ -261,6 +265,8 @@ const projectedFields = [
   "timeZoneRequirements", "residencyRequirement", "residencyRegions", "residencyExclusions", "workAuthorizationRequirement",
   "workAuthorizationRegions", "visaSponsorship", "relocationSupport", "employerOfRecordRegions", "salaryText",
   "salaryMin", "salaryMax", "currency", "compensationBasis", "compensationTiers", "bonus", "postingDate", "closingDate", "jobDescription",
+  // Amendment L (December 8, 2026): each its own group.
+  "jdLanguage", "languageRequirements",
 ] as const;
 type ProjectedField = (typeof projectedFields)[number];
 // The provenance of a closing date retracted because it was the listing's
@@ -303,6 +309,17 @@ export async function originatingVersion(transaction: Transaction, opportunityId
     select: { id: true },
   });
   return { origin, currentId: current?.id ?? origin.id };
+}
+
+// Stored language facts (Amendment L): unreadable or historical values read
+// as not assessed ({}).
+export function storedJdLanguage(value: unknown): JdLanguageFacts {
+  const parsed = jdLanguageFactsSchema.safeParse(value ?? {});
+  return parsed.success ? parsed.data : {};
+}
+export function storedLanguageRequirements(value: unknown): LanguageRequirementFacts {
+  const parsed = languageRequirementFactsSchema.safeParse(value ?? {});
+  return parsed.success ? parsed.data : {};
 }
 
 function mapOpportunityDetail(
@@ -354,6 +371,8 @@ function mapOpportunityDetail(
       sourceType: record.sourceType,
       atsPlatform: record.atsPlatform,
       jobDescription: record.jobDescription,
+      jdLanguage: storedJdLanguage(record.jdLanguage),
+      languageRequirements: storedLanguageRequirements(record.languageRequirements),
       responsibilities: record.responsibilities,
       requirements: record.requirements,
       benefits: record.benefits,
@@ -430,6 +449,9 @@ function sameFact(
     }
     case "compensationTiers":
       return canonicalJson(storedCompensationTiers(saved.compensationTiers)) === canonicalJson(next.compensationTiers ?? []);
+    case "jdLanguage":
+    case "languageRequirements":
+      return canonicalJson(saved[field] ?? {}) === canonicalJson(next[field] ?? {});
     default: {
       const left = (saved as unknown as Record<string, unknown>)[field];
       const right = stated[field];
@@ -1006,7 +1028,17 @@ export class PrismaManualOpportunityRepository
     // keep the earlier re-projection, which replaces every field.
     const evidenceOnly = input.rawOpportunity.sourceType === "BROWSER_EXTENSION";
     const withdrawn = new Set(input.provenance.filter((row) => row.sourceField.startsWith("explicit-withdrawal:")).map((row) => row.fieldName));
+    // Language requirements (Amendment L): a read that finds none stated does
+    // not erase saved, stated requirements (an explicit "not required" is a
+    // statement); it does assess an opportunity that was never assessed.
+    let savedRequirementsStated = false;
+    if (evidenceOnly && (next.languageRequirements as { summary?: string } | undefined)?.summary === "NONE_STATED") {
+      const saved = await transaction.opportunity.findUnique({ where: { id: input.opportunityId }, select: { languageRequirements: true } });
+      const summary = (saved?.languageRequirements as { summary?: string } | null)?.summary;
+      savedRequirementsStated = summary === "STATED" || summary === "AMBIGUOUS" || summary === "CONFLICTING";
+    }
     const stated = (field: ProjectedField): boolean => {
+      if (field === "languageRequirements") return next.languageRequirements !== undefined && !savedRequirementsStated;
       const value = field === "company.name" ? next.companyName : (next as Record<string, unknown>)[field];
       return Array.isArray(value) ? value.length > 0 : value !== null && value !== undefined && value !== "";
     };
@@ -1103,6 +1135,8 @@ export class PrismaManualOpportunityRepository
       postingDate: async () => ({ postingDate: next.postingDate }),
       closingDate: async () => ({ closingDate: next.closingDate }),
       jobDescription: async () => ({ jobDescription: next.jobDescription }),
+      jdLanguage: async () => ({ jdLanguage: asInputJson(next.jdLanguage ?? {}) }),
+      languageRequirements: async () => ({ languageRequirements: asInputJson(next.languageRequirements ?? {}) }),
     };
     let data: Prisma.OpportunityUpdateInput = {};
     for (const field of fields) data = { ...data, ...(await values[field]()) };
@@ -1207,6 +1241,8 @@ export class PrismaManualOpportunityRepository
         requirements: input.opportunity.requirements,
         benefits: input.opportunity.benefits,
         additionalNotes: input.opportunity.additionalNotes,
+        jdLanguage: asInputJson(input.opportunity.jdLanguage ?? {}),
+        languageRequirements: asInputJson(input.opportunity.languageRequirements ?? {}),
         status: "DISCOVERED",
       },
       select: { id: true },

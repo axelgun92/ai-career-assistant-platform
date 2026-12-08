@@ -2216,3 +2216,26 @@ main {
 .form-grid > label {
   align-content: start;
 }
+
+/* Language eligibility (Amendment L, December 8, 2026) */
+.language-preferences,
+.language-entries,
+.language-entry,
+.language-requirement-rows {
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+}
+
+.language-requirement-row {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  align-items: end;
+}
+
+.language-eligibility-note ul {
+  margin: 0.25rem 0 0;
+}

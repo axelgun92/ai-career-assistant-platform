@@ -24,9 +24,9 @@ const savedMessages: Record<string, string> = {
 async function workEligibility() {
   try {
     const saved = await new PrismaUserEligibilityRepository().get();
-    return { authorizedRegions: saved?.authorizedRegions ?? [], citizenshipRegions: saved?.citizenshipRegions ?? [] };
+    return { authorizedRegions: saved?.authorizedRegions ?? [], citizenshipRegions: saved?.citizenshipRegions ?? [], languageProfile: saved?.languageProfile ?? null };
   } catch {
-    return { authorizedRegions: [], citizenshipRegions: [] };
+    return { authorizedRegions: [], citizenshipRegions: [], languageProfile: null };
   }
 }
 

@@ -7,9 +7,25 @@ import {
   confirmedFactFields,
   confirmedFactLabels,
   employmentTypeValues,
+  isAssessedJdLanguage,
+  isAssessedLanguageRequirements,
+  languageName,
   seniorityValues,
   type ConfirmedFactField,
+  type LanguageRequirementNode,
 } from "@ai-career/core";
+import { formatJdLanguage, formatLanguageRequirements, formatRequirementExpression } from "../language-facts";
+import {
+  describeConfirmedLanguageRequirements,
+  emptyRequirementRow,
+  hasUncertainPart,
+  LanguageRequirementRows,
+  languageRequirementsDraft,
+  languageRequirementsValue,
+  rowsFromExpression,
+  SupportedLanguageSelect,
+  type RequirementRow,
+} from "./language-fact-inputs";
 import { formatDate } from "../dashboard/format";
 import { employmentTypeLabel, seniorityLabel, workArrangementLabel } from "../opportunity-facts";
 
@@ -37,7 +53,7 @@ export interface ConfirmedFactHistoryItem {
   createdAt: string;
 }
 
-type Draft = Record<string, string | boolean | string[]>;
+type Draft = Record<string, unknown>;
 
 const regionsOf = (text: string) => text.split(",").map((part) => part.trim()).filter(Boolean);
 
@@ -66,6 +82,14 @@ function valueOf(field: ConfirmedFactField, draft: Draft): unknown {
         regions: regionsOf(text("regions")),
         visaSponsorship: text("sponsorship") || null,
       };
+    case "jdLanguages":
+      return { completeVersions: (draft.languages as string[] | undefined) ?? [] };
+    case "languageRequirements":
+      return languageRequirementsValue(
+        draft.none === true,
+        (draft.requirements as RequirementRow[] | undefined) ?? [],
+        (draft.expression as LanguageRequirementNode | null | undefined) ?? null,
+      );
   }
 }
 
@@ -89,6 +113,10 @@ function draftOf(field: ConfirmedFactField, value: unknown): Draft {
       return { value: String(record.type ?? "FULL_TIME"), fullTime: record.fullTimeSchedule === true };
     case "workAuthorization":
       return { requirement: String(record.requirement ?? ""), regions: ((record.regions as string[]) ?? []).join(", "), sponsorship: String(record.visaSponsorship ?? "") };
+    case "jdLanguages":
+      return { languages: Array.isArray(record.completeVersions) ? (record.completeVersions as string[]) : ["en"] };
+    case "languageRequirements":
+      return languageRequirementsDraft(value);
   }
 }
 
@@ -102,6 +130,8 @@ const initialDraft: Record<ConfirmedFactField, Draft> = {
   employmentType: { value: "FULL_TIME", fullTime: true },
   workAuthorization: { requirement: "", regions: "", sponsorship: "" },
   seniority: { value: "MID" },
+  jdLanguages: { languages: ["en"] },
+  languageRequirements: { none: false, requirements: [emptyRequirementRow()], expression: null },
 };
 
 export function describeConfirmedValue(field: string, value: unknown): string {
@@ -129,6 +159,10 @@ export function describeConfirmedValue(field: string, value: unknown): string {
       ].filter(Boolean).join("; ");
     case "seniority":
       return seniorityLabel(String(value));
+    case "jdLanguages":
+      return `Complete in ${((record.completeVersions as string[]) ?? []).map(languageName).join(", ")}`;
+    case "languageRequirements":
+      return describeConfirmedLanguageRequirements(value);
     default:
       return typeof value === "string" ? value : JSON.stringify(value);
   }
@@ -159,15 +193,51 @@ export function MissingInformation({
   const [busy, setBusy] = useState(false);
   const [refreshing, startRefresh] = useTransition();
   const [message, setMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null);
+  const [suggestion, setSuggestion] = useState<string | null>(null);
   const fields = [...suggestedFields, ...confirmedFactFields.filter((item) => !suggestedFields.includes(item))].filter((item) => item !== "applicableTier" || tierLabels.length > 0);
   const working = busy || refreshing;
 
   function choose(next: ConfirmedFactField, existing?: ConfirmedFactItem) {
     setField(next);
+    setSuggestion(null);
     setDraft(existing ? draftOf(next, existing.value) : initialDraft[next]);
     setQuotation(existing?.quotation ?? "");
     setNote(existing?.note ?? "");
     setOpen(true);
+  }
+
+  // Read the stored description for a language suggestion (nothing is
+  // saved until the user confirms it).
+  async function suggestLanguage() {
+    setBusy(true);
+    setMessage(null);
+    setSuggestion(null);
+    try {
+      const response = await fetch(`/api/opportunities/${opportunityId}/language-suggestion`);
+      const body = (await response.json().catch(() => ({}))) as { error?: string; jdLanguage?: unknown; languageRequirements?: unknown };
+      if (!response.ok) {
+        setMessage({ kind: "error", text: body.error ?? "The job description could not be read" });
+        return;
+      }
+      if (field === "jdLanguages" && isAssessedJdLanguage(body.jdLanguage)) {
+        const complete = body.jdLanguage.languages.filter((language) => language.coverage === "COMPLETE" && language.code !== "und").map((language) => language.code);
+        setSuggestion(`Read from the job description: ${formatJdLanguage(body.jdLanguage)}`);
+        if (complete.length) setDraft({ ...draft, languages: complete });
+      }
+      if (field === "languageRequirements" && isAssessedLanguageRequirements(body.languageRequirements)) {
+        const facts = body.languageRequirements;
+        setSuggestion(`Read from the job description: ${formatLanguageRequirements(facts)}`);
+        if (!facts.expression) setDraft({ ...draft, none: facts.summary === "NONE_STATED", requirements: [emptyRequirementRow()], expression: null });
+        else if (!hasUncertainPart(facts.expression)) {
+          const rows = rowsFromExpression(facts.expression);
+          setDraft(rows ? { ...draft, none: false, requirements: rows, expression: null } : { ...draft, none: false, expression: facts.expression });
+        }
+      }
+    } catch {
+      setMessage({ kind: "error", text: "The application could not reach the server" });
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function send(method: "POST" | "DELETE", target: ConfirmedFactField) {
@@ -322,6 +392,45 @@ export function MissingInformation({
             </>
           ) : null}
           {field === "seniority" ? select("value", "Seniority", seniorityValues.map((value) => [value, seniorityLabel(value)])) : null}
+          {field === "jdLanguages" || field === "languageRequirements" ? (
+            <div className="language-suggestion">
+              <button type="button" className="secondary-button" disabled={working} onClick={() => void suggestLanguage()}>
+                Suggest from the job description
+              </button>
+              {suggestion ? <p className="field-help" role="status">{suggestion}. Check it before saving; nothing is saved until you confirm.</p> : null}
+            </div>
+          ) : null}
+          {field === "jdLanguages" ? (
+            <SupportedLanguageSelect
+              label="Languages the job description is completely written in"
+              value={(draft.languages as string[]) ?? []}
+              disabled={working}
+              onChange={(languages) => setDraft({ ...draft, languages })}
+            />
+          ) : null}
+          {field === "languageRequirements" ? (
+            <>
+              <label className="checkbox-label">
+                <input type="checkbox" checked={draft.none === true} disabled={working} onChange={(event) => setDraft({ ...draft, none: event.target.checked })} />
+                The job description states no language requirement
+              </label>
+              {draft.none !== true && draft.expression ? (
+                <p className="field-help" data-testid="confirmed-expression">
+                  Confirming the requirements as read: {formatRequirementExpression(draft.expression as LanguageRequirementNode)}.{" "}
+                  <button type="button" className="link-button" disabled={working} onClick={() => setDraft({ ...draft, expression: null })}>
+                    List them myself instead
+                  </button>
+                </p>
+              ) : null}
+              {draft.none !== true && !draft.expression ? (
+                <LanguageRequirementRows
+                  rows={(draft.requirements as RequirementRow[]) ?? []}
+                  disabled={working}
+                  onChange={(requirements) => setDraft({ ...draft, requirements })}
+                />
+              ) : null}
+            </>
+          ) : null}
           <label>
             Quotation from the job description (optional)
             <textarea value={quotation} onChange={(event) => setQuotation(event.target.value)} rows={2} maxLength={2000} disabled={working} />

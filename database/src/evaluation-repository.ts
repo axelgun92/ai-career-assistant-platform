@@ -77,6 +77,13 @@ const withheldValues = {
 
 const withheldFromEvaluator = new Set<string>(fieldsWithheldFromEvaluator);
 
+// Normalized facts omitted from the evaluator subject entirely (Amendment L,
+// December 8, 2026): unlike the withheld fields above they are not even
+// present as keys, so every evaluator subject stays byte-identical to the
+// accepted baseline. Their provenance is excluded too.
+export const fieldsExcludedFromEvaluatorSubject = ["jdLanguage", "languageRequirements"] as const;
+const excludedFromSubject = new Set<string>(fieldsExcludedFromEvaluatorSubject);
+
 function mapOpportunity(
   record: Prisma.OpportunityGetPayload<{ include: { company: true } }>,
 ): NormalizedOpportunity & { id: string } {
@@ -408,7 +415,13 @@ export class PrismaEvaluationRepository implements EvaluationRepository {
       provenance: provenanceRows
         // Evidence-only diagnostic rows ("evidence.*", November 28, 2026) are
         // never evaluator input.
-        .filter((provenance) => !withheldFromEvaluator.has(provenance.fieldName) && !provenance.fieldName.startsWith("evidence.") && !approximatePostingDate(provenance))
+        .filter(
+          (provenance) =>
+            !withheldFromEvaluator.has(provenance.fieldName) &&
+            !excludedFromSubject.has(provenance.fieldName) &&
+            !provenance.fieldName.startsWith("evidence.") &&
+            !approximatePostingDate(provenance),
+        )
         .map((provenance) => ({
           id: provenance.id,
           sourceRecordId: provenance.sourceRecordId,

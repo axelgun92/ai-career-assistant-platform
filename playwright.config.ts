@@ -39,7 +39,7 @@ export default defineConfig({
     {
       name: "chromium",
       use: chromium,
-      testIgnore: [/profile-management\.spec\.ts$/, /\/budget\.spec\.ts$/, /\/dashboard\.spec\.ts$/, /\/golden-path\.spec\.ts$/, /\/extension\.spec\.ts$/, /\/source-insights\.spec\.ts$/, /\/market\.spec\.ts$/, /\/my-search\.spec\.ts$/, /\/companies\.spec\.ts$/, /\/pre-evaluator-triage\.spec\.ts$/, /\/extension-page-capture\.spec\.ts$/, /\/extension-continuous-capture\.spec\.ts$/, /\/opportunity-management\.spec\.ts$/],
+      testIgnore: [/profile-management\.spec\.ts$/, /\/budget\.spec\.ts$/, /\/dashboard\.spec\.ts$/, /\/golden-path\.spec\.ts$/, /\/extension\.spec\.ts$/, /\/source-insights\.spec\.ts$/, /\/market\.spec\.ts$/, /\/my-search\.spec\.ts$/, /\/companies\.spec\.ts$/, /\/pre-evaluator-triage\.spec\.ts$/, /\/extension-page-capture\.spec\.ts$/, /\/extension-continuous-capture\.spec\.ts$/, /\/opportunity-management\.spec\.ts$/, /\/language-eligibility\.spec\.ts$/],
     },
     {
       // Profile specs change which profile version is active, which every
@@ -148,6 +148,14 @@ export default defineConfig({
       use: chromium,
       testMatch: /\/opportunity-management\.spec\.ts$/,
       dependencies: ["continuous-capture"],
+    },
+    {
+      // Language eligibility (December 8, 2026): saves the global language
+      // profile (restored afterwards), so it runs alone, last.
+      name: "language-eligibility",
+      use: chromium,
+      testMatch: /\/language-eligibility\.spec\.ts$/,
+      dependencies: ["opportunity-management"],
     },
   ],
   webServer: {

@@ -198,6 +198,11 @@ model Opportunity {
   equity            String?
   currency          String?
   compensationNotes String?  @db.Text
+  // Amendment L (December 8, 2026): profile-independent JD language facts and
+  // professional language requirements. {} = not assessed (historical rows).
+  // Never evaluator input (omitted from the evaluation subject).
+  jdLanguage           Json @default("{}")
+  languageRequirements Json @default("{}")
 
   postingDate DateTime?   @db.Timestamptz(3)
   closingDate DateTime?   @db.Timestamptz(3)
@@ -1236,6 +1241,9 @@ model UserEligibility {
   id                 String   @id
   authorizedRegions  String[] @default([])
   citizenshipRegions String[] @default([])
+  // Amendment L: accepted JD languages, professional languages and the two
+  // rejection switches. NULL = not configured (no language reasons).
+  languageProfile    Json?
   updatedAt          DateTime @updatedAt @db.Timestamptz(3)
 }
 
