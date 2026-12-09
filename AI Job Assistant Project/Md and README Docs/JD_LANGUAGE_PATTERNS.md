@@ -111,3 +111,102 @@ Confusable groups (S3): deu/nld/afr; dan/nob/nno/swe; spa/cat/glg/por/ita/fra/ro
 | Ambiguous / conflict | UNCERTAIN root child / CONFLICT with readings | (S) | — | WP-L1 |
 | Boilerplate requirement | still extracted | (S) | — | WP-L1 |
 | Uninterpreted foreign content | recorded with counterpart and mention signature | "Langues : Français courant ; un bon niveau d'anglais est requis" (R WTTJ 93cde265) | — | DEFER (approved) |
+
+## 4. Real-world professional language requirement evidence (December 9, 2026)
+
+This section is the evidence base for the December 9 language corrections. It is derived from retained real postings, not from the reported defects.
+
+**Durable files:**
+- `tests/fixtures/real-evidence/language/requirements/inventory.json`: every unique posting, its records, source, posting language and statement ids.
+- `tests/fixtures/real-evidence/language/requirements/statements.json`: original statements with context, provenance, and expected facts and eligibility set from the specification.
+- `tests/fixtures/real-evidence/language/requirements/build-inventory.py`: the collector.
+- `tests/unit/language-requirements-real.test.ts`: reads every statement in its full original posting with the production reader.
+
+### 4.1 Corpus
+
+- **Collected:** every retained real description available in this environment:
+  - the LV2 corpus (75 records);
+  - the Codex bundle acceptance descriptions (26);
+  - the normalization-differential corpus entries marked real (119);
+  - `tests/fixtures/real-captures` (LinkedIn, Welcome to the Jungle and live round-2 captures);
+  - `tests/fixtures/pages`;
+  - the manual-posting fixture.
+- **Deduplication:** 283 records → **86 unique real postings**, plus one derived reconstruction (manual posting) that is excluded from real counts.
+- **Not accessible here:** the 110 opportunities in Alex's acceptance database, of which only the 26 descriptions above are retained.
+
+**Unique postings by primary source:** Welcome to the Jungle 23, LinkedIn 18, Greenhouse 7, Ashby 6, Himalayas 5, Remote OK 5, We Work Remotely 4, Lever 3, Working Nomads 3, Workable 3, SmartRecruiters 3, Wellfound 3, manual/paste 2, Workday 1.
+
+**Posting language** (production detector): English 80 (2 of them UNCERTAIN), French 5, Russian 1. No posting has two complete language versions.
+
+### 4.2 Counts (categories overlap; corpus counts are not population statistics)
+
+| Measure | Count | Postings / statements |
+|---|---|---|
+| Postings with a professional language requirement for the advertised job | 11 | RS01–RS11 |
+| Page-residue statement from a different job on a captured page | 1 | RS12 |
+| Postings with more than one language requirement or language | 5 | RS05, RS06, RS07, RS08, RS10 |
+| Standardized proficiency (CEFR, ILR, ACTFL) for the advertised job | **0** | — (the only CEFR statement is RS12, page residue) |
+| Natural employer proficiency wording | 11 of 11 | fluent / fluency (5: RS01, RS04, RS06, RS07, RS08); excellent (2); native or fluent (1); working proficiency (1); *courant*, *bon niveau* (2, French) |
+| Requirement implied or reinforced by a duty | 4 | RS05 (language projects), RS06 (lead customer activities in both languages), RS08 (work with clients in French), RS11 (internal communications in English) |
+| Alternatives | 1 | RS05, written as an "and" list |
+| Simultaneous requirements | 4 | RS06, RS07, RS08, RS10 |
+| Conditional requirements | 0 | — |
+| Complete parallel language versions | **0** | — |
+| Mixed-language postings (foreign text with English headings) | 1 | RS11 |
+| Postings with non-English incidental fragments (detector) | 15 | inventory |
+| Incidental language references (product, word origin, idiom, country, programming) | 12 | RN01–RN05, RN07, RN08 and others |
+| Communication-skill statements that name no language | 36 postings | e.g. RN06 |
+| Unnamed additional languages ("another language is a plus") | 2 | RS07, RS10 |
+| Contradictory statements | 0 | — |
+
+### 4.3 How employers actually state requirements (original wording)
+
+| Class | Original statements | Expected reading |
+|---|---|---|
+| Explicit mandatory marker | "Fluent French language skills (required)." (RS01) | REQUIRED, fluent |
+| Requirement-section membership | "You have excellent communication skills in the English language" under "Requirements" (RS02); "French and English fluency" under "Essential Skills & Experience" (RS07); "Fluent in French and English, with the confidence to work with clients in French." under "Knowledge And Experience Required" (RS08) | REQUIRED from the section |
+| Lead-in introducing prerequisites | "Fluent in spoken & written English" under "To sign up, ensure you are:" (RS04) | REQUIRED from the lead-in |
+| Preference section | "Portuguese working proficiency" under "Bonus points" (RS09); "Additional European language skills" under "Bonus Skills & Experience" (RS07) | PREFERRED; an unnamed language adds no leaf |
+| Short bullet lines | RS04, RS07 and RS09 are each a bullet of at most 5 words | read under their section |
+| Shared proficiency after a list | "French and English fluency" (RS07) | fluency governs both |
+| Shared proficiency before a list | "native or fluent speakers of Burmese, Persian, Khmer, Maltese, and Slovenian" (RS05); "Professional fluency in English and French" (RS06) | every member shares it |
+| Postposed modality | "…in English and French, spoken and written, is mandatory" (RS06) | BOTH for every member |
+| Modality wording | "written and spoken" (RS03), "spoken & written" (RS04), "speaking and writing" (RS12) | BOTH |
+| Level after a modality phrase | "Good English skills in speaking and writing (B2+)." (RS12) | the level belongs to English |
+| "And" list meaning alternatives | RS05 with "Please apply only for languages in which you have native or fluent proficiency." | ANY_OF |
+| Duty in a language | "You must be able to lead customer-facing success activities in both languages." (RS06); "work with clients in French" (RS08) | reinforces REQUIRED |
+| Foreign-only postings | "Langues : Français courant ; un bon niveau d'anglais est requis (à l'oral comme à l'écrit), une autre langue est un plus." (RS10); "Bon niveau d'anglais professionnel…" (RS11) | not interpreted (approved rev 2.1 §3.3); Needs Review where the posting language is accepted |
+| Incidental | "text in over 150 languages" (RN01), "online community for language learning" (RN02), "the Norwegian word for 'paper plane'" (RN03), "French Guiana" (RN05), "programming languages" (RN08), "speak the customer's language" (RN07) | no requirement |
+| Communication only | "Strong written and verbal communication skills, with the ability to convey complex information…" (RN06) | no requirement (no language named) |
+
+### 4.4 Findings
+
+1. **The tests over-represented standardized terminology and under-represented posting structure.**
+   - In the language test strings at `6e36f34`, 141 lines name a language:
+     - 28 (20%) use a standardized level;
+     - 37 (26%) use a natural term;
+     - 76 (54%) state no proficiency;
+     - only 4 carry a section heading.
+   - In real postings, 0 of the 11 advertised jobs used a standardized scale.
+   - 7 of the 11 real statements (RS02, RS04, RS07, RS08, RS09 and the lists in RS05 and RS06) depend on their section, lead-in or list structure.
+   - Every Codex LE-01 reproduction used CEFR levels or a native category.
+   - The gaps this investigation found are therefore structural (section context, short bullets, shared terms in lists), not CEFR-specific.
+2. **Real-world defects found by this investigation** (none was among the Codex reproductions). Each one fails `language-requirements-real.test.ts` at `6e36f34`:
+   - **G1. Section and lead-in strength is lost for short bullets** (RS04, RS07, RS08, RS09). Lines of eight words or fewer are classed as heading lines, so the requirement loses its section. The heading lexicon also lacks "Required", "Essential", "Bonus points" and lead-ins such as "ensure you are". Result: AMBIGUOUS_STRENGTH, which means a false review for an unmet mandatory language, and the RS09 preference is missed.
+   - **G2. A shared postposed proficiency binds only to the nearest language** (RS07: French stayed unspecified).
+   - **G3. A bare noun phrase is not recognized** ("Portuguese working proficiency", RS09).
+   - **G4. "Professional fluency" is read as the weaker term "professional"** (RS06).
+   - **G5. A postposed modality after a list is not distributed** (RS06), and **a level after a modality phrase joined by "and" is dropped** (RS12: the level became "Good" instead of B2+).
+   - **G6. "speaking and writing" is read as SPOKEN instead of BOTH** (RS12).
+   - **G7. The first member of a shared-proficiency list loses part of the shared wording** (RS05: "fluent" instead of "native or fluent"). Eligibility was unaffected.
+3. **Outcome effect at `6e36f34`:**
+   - G1 gives false reviews (RS04 for a French-only profile; RS07 and RS08 for English-only profiles), not false compatibility.
+   - G3 drops a preferred fact.
+   - G4–G6 change stored facts, and could change an outcome for a user whose level sits between the two readings.
+4. **Bilingual evidence:**
+   - There is **no original complete parallel version** in any retained real evidence, so the generalized bilingual comparison can only be verified with synthetic or derived counterparts.
+   - Stronger verification needs real bilingual postings: for example, Welcome to the Jungle or LinkedIn postings with full English and French or German versions from Alex's normal runs.
+   - This is a desirable evidence improvement. It is not an existing mandatory requirement: rev 2.1 L-V1 already records real bilingual and requirement samples as a proposed deferral.
+5. **Held-out evidence:**
+   - Every statement above was inspected during design, so none is independent.
+   - The acceptance database descriptions that are not retained (about 84 opportunities) and Alex's future captures are the realistic held-out set for Codex.
