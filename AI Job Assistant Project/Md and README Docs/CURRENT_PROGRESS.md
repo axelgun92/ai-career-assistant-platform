@@ -1,5 +1,34 @@
 # Current Progress
 
+## Language eligibility: generalized corrections, real-world evidence and permanent standards (December 9, 2026; language-only branch; not accepted)
+
+Codex's independent re-verification of the first corrections found the workstream **not ready**: the bilingual comparison still pooled cues, English mixed and/or lists were flattened, and confirmed requirements in another order changed the fingerprint. This round corrects the shared mechanisms and grounds them in real postings. Branch: `claude/language-eligibility-corrections-2026-12-09` (excludes WP0, WP1, WP2).
+
+- **Real-world evidence:** every retained real posting was inventoried: 283 records, **86 unique postings**. Eleven contain a professional language requirement, and **none uses CEFR or another standardized scale**. The investigation found seven structural gaps the tests had missed:
+  - section context lost on short bullets;
+  - a shared level or modality not distributed across a list;
+  - "Portuguese working proficiency" missed entirely;
+  - "professional fluency" read as the weaker term;
+  - "B2+" losing its plus;
+  - "speaking and writing" read as spoken only;
+  - "native or fluent" truncated.
+
+  Statements, provenance and the analysis are in `JD_LANGUAGE_PATTERNS.md` §4 and `tests/fixtures/real-evidence/language/requirements/`.
+- **LE-01 generalized:** a foreign version is compared language by language, using the cues bound to each language in its own clause: strength, negation, condition, level (CEFR, native, natural term, or unrecognized), modality and list group. Four states:
+  - **Equivalent:** no reason.
+  - **Material difference:** Needs Review, even when you meet both versions, and never a rejection on its own.
+  - **Unresolved:** Needs Review only when it could change the outcome.
+  - **Immaterial:** recorded only.
+
+  All four of Codex's cases now behave as specified.
+- **English nesting:** "English and either German or French" is ALL_OF(en, ANY_OF(de, fr)). Unmarked mixed and/or is kept as UNCERTAIN, and decided only where every reading agrees.
+- **LE-02 canonical ordering:** the same confirmed requirements in another order no longer make a job stale. Meaningful changes still do.
+- **LV2 detector evidence recovered:** the original 75-document corpus and the original builder and scripts, byte-identical. A new repository gate runs the production detector over all 75 documents: 75/75.
+- **Permanent standards** (Alex, December 9) are in `AGENTS.md` → Implementation and Acceptance Standards. The language traceability matrix is `LANGUAGE_REQUIREMENT_TRACEABILITY.md`.
+- **Versions:** reader `language-requirements/4`, rules `language-eligibility-2026-12-09.2`. No migration, no evaluator change.
+- **Reassessment (corrected):** deployment does not re-triage every job at once. Stale assessments refresh through the existing profile-save, idle-worker and detail-page paths.
+- **Status:** gate results and the focused re-verification request are in `HANDOFFS.md`. Not accepted, not published.
+
 ## Language eligibility corrections LE-01 and LE-02 (December 9, 2026; language-only branch; not accepted)
 
 Codex's independent verification confirmed two acceptance blockers. Both are corrected on `claude/language-eligibility-corrections-2026-12-09`, which is built from the isolated language implementation (`7fc5693`) plus the reconciled documentation (`20f7b18`) and excludes WP0, WP1 and WP2.

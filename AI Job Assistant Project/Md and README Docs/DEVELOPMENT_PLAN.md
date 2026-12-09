@@ -11,10 +11,11 @@ Evaluator accepted and frozen; final product integration testing is underway, in
 
 Approved roadmap: [Normalization Implementation Plan](NORMALIZATION_IMPLEMENTATION_PLAN.md) (December 8 consolidated revision) and [Language Eligibility Implementation Plan](LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md) (rev 2.1), implemented as one coordinated assignment. Progress is recorded in the [Implementation Ledger](IMPLEMENTATION_LEDGER.md).
 
-- **Workstream A (language):** WP-C1 and WP-L1 to WP-L4 are implemented. Codex's independent verification confirmed two blockers, LE-01 (bilingual comparison) and LE-02 (assessed-language fingerprint); both were corrected on December 9 on `claude/language-eligibility-corrections-2026-12-09`. Not accepted: Codex re-verification and Alex's approval come before any push to `integration/final-evaluator-product`.
+- **Workstream A (language):** WP-C1 and WP-L1 to WP-L4 are implemented. Codex's independent verification confirmed two blockers, LE-01 (bilingual comparison) and LE-02 (assessed-language fingerprint). Both were corrected on December 9 on `claude/language-eligibility-corrections-2026-12-09`. Codex's re-verification then found the comparison, English nesting and canonical ordering still incomplete; those were corrected the same day, at the shared mechanisms and grounded in real postings (see `HANDOFFS.md`). Not accepted: Codex re-verification and Alex's approval come before any push to `integration/final-evaluator-product`.
 - **Workstream B (remaining normalization), after that checkpoint:** WP0 reconcile → WP1 Adzuna removal → WP2 coverage PRODUCT_WIDE → WP3 shared corrections (S1–S3) → WP4 source mappings (S5 after V4, S6) → WP5 alternatives and downstream eligibility (S7, D2) → WP6 decision-gated items (D1, D3, D4, D6 profile/geography/salary, D11, WTTJ tags).
 - **Then:** combined acceptance, documentation reconciliation, closeout with local sync, and handoff to final product integration testing (features 1–18).
 - Deferred: D8 (attached-source complement), comprehensive multilingual requirement parsing, translation.
+- Every implementation assignment follows the permanent standards in `AGENTS.md` → Implementation and Acceptance Standards (December 9, 2026): root cause, real evidence first, three-layer verification, traceability, proactive gap analysis. Product-wide coverage enforcement is due at the end of step 6 (normalization plan §D rule 4), not at the end of WP2.
 
 ## Goal
 

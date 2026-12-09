@@ -4,6 +4,183 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: generalized corrections, real-world evidence and the focused re-verification request (December 9, 2026, second round)
+
+**Status:**
+- Codex's re-verification of `6e36f34` found the workstream not ready:
+  - LE-01 cues were pooled per sentence;
+  - English mixed and/or was flattened;
+  - confirmed requirements in another order changed the fingerprint.
+- All three are corrected at their shared mechanisms, grounded in a real-world evidence investigation, and verified on the implementation side.
+- **Not accepted. Not published.** WP0 and WP1 remain unaccepted; WP2–WP6 remain paused.
+- Alex and ChatGPT will issue the re-verification prompt. Codex should not restart the original assignment.
+
+### References
+
+| Reference | Branch | SHA |
+|---|---|---|
+| Frozen evaluator | — | `d87635111a6340490af8bbd18cfacf3cfe3c4ab0` |
+| Authoritative integration (unchanged) | `integration/final-evaluator-product` | `20f7b180b0668fb89951e5ae712fff1fb16e4714` |
+| Language-only candidate before this round | — | `6e36f34adf780179276d6c1d9d912f0130b19553` |
+| Synchronized candidate before this round | — | `d65836c509872e0cde89d5bbd070d3a4aa3f881b` |
+| Reference C (unfinished WP2; unchanged) | `claude/wp2-unaccepted-holding-2026-12-08` | `cf32ba4f94f900001fe86c56ba44cbf69e8f1552` |
+| **Corrected language-only candidate** | `claude/language-eligibility-corrections-2026-12-09` | code `5bbc6acb05a118b073a3b1a0ae02a24363c8aff7`; the tip is the records commit after it |
+| **Corrected synchronized candidate** | `claude/gallant-pasteur-y1ou3i` | code `4fac661a07cd6d42faec940a1c460a8d34deb6b5`; the tip is the records commit after it |
+
+**Commits on the language-only branch (after `6e36f34`):**
+
+| Commit | Content |
+|---|---|
+| `68b0b50` | LV2 detector evidence recovery |
+| `dd247d9` | Real-world evidence base |
+| `6a237f0` | Mechanism corrections (all runtime code) |
+| `5bbc6ac` | Tests, guarded baseline update, coverage cells |
+| then | Records |
+
+On the synchronized branch, the same commits are cherry-picked with `-x`, and the baseline is updated with the same guard for that branch's entry set.
+
+**Changed runtime files and functions:**
+- `packages/normalization/src/language-counterpart-cues.ts`: `associationsOf`, `statementOf`, `counterpartStatements`, level lexicons;
+- `packages/core/src/language.ts`: counterpart schemas, `compareCounterpart`, `legacyAssociations`, `comparisonOf`, `requirementEligibility`, `languageEligibility`, `canonicalRequirementValue` keys, `employerTermAxis["working proficiency"]`, rules version;
+- `packages/normalization/src/language-requirements.ts`: `readLanguageRequirements` (running section), `headingRole`, cue lexicons, `windows`, `maskPhraseConnectors`, the leaf builder, `grouped`, clause splitting, `cefrPattern`, reader `/4`;
+- `packages/normalization/src/language-detection.ts`: the `LanguageSegment.headingRun` flag (no detection change).
+
+No evaluator, migration, profile, UI or capture-path file changed.
+
+### What changed and why (root causes)
+
+1. **LE-01.**
+   - **Cause:** counterpart statements stored sentence-wide sets; negation won across the whole sentence; non-mandatory classes were collapsed; and a recognized "required" with an unrecognized level still established equivalence.
+   - **Correction:**
+     - Per-language associations within clauses and list groups: strength with its basis, level (CEFR / native / employer term / unrecognized / none), modality, condition and operator.
+     - A four-state comparison: equivalent / material difference (Review, never Reject) / unresolved (Review only if outcome-changing) / immaterial (recorded).
+     - Reader `/3` statements are never read as associated.
+2. **English nesting.**
+   - **Cause:** `combine` chose a single operator for the whole list.
+   - **Correction:** "either/both" markers group first, and a comma before every connector of one kind separates groups. Otherwise the statement is UNCERTAIN, with both readings kept.
+3. **Real-world gaps G1–G7** (found by the evidence investigation, not by Codex):
+   - short bullets lost their section strength;
+   - a shared postposed level or modality was not distributed;
+   - a bare "X working proficiency" was missed;
+   - "professional fluency" was read as the weaker term;
+   - "B2+" lost its plus;
+   - "speaking and writing" became SPOKEN;
+   - "native or fluent" was truncated.
+4. **LE-02.**
+   - **Cause:** unordered confirmed fields were hashed in stored order.
+   - **Correction:** confirmed requirements, complete versions, associations, group members and accepted languages are canonical. The `stated` level wording is display-only.
+5. **Records corrected:** the "equal cues are equivalent" rule and the deployment note. Deployment does not re-triage every job; stale assessments refresh only through the existing paths.
+
+### Evidence used during implementation, and unseen evidence
+
+- **Used (none is held out):**
+  - all 86 unique retained real postings;
+  - statements RS01–RS12 and controls RN01–RN08 (`tests/fixtures/real-evidence/language/requirements/`);
+  - the Codex probes;
+  - the synthetic suites.
+- **Unseen real evidence for Codex:**
+  - the acceptance-database descriptions not retained in the repository (about 84 opportunities; read-only, on Alex's machine);
+  - any new captures.
+- **Missing real evidence:**
+  - complete bilingual postings;
+  - mixed and/or nesting;
+  - conditional assignments;
+  - explicit optional or not-required.
+
+  These classes are covered synthetically under the approved §8.4 deferral classes.
+
+### Previous independent results that remain valid (not affected by this round)
+
+- Repository isolation and ancestry.
+- Word and Archive preservation (90 objects).
+- Migration 32→33 and historical compatibility.
+- Persistence, budget reservation and settlement, duplicate-spend protection, cancellation and deferral, queue, worker, claim fencing and rollback.
+- Mode B contract.
+- Browser startup procedure.
+- Detector safeguards (detector unchanged).
+- WP2 exclusion.
+
+### Targeted independent re-verification (risk-based)
+
+1. **LE-01**, at the language-only candidate:
+   - Codex's four probes;
+   - independent bilingual variations of Codex's own design, in other languages and wording: swaps, natural terms, native vs scale, negation per clause, optional vs preferred, a required language missing from one version, unrecognized level wording;
+   - profiles meeting both, one or neither version;
+   - `/3` legacy facts.
+2. **English interpretation:**
+   - nesting permutations, checking expression and eligibility;
+   - natural wording, section and bullet structures, and lead-ins, chosen by Codex from unseen real postings where possible.
+3. **LE-02:** order permutations and meaningful changes through the production triage service.
+4. **Real evidence:** select real postings Codex has not seen (acceptance DB, read-only) and compare the reader's facts with independently established expectations.
+5. **Shared-dependency regression:**
+   - capture-path parity;
+   - Mode B;
+   - the differential (vs d876351 and vs `6e36f34`);
+   - the frozen evaluator subject comparison (38/38 language-only, 36/36 synchronized);
+   - the populated-profile boundary.
+6. **The LV2 gate:**
+   - `pnpm exec vitest run tests/unit/language-detection-lv2.test.ts`;
+   - optionally, the original scripts (`tests/fixtures/real-evidence/language/lv2/README.md`).
+7. **Exact-SHA static checks, and the focused browser flow** (warmed procedure below).
+8. **Synchronized branch compatibility.**
+
+### Commands
+
+```sh
+pnpm exec vitest run tests/unit/language-requirements-real.test.ts tests/unit/language-requirements-association.test.ts tests/unit/language-bilingual.test.ts tests/unit/language-fingerprint.test.ts tests/unit/language-detection-lv2.test.ts tests/unit/source-coverage-matrix.test.ts tests/unit/normalization-baseline.test.ts
+pnpm test:integration tests/integration/language-fingerprint.test.ts tests/integration/evaluator-subject-regression.test.ts tests/integration/evaluator-language-boundary.test.ts tests/integration/language-mode-b-batch.test.ts --maxWorkers=1 --hookTimeout=65000 --testTimeout=120000
+pnpm normalization:differential record --corpus tests/fixtures/normalization-differential/corpus-d876351.json.gz --context tests/fixtures/normalization-differential/reference-context.json --out <scratch>/after.json.gz
+pnpm normalization:differential compare tests/fixtures/normalization-differential/records-d876351.json.gz <scratch>/after.json.gz --intended tests/fixtures/normalization-differential/intended/language-workstream.json
+```
+
+### Implementation gate
+
+**Language-only candidate**, code `5bbc6acb05a118b073a3b1a0ae02a24363c8aff7` (the records commit after it changes Markdown only). Run on the isolated `ai_career_assistant_test` database.
+
+| Check | Command | Result |
+|---|---|---|
+| Typecheck, lint | `pnpm typecheck`, `pnpm lint` | pass |
+| Prisma | `pnpm prisma:validate` | pass |
+| Builds | `pnpm build`, `pnpm extension:build` | pass |
+| Unit | `pnpm exec vitest run tests/unit/` | 3,258 passed, 1 failed (the known linked-worktree `gitHead` case), 8 skipped |
+| Language unit suites | real, association, bilingual, fingerprint, LV2, matrix, baseline | 320/320 |
+| LV2 detector gate | `language-detection-lv2.test.ts` | 75/75 documents confident, exactly the expected language complete |
+| Integration | `pnpm test:integration --maxWorkers=1 --hookTimeout=65000 --testTimeout=120000` | 641/641 (see the browser-path note below) |
+| E2E | warmed dev server, then `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium pnpm test:e2e --retries=0` | 81/81, including both language-eligibility browser flows |
+| Differential vs `d876351` | record, then compare with the language-workstream intended list | 506 compared, 0 missing, 0 added, 1,673 intended, 0 unintended |
+| Differential vs `6e36f34` | compare with an empty intended list | 500 records changed only `reader`; 6 real records changed facts (RS04–RS09), all intended |
+| Frozen evaluator | `evaluator-subject-regression`, `evaluator-language-boundary` (in the integration run) | 38/38 subjects, Adzuna included; populated-profile stage inputs byte-identical |
+
+**Browser-path note:** in the full integration run, 628 passed. The 13 browser-driver tests then failed only because Playwright's default executable (`/opt/pw-browsers/chromium-1234/…`) does not exist in this container; this is environment-only, not a product failure. They pass with `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium`: 13/13.
+
+**Normalization baseline under load:** the test can hit its 5-second timeout in a loaded full run, as Codex also observed. It passes in isolation and passed in the recorded full run.
+
+**Synchronized candidate**, code `4fac661a07cd6d42faec940a1c460a8d34deb6b5`. The correction diff `d65836c..4fac661` is byte-identical to `6e36f34..5bbc6ac` for apps, packages, database, domains and tests.
+
+| Check | Result |
+|---|---|
+| Unit | 3,257 passed, 1 failed (`gitHead`, the same linked-worktree limitation), 8 skipped |
+| Language and dependency units | 351/351 |
+| Typecheck, lint, Prisma | pass |
+| Targeted integration (fingerprint, evaluator subjects, populated boundary, Mode B, persistence, triage, automatic triage) | 24/24; evaluator subjects 36/36 with exactly the two Adzuna exclusions |
+| Differential vs `d876351` | 506 compared, 0 missing, 0 added, 1,673 intended, 0 unintended; records identical to the language-only branch |
+
+WP1's separate full gate remains deferred.
+
+### Remaining limitations and status
+
+- **Approved limitations:**
+  - Non-English-only postings: requirements are not interpreted (rev 2.1 §3.3).
+  - Italian and Dutch versions are never complete (detector), so they stay Review.
+  - Bounded cue lexicons.
+- **Approved deferrals** (§8.4 classes; real samples absent): complete bilingual postings, mixed nesting, conditional assignments, optional and not-required.
+- **No new limitation is proposed.**
+- **Conservative behaviors:**
+  - an unbulleted short non-language skill line ends a section, so the next language bullet is reviewed;
+  - a scale level after a list is not shared.
+- **Deferred final-integration observations** (unchanged): worker lease enforcement, WTTJ continuation `verified:false`, stage-record prompt-version labels.
+- **Next:** focused independent re-verification; then Alex's decision; then, if separately approved, a language-only publication; then WP0 and WP1 acceptance.
+
 ## Language eligibility corrections LE-01 and LE-02 and the re-verification request (December 9, 2026)
 
 **Status:** both blockers Codex confirmed are corrected and verified offline by Claude. This is implementation-side evidence only:
@@ -66,7 +243,7 @@ On the synchronized branch, the same four changes are cherry-picked with `-x` as
   - Recognized cues that differ from the interpreted version give `language-requirement-versions-differ` (Needs Review). This covers mandatory vs not mandatory, level, written/spoken, condition, and and/or.
   - A requirement the versions dispute never rejects on its own.
   - A statement with no strength cue gives Review only when its strictest reading (all named languages required, at the highest named level) would change the outcome. An English company/geography note explains the mention.
-  - Equal cues are equivalent.
+  - Equal cues are equivalent. *(Superseded on December 9: independent re-verification showed that equal cue sets do not establish equivalence. See the generalized correction section above.)*
   - `/2` facts are read as statements with no cues.
 - **Rules version:** `language-eligibility-2026-12-09`.
 - **No migration**, and the detector is unchanged.
@@ -118,7 +295,7 @@ Unchanged:
 
 Plus `tests/unit/language-fingerprint.test.ts` (6 tests).
 
-**Deployment note:** once deployed, every language-assessed job is re-triaged once, deterministically and without any paid call, because its fingerprint shape changes. Alex's acceptance database has no language columns, so none are affected there today.
+**Deployment note:** once deployed, every language-assessed job is re-triaged once, deterministically and without any paid call, because its fingerprint shape changes. Alex's acceptance database has no language columns, so none are affected there today. *(Corrected on December 9 after independent re-verification. Deployment does not re-triage every job at once. A changed fingerprint marks an assessment stale, and the read-only staleness check writes nothing. The existing profile-save and idle-worker paths refresh eligible assessments, and a detail-page GET refreshes an already stored stale assessment.)*
 
 ### Frozen evaluator
 

@@ -8,6 +8,17 @@
 - **LE-02:** the implementation did not follow §3.6.
 
 Both are corrected; they await independent re-verification and Alex's acceptance.
+
+**Second implementation record** (December 9, after independent re-verification; this does not change the approved text below):
+- **LE-01 generalized:** cues are bound to their own language within each clause, and the comparison has four states (equivalent, material difference, unresolved, immaterial). This replaces the equal-cue rule.
+- **§3.3 English interpretation corrected:** section context for short bullets, list association, and "either/both" nesting. Unmarked mixed and/or is UNCERTAIN.
+- **§3.6 projection made order-independent.**
+- **Versions:** reader `language-requirements/4`, rules `language-eligibility-2026-12-09.2`.
+- **Where recorded:**
+  - real-world evidence base: `JD_LANGUAGE_PATTERNS.md` §4;
+  - traceability: `LANGUAGE_REQUIREMENT_TRACEABILITY.md`;
+  - amendment text: `PENDING_SPEC_AMENDMENTS.md`.
+- **Pending:** independent re-verification and Alex's acceptance.
 **Date:** December 7, 2026.\
 **Parent roadmap:** `Larger_Normalization_Implementation_Plan.md` (saved separately; not modified by this document).\
 **Baseline:** `axelgun92/ai-career-assistant-platform`, `integration/final-evaluator-product` at `d87635111a6340490af8bbd18cfacf3cfe3c4ab0` (re-verified: the remote head equals d876351).
