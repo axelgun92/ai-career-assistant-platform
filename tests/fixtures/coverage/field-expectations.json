@@ -1,0 +1,4438 @@
+{
+ "greenhouse.API": {
+  "evidence": [
+   "tests/fixtures/sources/greenhouse/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "greenhouse:8877426002": "https://job-boards.greenhouse.io/gitlab/jobs/8877426002",
+    "greenhouse:8860302002": "https://job-boards.greenhouse.io/gitlab/jobs/8860302002",
+    "greenhouse:8716179002": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002"
+   },
+   "atsPlatform": {
+    "greenhouse:8877426002": "greenhouse",
+    "greenhouse:8860302002": "greenhouse",
+    "greenhouse:8716179002": "greenhouse"
+   },
+   "atsRequisitionId": {
+    "greenhouse:8877426002": "7173",
+    "greenhouse:8860302002": "7109",
+    "greenhouse:8716179002": "6821"
+   },
+   "bonus": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "canonicalUrl": {
+    "greenhouse:8877426002": "https://job-boards.greenhouse.io/gitlab/jobs/8877426002",
+    "greenhouse:8860302002": "https://job-boards.greenhouse.io/gitlab/jobs/8860302002",
+    "greenhouse:8716179002": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002"
+   },
+   "closingDate": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "compensationTiers": {
+    "greenhouse:8877426002": [],
+    "greenhouse:8860302002": [],
+    "greenhouse:8716179002": []
+   },
+   "currency": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": "USD"
+   },
+   "department": {
+    "greenhouse:8877426002": "Customer Success",
+    "greenhouse:8860302002": "EMEA - Commercial",
+    "greenhouse:8716179002": "AI"
+   },
+   "employerOfRecordRegions": {
+    "greenhouse:8877426002": [],
+    "greenhouse:8860302002": [],
+    "greenhouse:8716179002": []
+   },
+   "employmentType": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "externalListingId": {
+    "greenhouse:8877426002": "8877426002",
+    "greenhouse:8860302002": "8860302002",
+    "greenhouse:8716179002": "8716179002"
+   },
+   "jobDescription": {
+    "greenhouse:8877426002": "sha256:c50cd735193aab7d length:7847",
+    "greenhouse:8860302002": "sha256:de554be37702ad3a length:7044",
+    "greenhouse:8716179002": "sha256:3696aed33991b01f length:11661"
+   },
+   "location": {
+    "greenhouse:8877426002": "Remote, United States",
+    "greenhouse:8860302002": "Remote, France",
+    "greenhouse:8716179002": "Remote, Canada; Remote, United Kingdom; Remote, United States"
+   },
+   "postingDate": {
+    "greenhouse:8877426002": "2026-10-16T19:58:24.000Z",
+    "greenhouse:8860302002": "2026-10-02T15:31:50.000Z",
+    "greenhouse:8716179002": "2026-08-19T20:52:27.000Z"
+   },
+   "relocationSupport": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "remoteStatus": {
+    "greenhouse:8877426002": "REMOTE",
+    "greenhouse:8860302002": "REMOTE",
+    "greenhouse:8716179002": "REMOTE"
+   },
+   "residencyExclusions": {
+    "greenhouse:8877426002": [],
+    "greenhouse:8860302002": [],
+    "greenhouse:8716179002": []
+   },
+   "salaryMax": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": 345600
+   },
+   "salaryMin": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": 203200
+   },
+   "salaryText": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": "United States Salary Range: $203,200—$345,600 USD"
+   },
+   "seniority": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "seniorityLabel": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "source": {
+    "greenhouse:8877426002": "greenhouse",
+    "greenhouse:8860302002": "greenhouse",
+    "greenhouse:8716179002": "greenhouse"
+   },
+   "sourceType": {
+    "greenhouse:8877426002": "ATS",
+    "greenhouse:8860302002": "ATS",
+    "greenhouse:8716179002": "ATS"
+   },
+   "timeZoneRequirements": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "title": {
+    "greenhouse:8877426002": "Customer Success Architect",
+    "greenhouse:8860302002": "Account Executive - France",
+    "greenhouse:8716179002": "AI Transformation Owner, Product & Design"
+   },
+   "visaSponsorship": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   },
+   "workArrangements": {
+    "greenhouse:8877426002": [
+     "REMOTE"
+    ],
+    "greenhouse:8860302002": [
+     "REMOTE"
+    ],
+    "greenhouse:8716179002": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "greenhouse:8877426002": [],
+    "greenhouse:8860302002": [],
+    "greenhouse:8716179002": []
+   },
+   "workAuthorizationRequirement": {
+    "greenhouse:8877426002": null,
+    "greenhouse:8860302002": null,
+    "greenhouse:8716179002": null
+   }
+  }
+ },
+ "lever.API": {
+  "evidence": [
+   "tests/fixtures/sources/lever/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "https://jobs.lever.co/palantir/00c2c97b-8514-4617-9883-e53e486b6dcd/apply",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd/apply",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply"
+   },
+   "atsPlatform": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "lever",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "lever",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "lever"
+   },
+   "atsRequisitionId": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "bonus": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "canonicalUrl": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "https://jobs.lever.co/palantir/00c2c97b-8514-4617-9883-e53e486b6dcd",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c"
+   },
+   "closingDate": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "compensationBasis": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "compensationTiers": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": [],
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": [],
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": []
+   },
+   "currency": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "USD"
+   },
+   "department": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "Engineering",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "Administrative",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "Dev"
+   },
+   "employerOfRecordRegions": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": [],
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": [],
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": []
+   },
+   "employmentType": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "FULL_TIME",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "FULL_TIME",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "FULL_TIME"
+   },
+   "externalListingId": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "00c2c97b-8514-4617-9883-e53e486b6dcd",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "6ed76ce8-4156-4b60-b120-403538bd66cd",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "1345438c-ebfc-4fa5-b545-30c1414f317c"
+   },
+   "jobDescription": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "sha256:8913da824d7272a6 length:6183",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "sha256:60c045193e1f7a9d length:4740",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "sha256:0341a84744a9507f length:9688"
+   },
+   "location": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "London, United Kingdom",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "Singapore, Singapore",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "Washington, D.C."
+   },
+   "postingDate": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "2024-11-12T16:51:46.017Z",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "2026-08-11T17:38:11.368Z",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "2025-02-24T22:18:51.334Z"
+   },
+   "remoteStatus": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "HYBRID",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "HYBRID",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "ONSITE"
+   },
+   "residencyExclusions": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": [],
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": [],
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": []
+   },
+   "residencyRegions": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": [],
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": [],
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": []
+   },
+   "residencyRequirement": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "salaryMax": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": 200000
+   },
+   "salaryMin": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": 135000
+   },
+   "salaryText": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "The estimated salary range for this position is estimated to be $135,000 - $200,000/year."
+   },
+   "seniority": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "seniorityLabel": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "source": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "lever",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "lever",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "lever"
+   },
+   "sourceType": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "ATS",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "ATS",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "ATS"
+   },
+   "timeZoneRequirements": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "title": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": "Forward Deployed Enablement Engineer - Customer Success",
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": "Administrative Business Partner",
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": "Backend Software Engineer - Defense"
+   },
+   "visaSponsorship": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   },
+   "workArrangements": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": [
+     "HYBRID"
+    ],
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": [
+     "HYBRID"
+    ],
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": [
+     "ONSITE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": [],
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": [],
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": []
+   },
+   "workAuthorizationRequirement": {
+    "lever:00c2c97b-8514-4617-9883-e53e486b6dcd": null,
+    "lever:6ed76ce8-4156-4b60-b120-403538bd66cd": null,
+    "lever:1345438c-ebfc-4fa5-b545-30c1414f317c": null
+   }
+  }
+ },
+ "ashby.API": {
+  "evidence": [
+   "tests/fixtures/sources/ashby/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea/application",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "https://jobs.ashbyhq.com/ashby/55078a90-f1f0-4190-9d2a-c14d1cbc5486/application",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "https://jobs.ashbyhq.com/ashby/dfc35159-ffe5-4d42-bea3-552b5dc17628/application"
+   },
+   "atsPlatform": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "ashby",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "ashby",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "ashby"
+   },
+   "atsRequisitionId": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "bonus": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "canonicalUrl": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "https://jobs.ashbyhq.com/ashby/55078a90-f1f0-4190-9d2a-c14d1cbc5486",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "https://jobs.ashbyhq.com/ashby/dfc35159-ffe5-4d42-bea3-552b5dc17628"
+   },
+   "closingDate": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "compensationBasis": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "compensationTiers": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": [],
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": [],
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": []
+   },
+   "currency": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "AUD",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "department": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "Customer Success",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "Customer Success",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "Sales"
+   },
+   "employerOfRecordRegions": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": [],
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": [],
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": []
+   },
+   "employmentType": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "FULL_TIME",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "FULL_TIME",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "FULL_TIME"
+   },
+   "externalListingId": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "893cd08a-929c-4077-b39c-64bc34f347ea",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "55078a90-f1f0-4190-9d2a-c14d1cbc5486",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "dfc35159-ffe5-4d42-bea3-552b5dc17628"
+   },
+   "jobDescription": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "sha256:79f068f326a4f7bc length:7813",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "sha256:aafa28ac03367734 length:7072",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "sha256:81b4cd4f1ec6ba56 length:7139"
+   },
+   "postingDate": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "2026-07-21T12:38:25.967Z",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "2026-02-20T17:26:27.704Z",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "2026-07-20T22:51:10.937Z"
+   },
+   "relocationSupport": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "remoteStatus": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "REMOTE",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "REMOTE",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "REMOTE"
+   },
+   "residencyExclusions": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": [],
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": [],
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": []
+   },
+   "salaryMax": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": 105000,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "salaryMin": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": 89000,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "salaryText": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "A$89K – A$105K • Offers Equity",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "seniority": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "seniorityLabel": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "source": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "ashby",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "ashby",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "ashby"
+   },
+   "sourceType": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "ATS",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "ATS",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "ATS"
+   },
+   "timeZoneRequirements": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "title": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": "Founding Customer Success Manager - APAC",
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": "Product Support Specialist - Australia",
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": "Enterprise Solutions Engineering Manager"
+   },
+   "visaSponsorship": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   },
+   "workArrangements": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": [
+     "REMOTE"
+    ],
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": [
+     "REMOTE"
+    ],
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": [],
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": [],
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": []
+   },
+   "workAuthorizationRequirement": {
+    "ashby:893cd08a-929c-4077-b39c-64bc34f347ea": null,
+    "ashby:55078a90-f1f0-4190-9d2a-c14d1cbc5486": null,
+    "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628": null
+   }
+  }
+ },
+ "smartrecruiters.API": {
+  "evidence": [
+   "tests/fixtures/sources/smartrecruiters/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "smartrecruiters:744000156080369": "https://jobs.smartrecruiters.com/BoschGroup/744000156080369-senior-account-manager-semiconductors?oga=true"
+   },
+   "atsPlatform": {
+    "smartrecruiters:744000156080369": "smartrecruiters"
+   },
+   "atsRequisitionId": {
+    "smartrecruiters:744000156080369": "REF286758X"
+   },
+   "bonus": {
+    "smartrecruiters:744000156080369": null
+   },
+   "canonicalUrl": {
+    "smartrecruiters:744000156080369": "https://jobs.smartrecruiters.com/BoschGroup/744000156080369-senior-account-manager-semiconductors"
+   },
+   "closingDate": {
+    "smartrecruiters:744000156080369": null
+   },
+   "compensationBasis": {
+    "smartrecruiters:744000156080369": "BASE"
+   },
+   "compensationTiers": {
+    "smartrecruiters:744000156080369": []
+   },
+   "currency": {
+    "smartrecruiters:744000156080369": "USD"
+   },
+   "department": {
+    "smartrecruiters:744000156080369": null
+   },
+   "employerOfRecordRegions": {
+    "smartrecruiters:744000156080369": []
+   },
+   "employmentType": {
+    "smartrecruiters:744000156080369": "FULL_TIME"
+   },
+   "externalListingId": {
+    "smartrecruiters:744000156080369": "744000156080369"
+   },
+   "jobDescription": {
+    "smartrecruiters:744000156080369": "sha256:d0c7217f1b8a7326 length:5776"
+   },
+   "location": {
+    "smartrecruiters:744000156080369": "Sunnyvale, CA, United States"
+   },
+   "postingDate": {
+    "smartrecruiters:744000156080369": "2026-10-16T20:52:12.836Z"
+   },
+   "relocationSupport": {
+    "smartrecruiters:744000156080369": null
+   },
+   "remoteStatus": {
+    "smartrecruiters:744000156080369": "HYBRID"
+   },
+   "residencyExclusions": {
+    "smartrecruiters:744000156080369": []
+   },
+   "residencyRegions": {
+    "smartrecruiters:744000156080369": []
+   },
+   "residencyRequirement": {
+    "smartrecruiters:744000156080369": null
+   },
+   "salaryMax": {
+    "smartrecruiters:744000156080369": 205000
+   },
+   "salaryMin": {
+    "smartrecruiters:744000156080369": 185000
+   },
+   "salaryText": {
+    "smartrecruiters:744000156080369": "sha256:65c52a2713991461 length:240"
+   },
+   "seniority": {
+    "smartrecruiters:744000156080369": "SENIOR"
+   },
+   "seniorityLabel": {
+    "smartrecruiters:744000156080369": "Associate"
+   },
+   "source": {
+    "smartrecruiters:744000156080369": "smartrecruiters"
+   },
+   "sourceType": {
+    "smartrecruiters:744000156080369": "ATS"
+   },
+   "timeZoneRequirements": {
+    "smartrecruiters:744000156080369": null
+   },
+   "title": {
+    "smartrecruiters:744000156080369": "Senior Account Manager- Semiconductors"
+   },
+   "workArrangements": {
+    "smartrecruiters:744000156080369": [
+     "HYBRID"
+    ]
+   }
+  }
+ },
+ "workable.API": {
+  "evidence": [
+   "tests/fixtures/sources/workable/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "atsPlatform": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "atsRequisitionId": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "bonus": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "canonicalUrl": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "https://jobs.workable.com/view/3LKLv3gB6juhUHKGhkczFt/customer-success---apptrove-(onboarding-%26-account-management)-in-noida-at-trackier",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "sha256:83e2bb1d9c577782 length:269"
+   },
+   "closingDate": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "compensationBasis": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "compensationTiers": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": [],
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": [],
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": []
+   },
+   "currency": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "department": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "Customer Success",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "Sales",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "employerOfRecordRegions": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": [],
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": [],
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": []
+   },
+   "employmentType": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "FULL_TIME",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "FULL_TIME",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "FULL_TIME"
+   },
+   "externalListingId": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "1671f9c9-4f39-44b7-b44a-5889b15bfafd",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "0686d816-4047-43c8-8fc9-e73eb6aa2bf2",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "87fe7050-1014-4a7f-abdf-d982fed59223"
+   },
+   "jobDescription": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "sha256:7f58e50e91945f04 length:7384",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "sha256:8051532c358ca261 length:6112",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "sha256:8941fe600f04ba93 length:2965"
+   },
+   "location": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "Noida, Uttar Pradesh, India",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "United States",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "Tashkent, Tashkent, Uzbekistan"
+   },
+   "postingDate": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "2026-10-15T12:05:31.812Z",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "2026-09-29T05:43:28.059Z",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "2026-10-14T11:21:20.853Z"
+   },
+   "relocationSupport": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "remoteStatus": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "ONSITE",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "REMOTE",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "ONSITE"
+   },
+   "residencyExclusions": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": [],
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": [],
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": []
+   },
+   "salaryMax": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "salaryMin": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "salaryText": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "seniority": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "EXECUTIVE",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "seniorityLabel": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "source": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "workable",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "workable",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "workable"
+   },
+   "sourceType": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "PUBLIC_SEARCH",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "PUBLIC_SEARCH",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "PUBLIC_SEARCH"
+   },
+   "timeZoneRequirements": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "title": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": "Customer Success - Apptrove (Onboarding & Account Management)",
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": "VP of Sales and Customer Success",
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": "Менеджер по сопровождению клиентов (CSM)"
+   },
+   "visaSponsorship": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   },
+   "workArrangements": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": [
+     "ONSITE"
+    ],
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": [
+     "REMOTE"
+    ],
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": [
+     "ONSITE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": [],
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": [],
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": []
+   },
+   "workAuthorizationRequirement": {
+    "workable:1671f9c9-4f39-44b7-b44a-5889b15bfafd": null,
+    "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2": null,
+    "workable:87fe7050-1014-4a7f-abdf-d982fed59223": null
+   }
+  }
+ },
+ "remote-ok.API": {
+  "evidence": [
+   "tests/fixtures/sources/remote-ok/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "atsPlatform": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "atsRequisitionId": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "bonus": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "canonicalUrl": {
+    "remote-ok:1137529": "https://remoteok.com/remote-jobs/remote-customer-success-associate-voltus-1137529",
+    "remote-ok:1137537": "https://remoteok.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137537",
+    "remote-ok:1136987": "https://remoteok.com/remote-jobs/remote-consultant-implementation-engineer-harbor-1136987"
+   },
+   "closingDate": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "compensationBasis": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "compensationTiers": {
+    "remote-ok:1137529": [],
+    "remote-ok:1137537": [],
+    "remote-ok:1136987": []
+   },
+   "currency": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "department": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "employerOfRecordRegions": {
+    "remote-ok:1137529": [],
+    "remote-ok:1137537": [],
+    "remote-ok:1136987": []
+   },
+   "employmentType": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "externalListingId": {
+    "remote-ok:1137529": "1137529",
+    "remote-ok:1137537": "1137537",
+    "remote-ok:1136987": "1136987"
+   },
+   "jobDescription": {
+    "remote-ok:1137529": "sha256:3595703945a2de42 length:1291",
+    "remote-ok:1137537": "sha256:1ee0634ce9982ae9 length:14530",
+    "remote-ok:1136987": "sha256:875e40c1faecde2a length:1381"
+   },
+   "location": {
+    "remote-ok:1137529": "Remote",
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": "Remote"
+   },
+   "postingDate": {
+    "remote-ok:1137529": "2026-10-16T00:00:43.000Z",
+    "remote-ok:1137537": "2026-10-16T17:55:35.000Z",
+    "remote-ok:1136987": "2026-08-20T00:00:15.000Z"
+   },
+   "relocationSupport": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "remoteStatus": {
+    "remote-ok:1137529": "REMOTE",
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": "REMOTE"
+   },
+   "residencyExclusions": {
+    "remote-ok:1137529": [],
+    "remote-ok:1137537": [],
+    "remote-ok:1136987": []
+   },
+   "salaryMax": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "salaryMin": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "salaryText": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "seniority": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "seniorityLabel": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "source": {
+    "remote-ok:1137529": "remote-ok",
+    "remote-ok:1137537": "remote-ok",
+    "remote-ok:1136987": "remote-ok"
+   },
+   "sourceType": {
+    "remote-ok:1137529": "API",
+    "remote-ok:1137537": "API",
+    "remote-ok:1136987": "API"
+   },
+   "timeZoneRequirements": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "title": {
+    "remote-ok:1137529": "Customer Success Associate",
+    "remote-ok:1137537": "Head of Technology",
+    "remote-ok:1136987": "Consultant Implementation Engineer"
+   },
+   "visaSponsorship": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   },
+   "workArrangements": {
+    "remote-ok:1137529": [
+     "REMOTE"
+    ],
+    "remote-ok:1137537": [],
+    "remote-ok:1136987": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "remote-ok:1137529": [],
+    "remote-ok:1137537": [],
+    "remote-ok:1136987": []
+   },
+   "workAuthorizationRequirement": {
+    "remote-ok:1137529": null,
+    "remote-ok:1137537": null,
+    "remote-ok:1136987": null
+   }
+  }
+ },
+ "himalayas.API": {
+  "evidence": [
+   "tests/fixtures/sources/himalayas/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "atsPlatform": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "atsRequisitionId": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "344125"
+   },
+   "bonus": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "canonicalUrl": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us"
+   },
+   "closingDate": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "compensationBasis": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "compensationTiers": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": [],
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": [],
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": [],
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": [],
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": [],
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": []
+   },
+   "currency": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "EUR",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "department": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "employerOfRecordRegions": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": [],
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": [],
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": [],
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": [],
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": [],
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": []
+   },
+   "employmentType": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "FULL_TIME",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "FULL_TIME",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "FULL_TIME",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "FULL_TIME",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "FULL_TIME",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "INTERNSHIP"
+   },
+   "externalListingId": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us"
+   },
+   "jobDescription": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "sha256:3a8e3d6e2179961b length:2042",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "sha256:8890b3f252c41cbe length:1591",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "sha256:8d7f82633a0e627d length:6761",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "sha256:494b2a42d0a6cedd length:4219",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "sha256:2b228c32d7cb5c55 length:2050",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "sha256:9d40f22f458f7578 length:7812"
+   },
+   "location": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "Remote (France)",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "Remote (United States)",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "Remote (Estonia, Latvia, Lithuania, Poland, Spain)",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "Remote (Brazil)",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "Remote (Austria)",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "Remote (United States)"
+   },
+   "postingDate": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "2026-10-17T22:53:11.000Z",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "2026-10-17T22:52:56.000Z",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "2026-10-17T22:51:39.000Z",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "2026-10-17T22:42:15.000Z",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "2026-10-17T22:41:11.000Z",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "2026-10-17T22:41:05.000Z"
+   },
+   "relocationSupport": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "remoteStatus": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "REMOTE",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "REMOTE",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "REMOTE",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "REMOTE",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "REMOTE",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "REMOTE"
+   },
+   "residencyExclusions": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": [],
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": [],
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": [],
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": [],
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": [],
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": []
+   },
+   "salaryMax": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": 500000,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "salaryMin": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": 500000,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "salaryText": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "seniority": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "EXECUTIVE",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "ENTRY",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "SENIOR",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "SENIOR",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "ENTRY"
+   },
+   "seniorityLabel": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "Executive",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "Entry-level",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "Senior",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "Senior",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "Entry-level"
+   },
+   "source": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "himalayas",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "himalayas",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "himalayas",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "himalayas",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "himalayas",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "himalayas"
+   },
+   "sourceType": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "API",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "API",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "API",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "API",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "API",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "API"
+   },
+   "timeZoneRequirements": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "title": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": "AI Co-Founder / COO (100 % remote) (m/f/d)",
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": "Virtual Entry Level Leadership",
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": "Senior Cybersecurity Engineer (Infrastructure)",
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": "FBS US Life Insurance Actuary",
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": "HealthTech Co-Founder / Head of Engineering (100 % remote) (m/f/d)",
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": "Data, Analytics & Decision Science - Summer 2027 Internship Pathway (Remote, US)"
+   },
+   "visaSponsorship": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   },
+   "workArrangements": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": [
+     "REMOTE"
+    ],
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": [
+     "REMOTE"
+    ],
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": [
+     "REMOTE"
+    ],
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": [
+     "REMOTE"
+    ],
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": [
+     "REMOTE"
+    ],
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": [],
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": [],
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": [],
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": [],
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": [],
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": []
+   },
+   "workAuthorizationRequirement": {
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/ai-co-founder-coo-100-remote-m-f-d-270749859": null,
+    "himalayas:https://himalayas.app/companies/fisher-agencies-american-income/jobs/virtual-entry-level-leadership": null,
+    "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure": null,
+    "himalayas:https://himalayas.app/companies/capgemini-technology-services/jobs/fbs-us-life-insurance-actuary": null,
+    "himalayas:https://himalayas.app/companies/ewor-gmbh/jobs/healthtech-co-founder-head-of-engineering-100-remote-m-f-d-4549241642": null,
+    "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us": null
+   }
+  }
+ },
+ "working-nomads.API": {
+  "evidence": [
+   "tests/fixtures/sources/working-nomads/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "atsPlatform": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "atsRequisitionId": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "bonus": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "canonicalUrl": {
+    "working-nomads:1936318": "https://www.workingnomads.com/job/go/1936318/",
+    "working-nomads:1944774": "https://www.workingnomads.com/job/go/1944774/",
+    "working-nomads:1939844": "https://www.workingnomads.com/job/go/1939844/"
+   },
+   "closingDate": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "compensationBasis": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "compensationTiers": {
+    "working-nomads:1936318": [],
+    "working-nomads:1944774": [],
+    "working-nomads:1939844": []
+   },
+   "currency": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "department": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "employerOfRecordRegions": {
+    "working-nomads:1936318": [],
+    "working-nomads:1944774": [],
+    "working-nomads:1939844": []
+   },
+   "externalListingId": {
+    "working-nomads:1936318": "1936318",
+    "working-nomads:1944774": "1944774",
+    "working-nomads:1939844": "1939844"
+   },
+   "jobDescription": {
+    "working-nomads:1936318": "sha256:ecadb8c2a0818b72 length:2997",
+    "working-nomads:1944774": "sha256:c28e4450835c957b length:1793",
+    "working-nomads:1939844": "sha256:9224aefc1191b5bd length:643"
+   },
+   "location": {
+    "working-nomads:1936318": "United States",
+    "working-nomads:1944774": "USA, Canada, Ireland or UK only",
+    "working-nomads:1939844": "Global"
+   },
+   "postingDate": {
+    "working-nomads:1936318": "2026-10-12T15:35:50.000Z",
+    "working-nomads:1944774": "2026-10-15T18:12:21.000Z",
+    "working-nomads:1939844": "2026-10-14T04:32:03.000Z"
+   },
+   "relocationSupport": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "residencyExclusions": {
+    "working-nomads:1936318": [],
+    "working-nomads:1944774": [],
+    "working-nomads:1939844": []
+   },
+   "salaryMax": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "salaryMin": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "salaryText": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "seniority": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "seniorityLabel": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "source": {
+    "working-nomads:1936318": "working-nomads",
+    "working-nomads:1944774": "working-nomads",
+    "working-nomads:1939844": "working-nomads"
+   },
+   "sourceType": {
+    "working-nomads:1936318": "API",
+    "working-nomads:1944774": "API",
+    "working-nomads:1939844": "API"
+   },
+   "timeZoneRequirements": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "title": {
+    "working-nomads:1936318": "Remote Financial Services Agent (Independent Contractor) – Inbound Card & Account Support",
+    "working-nomads:1944774": "Video Creator (100% remote)",
+    "working-nomads:1939844": "Language specialist"
+   },
+   "visaSponsorship": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   },
+   "workAuthorizationRegions": {
+    "working-nomads:1936318": [],
+    "working-nomads:1944774": [],
+    "working-nomads:1939844": []
+   },
+   "workAuthorizationRequirement": {
+    "working-nomads:1936318": null,
+    "working-nomads:1944774": null,
+    "working-nomads:1939844": null
+   }
+  }
+ },
+ "we-work-remotely.FEED": {
+  "evidence": [
+   "tests/fixtures/sources/we-work-remotely/response.rss"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "atsPlatform": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "atsRequisitionId": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "bonus": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "canonicalUrl": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success"
+   },
+   "closingDate": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "compensationBasis": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "OTE",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "BASE"
+   },
+   "compensationTiers": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": []
+   },
+   "department": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "employerOfRecordRegions": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": []
+   },
+   "employmentType": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "FULL_TIME",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "FULL_TIME",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "FULL_TIME"
+   },
+   "externalListingId": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success"
+   },
+   "jobDescription": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "sha256:c82f2127cf034172 length:2465",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "sha256:9367d5b5e44d1052 length:2457",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "sha256:9b9be447ee64a853 length:7234"
+   },
+   "postingDate": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "2026-10-19T19:48:25.000Z",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "2026-10-19T12:47:58.000Z",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "2023-02-07T20:07:41.000Z"
+   },
+   "relocationSupport": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "remoteStatus": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "REMOTE"
+   },
+   "residencyExclusions": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": []
+   },
+   "salaryText": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "On-Target Earnings (OTE) for this role is $80,000 to $100,000",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)"
+   },
+   "seniority": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "SENIOR",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "seniorityLabel": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "source": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "we-work-remotely",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "we-work-remotely",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "we-work-remotely"
+   },
+   "sourceType": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "API",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "API",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "API"
+   },
+   "timeZoneRequirements": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "Requires minimum (4) hours core schedule to overlap with Pacific Time (e.g., 9:00 AM – 1:00 PM PT)"
+   },
+   "title": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": "Client Success Manager - Enterprise Accounts",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": "Senior Data Engineer",
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": "Solutions Engineer - Customer Success"
+   },
+   "visaSponsorship": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   },
+   "workArrangements": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": [],
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": []
+   },
+   "workAuthorizationRequirement": {
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer": null,
+    "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success": null
+   }
+  }
+ },
+ "wellfound.EMBEDDED": {
+  "evidence": [
+   "tests/fixtures/sources/wellfound/response.html"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "wellfound:1716423": "https://wellfound.com/jobs/1716423-customer-success-specialist",
+    "wellfound:4829861": "https://wellfound.com/jobs/4829861-head-of-customer-success",
+    "wellfound:3886599": "https://wellfound.com/jobs/3886599-customer-support-specialist"
+   },
+   "atsPlatform": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "atsRequisitionId": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "bonus": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "canonicalUrl": {
+    "wellfound:1716423": "https://wellfound.com/jobs/1716423-customer-success-specialist",
+    "wellfound:4829861": "https://wellfound.com/jobs/4829861-head-of-customer-success",
+    "wellfound:3886599": "https://wellfound.com/jobs/3886599-customer-support-specialist"
+   },
+   "closingDate": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "compensationBasis": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "compensationTiers": {
+    "wellfound:1716423": [],
+    "wellfound:4829861": [],
+    "wellfound:3886599": []
+   },
+   "currency": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "department": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "employerOfRecordRegions": {
+    "wellfound:1716423": [],
+    "wellfound:4829861": [],
+    "wellfound:3886599": []
+   },
+   "employmentType": {
+    "wellfound:1716423": "FULL_TIME",
+    "wellfound:4829861": "FULL_TIME",
+    "wellfound:3886599": "FULL_TIME"
+   },
+   "externalListingId": {
+    "wellfound:1716423": "1716423",
+    "wellfound:4829861": "4829861",
+    "wellfound:3886599": "3886599"
+   },
+   "jobDescription": {
+    "wellfound:1716423": "sha256:50431ef4a00a5d40 length:2482",
+    "wellfound:4829861": "sha256:b34787f6e7fac3c6 length:5187",
+    "wellfound:3886599": "sha256:2f31fd2ff61632d6 length:3081"
+   },
+   "location": {
+    "wellfound:1716423": "Bengaluru",
+    "wellfound:4829861": "Remote (United States)",
+    "wellfound:3886599": "United States; New York"
+   },
+   "postingDate": {
+    "wellfound:1716423": "2026-09-23T13:28:12.000Z",
+    "wellfound:4829861": "2026-10-13T23:39:43.000Z",
+    "wellfound:3886599": "2026-02-20T00:42:03.000Z"
+   },
+   "relocationSupport": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "remoteStatus": {
+    "wellfound:1716423": "ONSITE",
+    "wellfound:4829861": "REMOTE",
+    "wellfound:3886599": null
+   },
+   "residencyExclusions": {
+    "wellfound:1716423": [],
+    "wellfound:4829861": [],
+    "wellfound:3886599": []
+   },
+   "residencyRegions": {
+    "wellfound:1716423": [],
+    "wellfound:4829861": [
+     "US"
+    ],
+    "wellfound:3886599": []
+   },
+   "residencyRequirement": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": "US_REQUIRED",
+    "wellfound:3886599": null
+   },
+   "salaryMax": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "salaryMin": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "salaryText": {
+    "wellfound:1716423": "₹30,000 – ₹50,000",
+    "wellfound:4829861": "$155k – $190k",
+    "wellfound:3886599": "$60k – $80k"
+   },
+   "seniority": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "seniorityLabel": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "source": {
+    "wellfound:1716423": "wellfound",
+    "wellfound:4829861": "wellfound",
+    "wellfound:3886599": "wellfound"
+   },
+   "sourceType": {
+    "wellfound:1716423": "PUBLIC_SEARCH",
+    "wellfound:4829861": "PUBLIC_SEARCH",
+    "wellfound:3886599": "PUBLIC_SEARCH"
+   },
+   "timeZoneRequirements": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "title": {
+    "wellfound:1716423": "Customer Success Specialist",
+    "wellfound:4829861": "Head of Customer Success",
+    "wellfound:3886599": "Customer Support Specialist"
+   },
+   "visaSponsorship": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   },
+   "workArrangements": {
+    "wellfound:1716423": [
+     "ONSITE"
+    ],
+    "wellfound:4829861": [
+     "REMOTE"
+    ],
+    "wellfound:3886599": []
+   },
+   "workAuthorizationRegions": {
+    "wellfound:1716423": [],
+    "wellfound:4829861": [],
+    "wellfound:3886599": []
+   },
+   "workAuthorizationRequirement": {
+    "wellfound:1716423": null,
+    "wellfound:4829861": null,
+    "wellfound:3886599": null
+   }
+  }
+ },
+ "workday.PUBLIC": {
+  "evidence": [
+   "tests/fixtures/sources/workday/response.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682"
+   },
+   "atsPlatform": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "workday"
+   },
+   "atsRequisitionId": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "JR-0110682"
+   },
+   "bonus": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "canonicalUrl": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682"
+   },
+   "compensationTiers": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": [
+     {
+      "label": "Primary Location",
+      "minimum": 184800,
+      "maximum": 277200,
+      "currency": "USD"
+     },
+     {
+      "label": "Additional US Location(s)",
+      "minimum": 167200,
+      "maximum": 297000,
+      "currency": "USD"
+     },
+     {
+      "label": "Colorado",
+      "minimum": 176000,
+      "maximum": 264000,
+      "currency": "USD"
+     }
+    ]
+   },
+   "currency": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "USD"
+   },
+   "department": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "employerOfRecordRegions": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": []
+   },
+   "employmentType": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "FULL_TIME"
+   },
+   "externalListingId": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682"
+   },
+   "jobDescription": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "sha256:2dcb8796afa7f6d3 length:8217"
+   },
+   "location": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "USA, IL, Chicago; USA, NY, New York City; USA, UT, Salt Lake City; USA, GA, Atlanta; USA, CO, Boulder; USA, CA, Pleasanton"
+   },
+   "postingDate": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "2026-10-15T00:00:00.000Z"
+   },
+   "relocationSupport": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "remoteStatus": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "residencyExclusions": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": []
+   },
+   "residencyRegions": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": []
+   },
+   "residencyRequirement": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "salaryMax": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "salaryMin": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "salaryText": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "sha256:5082fa01256baf4a length:279"
+   },
+   "seniority": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "DIRECTOR"
+   },
+   "seniorityLabel": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "source": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "workday"
+   },
+   "sourceType": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "ATS"
+   },
+   "timeZoneRequirements": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "title": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": "Revenue Operations Director for the Customer Success & Solutions COE"
+   },
+   "visaSponsorship": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   },
+   "workArrangements": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": []
+   },
+   "workAuthorizationRegions": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": []
+   },
+   "workAuthorizationRequirement": {
+    "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682": null
+   }
+  }
+ },
+ "greenhouse.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/feature-14b-live-round-2.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "safebreach-default": "https://job-boards.greenhouse.io/safebreach/jobs/4431702009"
+   },
+   "atsPlatform": {
+    "safebreach-default": "browser-extension"
+   },
+   "atsRequisitionId": {
+    "safebreach-default": null
+   },
+   "bonus": {
+    "safebreach-default": null
+   },
+   "canonicalUrl": {
+    "safebreach-default": "https://job-boards.greenhouse.io/safebreach/jobs/4431702009"
+   },
+   "closingDate": {
+    "safebreach-default": null
+   },
+   "compensationBasis": {
+    "safebreach-default": "BASE"
+   },
+   "compensationTiers": {
+    "safebreach-default": []
+   },
+   "currency": {
+    "safebreach-default": "USD"
+   },
+   "department": {
+    "safebreach-default": null
+   },
+   "employerOfRecordRegions": {
+    "safebreach-default": []
+   },
+   "employmentType": {
+    "safebreach-default": null
+   },
+   "externalListingId": {
+    "safebreach-default": "greenhouse:job-boards.greenhouse.io/safebreach/jobs/4431702009"
+   },
+   "jobDescription": {
+    "safebreach-default": "sha256:553aa98818ef2fde length:6216"
+   },
+   "location": {
+    "safebreach-default": "United States (East Coast)"
+   },
+   "postingDate": {
+    "safebreach-default": null
+   },
+   "relocationSupport": {
+    "safebreach-default": null
+   },
+   "remoteStatus": {
+    "safebreach-default": "REMOTE"
+   },
+   "residencyExclusions": {
+    "safebreach-default": []
+   },
+   "residencyRegions": {
+    "safebreach-default": []
+   },
+   "residencyRequirement": {
+    "safebreach-default": null
+   },
+   "salaryMax": {
+    "safebreach-default": 140000
+   },
+   "salaryMin": {
+    "safebreach-default": 120000
+   },
+   "salaryText": {
+    "safebreach-default": "Base Salary Range: $120,000-140,000"
+   },
+   "seniority": {
+    "safebreach-default": null
+   },
+   "seniorityLabel": {
+    "safebreach-default": null
+   },
+   "source": {
+    "safebreach-default": "browser-extension"
+   },
+   "sourceType": {
+    "safebreach-default": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "safebreach-default": null
+   },
+   "title": {
+    "safebreach-default": "Customer Success Manager (CSM)"
+   },
+   "visaSponsorship": {
+    "safebreach-default": null
+   },
+   "workArrangements": {
+    "safebreach-default": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "safebreach-default": []
+   },
+   "workAuthorizationRequirement": {
+    "safebreach-default": null
+   }
+  }
+ },
+ "smartrecruiters.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/feature-14b-live-round-2.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "atsPlatform": {
+    "smartrecruiters-qad-default": "browser-extension",
+    "smartrecruiters-servicenow-default": "browser-extension"
+   },
+   "atsRequisitionId": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "bonus": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "canonicalUrl": {
+    "smartrecruiters-qad-default": "https://jobs.smartrecruiters.com/QADInc/744000156386528-sr-ai-customer-success-manager",
+    "smartrecruiters-servicenow-default": "https://jobs.smartrecruiters.com/ServiceNow/744000153853519-sr-customer-success-manager-armis-veza-"
+   },
+   "closingDate": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "compensationBasis": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": "BASE"
+   },
+   "compensationTiers": {
+    "smartrecruiters-qad-default": [],
+    "smartrecruiters-servicenow-default": []
+   },
+   "currency": {
+    "smartrecruiters-qad-default": "USD",
+    "smartrecruiters-servicenow-default": "USD"
+   },
+   "department": {
+    "smartrecruiters-qad-default": "Customer Success",
+    "smartrecruiters-servicenow-default": null
+   },
+   "employerOfRecordRegions": {
+    "smartrecruiters-qad-default": [],
+    "smartrecruiters-servicenow-default": []
+   },
+   "employmentType": {
+    "smartrecruiters-qad-default": "FULL_TIME",
+    "smartrecruiters-servicenow-default": "FULL_TIME"
+   },
+   "externalListingId": {
+    "smartrecruiters-qad-default": "smartrecruiters:jobs.smartrecruiters.com/qadinc/744000156386528-sr-ai-customer-success-manager",
+    "smartrecruiters-servicenow-default": "smartrecruiters:jobs.smartrecruiters.com/servicenow/744000153853519-sr-customer-success-manager-armis-veza-"
+   },
+   "jobDescription": {
+    "smartrecruiters-qad-default": "sha256:c14a086f3714fd2e length:8531",
+    "smartrecruiters-servicenow-default": "sha256:3e6f7c4e03253e6d length:6162"
+   },
+   "location": {
+    "smartrecruiters-qad-default": "Atlanta, United States",
+    "smartrecruiters-servicenow-default": "San Diego, CALIFORNIA, United States"
+   },
+   "postingDate": {
+    "smartrecruiters-qad-default": "2026-10-22T23:07:01.168Z",
+    "smartrecruiters-servicenow-default": "2026-10-06T20:14:25.779Z"
+   },
+   "relocationSupport": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "remoteStatus": {
+    "smartrecruiters-qad-default": "REMOTE",
+    "smartrecruiters-servicenow-default": null
+   },
+   "residencyExclusions": {
+    "smartrecruiters-qad-default": [],
+    "smartrecruiters-servicenow-default": []
+   },
+   "residencyRegions": {
+    "smartrecruiters-qad-default": [],
+    "smartrecruiters-servicenow-default": []
+   },
+   "residencyRequirement": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "salaryMax": {
+    "smartrecruiters-qad-default": 150000,
+    "smartrecruiters-servicenow-default": 159850
+   },
+   "salaryMin": {
+    "smartrecruiters-qad-default": 100000,
+    "smartrecruiters-servicenow-default": 102300
+   },
+   "salaryText": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": "For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits."
+   },
+   "seniority": {
+    "smartrecruiters-qad-default": "SENIOR",
+    "smartrecruiters-servicenow-default": "SENIOR"
+   },
+   "seniorityLabel": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "source": {
+    "smartrecruiters-qad-default": "browser-extension",
+    "smartrecruiters-servicenow-default": "browser-extension"
+   },
+   "sourceType": {
+    "smartrecruiters-qad-default": "BROWSER_EXTENSION",
+    "smartrecruiters-servicenow-default": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "title": {
+    "smartrecruiters-qad-default": "Sr. AI Customer Success Manager",
+    "smartrecruiters-servicenow-default": "Sr Customer Success Manager ( Armis/ Veza)"
+   },
+   "visaSponsorship": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   },
+   "workArrangements": {
+    "smartrecruiters-qad-default": [
+     "REMOTE"
+    ],
+    "smartrecruiters-servicenow-default": [
+     "HYBRID",
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "smartrecruiters-qad-default": [],
+    "smartrecruiters-servicenow-default": []
+   },
+   "workAuthorizationRequirement": {
+    "smartrecruiters-qad-default": null,
+    "smartrecruiters-servicenow-default": null
+   }
+  }
+ },
+ "workday.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/feature-14b-live-round-2.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "servicetitan-default": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1/apply"
+   },
+   "atsPlatform": {
+    "servicetitan-default": "browser-extension"
+   },
+   "atsRequisitionId": {
+    "servicetitan-default": "JR115657"
+   },
+   "bonus": {
+    "servicetitan-default": null
+   },
+   "canonicalUrl": {
+    "servicetitan-default": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1"
+   },
+   "closingDate": {
+    "servicetitan-default": null
+   },
+   "compensationTiers": {
+    "servicetitan-default": [
+     {
+      "label": "Zone 1",
+      "minimum": 76900,
+      "maximum": 115300,
+      "currency": "USD"
+     },
+     {
+      "label": "Zone 2",
+      "minimum": 71800,
+      "maximum": 107800,
+      "currency": "USD"
+     }
+    ]
+   },
+   "currency": {
+    "servicetitan-default": "USD"
+   },
+   "department": {
+    "servicetitan-default": null
+   },
+   "employerOfRecordRegions": {
+    "servicetitan-default": []
+   },
+   "employmentType": {
+    "servicetitan-default": "FULL_TIME"
+   },
+   "externalListingId": {
+    "servicetitan-default": "workday:servicetitan.wd1.myworkdayjobs.com/en-us/servicetitan/job/customer-success-manager_jr115657-1"
+   },
+   "jobDescription": {
+    "servicetitan-default": "sha256:644cae5da0dfbfdb length:9721"
+   },
+   "location": {
+    "servicetitan-default": "US CA Remote, United States of America"
+   },
+   "postingDate": {
+    "servicetitan-default": "2026-10-14T00:00:00.000Z"
+   },
+   "relocationSupport": {
+    "servicetitan-default": null
+   },
+   "remoteStatus": {
+    "servicetitan-default": "REMOTE"
+   },
+   "residencyExclusions": {
+    "servicetitan-default": []
+   },
+   "residencyRegions": {
+    "servicetitan-default": []
+   },
+   "residencyRequirement": {
+    "servicetitan-default": null
+   },
+   "salaryMax": {
+    "servicetitan-default": null
+   },
+   "salaryMin": {
+    "servicetitan-default": null
+   },
+   "salaryText": {
+    "servicetitan-default": "Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA / Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations"
+   },
+   "seniority": {
+    "servicetitan-default": null
+   },
+   "seniorityLabel": {
+    "servicetitan-default": null
+   },
+   "source": {
+    "servicetitan-default": "browser-extension"
+   },
+   "sourceType": {
+    "servicetitan-default": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "servicetitan-default": "Able to work PST/MST hours"
+   },
+   "title": {
+    "servicetitan-default": "Customer Success Manager"
+   },
+   "visaSponsorship": {
+    "servicetitan-default": null
+   },
+   "workArrangements": {
+    "servicetitan-default": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "servicetitan-default": []
+   },
+   "workAuthorizationRequirement": {
+    "servicetitan-default": null
+   }
+  }
+ },
+ "we-work-remotely.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/feature-14b-live-round-2.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "wwr-dropbox-default": "https://weworkremotely.com/job-seekers/account/login?alert=Sign+in+to+verify+your+eligibility+for+this+geolocked+position.",
+    "wwr-nlbm-default": "https://weworkremotely.com/job-seekers/account/register?alert=Create+an+account+to+view+full+job+details."
+   },
+   "atsPlatform": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "atsRequisitionId": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "bonus": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "canonicalUrl": {
+    "wwr-dropbox-default": "https://weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
+    "wwr-nlbm-default": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success"
+   },
+   "closingDate": {
+    "wwr-dropbox-default": "2026-11-05T00:00:00.000Z",
+    "wwr-nlbm-default": "2026-11-18T00:00:00.000Z"
+   },
+   "compensationBasis": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "compensationTiers": {
+    "wwr-dropbox-default": [],
+    "wwr-nlbm-default": []
+   },
+   "currency": {
+    "wwr-dropbox-default": "USD",
+    "wwr-nlbm-default": "USD"
+   },
+   "department": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "employerOfRecordRegions": {
+    "wwr-dropbox-default": [],
+    "wwr-nlbm-default": []
+   },
+   "employmentType": {
+    "wwr-dropbox-default": "FULL_TIME",
+    "wwr-nlbm-default": "FULL_TIME"
+   },
+   "externalListingId": {
+    "wwr-dropbox-default": "we-work-remotely:weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
+    "wwr-nlbm-default": "we-work-remotely:weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success"
+   },
+   "jobDescription": {
+    "wwr-dropbox-default": "sha256:90aef9967dc35176 length:950",
+    "wwr-nlbm-default": "sha256:6b681e24541956d2 length:544"
+   },
+   "location": {
+    "wwr-dropbox-default": "United States of America",
+    "wwr-nlbm-default": null
+   },
+   "postingDate": {
+    "wwr-dropbox-default": "2026-10-06T00:00:00.000Z",
+    "wwr-nlbm-default": "2026-10-19T00:00:00.000Z"
+   },
+   "relocationSupport": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "remoteStatus": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "residencyExclusions": {
+    "wwr-dropbox-default": [],
+    "wwr-nlbm-default": []
+   },
+   "residencyRegions": {
+    "wwr-dropbox-default": [],
+    "wwr-nlbm-default": [
+     "WORLDWIDE"
+    ]
+   },
+   "residencyRequirement": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": "NON_US"
+   },
+   "salaryMax": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": 99999
+   },
+   "salaryMin": {
+    "wwr-dropbox-default": 100000,
+    "wwr-nlbm-default": 75000
+   },
+   "salaryText": {
+    "wwr-dropbox-default": "Salary $100,000 or more USD",
+    "wwr-nlbm-default": "Salary $75,000 - $99,999 USD"
+   },
+   "seniority": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "seniorityLabel": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "source": {
+    "wwr-dropbox-default": "browser-extension",
+    "wwr-nlbm-default": "browser-extension"
+   },
+   "sourceType": {
+    "wwr-dropbox-default": "BROWSER_EXTENSION",
+    "wwr-nlbm-default": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "title": {
+    "wwr-dropbox-default": "Scaled Customer Success Manager",
+    "wwr-nlbm-default": "Solutions Engineer - Customer Success"
+   },
+   "visaSponsorship": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   },
+   "workArrangements": {
+    "wwr-dropbox-default": [],
+    "wwr-nlbm-default": []
+   },
+   "workAuthorizationRegions": {
+    "wwr-dropbox-default": [],
+    "wwr-nlbm-default": []
+   },
+   "workAuthorizationRequirement": {
+    "wwr-dropbox-default": null,
+    "wwr-nlbm-default": null
+   }
+  }
+ },
+ "remote-ok.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/feature-14b-live-round-2.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "atsPlatform": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "atsRequisitionId": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "bonus": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "canonicalUrl": {
+    "remoteok-innergy-default": "https://remoteok.com/remote-jobs/remote-customer-success-manager-innergy-1134651",
+    "remoteok-renaissance-default": "https://remoteok.com/remote-jobs/remote-customer-success-manager-ii-renaissance-learning-north-america-1131091"
+   },
+   "closingDate": {
+    "remoteok-innergy-default": "2026-10-07T22:30:53.000Z",
+    "remoteok-renaissance-default": "2026-07-12T00:00:17.000Z"
+   },
+   "compensationBasis": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "compensationTiers": {
+    "remoteok-innergy-default": [],
+    "remoteok-renaissance-default": []
+   },
+   "currency": {
+    "remoteok-innergy-default": "USD",
+    "remoteok-renaissance-default": "USD"
+   },
+   "department": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "employerOfRecordRegions": {
+    "remoteok-innergy-default": [],
+    "remoteok-renaissance-default": []
+   },
+   "employmentType": {
+    "remoteok-innergy-default": "FULL_TIME",
+    "remoteok-renaissance-default": "FULL_TIME"
+   },
+   "externalListingId": {
+    "remoteok-innergy-default": "remote-ok:remoteok.com/remote-jobs/remote-customer-success-manager-innergy-1134651",
+    "remoteok-renaissance-default": "remote-ok:remoteok.com/remote-jobs/remote-customer-success-manager-ii-renaissance-learning-north-america-1131091"
+   },
+   "jobDescription": {
+    "remoteok-innergy-default": "sha256:92f865ad12d50880 length:6430",
+    "remoteok-renaissance-default": "sha256:c27706811b2fd11b length:1053"
+   },
+   "location": {
+    "remoteok-innergy-default": "Austin, Austin, Texas, United States",
+    "remoteok-renaissance-default": "IL"
+   },
+   "postingDate": {
+    "remoteok-innergy-default": "2026-07-09T22:30:53.000Z",
+    "remoteok-renaissance-default": "2026-04-13T00:00:17.000Z"
+   },
+   "relocationSupport": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "remoteStatus": {
+    "remoteok-innergy-default": "REMOTE",
+    "remoteok-renaissance-default": "REMOTE"
+   },
+   "salaryMax": {
+    "remoteok-innergy-default": 155000,
+    "remoteok-renaissance-default": 155000
+   },
+   "salaryMin": {
+    "remoteok-innergy-default": 80000,
+    "remoteok-renaissance-default": 80000
+   },
+   "salaryText": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "seniority": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "seniorityLabel": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "source": {
+    "remoteok-innergy-default": "browser-extension",
+    "remoteok-renaissance-default": "browser-extension"
+   },
+   "sourceType": {
+    "remoteok-innergy-default": "BROWSER_EXTENSION",
+    "remoteok-renaissance-default": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "title": {
+    "remoteok-innergy-default": "Customer Success Manager",
+    "remoteok-renaissance-default": "Customer Success Manager II"
+   },
+   "visaSponsorship": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   },
+   "workArrangements": {
+    "remoteok-innergy-default": [
+     "REMOTE"
+    ],
+    "remoteok-renaissance-default": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "remoteok-innergy-default": [],
+    "remoteok-renaissance-default": []
+   },
+   "workAuthorizationRequirement": {
+    "remoteok-innergy-default": null,
+    "remoteok-renaissance-default": null
+   }
+  }
+ },
+ "linkedin.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/linkedin-nov7-job-pages.json",
+   "tests/fixtures/real-captures/linkedin-nov28-salesforce.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "linkedin-tenex": "https://www.linkedin.com/jobs/view/4372638963",
+    "linkedin-nearmap": "https://www.linkedin.com/jobs/view/4483749069",
+    "linkedin-thomson-reuters": "https://www.linkedin.com/jobs/view/4479301564",
+    "linkedin-salesforce": "https://www.linkedin.com/jobs/view/4465315142"
+   },
+   "atsPlatform": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "atsRequisitionId": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "bonus": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "canonicalUrl": {
+    "linkedin-tenex": "https://www.linkedin.com/jobs/view/4372638963",
+    "linkedin-nearmap": "https://www.linkedin.com/jobs/view/4483749069",
+    "linkedin-thomson-reuters": "https://www.linkedin.com/jobs/view/4479301564",
+    "linkedin-salesforce": "https://www.linkedin.com/jobs/view/4465315142"
+   },
+   "closingDate": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "2026-12-31T00:00:00.000Z",
+    "linkedin-salesforce": null
+   },
+   "compensationBasis": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "OTE",
+    "linkedin-salesforce": "BASE"
+   },
+   "compensationTiers": {
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [],
+    "linkedin-thomson-reuters": [],
+    "linkedin-salesforce": [
+     {
+      "label": "Other locations",
+      "minimum": 123100,
+      "maximum": 227000,
+      "currency": "USD"
+     },
+     {
+      "label": "California, New York, Boston, Chicago, Seattle, Washington DC",
+      "minimum": 147400,
+      "maximum": 247900,
+      "currency": "USD"
+     }
+    ]
+   },
+   "currency": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "USD",
+    "linkedin-salesforce": "USD"
+   },
+   "department": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "employerOfRecordRegions": {
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [],
+    "linkedin-thomson-reuters": [],
+    "linkedin-salesforce": []
+   },
+   "employmentType": {
+    "linkedin-tenex": "FULL_TIME",
+    "linkedin-nearmap": "FULL_TIME",
+    "linkedin-thomson-reuters": "FULL_TIME",
+    "linkedin-salesforce": "FULL_TIME"
+   },
+   "externalListingId": {
+    "linkedin-tenex": "linkedin:4372638963",
+    "linkedin-nearmap": "linkedin:4483749069",
+    "linkedin-thomson-reuters": "linkedin:4479301564",
+    "linkedin-salesforce": "linkedin:4465315142"
+   },
+   "jobDescription": {
+    "linkedin-tenex": "sha256:25dca0bf3aacdfb9 length:5558",
+    "linkedin-nearmap": "sha256:0778c1b7d31a8319 length:6069",
+    "linkedin-thomson-reuters": "sha256:02f0139fea8685e8 length:8656",
+    "linkedin-salesforce": "sha256:7ee9c996315785df length:12313"
+   },
+   "location": {
+    "linkedin-tenex": "Sarasota, FL",
+    "linkedin-nearmap": "Lehi, UT",
+    "linkedin-thomson-reuters": "Eagan, MN",
+    "linkedin-salesforce": "Atlanta, GA"
+   },
+   "postingDate": {
+    "linkedin-tenex": "2026-11-24T00:00:00.000Z",
+    "linkedin-nearmap": "2026-12-01T00:00:00.000Z",
+    "linkedin-thomson-reuters": "2026-12-07T00:00:00.000Z",
+    "linkedin-salesforce": "2026-12-01T00:00:00.000Z"
+   },
+   "remoteStatus": {
+    "linkedin-tenex": "HYBRID",
+    "linkedin-nearmap": "REMOTE",
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": "HYBRID"
+   },
+   "residencyExclusions": {
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [
+     "US-AK",
+     "US-HI"
+    ],
+    "linkedin-thomson-reuters": [],
+    "linkedin-salesforce": []
+   },
+   "residencyRegions": {
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [
+     "US"
+    ],
+    "linkedin-thomson-reuters": [],
+    "linkedin-salesforce": []
+   },
+   "residencyRequirement": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": "US_REQUIRED",
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "salaryMax": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": 197600,
+    "linkedin-salesforce": 227000
+   },
+   "salaryMin": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": 106400,
+    "linkedin-salesforce": 123100
+   },
+   "salaryText": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "sha256:a5fe179a5b6ff7c6 length:242",
+    "linkedin-salesforce": "sha256:10538a8c1047a24a length:287"
+   },
+   "seniority": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "seniorityLabel": {
+    "linkedin-tenex": "Mid-Senior level",
+    "linkedin-nearmap": "Mid-Senior level",
+    "linkedin-thomson-reuters": "Mid-Senior level",
+    "linkedin-salesforce": "Not Applicable"
+   },
+   "source": {
+    "linkedin-tenex": "browser-extension",
+    "linkedin-nearmap": "browser-extension",
+    "linkedin-thomson-reuters": "browser-extension",
+    "linkedin-salesforce": "browser-extension"
+   },
+   "sourceType": {
+    "linkedin-tenex": "BROWSER_EXTENSION",
+    "linkedin-nearmap": "BROWSER_EXTENSION",
+    "linkedin-thomson-reuters": "BROWSER_EXTENSION",
+    "linkedin-salesforce": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "title": {
+    "linkedin-tenex": "Customer Success Manager",
+    "linkedin-nearmap": "Customer Success Manager",
+    "linkedin-thomson-reuters": "Customer Success Manager - Global Trade",
+    "linkedin-salesforce": "Customer Success Manager – Digital (Marketing & Commerce) Clouds"
+   },
+   "visaSponsorship": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   },
+   "workArrangements": {
+    "linkedin-tenex": [
+     "HYBRID"
+    ],
+    "linkedin-nearmap": [
+     "REMOTE"
+    ],
+    "linkedin-thomson-reuters": [],
+    "linkedin-salesforce": [
+     "HYBRID"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [],
+    "linkedin-thomson-reuters": [],
+    "linkedin-salesforce": []
+   },
+   "workAuthorizationRequirement": {
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null,
+    "linkedin-salesforce": null
+   }
+  }
+ },
+ "welcome-to-the-jungle.EXT_A": {
+  "evidence": [
+   "tests/fixtures/real-captures/wttj-e2-pages.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "wttj-servicetitan": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/US-Remote/Customer-Success-Manager_JR115657-1",
+    "wttj-zeta-global": "https://job-boards.greenhouse.io/zetaglobal/jobs/6217021004",
+    "wttj-standard-metrics": "https://job-boards.greenhouse.io/standardmetrics/jobs/4191893005",
+    "wttj-fourkites": "https://job-boards.greenhouse.io/fourkites/jobs/8278469",
+    "wttj-mintlify": "https://jobs.ashbyhq.com/Mintlify/108d6b90-b2ce-4583-bf32-9c164cf89ed0",
+    "wttj-hack-the-box": "https://apply.workable.com/hack-the-box-ltd/j/88C197ADA7/",
+    "wttj-beam": "https://jobs.ashbyhq.com/beam-up/593b0a6b-32f9-4a7c-a8d7-5e8ecb845760",
+    "wttj-ogury": "https://jobs.lever.co/ogury/a5b49fe7-113a-44df-85fd-0ce57e7978fb/apply?lever-origin=applied&lever-source%5B%5D=WTTJ",
+    "wttj-vantage": "https://jobs.ashbyhq.com/vantage/2e27e8bd-4906-441a-9486-0ce7e053b2e7"
+   },
+   "atsPlatform": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "atsRequisitionId": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "bonus": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "canonicalUrl": {
+    "wttj-servicetitan": "https://www.welcometothejungle.com/en/companies/servicetitan/jobs/customer-success-manager_us_3egrxnsk",
+    "wttj-zeta-global": "https://www.welcometothejungle.com/en/companies/zeta-global/jobs/customer-success-manager_us_apwkzo66",
+    "wttj-standard-metrics": "https://www.welcometothejungle.com/en/companies/standard-metrics/jobs/customer-success-manager_san-francisco_iv75g3wy",
+    "wttj-fourkites": "https://www.welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3",
+    "wttj-mintlify": "https://www.welcometothejungle.com/en/companies/mintlify/jobs/enterprise-customer-success-manager_san-francisco_6zb67yco",
+    "wttj-hack-the-box": "https://www.welcometothejungle.com/en/companies/hack-the-box/jobs/customer-success-manager_us_e5trklrf",
+    "wttj-beam": "https://www.welcometothejungle.com/en/companies/beam-1/jobs/founding-user-enablement-specialist-us_new-york",
+    "wttj-ogury": "https://www.welcometothejungle.com/en/companies/ogury/jobs/customer-success-manager_denver_OGURY_1M6D3lP",
+    "wttj-vantage": "https://www.welcometothejungle.com/en/companies/vantage/jobs/customer-success-manager_new-york_yarv2d47"
+   },
+   "closingDate": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": "2025-10-15T00:00:00.000Z",
+    "wttj-vantage": null
+   },
+   "compensationBasis": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "compensationTiers": {
+    "wttj-servicetitan": [],
+    "wttj-zeta-global": [],
+    "wttj-standard-metrics": [],
+    "wttj-fourkites": [],
+    "wttj-mintlify": [],
+    "wttj-hack-the-box": [],
+    "wttj-beam": [],
+    "wttj-ogury": [],
+    "wttj-vantage": []
+   },
+   "currency": {
+    "wttj-servicetitan": "USD",
+    "wttj-zeta-global": "USD",
+    "wttj-standard-metrics": "USD",
+    "wttj-fourkites": "USD",
+    "wttj-mintlify": "USD",
+    "wttj-hack-the-box": "USD",
+    "wttj-beam": "USD",
+    "wttj-ogury": null,
+    "wttj-vantage": "USD"
+   },
+   "department": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": "Customer Adoption & Support",
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "employerOfRecordRegions": {
+    "wttj-servicetitan": [],
+    "wttj-zeta-global": [],
+    "wttj-standard-metrics": [],
+    "wttj-fourkites": [],
+    "wttj-mintlify": [],
+    "wttj-hack-the-box": [],
+    "wttj-beam": [],
+    "wttj-ogury": [],
+    "wttj-vantage": []
+   },
+   "employmentType": {
+    "wttj-servicetitan": "FULL_TIME",
+    "wttj-zeta-global": "FULL_TIME",
+    "wttj-standard-metrics": "FULL_TIME",
+    "wttj-fourkites": "FULL_TIME",
+    "wttj-mintlify": "FULL_TIME",
+    "wttj-hack-the-box": "FULL_TIME",
+    "wttj-beam": "FULL_TIME",
+    "wttj-ogury": "FULL_TIME",
+    "wttj-vantage": "FULL_TIME"
+   },
+   "externalListingId": {
+    "wttj-servicetitan": "welcome-to-the-jungle:welcometothejungle.com/en/companies/servicetitan/jobs/customer-success-manager_us_3egrxnsk",
+    "wttj-zeta-global": "welcome-to-the-jungle:welcometothejungle.com/en/companies/zeta-global/jobs/customer-success-manager_us_apwkzo66",
+    "wttj-standard-metrics": "welcome-to-the-jungle:welcometothejungle.com/en/companies/standard-metrics/jobs/customer-success-manager_san-francisco_iv75g3wy",
+    "wttj-fourkites": "welcome-to-the-jungle:welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3",
+    "wttj-mintlify": "welcome-to-the-jungle:welcometothejungle.com/en/companies/mintlify/jobs/enterprise-customer-success-manager_san-francisco_6zb67yco",
+    "wttj-hack-the-box": "welcome-to-the-jungle:welcometothejungle.com/en/companies/hack-the-box/jobs/customer-success-manager_us_e5trklrf",
+    "wttj-beam": "welcome-to-the-jungle:welcometothejungle.com/en/companies/beam-1/jobs/founding-user-enablement-specialist-us_new-york",
+    "wttj-ogury": "welcome-to-the-jungle:welcometothejungle.com/en/companies/ogury/jobs/customer-success-manager_denver_ogury_1m6d3lp",
+    "wttj-vantage": "welcome-to-the-jungle:welcometothejungle.com/en/companies/vantage/jobs/customer-success-manager_new-york_yarv2d47"
+   },
+   "jobDescription": {
+    "wttj-servicetitan": "sha256:186a8891cca0b613 length:6107",
+    "wttj-zeta-global": "sha256:c2637def047b59b5 length:2191",
+    "wttj-standard-metrics": "sha256:eaa368fe0cccab4a length:3599",
+    "wttj-fourkites": "sha256:35d7e948a6dfc6fb length:2730",
+    "wttj-mintlify": "sha256:23b88f95e1bf48fd length:5485",
+    "wttj-hack-the-box": "sha256:db3d9cce9f23217d length:3825",
+    "wttj-beam": "sha256:4559470e1f93a3f5 length:5246",
+    "wttj-ogury": "sha256:85fb78fe7bc1fbdb length:7534",
+    "wttj-vantage": "sha256:654e1a64358d1ee5 length:2861"
+   },
+   "location": {
+    "wttj-servicetitan": "Remote (US)",
+    "wttj-zeta-global": "Remote (US)",
+    "wttj-standard-metrics": "San Francisco, US",
+    "wttj-fourkites": "Chicago, US",
+    "wttj-mintlify": "San Francisco, US",
+    "wttj-hack-the-box": "Remote (US)",
+    "wttj-beam": "New York, US",
+    "wttj-ogury": "Denver, US",
+    "wttj-vantage": "Remote (US)"
+   },
+   "postingDate": {
+    "wttj-servicetitan": "2026-10-26T00:18:58.000Z",
+    "wttj-zeta-global": "2026-10-26T00:21:13.000Z",
+    "wttj-standard-metrics": "2026-10-26T00:20:04.000Z",
+    "wttj-fourkites": "2026-10-31T00:13:26.000Z",
+    "wttj-mintlify": "2026-10-28T00:11:44.000Z",
+    "wttj-hack-the-box": "2026-10-28T00:11:12.000Z",
+    "wttj-beam": "2026-10-23T22:00:46.000Z",
+    "wttj-ogury": "2026-07-16T09:06:07.000Z",
+    "wttj-vantage": "2026-11-01T00:18:32.000Z"
+   },
+   "relocationSupport": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "remoteStatus": {
+    "wttj-servicetitan": "REMOTE",
+    "wttj-zeta-global": "REMOTE",
+    "wttj-standard-metrics": "REMOTE",
+    "wttj-fourkites": null,
+    "wttj-mintlify": "ONSITE",
+    "wttj-hack-the-box": "REMOTE",
+    "wttj-beam": "HYBRID",
+    "wttj-ogury": "HYBRID",
+    "wttj-vantage": "REMOTE"
+   },
+   "residencyExclusions": {
+    "wttj-servicetitan": [],
+    "wttj-zeta-global": [],
+    "wttj-standard-metrics": [],
+    "wttj-fourkites": [],
+    "wttj-mintlify": [],
+    "wttj-hack-the-box": [],
+    "wttj-beam": [],
+    "wttj-ogury": [],
+    "wttj-vantage": []
+   },
+   "residencyRegions": {
+    "wttj-servicetitan": [
+     "US"
+    ],
+    "wttj-zeta-global": [
+     "US"
+    ],
+    "wttj-standard-metrics": [],
+    "wttj-fourkites": [],
+    "wttj-mintlify": [],
+    "wttj-hack-the-box": [
+     "US"
+    ],
+    "wttj-beam": [],
+    "wttj-ogury": [],
+    "wttj-vantage": [
+     "US"
+    ]
+   },
+   "residencyRequirement": {
+    "wttj-servicetitan": "US_REQUIRED",
+    "wttj-zeta-global": "US_REQUIRED",
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": "US_REQUIRED",
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": "US_REQUIRED"
+   },
+   "salaryMax": {
+    "wttj-servicetitan": 115300,
+    "wttj-zeta-global": 100000,
+    "wttj-standard-metrics": 145000,
+    "wttj-fourkites": 125000,
+    "wttj-mintlify": 240000,
+    "wttj-hack-the-box": 120000,
+    "wttj-beam": 120000,
+    "wttj-ogury": null,
+    "wttj-vantage": 140000
+   },
+   "salaryMin": {
+    "wttj-servicetitan": 71800,
+    "wttj-zeta-global": 90000,
+    "wttj-standard-metrics": 105000,
+    "wttj-fourkites": 100000,
+    "wttj-mintlify": 200000,
+    "wttj-hack-the-box": 90000,
+    "wttj-beam": 90000,
+    "wttj-ogury": null,
+    "wttj-vantage": 110000
+   },
+   "salaryText": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "seniority": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "seniorityLabel": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "source": {
+    "wttj-servicetitan": "browser-extension",
+    "wttj-zeta-global": "browser-extension",
+    "wttj-standard-metrics": "browser-extension",
+    "wttj-fourkites": "browser-extension",
+    "wttj-mintlify": "browser-extension",
+    "wttj-hack-the-box": "browser-extension",
+    "wttj-beam": "browser-extension",
+    "wttj-ogury": "browser-extension",
+    "wttj-vantage": "browser-extension"
+   },
+   "sourceType": {
+    "wttj-servicetitan": "BROWSER_EXTENSION",
+    "wttj-zeta-global": "BROWSER_EXTENSION",
+    "wttj-standard-metrics": "BROWSER_EXTENSION",
+    "wttj-fourkites": "BROWSER_EXTENSION",
+    "wttj-mintlify": "BROWSER_EXTENSION",
+    "wttj-hack-the-box": "BROWSER_EXTENSION",
+    "wttj-beam": "BROWSER_EXTENSION",
+    "wttj-ogury": "BROWSER_EXTENSION",
+    "wttj-vantage": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "wttj-servicetitan": "Able to work PST/MST hours",
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "title": {
+    "wttj-servicetitan": "Customer Success Manager",
+    "wttj-zeta-global": "Customer Success Manager",
+    "wttj-standard-metrics": "Customer Success Manager",
+    "wttj-fourkites": "Customer Success Manager",
+    "wttj-mintlify": "Customer Success Manager",
+    "wttj-hack-the-box": "Customer Success Manager",
+    "wttj-beam": "Customer Success Manager",
+    "wttj-ogury": "Customer Success Manager",
+    "wttj-vantage": "Customer Success Manager"
+   },
+   "visaSponsorship": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   },
+   "workArrangements": {
+    "wttj-servicetitan": [
+     "REMOTE"
+    ],
+    "wttj-zeta-global": [
+     "REMOTE"
+    ],
+    "wttj-standard-metrics": [
+     "REMOTE"
+    ],
+    "wttj-fourkites": [],
+    "wttj-mintlify": [
+     "ONSITE"
+    ],
+    "wttj-hack-the-box": [
+     "REMOTE"
+    ],
+    "wttj-beam": [
+     "HYBRID"
+    ],
+    "wttj-ogury": [
+     "HYBRID"
+    ],
+    "wttj-vantage": [
+     "REMOTE"
+    ]
+   },
+   "workAuthorizationRegions": {
+    "wttj-servicetitan": [],
+    "wttj-zeta-global": [],
+    "wttj-standard-metrics": [],
+    "wttj-fourkites": [],
+    "wttj-mintlify": [],
+    "wttj-hack-the-box": [],
+    "wttj-beam": [],
+    "wttj-ogury": [],
+    "wttj-vantage": []
+   },
+   "workAuthorizationRequirement": {
+    "wttj-servicetitan": null,
+    "wttj-zeta-global": null,
+    "wttj-standard-metrics": null,
+    "wttj-fourkites": null,
+    "wttj-mintlify": null,
+    "wttj-hack-the-box": null,
+    "wttj-beam": null,
+    "wttj-ogury": null,
+    "wttj-vantage": null
+   }
+  }
+ },
+ "linkedin.EXT_B": {
+  "evidence": [
+   "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+   "tests/fixtures/real-captures/mode-b-e5-linkedin-nov7.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "linkedin-critical-start": "https://www.linkedin.com/jobs/view/4483410074",
+    "linkedin-alertmedia": "https://www.linkedin.com/jobs/view/4483904436",
+    "linkedin-juniper-square": "https://www.linkedin.com/jobs/view/4474664066",
+    "linkedin-dataminr": "https://www.linkedin.com/jobs/view/4477741163",
+    "linkedin-fourkites": "https://www.linkedin.com/jobs/view/4482017318",
+    "linkedin-tenex": "https://www.linkedin.com/jobs/view/4372638963",
+    "linkedin-nearmap": "https://www.linkedin.com/jobs/view/4483749069",
+    "linkedin-thomson-reuters": "https://www.linkedin.com/jobs/view/4479301564"
+   },
+   "atsPlatform": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "atsRequisitionId": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "bonus": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "canonicalUrl": {
+    "linkedin-critical-start": "https://www.linkedin.com/jobs/view/4483410074",
+    "linkedin-alertmedia": "https://www.linkedin.com/jobs/view/4483904436",
+    "linkedin-juniper-square": "https://www.linkedin.com/jobs/view/4474664066",
+    "linkedin-dataminr": "https://www.linkedin.com/jobs/view/4477741163",
+    "linkedin-fourkites": "https://www.linkedin.com/jobs/view/4482017318",
+    "linkedin-tenex": "https://www.linkedin.com/jobs/view/4372638963",
+    "linkedin-nearmap": "https://www.linkedin.com/jobs/view/4483749069",
+    "linkedin-thomson-reuters": "https://www.linkedin.com/jobs/view/4479301564"
+   },
+   "closingDate": {
+    "linkedin-critical-start": "2026-11-20T00:00:00.000Z",
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "2026-12-31T00:00:00.000Z"
+   },
+   "compensationTiers": {
+    "linkedin-critical-start": [],
+    "linkedin-alertmedia": [],
+    "linkedin-juniper-square": [
+     {
+      "label": "United States",
+      "minimum": 86000,
+      "maximum": 95000,
+      "currency": "USD"
+     },
+     {
+      "label": "Canada",
+      "minimum": 77000,
+      "maximum": 85000,
+      "currency": "CAD"
+     }
+    ],
+    "linkedin-dataminr": [],
+    "linkedin-fourkites": [],
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [],
+    "linkedin-thomson-reuters": []
+   },
+   "currency": {
+    "linkedin-critical-start": "USD",
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": "USD",
+    "linkedin-fourkites": "USD",
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "USD"
+   },
+   "department": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "employerOfRecordRegions": {
+    "linkedin-critical-start": [],
+    "linkedin-alertmedia": [],
+    "linkedin-juniper-square": [],
+    "linkedin-dataminr": [],
+    "linkedin-fourkites": [],
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [],
+    "linkedin-thomson-reuters": []
+   },
+   "employmentType": {
+    "linkedin-critical-start": "FULL_TIME",
+    "linkedin-alertmedia": "FULL_TIME",
+    "linkedin-juniper-square": "FULL_TIME",
+    "linkedin-dataminr": "FULL_TIME",
+    "linkedin-fourkites": "FULL_TIME",
+    "linkedin-tenex": "FULL_TIME",
+    "linkedin-nearmap": "FULL_TIME",
+    "linkedin-thomson-reuters": "FULL_TIME"
+   },
+   "externalListingId": {
+    "linkedin-critical-start": "linkedin:4483410074",
+    "linkedin-alertmedia": "linkedin:4483904436",
+    "linkedin-juniper-square": "linkedin:4474664066",
+    "linkedin-dataminr": "linkedin:4477741163",
+    "linkedin-fourkites": "linkedin:4482017318",
+    "linkedin-tenex": "linkedin:4372638963",
+    "linkedin-nearmap": "linkedin:4483749069",
+    "linkedin-thomson-reuters": "linkedin:4479301564"
+   },
+   "jobDescription": {
+    "linkedin-critical-start": "sha256:16bbcde4f00bf413 length:8525",
+    "linkedin-alertmedia": "sha256:8f5a5f0da43748ce length:7191",
+    "linkedin-juniper-square": "sha256:876da3131268e040 length:5896",
+    "linkedin-dataminr": "sha256:1beab17823e2ef81 length:6888",
+    "linkedin-fourkites": "sha256:db7c0e2faf572583 length:5679",
+    "linkedin-tenex": "sha256:25dca0bf3aacdfb9 length:5558",
+    "linkedin-nearmap": "sha256:0778c1b7d31a8319 length:6069",
+    "linkedin-thomson-reuters": "sha256:02f0139fea8685e8 length:8656"
+   },
+   "location": {
+    "linkedin-critical-start": "Tallahassee, FL",
+    "linkedin-alertmedia": "Austin, Texas Metropolitan Area",
+    "linkedin-juniper-square": "Denver, CO",
+    "linkedin-dataminr": "Fairfax County, VA",
+    "linkedin-fourkites": "Chicago, IL",
+    "linkedin-tenex": "Sarasota, FL",
+    "linkedin-nearmap": "Lehi, UT",
+    "linkedin-thomson-reuters": "Eagan, MN"
+   },
+   "postingDate": {
+    "linkedin-critical-start": "2026-10-30T00:00:00.000Z",
+    "linkedin-alertmedia": "2026-10-31T00:00:00.000Z",
+    "linkedin-juniper-square": "2026-10-29T00:00:00.000Z",
+    "linkedin-dataminr": "2026-10-22T00:00:00.000Z",
+    "linkedin-fourkites": "2026-10-22T00:00:00.000Z",
+    "linkedin-tenex": "2026-10-24T00:00:00.000Z",
+    "linkedin-nearmap": "2026-10-31T00:00:00.000Z",
+    "linkedin-thomson-reuters": "2026-11-06T00:00:00.000Z"
+   },
+   "remoteStatus": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": "REMOTE",
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": "HYBRID",
+    "linkedin-nearmap": "REMOTE",
+    "linkedin-thomson-reuters": null
+   },
+   "residencyExclusions": {
+    "linkedin-critical-start": [],
+    "linkedin-alertmedia": [
+     "US-AK",
+     "US-CA",
+     "US-HI",
+     "US-LA",
+     "US-MS",
+     "US-MT",
+     "US-NH",
+     "US-ND",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-VT",
+     "US-WA",
+     "US-WV",
+     "US-WY"
+    ],
+    "linkedin-juniper-square": [],
+    "linkedin-dataminr": [],
+    "linkedin-fourkites": [],
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [
+     "US-AK",
+     "US-HI"
+    ],
+    "linkedin-thomson-reuters": []
+   },
+   "residencyRegions": {
+    "linkedin-critical-start": [],
+    "linkedin-alertmedia": [
+     "US"
+    ],
+    "linkedin-juniper-square": [],
+    "linkedin-dataminr": [],
+    "linkedin-fourkites": [],
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [
+     "US"
+    ],
+    "linkedin-thomson-reuters": []
+   },
+   "residencyRequirement": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": "US_REQUIRED",
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": "US_REQUIRED",
+    "linkedin-thomson-reuters": null
+   },
+   "salaryMax": {
+    "linkedin-critical-start": 110000,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": 139412,
+    "linkedin-fourkites": 125000,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": 197600
+   },
+   "salaryMin": {
+    "linkedin-critical-start": 80000,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": 94588,
+    "linkedin-fourkites": 100000,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": 106400
+   },
+   "salaryText": {
+    "linkedin-critical-start": "The total compensation range (base) being offered for this role is [$80,000 - $110,000 USD].",
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": "U.S. base salary range for this role is $86,000 - $95,000 USD and the / Canadian base salary range is $77,000 to $85,000 CAD",
+    "linkedin-dataminr": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412, which consists of the annual base salary and annual commission target for the role.",
+    "linkedin-fourkites": "sha256:7b2a04bb5311f118 length:236",
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": "sha256:a5fe179a5b6ff7c6 length:242"
+   },
+   "seniority": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "seniorityLabel": {
+    "linkedin-critical-start": "Mid-Senior level",
+    "linkedin-alertmedia": "Mid-Senior level",
+    "linkedin-juniper-square": "Mid-Senior level",
+    "linkedin-dataminr": "Mid-Senior level",
+    "linkedin-fourkites": "Mid-Senior level",
+    "linkedin-tenex": "Mid-Senior level",
+    "linkedin-nearmap": "Mid-Senior level",
+    "linkedin-thomson-reuters": "Mid-Senior level"
+   },
+   "source": {
+    "linkedin-critical-start": "browser-extension",
+    "linkedin-alertmedia": "browser-extension",
+    "linkedin-juniper-square": "browser-extension",
+    "linkedin-dataminr": "browser-extension",
+    "linkedin-fourkites": "browser-extension",
+    "linkedin-tenex": "browser-extension",
+    "linkedin-nearmap": "browser-extension",
+    "linkedin-thomson-reuters": "browser-extension"
+   },
+   "sourceType": {
+    "linkedin-critical-start": "BROWSER_EXTENSION",
+    "linkedin-alertmedia": "BROWSER_EXTENSION",
+    "linkedin-juniper-square": "BROWSER_EXTENSION",
+    "linkedin-dataminr": "BROWSER_EXTENSION",
+    "linkedin-fourkites": "BROWSER_EXTENSION",
+    "linkedin-tenex": "BROWSER_EXTENSION",
+    "linkedin-nearmap": "BROWSER_EXTENSION",
+    "linkedin-thomson-reuters": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": null,
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "title": {
+    "linkedin-critical-start": "Customer Success Manager",
+    "linkedin-alertmedia": "Enterprise Customer Success Manager",
+    "linkedin-juniper-square": "Customer Success Manager, Scaled Mid-Market",
+    "linkedin-dataminr": "Customer Success Manager, Cyber",
+    "linkedin-fourkites": "Customer Success Manager",
+    "linkedin-tenex": "Customer Success Manager",
+    "linkedin-nearmap": "Customer Success Manager",
+    "linkedin-thomson-reuters": "Customer Success Manager - Global Trade"
+   },
+   "visaSponsorship": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": "NOT_AVAILABLE",
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   },
+   "workArrangements": {
+    "linkedin-critical-start": [],
+    "linkedin-alertmedia": [
+     "REMOTE"
+    ],
+    "linkedin-juniper-square": [],
+    "linkedin-dataminr": [],
+    "linkedin-fourkites": [],
+    "linkedin-tenex": [
+     "HYBRID"
+    ],
+    "linkedin-nearmap": [
+     "REMOTE"
+    ],
+    "linkedin-thomson-reuters": []
+   },
+   "workAuthorizationRegions": {
+    "linkedin-critical-start": [],
+    "linkedin-alertmedia": [
+     "US"
+    ],
+    "linkedin-juniper-square": [],
+    "linkedin-dataminr": [],
+    "linkedin-fourkites": [],
+    "linkedin-tenex": [],
+    "linkedin-nearmap": [],
+    "linkedin-thomson-reuters": []
+   },
+   "workAuthorizationRequirement": {
+    "linkedin-critical-start": null,
+    "linkedin-alertmedia": "RIGHT_TO_WORK",
+    "linkedin-juniper-square": null,
+    "linkedin-dataminr": null,
+    "linkedin-fourkites": null,
+    "linkedin-tenex": null,
+    "linkedin-nearmap": null,
+    "linkedin-thomson-reuters": null
+   }
+  }
+ },
+ "welcome-to-the-jungle.EXT_B": {
+  "evidence": [
+   "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "atsPlatform": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "atsRequisitionId": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "bonus": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "canonicalUrl": {
+    "welcome-to-the-jungle-fourkites-wttj": "https://www.welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3"
+   },
+   "closingDate": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "compensationBasis": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "compensationTiers": {
+    "welcome-to-the-jungle-fourkites-wttj": []
+   },
+   "currency": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "department": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "employerOfRecordRegions": {
+    "welcome-to-the-jungle-fourkites-wttj": []
+   },
+   "employmentType": {
+    "welcome-to-the-jungle-fourkites-wttj": "FULL_TIME"
+   },
+   "externalListingId": {
+    "welcome-to-the-jungle-fourkites-wttj": "welcome-to-the-jungle:welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3"
+   },
+   "jobDescription": {
+    "welcome-to-the-jungle-fourkites-wttj": "sha256:6637eee762c3accf length:1863"
+   },
+   "location": {
+    "welcome-to-the-jungle-fourkites-wttj": "Chicago, US"
+   },
+   "postingDate": {
+    "welcome-to-the-jungle-fourkites-wttj": "2026-10-31T00:13:26.000Z"
+   },
+   "relocationSupport": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "remoteStatus": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "residencyExclusions": {
+    "welcome-to-the-jungle-fourkites-wttj": []
+   },
+   "residencyRegions": {
+    "welcome-to-the-jungle-fourkites-wttj": []
+   },
+   "residencyRequirement": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "salaryMax": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "salaryMin": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "salaryText": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "seniority": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "seniorityLabel": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "source": {
+    "welcome-to-the-jungle-fourkites-wttj": "browser-extension"
+   },
+   "sourceType": {
+    "welcome-to-the-jungle-fourkites-wttj": "BROWSER_EXTENSION"
+   },
+   "timeZoneRequirements": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "title": {
+    "welcome-to-the-jungle-fourkites-wttj": "Customer Success Manager"
+   },
+   "visaSponsorship": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   },
+   "workArrangements": {
+    "welcome-to-the-jungle-fourkites-wttj": []
+   },
+   "workAuthorizationRegions": {
+    "welcome-to-the-jungle-fourkites-wttj": []
+   },
+   "workAuthorizationRequirement": {
+    "welcome-to-the-jungle-fourkites-wttj": null
+   }
+  }
+ },
+ "manual.MANUAL": {
+  "evidence": [
+   "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+   "tests/fixtures/real-captures/mode-b-e5-linkedin-nov7.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "manual-critical-start": "https://www.criticalstart.com/careers/",
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "atsPlatform": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "atsRequisitionId": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "bonus": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "canonicalUrl": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "closingDate": {
+    "manual-critical-start": "2026-11-20T00:00:00.000Z",
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": "2026-12-31T00:00:00.000Z"
+   },
+   "compensationTiers": {
+    "manual-critical-start": [],
+    "manual-alertmedia": [],
+    "manual-juniper-square": [
+     {
+      "label": "United States",
+      "minimum": 86000,
+      "maximum": 95000,
+      "currency": "USD"
+     },
+     {
+      "label": "Canada",
+      "minimum": 77000,
+      "maximum": 85000,
+      "currency": "CAD"
+     }
+    ],
+    "manual-dataminr": [],
+    "manual-fourkites": [],
+    "manual-fourkites-wttj": [],
+    "manual-tenex": [],
+    "manual-nearmap": [],
+    "manual-thomson-reuters": []
+   },
+   "currency": {
+    "manual-critical-start": "USD",
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": "USD",
+    "manual-fourkites": "USD",
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": "USD"
+   },
+   "department": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "employerOfRecordRegions": {
+    "manual-critical-start": [],
+    "manual-alertmedia": [],
+    "manual-juniper-square": [],
+    "manual-dataminr": [],
+    "manual-fourkites": [],
+    "manual-fourkites-wttj": [],
+    "manual-tenex": [],
+    "manual-nearmap": [],
+    "manual-thomson-reuters": []
+   },
+   "employmentType": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "equity": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": "Stock options",
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "externalListingId": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "jobDescription": {
+    "manual-critical-start": "sha256:16bbcde4f00bf413 length:8525",
+    "manual-alertmedia": "sha256:8f5a5f0da43748ce length:7191",
+    "manual-juniper-square": "sha256:876da3131268e040 length:5896",
+    "manual-dataminr": "sha256:1beab17823e2ef81 length:6888",
+    "manual-fourkites": "sha256:db7c0e2faf572583 length:5679",
+    "manual-fourkites-wttj": "sha256:6637eee762c3accf length:1863",
+    "manual-tenex": "sha256:25dca0bf3aacdfb9 length:5558",
+    "manual-nearmap": "sha256:0778c1b7d31a8319 length:6069",
+    "manual-thomson-reuters": "sha256:02f0139fea8685e8 length:8656"
+   },
+   "location": {
+    "manual-critical-start": "Tallahassee, FL",
+    "manual-alertmedia": "Austin, Texas Metropolitan Area",
+    "manual-juniper-square": "Denver, CO",
+    "manual-dataminr": "Fairfax County, VA",
+    "manual-fourkites": "Chicago, IL",
+    "manual-fourkites-wttj": "Chicago, US",
+    "manual-tenex": "Sarasota, FL",
+    "manual-nearmap": "Lehi, UT",
+    "manual-thomson-reuters": "Eagan, MN"
+   },
+   "postingDate": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "remoteStatus": {
+    "manual-critical-start": null,
+    "manual-alertmedia": "REMOTE",
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": "HYBRID",
+    "manual-nearmap": "REMOTE",
+    "manual-thomson-reuters": null
+   },
+   "residencyExclusions": {
+    "manual-critical-start": [],
+    "manual-alertmedia": [
+     "US-AK",
+     "US-CA",
+     "US-HI",
+     "US-LA",
+     "US-MS",
+     "US-MT",
+     "US-NH",
+     "US-ND",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-VT",
+     "US-WA",
+     "US-WV",
+     "US-WY"
+    ],
+    "manual-juniper-square": [],
+    "manual-dataminr": [],
+    "manual-fourkites": [],
+    "manual-fourkites-wttj": [],
+    "manual-tenex": [],
+    "manual-nearmap": [
+     "US-AK",
+     "US-HI"
+    ],
+    "manual-thomson-reuters": []
+   },
+   "residencyRegions": {
+    "manual-critical-start": [],
+    "manual-alertmedia": [
+     "US"
+    ],
+    "manual-juniper-square": [],
+    "manual-dataminr": [],
+    "manual-fourkites": [],
+    "manual-fourkites-wttj": [],
+    "manual-tenex": [],
+    "manual-nearmap": [
+     "US"
+    ],
+    "manual-thomson-reuters": []
+   },
+   "residencyRequirement": {
+    "manual-critical-start": null,
+    "manual-alertmedia": "US_REQUIRED",
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": "US_REQUIRED",
+    "manual-thomson-reuters": null
+   },
+   "salaryMax": {
+    "manual-critical-start": 110000,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": 139412,
+    "manual-fourkites": 125000,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": 197600
+   },
+   "salaryMin": {
+    "manual-critical-start": 80000,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": 94588,
+    "manual-fourkites": 100000,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": 106400
+   },
+   "salaryText": {
+    "manual-critical-start": "The total compensation range (base) being offered for this role is [$80,000 - $110,000 USD].",
+    "manual-alertmedia": null,
+    "manual-juniper-square": "U.S. base salary range for this role is $86,000 - $95,000 USD and the / Canadian base salary range is $77,000 to $85,000 CAD",
+    "manual-dataminr": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412, which consists of the annual base salary and annual commission target for the role.",
+    "manual-fourkites": "sha256:7b2a04bb5311f118 length:236",
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": "sha256:a5fe179a5b6ff7c6 length:242"
+   },
+   "seniority": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "seniorityLabel": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "source": {
+    "manual-critical-start": "manual-input",
+    "manual-alertmedia": "manual-input",
+    "manual-juniper-square": "manual-input",
+    "manual-dataminr": "manual-input",
+    "manual-fourkites": "manual-input",
+    "manual-fourkites-wttj": "manual-input",
+    "manual-tenex": "manual-input",
+    "manual-nearmap": "manual-input",
+    "manual-thomson-reuters": "manual-input"
+   },
+   "sourceType": {
+    "manual-critical-start": "MANUAL",
+    "manual-alertmedia": "MANUAL",
+    "manual-juniper-square": "MANUAL",
+    "manual-dataminr": "MANUAL",
+    "manual-fourkites": "MANUAL",
+    "manual-fourkites-wttj": "MANUAL",
+    "manual-tenex": "MANUAL",
+    "manual-nearmap": "MANUAL",
+    "manual-thomson-reuters": "MANUAL"
+   },
+   "timeZoneRequirements": {
+    "manual-critical-start": null,
+    "manual-alertmedia": null,
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "title": {
+    "manual-critical-start": "Customer Success Manager",
+    "manual-alertmedia": "Enterprise Customer Success Manager",
+    "manual-juniper-square": "Customer Success Manager, Scaled Mid-Market",
+    "manual-dataminr": "Customer Success Manager, Cyber",
+    "manual-fourkites": "Customer Success Manager",
+    "manual-fourkites-wttj": "Customer Success Manager",
+    "manual-tenex": "Customer Success Manager",
+    "manual-nearmap": "Customer Success Manager",
+    "manual-thomson-reuters": "Customer Success Manager - Global Trade"
+   },
+   "visaSponsorship": {
+    "manual-critical-start": null,
+    "manual-alertmedia": "NOT_AVAILABLE",
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   },
+   "workArrangements": {
+    "manual-critical-start": [],
+    "manual-alertmedia": [
+     "REMOTE"
+    ],
+    "manual-juniper-square": [],
+    "manual-dataminr": [],
+    "manual-fourkites": [],
+    "manual-fourkites-wttj": [],
+    "manual-tenex": [
+     "HYBRID"
+    ],
+    "manual-nearmap": [
+     "REMOTE"
+    ],
+    "manual-thomson-reuters": []
+   },
+   "workAuthorizationRegions": {
+    "manual-critical-start": [],
+    "manual-alertmedia": [
+     "US"
+    ],
+    "manual-juniper-square": [],
+    "manual-dataminr": [],
+    "manual-fourkites": [],
+    "manual-fourkites-wttj": [],
+    "manual-tenex": [],
+    "manual-nearmap": [],
+    "manual-thomson-reuters": []
+   },
+   "workAuthorizationRequirement": {
+    "manual-critical-start": null,
+    "manual-alertmedia": "RIGHT_TO_WORK",
+    "manual-juniper-square": null,
+    "manual-dataminr": null,
+    "manual-fourkites": null,
+    "manual-fourkites-wttj": null,
+    "manual-tenex": null,
+    "manual-nearmap": null,
+    "manual-thomson-reuters": null
+   }
+  }
+ },
+ "manual.PASTE": {
+  "evidence": [
+   "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+   "tests/fixtures/real-captures/mode-b-e5-linkedin-nov7.json"
+  ],
+  "fields": {
+   "applicationUrl": {
+    "paste-critical-start": "https://www.criticalstart.com/careers/",
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "atsPlatform": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "atsRequisitionId": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "bonus": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "canonicalUrl": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "closingDate": {
+    "paste-critical-start": "2026-11-20T00:00:00.000Z",
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": "2026-12-31T00:00:00.000Z"
+   },
+   "compensationTiers": {
+    "paste-critical-start": [],
+    "paste-alertmedia": [],
+    "paste-juniper-square": [
+     {
+      "label": "United States",
+      "minimum": 86000,
+      "maximum": 95000,
+      "currency": "USD"
+     },
+     {
+      "label": "Canada",
+      "minimum": 77000,
+      "maximum": 85000,
+      "currency": "CAD"
+     }
+    ],
+    "paste-dataminr": [],
+    "paste-fourkites": [],
+    "paste-fourkites-wttj": [],
+    "paste-tenex": [],
+    "paste-nearmap": [],
+    "paste-thomson-reuters": []
+   },
+   "currency": {
+    "paste-critical-start": "USD",
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": "USD",
+    "paste-fourkites": "USD",
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": "USD"
+   },
+   "department": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "employerOfRecordRegions": {
+    "paste-critical-start": [],
+    "paste-alertmedia": [],
+    "paste-juniper-square": [],
+    "paste-dataminr": [],
+    "paste-fourkites": [],
+    "paste-fourkites-wttj": [],
+    "paste-tenex": [],
+    "paste-nearmap": [],
+    "paste-thomson-reuters": []
+   },
+   "employmentType": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "equity": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": "Stock options",
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "externalListingId": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "jobDescription": {
+    "paste-critical-start": "sha256:d2366fe3ae55fa76 length:8582",
+    "paste-alertmedia": "sha256:ed72c9b469e5c157 length:7271",
+    "paste-juniper-square": "sha256:e8f3d2f95fb2ead1 length:5967",
+    "paste-dataminr": "sha256:c5cb0ebdc0f2b886 length:6949",
+    "paste-fourkites": "sha256:dc62f6a53e570317 length:5733",
+    "paste-fourkites-wttj": "sha256:32ebbfcda7f2e8a0 length:1911",
+    "paste-tenex": "sha256:9a7d7cd0c25e73fc length:5606",
+    "paste-nearmap": "sha256:e54b98beca74414c length:6112",
+    "paste-thomson-reuters": "sha256:325c2e10ac367812 length:8723"
+   },
+   "location": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": "Fully remote within the continental United States",
+    "paste-thomson-reuters": null
+   },
+   "postingDate": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "remoteStatus": {
+    "paste-critical-start": null,
+    "paste-alertmedia": "REMOTE",
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": "HYBRID",
+    "paste-nearmap": "REMOTE",
+    "paste-thomson-reuters": null
+   },
+   "residencyExclusions": {
+    "paste-critical-start": [],
+    "paste-alertmedia": [
+     "US-AK",
+     "US-CA",
+     "US-HI",
+     "US-LA",
+     "US-MS",
+     "US-MT",
+     "US-NH",
+     "US-ND",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-VT",
+     "US-WA",
+     "US-WV",
+     "US-WY"
+    ],
+    "paste-juniper-square": [],
+    "paste-dataminr": [],
+    "paste-fourkites": [],
+    "paste-fourkites-wttj": [],
+    "paste-tenex": [],
+    "paste-nearmap": [
+     "US-AK",
+     "US-HI"
+    ],
+    "paste-thomson-reuters": []
+   },
+   "residencyRegions": {
+    "paste-critical-start": [],
+    "paste-alertmedia": [
+     "US"
+    ],
+    "paste-juniper-square": [],
+    "paste-dataminr": [],
+    "paste-fourkites": [],
+    "paste-fourkites-wttj": [],
+    "paste-tenex": [],
+    "paste-nearmap": [
+     "US"
+    ],
+    "paste-thomson-reuters": []
+   },
+   "residencyRequirement": {
+    "paste-critical-start": null,
+    "paste-alertmedia": "US_REQUIRED",
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": "US_REQUIRED",
+    "paste-thomson-reuters": null
+   },
+   "salaryMax": {
+    "paste-critical-start": 110000,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": 139412,
+    "paste-fourkites": 125000,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": 197600
+   },
+   "salaryMin": {
+    "paste-critical-start": 80000,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": 94588,
+    "paste-fourkites": 100000,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": 106400
+   },
+   "salaryText": {
+    "paste-critical-start": "The total compensation range (base) being offered for this role is [$80,000 - $110,000 USD].",
+    "paste-alertmedia": null,
+    "paste-juniper-square": "U.S. base salary range for this role is $86,000 - $95,000 USD and the / Canadian base salary range is $77,000 to $85,000 CAD",
+    "paste-dataminr": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412, which consists of the annual base salary and annual commission target for the role.",
+    "paste-fourkites": "sha256:7b2a04bb5311f118 length:236",
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": "sha256:a5fe179a5b6ff7c6 length:242"
+   },
+   "seniority": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "seniorityLabel": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "source": {
+    "paste-critical-start": "manual-input",
+    "paste-alertmedia": "manual-input",
+    "paste-juniper-square": "manual-input",
+    "paste-dataminr": "manual-input",
+    "paste-fourkites": "manual-input",
+    "paste-fourkites-wttj": "manual-input",
+    "paste-tenex": "manual-input",
+    "paste-nearmap": "manual-input",
+    "paste-thomson-reuters": "manual-input"
+   },
+   "sourceType": {
+    "paste-critical-start": "MANUAL",
+    "paste-alertmedia": "MANUAL",
+    "paste-juniper-square": "MANUAL",
+    "paste-dataminr": "MANUAL",
+    "paste-fourkites": "MANUAL",
+    "paste-fourkites-wttj": "MANUAL",
+    "paste-tenex": "MANUAL",
+    "paste-nearmap": "MANUAL",
+    "paste-thomson-reuters": "MANUAL"
+   },
+   "timeZoneRequirements": {
+    "paste-critical-start": null,
+    "paste-alertmedia": null,
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "visaSponsorship": {
+    "paste-critical-start": null,
+    "paste-alertmedia": "NOT_AVAILABLE",
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   },
+   "workArrangements": {
+    "paste-critical-start": [],
+    "paste-alertmedia": [
+     "REMOTE"
+    ],
+    "paste-juniper-square": [],
+    "paste-dataminr": [],
+    "paste-fourkites": [],
+    "paste-fourkites-wttj": [],
+    "paste-tenex": [
+     "HYBRID"
+    ],
+    "paste-nearmap": [
+     "REMOTE"
+    ],
+    "paste-thomson-reuters": []
+   },
+   "workAuthorizationRegions": {
+    "paste-critical-start": [],
+    "paste-alertmedia": [
+     "US"
+    ],
+    "paste-juniper-square": [],
+    "paste-dataminr": [],
+    "paste-fourkites": [],
+    "paste-fourkites-wttj": [],
+    "paste-tenex": [],
+    "paste-nearmap": [],
+    "paste-thomson-reuters": []
+   },
+   "workAuthorizationRequirement": {
+    "paste-critical-start": null,
+    "paste-alertmedia": "RIGHT_TO_WORK",
+    "paste-juniper-square": null,
+    "paste-dataminr": null,
+    "paste-fourkites": null,
+    "paste-fourkites-wttj": null,
+    "paste-tenex": null,
+    "paste-nearmap": null,
+    "paste-thomson-reuters": null
+   }
+  }
+ }
+}

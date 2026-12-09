@@ -45,6 +45,7 @@
     "normalization:reapply": "tsx apps/web/src/server/normalization-reapply-cli.ts",
     "normalization:differential": "tsx apps/web/src/server/normalization-differential-cli.ts",
     "coverage:report": "tsx tests/support/coverage-matrix.ts report",
+    "coverage:build-fields": "COVERAGE_BUILD=1 vitest run tests/unit/source-field-coverage.build.test.ts",
     "coverage:scaffold": "tsx tests/support/coverage-matrix.ts scaffold",
     "language:names": "tsx packages/core/scripts/generate-language-names.ts",
     "triage:review-diagnostic": "tsx apps/web/src/server/needs-review-diagnostic-cli.ts",

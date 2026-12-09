@@ -9,7 +9,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | Scope | Cells | Pending | RT | DEFER | SY | EXP/EXT/NA | UV | DEF | Other |
 |---|---|---|---|---|---|---|---|---|---|
 | INTERIM_WORKSTREAM | 119 | 0 | 73 | 46 | 0 | 0 | 0 | 0 | 0 |
-| PRODUCT_WIDE | 1148 | 1148 | 0 | 0 | 0 | 0 | 1148 | 0 | 0 |
+| PRODUCT_WIDE | 1148 | 0 | 709 | 0 | 0 | 194 | 0 | 41 | 204 |
 
 ## Workstream and non-placeholder cells
 
@@ -134,10 +134,1158 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `*.*.eligibility:language.REJECT_NOT_ADMITTED` | * | * | eligibility:language | REJECT_NOT_ADMITTED | RT | real, real |  |
 | `*.*.eligibility:language.REJECT_RETAINED` | * | * | eligibility:language | REJECT_RETAINED | RT | real, real |  |
 | `*.*.eligibility:language.MODE_B_BATCH` | * | * | eligibility:language | MODE_B_BATCH | RT | real, real |  |
+| `greenhouse.API.additionalNotes.FIELD` | greenhouse | API | additionalNotes | FIELD | EXP | — |  |
+| `greenhouse.API.applicationUrl.FIELD` | greenhouse | API | applicationUrl | FIELD | RT | real |  |
+| `greenhouse.API.atsPlatform.FIELD` | greenhouse | API | atsPlatform | FIELD | RT | real |  |
+| `greenhouse.API.atsRequisitionId.FIELD` | greenhouse | API | atsRequisitionId | FIELD | RT | real |  |
+| `greenhouse.API.benefits.FIELD` | greenhouse | API | benefits | FIELD | EXP | — |  |
+| `greenhouse.API.bonus.FIELD` | greenhouse | API | bonus | FIELD | RT | real |  |
+| `greenhouse.API.canonicalUrl.FIELD` | greenhouse | API | canonicalUrl | FIELD | RT | real |  |
+| `greenhouse.API.closingDate.FIELD` | greenhouse | API | closingDate | FIELD | RT | real |  |
+| `greenhouse.API.companyId.FIELD` | greenhouse | API | companyId | FIELD | NA | — |  |
+| `greenhouse.API.compensationBasis.FIELD` | greenhouse | API | compensationBasis | FIELD | DEF | real | D1: 'The base salary range …' states the basis a sentence away from the range (WP6). |
+| `greenhouse.API.compensationNotes.FIELD` | greenhouse | API | compensationNotes | FIELD | EXP | — |  |
+| `greenhouse.API.compensationTiers.FIELD` | greenhouse | API | compensationTiers | FIELD | RT | real |  |
+| `greenhouse.API.currency.FIELD` | greenhouse | API | currency | FIELD | RT | real |  |
+| `greenhouse.API.department.FIELD` | greenhouse | API | department | FIELD | RT | real |  |
+| `greenhouse.API.employerOfRecordRegions.FIELD` | greenhouse | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `greenhouse.API.employmentType.FIELD` | greenhouse | API | employmentType | FIELD | RT | real |  |
+| `greenhouse.API.equity.FIELD` | greenhouse | API | equity | FIELD | EXP | — |  |
+| `greenhouse.API.externalListingId.FIELD` | greenhouse | API | externalListingId | FIELD | RT | real |  |
+| `greenhouse.API.jobDescription.FIELD` | greenhouse | API | jobDescription | FIELD | RT | real |  |
+| `greenhouse.API.location.FIELD` | greenhouse | API | location | FIELD | RT | real |  |
+| `greenhouse.API.postingDate.FIELD` | greenhouse | API | postingDate | FIELD | RT | real |  |
+| `greenhouse.API.relocationSupport.FIELD` | greenhouse | API | relocationSupport | FIELD | RT | real |  |
+| `greenhouse.API.remoteStatus.FIELD` | greenhouse | API | remoteStatus | FIELD | RT | real |  |
+| `greenhouse.API.requirements.FIELD` | greenhouse | API | requirements | FIELD | EXP | — |  |
+| `greenhouse.API.residencyExclusions.FIELD` | greenhouse | API | residencyExclusions | FIELD | RT | real |  |
+| `greenhouse.API.residencyRegions.FIELD` | greenhouse | API | residencyRegions | FIELD | DEF | real | S2/S3 (WP3). |
+| `greenhouse.API.residencyRequirement.FIELD` | greenhouse | API | residencyRequirement | FIELD | DEF | real | S2/S3: GitLab 8716179002 lists three alternative remote countries; a pay-scope 'residents of the United States only' makes it US_REQUIRED (WP3). |
+| `greenhouse.API.responsibilities.FIELD` | greenhouse | API | responsibilities | FIELD | EXP | — |  |
+| `greenhouse.API.salaryMax.FIELD` | greenhouse | API | salaryMax | FIELD | RT | real |  |
+| `greenhouse.API.salaryMin.FIELD` | greenhouse | API | salaryMin | FIELD | RT | real |  |
+| `greenhouse.API.salaryText.FIELD` | greenhouse | API | salaryText | FIELD | RT | real |  |
+| `greenhouse.API.seniority.FIELD` | greenhouse | API | seniority | FIELD | RT | real |  |
+| `greenhouse.API.seniorityLabel.FIELD` | greenhouse | API | seniorityLabel | FIELD | RT | real |  |
+| `greenhouse.API.source.FIELD` | greenhouse | API | source | FIELD | RT | real |  |
+| `greenhouse.API.sourceType.FIELD` | greenhouse | API | sourceType | FIELD | RT | real |  |
+| `greenhouse.API.timeZoneRequirements.FIELD` | greenhouse | API | timeZoneRequirements | FIELD | RT | real |  |
+| `greenhouse.API.title.FIELD` | greenhouse | API | title | FIELD | RT | real |  |
+| `greenhouse.API.visaSponsorship.FIELD` | greenhouse | API | visaSponsorship | FIELD | RT | real |  |
+| `greenhouse.API.workArrangements.FIELD` | greenhouse | API | workArrangements | FIELD | RT | real |  |
+| `greenhouse.API.workAuthorizationRegions.FIELD` | greenhouse | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `greenhouse.API.workAuthorizationRequirement.FIELD` | greenhouse | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `greenhouse.EXT_A.additionalNotes.FIELD` | greenhouse | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `greenhouse.EXT_A.applicationUrl.FIELD` | greenhouse | EXT_A | applicationUrl | FIELD | RT | real |  |
+| `greenhouse.EXT_A.atsPlatform.FIELD` | greenhouse | EXT_A | atsPlatform | FIELD | RT | real |  |
+| `greenhouse.EXT_A.atsRequisitionId.FIELD` | greenhouse | EXT_A | atsRequisitionId | FIELD | RT | real |  |
+| `greenhouse.EXT_A.benefits.FIELD` | greenhouse | EXT_A | benefits | FIELD | EXP | — |  |
+| `greenhouse.EXT_A.bonus.FIELD` | greenhouse | EXT_A | bonus | FIELD | RT | real |  |
+| `greenhouse.EXT_A.canonicalUrl.FIELD` | greenhouse | EXT_A | canonicalUrl | FIELD | RT | real |  |
+| `greenhouse.EXT_A.closingDate.FIELD` | greenhouse | EXT_A | closingDate | FIELD | RT | real |  |
+| `greenhouse.EXT_A.companyId.FIELD` | greenhouse | EXT_A | companyId | FIELD | NA | — |  |
+| `greenhouse.EXT_A.compensationBasis.FIELD` | greenhouse | EXT_A | compensationBasis | FIELD | RT | real |  |
+| `greenhouse.EXT_A.compensationNotes.FIELD` | greenhouse | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `greenhouse.EXT_A.compensationTiers.FIELD` | greenhouse | EXT_A | compensationTiers | FIELD | RT | real |  |
+| `greenhouse.EXT_A.currency.FIELD` | greenhouse | EXT_A | currency | FIELD | RT | real |  |
+| `greenhouse.EXT_A.department.FIELD` | greenhouse | EXT_A | department | FIELD | RT | real |  |
+| `greenhouse.EXT_A.employerOfRecordRegions.FIELD` | greenhouse | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
+| `greenhouse.EXT_A.employmentType.FIELD` | greenhouse | EXT_A | employmentType | FIELD | RT | real |  |
+| `greenhouse.EXT_A.equity.FIELD` | greenhouse | EXT_A | equity | FIELD | EXP | — |  |
+| `greenhouse.EXT_A.externalListingId.FIELD` | greenhouse | EXT_A | externalListingId | FIELD | RT | real |  |
+| `greenhouse.EXT_A.jobDescription.FIELD` | greenhouse | EXT_A | jobDescription | FIELD | RT | real |  |
+| `greenhouse.EXT_A.location.FIELD` | greenhouse | EXT_A | location | FIELD | RT | real |  |
+| `greenhouse.EXT_A.postingDate.FIELD` | greenhouse | EXT_A | postingDate | FIELD | RT | real |  |
+| `greenhouse.EXT_A.relocationSupport.FIELD` | greenhouse | EXT_A | relocationSupport | FIELD | RT | real |  |
+| `greenhouse.EXT_A.remoteStatus.FIELD` | greenhouse | EXT_A | remoteStatus | FIELD | RT | real |  |
+| `greenhouse.EXT_A.requirements.FIELD` | greenhouse | EXT_A | requirements | FIELD | EXP | — |  |
+| `greenhouse.EXT_A.residencyExclusions.FIELD` | greenhouse | EXT_A | residencyExclusions | FIELD | RT | real |  |
+| `greenhouse.EXT_A.residencyRegions.FIELD` | greenhouse | EXT_A | residencyRegions | FIELD | RT | real |  |
+| `greenhouse.EXT_A.residencyRequirement.FIELD` | greenhouse | EXT_A | residencyRequirement | FIELD | RT | real |  |
+| `greenhouse.EXT_A.responsibilities.FIELD` | greenhouse | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `greenhouse.EXT_A.salaryMax.FIELD` | greenhouse | EXT_A | salaryMax | FIELD | RT | real |  |
+| `greenhouse.EXT_A.salaryMin.FIELD` | greenhouse | EXT_A | salaryMin | FIELD | RT | real |  |
+| `greenhouse.EXT_A.salaryText.FIELD` | greenhouse | EXT_A | salaryText | FIELD | RT | real |  |
+| `greenhouse.EXT_A.seniority.FIELD` | greenhouse | EXT_A | seniority | FIELD | RT | real |  |
+| `greenhouse.EXT_A.seniorityLabel.FIELD` | greenhouse | EXT_A | seniorityLabel | FIELD | RT | real |  |
+| `greenhouse.EXT_A.source.FIELD` | greenhouse | EXT_A | source | FIELD | RT | real |  |
+| `greenhouse.EXT_A.sourceType.FIELD` | greenhouse | EXT_A | sourceType | FIELD | RT | real |  |
+| `greenhouse.EXT_A.timeZoneRequirements.FIELD` | greenhouse | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
+| `greenhouse.EXT_A.title.FIELD` | greenhouse | EXT_A | title | FIELD | RT | real |  |
+| `greenhouse.EXT_A.visaSponsorship.FIELD` | greenhouse | EXT_A | visaSponsorship | FIELD | RT | real |  |
+| `greenhouse.EXT_A.workArrangements.FIELD` | greenhouse | EXT_A | workArrangements | FIELD | RT | real |  |
+| `greenhouse.EXT_A.workAuthorizationRegions.FIELD` | greenhouse | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
+| `greenhouse.EXT_A.workAuthorizationRequirement.FIELD` | greenhouse | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
+| `lever.API.additionalNotes.FIELD` | lever | API | additionalNotes | FIELD | EXP | — |  |
+| `lever.API.applicationUrl.FIELD` | lever | API | applicationUrl | FIELD | RT | real |  |
+| `lever.API.atsPlatform.FIELD` | lever | API | atsPlatform | FIELD | RT | real |  |
+| `lever.API.atsRequisitionId.FIELD` | lever | API | atsRequisitionId | FIELD | RT | real |  |
+| `lever.API.benefits.FIELD` | lever | API | benefits | FIELD | EXP | — |  |
+| `lever.API.bonus.FIELD` | lever | API | bonus | FIELD | RT | real |  |
+| `lever.API.canonicalUrl.FIELD` | lever | API | canonicalUrl | FIELD | RT | real |  |
+| `lever.API.closingDate.FIELD` | lever | API | closingDate | FIELD | RT | real |  |
+| `lever.API.companyId.FIELD` | lever | API | companyId | FIELD | NA | — |  |
+| `lever.API.compensationBasis.FIELD` | lever | API | compensationBasis | FIELD | RT | real |  |
+| `lever.API.compensationNotes.FIELD` | lever | API | compensationNotes | FIELD | EXP | — |  |
+| `lever.API.compensationTiers.FIELD` | lever | API | compensationTiers | FIELD | RT | real |  |
+| `lever.API.currency.FIELD` | lever | API | currency | FIELD | RT | real |  |
+| `lever.API.department.FIELD` | lever | API | department | FIELD | RT | real |  |
+| `lever.API.employerOfRecordRegions.FIELD` | lever | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `lever.API.employmentType.FIELD` | lever | API | employmentType | FIELD | RT | real |  |
+| `lever.API.equity.FIELD` | lever | API | equity | FIELD | EXP | — |  |
+| `lever.API.externalListingId.FIELD` | lever | API | externalListingId | FIELD | RT | real |  |
+| `lever.API.jobDescription.FIELD` | lever | API | jobDescription | FIELD | RT | real |  |
+| `lever.API.location.FIELD` | lever | API | location | FIELD | RT | real |  |
+| `lever.API.postingDate.FIELD` | lever | API | postingDate | FIELD | RT | real |  |
+| `lever.API.relocationSupport.FIELD` | lever | API | relocationSupport | FIELD | DEF | real | Relocation offer: 'Relocation assistance' in the benefits list not read (WP6). |
+| `lever.API.remoteStatus.FIELD` | lever | API | remoteStatus | FIELD | RT | real |  |
+| `lever.API.requirements.FIELD` | lever | API | requirements | FIELD | EXP | — |  |
+| `lever.API.residencyExclusions.FIELD` | lever | API | residencyExclusions | FIELD | RT | real |  |
+| `lever.API.residencyRegions.FIELD` | lever | API | residencyRegions | FIELD | RT | real |  |
+| `lever.API.residencyRequirement.FIELD` | lever | API | residencyRequirement | FIELD | RT | real |  |
+| `lever.API.responsibilities.FIELD` | lever | API | responsibilities | FIELD | EXP | — |  |
+| `lever.API.salaryMax.FIELD` | lever | API | salaryMax | FIELD | RT | real |  |
+| `lever.API.salaryMin.FIELD` | lever | API | salaryMin | FIELD | RT | real |  |
+| `lever.API.salaryText.FIELD` | lever | API | salaryText | FIELD | RT | real |  |
+| `lever.API.seniority.FIELD` | lever | API | seniority | FIELD | RT | real |  |
+| `lever.API.seniorityLabel.FIELD` | lever | API | seniorityLabel | FIELD | RT | real |  |
+| `lever.API.source.FIELD` | lever | API | source | FIELD | RT | real |  |
+| `lever.API.sourceType.FIELD` | lever | API | sourceType | FIELD | RT | real |  |
+| `lever.API.timeZoneRequirements.FIELD` | lever | API | timeZoneRequirements | FIELD | RT | real |  |
+| `lever.API.title.FIELD` | lever | API | title | FIELD | RT | real |  |
+| `lever.API.visaSponsorship.FIELD` | lever | API | visaSponsorship | FIELD | RT | real |  |
+| `lever.API.workArrangements.FIELD` | lever | API | workArrangements | FIELD | RT | real |  |
+| `lever.API.workAuthorizationRegions.FIELD` | lever | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `lever.API.workAuthorizationRequirement.FIELD` | lever | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `lever.EXT_A.additionalNotes.FIELD` | lever | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `lever.EXT_A.applicationUrl.FIELD` | lever | EXT_A | applicationUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.atsPlatform.FIELD` | lever | EXT_A | atsPlatform | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.atsRequisitionId.FIELD` | lever | EXT_A | atsRequisitionId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.benefits.FIELD` | lever | EXT_A | benefits | FIELD | EXP | — |  |
+| `lever.EXT_A.bonus.FIELD` | lever | EXT_A | bonus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.canonicalUrl.FIELD` | lever | EXT_A | canonicalUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.closingDate.FIELD` | lever | EXT_A | closingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.companyId.FIELD` | lever | EXT_A | companyId | FIELD | NA | — |  |
+| `lever.EXT_A.compensationBasis.FIELD` | lever | EXT_A | compensationBasis | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.compensationNotes.FIELD` | lever | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `lever.EXT_A.compensationTiers.FIELD` | lever | EXT_A | compensationTiers | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.currency.FIELD` | lever | EXT_A | currency | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.department.FIELD` | lever | EXT_A | department | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.employerOfRecordRegions.FIELD` | lever | EXT_A | employerOfRecordRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.employmentType.FIELD` | lever | EXT_A | employmentType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.equity.FIELD` | lever | EXT_A | equity | FIELD | EXP | — |  |
+| `lever.EXT_A.externalListingId.FIELD` | lever | EXT_A | externalListingId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.jobDescription.FIELD` | lever | EXT_A | jobDescription | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.location.FIELD` | lever | EXT_A | location | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.postingDate.FIELD` | lever | EXT_A | postingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.relocationSupport.FIELD` | lever | EXT_A | relocationSupport | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.remoteStatus.FIELD` | lever | EXT_A | remoteStatus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.requirements.FIELD` | lever | EXT_A | requirements | FIELD | EXP | — |  |
+| `lever.EXT_A.residencyExclusions.FIELD` | lever | EXT_A | residencyExclusions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.residencyRegions.FIELD` | lever | EXT_A | residencyRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.residencyRequirement.FIELD` | lever | EXT_A | residencyRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.responsibilities.FIELD` | lever | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `lever.EXT_A.salaryMax.FIELD` | lever | EXT_A | salaryMax | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.salaryMin.FIELD` | lever | EXT_A | salaryMin | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.salaryText.FIELD` | lever | EXT_A | salaryText | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.seniority.FIELD` | lever | EXT_A | seniority | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.seniorityLabel.FIELD` | lever | EXT_A | seniorityLabel | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.source.FIELD` | lever | EXT_A | source | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.sourceType.FIELD` | lever | EXT_A | sourceType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.timeZoneRequirements.FIELD` | lever | EXT_A | timeZoneRequirements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.title.FIELD` | lever | EXT_A | title | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.visaSponsorship.FIELD` | lever | EXT_A | visaSponsorship | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.workArrangements.FIELD` | lever | EXT_A | workArrangements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.workAuthorizationRegions.FIELD` | lever | EXT_A | workAuthorizationRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `lever.EXT_A.workAuthorizationRequirement.FIELD` | lever | EXT_A | workAuthorizationRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.API.additionalNotes.FIELD` | ashby | API | additionalNotes | FIELD | EXP | — |  |
+| `ashby.API.applicationUrl.FIELD` | ashby | API | applicationUrl | FIELD | RT | real |  |
+| `ashby.API.atsPlatform.FIELD` | ashby | API | atsPlatform | FIELD | RT | real |  |
+| `ashby.API.atsRequisitionId.FIELD` | ashby | API | atsRequisitionId | FIELD | RT | real |  |
+| `ashby.API.benefits.FIELD` | ashby | API | benefits | FIELD | EXP | — |  |
+| `ashby.API.bonus.FIELD` | ashby | API | bonus | FIELD | RT | real |  |
+| `ashby.API.canonicalUrl.FIELD` | ashby | API | canonicalUrl | FIELD | RT | real |  |
+| `ashby.API.closingDate.FIELD` | ashby | API | closingDate | FIELD | RT | real |  |
+| `ashby.API.companyId.FIELD` | ashby | API | companyId | FIELD | NA | — |  |
+| `ashby.API.compensationBasis.FIELD` | ashby | API | compensationBasis | FIELD | RT | real |  |
+| `ashby.API.compensationNotes.FIELD` | ashby | API | compensationNotes | FIELD | EXP | — |  |
+| `ashby.API.compensationTiers.FIELD` | ashby | API | compensationTiers | FIELD | RT | real |  |
+| `ashby.API.currency.FIELD` | ashby | API | currency | FIELD | RT | real |  |
+| `ashby.API.department.FIELD` | ashby | API | department | FIELD | RT | real |  |
+| `ashby.API.employerOfRecordRegions.FIELD` | ashby | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `ashby.API.employmentType.FIELD` | ashby | API | employmentType | FIELD | RT | real |  |
+| `ashby.API.equity.FIELD` | ashby | API | equity | FIELD | EXP | — |  |
+| `ashby.API.externalListingId.FIELD` | ashby | API | externalListingId | FIELD | RT | real |  |
+| `ashby.API.jobDescription.FIELD` | ashby | API | jobDescription | FIELD | RT | real |  |
+| `ashby.API.location.FIELD` | ashby | API | location | FIELD | DEF | real | S5: secondaryLocations not promoted (WP4, after V4). |
+| `ashby.API.postingDate.FIELD` | ashby | API | postingDate | FIELD | RT | real |  |
+| `ashby.API.relocationSupport.FIELD` | ashby | API | relocationSupport | FIELD | RT | real |  |
+| `ashby.API.remoteStatus.FIELD` | ashby | API | remoteStatus | FIELD | RT | real |  |
+| `ashby.API.requirements.FIELD` | ashby | API | requirements | FIELD | EXP | — |  |
+| `ashby.API.residencyExclusions.FIELD` | ashby | API | residencyExclusions | FIELD | RT | real |  |
+| `ashby.API.residencyRegions.FIELD` | ashby | API | residencyRegions | FIELD | DEF | real | S5 (WP4, after V4). |
+| `ashby.API.residencyRequirement.FIELD` | ashby | API | residencyRequirement | FIELD | DEF | real | S5: 'Remote - Canada' secondary location missing; US_REQUIRED from the primary only (WP4, after V4). |
+| `ashby.API.responsibilities.FIELD` | ashby | API | responsibilities | FIELD | EXP | — |  |
+| `ashby.API.salaryMax.FIELD` | ashby | API | salaryMax | FIELD | RT | real |  |
+| `ashby.API.salaryMin.FIELD` | ashby | API | salaryMin | FIELD | RT | real |  |
+| `ashby.API.salaryText.FIELD` | ashby | API | salaryText | FIELD | RT | real |  |
+| `ashby.API.seniority.FIELD` | ashby | API | seniority | FIELD | RT | real |  |
+| `ashby.API.seniorityLabel.FIELD` | ashby | API | seniorityLabel | FIELD | RT | real |  |
+| `ashby.API.source.FIELD` | ashby | API | source | FIELD | RT | real |  |
+| `ashby.API.sourceType.FIELD` | ashby | API | sourceType | FIELD | RT | real |  |
+| `ashby.API.timeZoneRequirements.FIELD` | ashby | API | timeZoneRequirements | FIELD | RT | real |  |
+| `ashby.API.title.FIELD` | ashby | API | title | FIELD | RT | real |  |
+| `ashby.API.visaSponsorship.FIELD` | ashby | API | visaSponsorship | FIELD | RT | real |  |
+| `ashby.API.workArrangements.FIELD` | ashby | API | workArrangements | FIELD | RT | real |  |
+| `ashby.API.workAuthorizationRegions.FIELD` | ashby | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `ashby.API.workAuthorizationRequirement.FIELD` | ashby | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `ashby.EXT_A.additionalNotes.FIELD` | ashby | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `ashby.EXT_A.applicationUrl.FIELD` | ashby | EXT_A | applicationUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.atsPlatform.FIELD` | ashby | EXT_A | atsPlatform | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.atsRequisitionId.FIELD` | ashby | EXT_A | atsRequisitionId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.benefits.FIELD` | ashby | EXT_A | benefits | FIELD | EXP | — |  |
+| `ashby.EXT_A.bonus.FIELD` | ashby | EXT_A | bonus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.canonicalUrl.FIELD` | ashby | EXT_A | canonicalUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.closingDate.FIELD` | ashby | EXT_A | closingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.companyId.FIELD` | ashby | EXT_A | companyId | FIELD | NA | — |  |
+| `ashby.EXT_A.compensationBasis.FIELD` | ashby | EXT_A | compensationBasis | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.compensationNotes.FIELD` | ashby | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `ashby.EXT_A.compensationTiers.FIELD` | ashby | EXT_A | compensationTiers | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.currency.FIELD` | ashby | EXT_A | currency | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.department.FIELD` | ashby | EXT_A | department | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.employerOfRecordRegions.FIELD` | ashby | EXT_A | employerOfRecordRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.employmentType.FIELD` | ashby | EXT_A | employmentType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.equity.FIELD` | ashby | EXT_A | equity | FIELD | EXP | — |  |
+| `ashby.EXT_A.externalListingId.FIELD` | ashby | EXT_A | externalListingId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.jobDescription.FIELD` | ashby | EXT_A | jobDescription | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.location.FIELD` | ashby | EXT_A | location | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.postingDate.FIELD` | ashby | EXT_A | postingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.relocationSupport.FIELD` | ashby | EXT_A | relocationSupport | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.remoteStatus.FIELD` | ashby | EXT_A | remoteStatus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.requirements.FIELD` | ashby | EXT_A | requirements | FIELD | EXP | — |  |
+| `ashby.EXT_A.residencyExclusions.FIELD` | ashby | EXT_A | residencyExclusions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.residencyRegions.FIELD` | ashby | EXT_A | residencyRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.residencyRequirement.FIELD` | ashby | EXT_A | residencyRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.responsibilities.FIELD` | ashby | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `ashby.EXT_A.salaryMax.FIELD` | ashby | EXT_A | salaryMax | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.salaryMin.FIELD` | ashby | EXT_A | salaryMin | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.salaryText.FIELD` | ashby | EXT_A | salaryText | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.seniority.FIELD` | ashby | EXT_A | seniority | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.seniorityLabel.FIELD` | ashby | EXT_A | seniorityLabel | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.source.FIELD` | ashby | EXT_A | source | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.sourceType.FIELD` | ashby | EXT_A | sourceType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.timeZoneRequirements.FIELD` | ashby | EXT_A | timeZoneRequirements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.title.FIELD` | ashby | EXT_A | title | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.visaSponsorship.FIELD` | ashby | EXT_A | visaSponsorship | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.workArrangements.FIELD` | ashby | EXT_A | workArrangements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.workAuthorizationRegions.FIELD` | ashby | EXT_A | workAuthorizationRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `ashby.EXT_A.workAuthorizationRequirement.FIELD` | ashby | EXT_A | workAuthorizationRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `smartrecruiters.API.additionalNotes.FIELD` | smartrecruiters | API | additionalNotes | FIELD | EXP | — |  |
+| `smartrecruiters.API.applicationUrl.FIELD` | smartrecruiters | API | applicationUrl | FIELD | RT | real |  |
+| `smartrecruiters.API.atsPlatform.FIELD` | smartrecruiters | API | atsPlatform | FIELD | RT | real |  |
+| `smartrecruiters.API.atsRequisitionId.FIELD` | smartrecruiters | API | atsRequisitionId | FIELD | RT | real |  |
+| `smartrecruiters.API.benefits.FIELD` | smartrecruiters | API | benefits | FIELD | EXP | — |  |
+| `smartrecruiters.API.bonus.FIELD` | smartrecruiters | API | bonus | FIELD | RT | real |  |
+| `smartrecruiters.API.canonicalUrl.FIELD` | smartrecruiters | API | canonicalUrl | FIELD | RT | real |  |
+| `smartrecruiters.API.closingDate.FIELD` | smartrecruiters | API | closingDate | FIELD | RT | real |  |
+| `smartrecruiters.API.companyId.FIELD` | smartrecruiters | API | companyId | FIELD | NA | — |  |
+| `smartrecruiters.API.compensationBasis.FIELD` | smartrecruiters | API | compensationBasis | FIELD | RT | real |  |
+| `smartrecruiters.API.compensationNotes.FIELD` | smartrecruiters | API | compensationNotes | FIELD | EXP | — |  |
+| `smartrecruiters.API.compensationTiers.FIELD` | smartrecruiters | API | compensationTiers | FIELD | RT | real |  |
+| `smartrecruiters.API.currency.FIELD` | smartrecruiters | API | currency | FIELD | RT | real |  |
+| `smartrecruiters.API.department.FIELD` | smartrecruiters | API | department | FIELD | RT | real |  |
+| `smartrecruiters.API.employerOfRecordRegions.FIELD` | smartrecruiters | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `smartrecruiters.API.employmentType.FIELD` | smartrecruiters | API | employmentType | FIELD | RT | real |  |
+| `smartrecruiters.API.equity.FIELD` | smartrecruiters | API | equity | FIELD | EXP | — |  |
+| `smartrecruiters.API.externalListingId.FIELD` | smartrecruiters | API | externalListingId | FIELD | RT | real |  |
+| `smartrecruiters.API.jobDescription.FIELD` | smartrecruiters | API | jobDescription | FIELD | RT | real |  |
+| `smartrecruiters.API.location.FIELD` | smartrecruiters | API | location | FIELD | RT | real |  |
+| `smartrecruiters.API.postingDate.FIELD` | smartrecruiters | API | postingDate | FIELD | RT | real |  |
+| `smartrecruiters.API.relocationSupport.FIELD` | smartrecruiters | API | relocationSupport | FIELD | RT | real |  |
+| `smartrecruiters.API.remoteStatus.FIELD` | smartrecruiters | API | remoteStatus | FIELD | RT | real |  |
+| `smartrecruiters.API.requirements.FIELD` | smartrecruiters | API | requirements | FIELD | EXP | — |  |
+| `smartrecruiters.API.residencyExclusions.FIELD` | smartrecruiters | API | residencyExclusions | FIELD | RT | real |  |
+| `smartrecruiters.API.residencyRegions.FIELD` | smartrecruiters | API | residencyRegions | FIELD | RT | real |  |
+| `smartrecruiters.API.residencyRequirement.FIELD` | smartrecruiters | API | residencyRequirement | FIELD | RT | real |  |
+| `smartrecruiters.API.responsibilities.FIELD` | smartrecruiters | API | responsibilities | FIELD | EXP | — |  |
+| `smartrecruiters.API.salaryMax.FIELD` | smartrecruiters | API | salaryMax | FIELD | RT | real |  |
+| `smartrecruiters.API.salaryMin.FIELD` | smartrecruiters | API | salaryMin | FIELD | RT | real |  |
+| `smartrecruiters.API.salaryText.FIELD` | smartrecruiters | API | salaryText | FIELD | RT | real |  |
+| `smartrecruiters.API.seniority.FIELD` | smartrecruiters | API | seniority | FIELD | RT | real |  |
+| `smartrecruiters.API.seniorityLabel.FIELD` | smartrecruiters | API | seniorityLabel | FIELD | RT | real |  |
+| `smartrecruiters.API.source.FIELD` | smartrecruiters | API | source | FIELD | RT | real |  |
+| `smartrecruiters.API.sourceType.FIELD` | smartrecruiters | API | sourceType | FIELD | RT | real |  |
+| `smartrecruiters.API.timeZoneRequirements.FIELD` | smartrecruiters | API | timeZoneRequirements | FIELD | RT | real |  |
+| `smartrecruiters.API.title.FIELD` | smartrecruiters | API | title | FIELD | RT | real |  |
+| `smartrecruiters.API.visaSponsorship.FIELD` | smartrecruiters | API | visaSponsorship | FIELD | DEF | real | S9: 'Future sponsorship for work authorization unavailable' not read (D3, WP6). |
+| `smartrecruiters.API.workArrangements.FIELD` | smartrecruiters | API | workArrangements | FIELD | RT | real |  |
+| `smartrecruiters.API.workAuthorizationRegions.FIELD` | smartrecruiters | API | workAuthorizationRegions | FIELD | DEF | real | S9 (D3, WP6). |
+| `smartrecruiters.API.workAuthorizationRequirement.FIELD` | smartrecruiters | API | workAuthorizationRequirement | FIELD | DEF | real | S9: 'Indefinite U.S. work authorized individuals only' not read (D3, WP6). |
+| `smartrecruiters.EXT_A.additionalNotes.FIELD` | smartrecruiters | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `smartrecruiters.EXT_A.applicationUrl.FIELD` | smartrecruiters | EXT_A | applicationUrl | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.atsPlatform.FIELD` | smartrecruiters | EXT_A | atsPlatform | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.atsRequisitionId.FIELD` | smartrecruiters | EXT_A | atsRequisitionId | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.benefits.FIELD` | smartrecruiters | EXT_A | benefits | FIELD | EXP | — |  |
+| `smartrecruiters.EXT_A.bonus.FIELD` | smartrecruiters | EXT_A | bonus | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.canonicalUrl.FIELD` | smartrecruiters | EXT_A | canonicalUrl | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.closingDate.FIELD` | smartrecruiters | EXT_A | closingDate | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.companyId.FIELD` | smartrecruiters | EXT_A | companyId | FIELD | NA | — |  |
+| `smartrecruiters.EXT_A.compensationBasis.FIELD` | smartrecruiters | EXT_A | compensationBasis | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.compensationNotes.FIELD` | smartrecruiters | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `smartrecruiters.EXT_A.compensationTiers.FIELD` | smartrecruiters | EXT_A | compensationTiers | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.currency.FIELD` | smartrecruiters | EXT_A | currency | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.department.FIELD` | smartrecruiters | EXT_A | department | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.employerOfRecordRegions.FIELD` | smartrecruiters | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.employmentType.FIELD` | smartrecruiters | EXT_A | employmentType | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.equity.FIELD` | smartrecruiters | EXT_A | equity | FIELD | EXP | — |  |
+| `smartrecruiters.EXT_A.externalListingId.FIELD` | smartrecruiters | EXT_A | externalListingId | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.jobDescription.FIELD` | smartrecruiters | EXT_A | jobDescription | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.location.FIELD` | smartrecruiters | EXT_A | location | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.postingDate.FIELD` | smartrecruiters | EXT_A | postingDate | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.relocationSupport.FIELD` | smartrecruiters | EXT_A | relocationSupport | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.remoteStatus.FIELD` | smartrecruiters | EXT_A | remoteStatus | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.requirements.FIELD` | smartrecruiters | EXT_A | requirements | FIELD | EXP | — |  |
+| `smartrecruiters.EXT_A.residencyExclusions.FIELD` | smartrecruiters | EXT_A | residencyExclusions | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.residencyRegions.FIELD` | smartrecruiters | EXT_A | residencyRegions | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.residencyRequirement.FIELD` | smartrecruiters | EXT_A | residencyRequirement | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.responsibilities.FIELD` | smartrecruiters | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `smartrecruiters.EXT_A.salaryMax.FIELD` | smartrecruiters | EXT_A | salaryMax | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.salaryMin.FIELD` | smartrecruiters | EXT_A | salaryMin | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.salaryText.FIELD` | smartrecruiters | EXT_A | salaryText | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.seniority.FIELD` | smartrecruiters | EXT_A | seniority | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.seniorityLabel.FIELD` | smartrecruiters | EXT_A | seniorityLabel | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.source.FIELD` | smartrecruiters | EXT_A | source | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.sourceType.FIELD` | smartrecruiters | EXT_A | sourceType | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.timeZoneRequirements.FIELD` | smartrecruiters | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.title.FIELD` | smartrecruiters | EXT_A | title | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.visaSponsorship.FIELD` | smartrecruiters | EXT_A | visaSponsorship | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.workArrangements.FIELD` | smartrecruiters | EXT_A | workArrangements | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.workAuthorizationRegions.FIELD` | smartrecruiters | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
+| `smartrecruiters.EXT_A.workAuthorizationRequirement.FIELD` | smartrecruiters | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
+| `workday.PUBLIC.additionalNotes.FIELD` | workday | PUBLIC | additionalNotes | FIELD | EXP | — |  |
+| `workday.PUBLIC.applicationUrl.FIELD` | workday | PUBLIC | applicationUrl | FIELD | RT | real |  |
+| `workday.PUBLIC.atsPlatform.FIELD` | workday | PUBLIC | atsPlatform | FIELD | RT | real |  |
+| `workday.PUBLIC.atsRequisitionId.FIELD` | workday | PUBLIC | atsRequisitionId | FIELD | RT | real |  |
+| `workday.PUBLIC.benefits.FIELD` | workday | PUBLIC | benefits | FIELD | EXP | — |  |
+| `workday.PUBLIC.bonus.FIELD` | workday | PUBLIC | bonus | FIELD | RT | real |  |
+| `workday.PUBLIC.canonicalUrl.FIELD` | workday | PUBLIC | canonicalUrl | FIELD | RT | real |  |
+| `workday.PUBLIC.closingDate.FIELD` | workday | PUBLIC | closingDate | FIELD | DEF | real | N2: 'The application deadline … is the same as the posting end date stated as below: 11/30/2026' not read (WP3). |
+| `workday.PUBLIC.companyId.FIELD` | workday | PUBLIC | companyId | FIELD | NA | — |  |
+| `workday.PUBLIC.compensationBasis.FIELD` | workday | PUBLIC | compensationBasis | FIELD | DEF | real | D1: 'annualized base salary ranges' with location tiers; basis not recorded (WP6). |
+| `workday.PUBLIC.compensationNotes.FIELD` | workday | PUBLIC | compensationNotes | FIELD | EXP | — |  |
+| `workday.PUBLIC.compensationTiers.FIELD` | workday | PUBLIC | compensationTiers | FIELD | RT | real |  |
+| `workday.PUBLIC.currency.FIELD` | workday | PUBLIC | currency | FIELD | RT | real |  |
+| `workday.PUBLIC.department.FIELD` | workday | PUBLIC | department | FIELD | RT | real |  |
+| `workday.PUBLIC.employerOfRecordRegions.FIELD` | workday | PUBLIC | employerOfRecordRegions | FIELD | RT | real |  |
+| `workday.PUBLIC.employmentType.FIELD` | workday | PUBLIC | employmentType | FIELD | RT | real |  |
+| `workday.PUBLIC.equity.FIELD` | workday | PUBLIC | equity | FIELD | EXP | — |  |
+| `workday.PUBLIC.externalListingId.FIELD` | workday | PUBLIC | externalListingId | FIELD | RT | real |  |
+| `workday.PUBLIC.jobDescription.FIELD` | workday | PUBLIC | jobDescription | FIELD | RT | real |  |
+| `workday.PUBLIC.location.FIELD` | workday | PUBLIC | location | FIELD | RT | real |  |
+| `workday.PUBLIC.postingDate.FIELD` | workday | PUBLIC | postingDate | FIELD | RT | real |  |
+| `workday.PUBLIC.relocationSupport.FIELD` | workday | PUBLIC | relocationSupport | FIELD | RT | real |  |
+| `workday.PUBLIC.remoteStatus.FIELD` | workday | PUBLIC | remoteStatus | FIELD | RT | real |  |
+| `workday.PUBLIC.requirements.FIELD` | workday | PUBLIC | requirements | FIELD | EXP | — |  |
+| `workday.PUBLIC.residencyExclusions.FIELD` | workday | PUBLIC | residencyExclusions | FIELD | RT | real |  |
+| `workday.PUBLIC.residencyRegions.FIELD` | workday | PUBLIC | residencyRegions | FIELD | RT | real |  |
+| `workday.PUBLIC.residencyRequirement.FIELD` | workday | PUBLIC | residencyRequirement | FIELD | RT | real |  |
+| `workday.PUBLIC.responsibilities.FIELD` | workday | PUBLIC | responsibilities | FIELD | EXP | — |  |
+| `workday.PUBLIC.salaryMax.FIELD` | workday | PUBLIC | salaryMax | FIELD | RT | real |  |
+| `workday.PUBLIC.salaryMin.FIELD` | workday | PUBLIC | salaryMin | FIELD | RT | real |  |
+| `workday.PUBLIC.salaryText.FIELD` | workday | PUBLIC | salaryText | FIELD | RT | real |  |
+| `workday.PUBLIC.seniority.FIELD` | workday | PUBLIC | seniority | FIELD | RT | real |  |
+| `workday.PUBLIC.seniorityLabel.FIELD` | workday | PUBLIC | seniorityLabel | FIELD | RT | real |  |
+| `workday.PUBLIC.source.FIELD` | workday | PUBLIC | source | FIELD | RT | real |  |
+| `workday.PUBLIC.sourceType.FIELD` | workday | PUBLIC | sourceType | FIELD | RT | real |  |
+| `workday.PUBLIC.timeZoneRequirements.FIELD` | workday | PUBLIC | timeZoneRequirements | FIELD | RT | real |  |
+| `workday.PUBLIC.title.FIELD` | workday | PUBLIC | title | FIELD | RT | real |  |
+| `workday.PUBLIC.visaSponsorship.FIELD` | workday | PUBLIC | visaSponsorship | FIELD | RT | real |  |
+| `workday.PUBLIC.workArrangements.FIELD` | workday | PUBLIC | workArrangements | FIELD | RT | real |  |
+| `workday.PUBLIC.workAuthorizationRegions.FIELD` | workday | PUBLIC | workAuthorizationRegions | FIELD | RT | real |  |
+| `workday.PUBLIC.workAuthorizationRequirement.FIELD` | workday | PUBLIC | workAuthorizationRequirement | FIELD | RT | real |  |
+| `workday.EXT_A.additionalNotes.FIELD` | workday | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `workday.EXT_A.applicationUrl.FIELD` | workday | EXT_A | applicationUrl | FIELD | RT | real |  |
+| `workday.EXT_A.atsPlatform.FIELD` | workday | EXT_A | atsPlatform | FIELD | RT | real |  |
+| `workday.EXT_A.atsRequisitionId.FIELD` | workday | EXT_A | atsRequisitionId | FIELD | RT | real |  |
+| `workday.EXT_A.benefits.FIELD` | workday | EXT_A | benefits | FIELD | EXP | — |  |
+| `workday.EXT_A.bonus.FIELD` | workday | EXT_A | bonus | FIELD | RT | real |  |
+| `workday.EXT_A.canonicalUrl.FIELD` | workday | EXT_A | canonicalUrl | FIELD | RT | real |  |
+| `workday.EXT_A.closingDate.FIELD` | workday | EXT_A | closingDate | FIELD | RT | real |  |
+| `workday.EXT_A.companyId.FIELD` | workday | EXT_A | companyId | FIELD | NA | — |  |
+| `workday.EXT_A.compensationBasis.FIELD` | workday | EXT_A | compensationBasis | FIELD | DEF | real | D1: ServiceTitan tiers are base salary ('In addition to base salary and variable commission'); basis not recorded (WP6). |
+| `workday.EXT_A.compensationNotes.FIELD` | workday | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `workday.EXT_A.compensationTiers.FIELD` | workday | EXT_A | compensationTiers | FIELD | RT | real |  |
+| `workday.EXT_A.currency.FIELD` | workday | EXT_A | currency | FIELD | RT | real |  |
+| `workday.EXT_A.department.FIELD` | workday | EXT_A | department | FIELD | RT | real |  |
+| `workday.EXT_A.employerOfRecordRegions.FIELD` | workday | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
+| `workday.EXT_A.employmentType.FIELD` | workday | EXT_A | employmentType | FIELD | RT | real |  |
+| `workday.EXT_A.equity.FIELD` | workday | EXT_A | equity | FIELD | EXP | — |  |
+| `workday.EXT_A.externalListingId.FIELD` | workday | EXT_A | externalListingId | FIELD | RT | real |  |
+| `workday.EXT_A.jobDescription.FIELD` | workday | EXT_A | jobDescription | FIELD | RT | real |  |
+| `workday.EXT_A.location.FIELD` | workday | EXT_A | location | FIELD | RT | real |  |
+| `workday.EXT_A.postingDate.FIELD` | workday | EXT_A | postingDate | FIELD | RT | real |  |
+| `workday.EXT_A.relocationSupport.FIELD` | workday | EXT_A | relocationSupport | FIELD | RT | real |  |
+| `workday.EXT_A.remoteStatus.FIELD` | workday | EXT_A | remoteStatus | FIELD | RT | real |  |
+| `workday.EXT_A.requirements.FIELD` | workday | EXT_A | requirements | FIELD | EXP | — |  |
+| `workday.EXT_A.residencyExclusions.FIELD` | workday | EXT_A | residencyExclusions | FIELD | RT | real |  |
+| `workday.EXT_A.residencyRegions.FIELD` | workday | EXT_A | residencyRegions | FIELD | RT | real |  |
+| `workday.EXT_A.residencyRequirement.FIELD` | workday | EXT_A | residencyRequirement | FIELD | RT | real |  |
+| `workday.EXT_A.responsibilities.FIELD` | workday | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `workday.EXT_A.salaryMax.FIELD` | workday | EXT_A | salaryMax | FIELD | RT | real |  |
+| `workday.EXT_A.salaryMin.FIELD` | workday | EXT_A | salaryMin | FIELD | RT | real |  |
+| `workday.EXT_A.salaryText.FIELD` | workday | EXT_A | salaryText | FIELD | RT | real |  |
+| `workday.EXT_A.seniority.FIELD` | workday | EXT_A | seniority | FIELD | RT | real |  |
+| `workday.EXT_A.seniorityLabel.FIELD` | workday | EXT_A | seniorityLabel | FIELD | RT | real |  |
+| `workday.EXT_A.source.FIELD` | workday | EXT_A | source | FIELD | RT | real |  |
+| `workday.EXT_A.sourceType.FIELD` | workday | EXT_A | sourceType | FIELD | RT | real |  |
+| `workday.EXT_A.timeZoneRequirements.FIELD` | workday | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
+| `workday.EXT_A.title.FIELD` | workday | EXT_A | title | FIELD | RT | real |  |
+| `workday.EXT_A.visaSponsorship.FIELD` | workday | EXT_A | visaSponsorship | FIELD | RT | real |  |
+| `workday.EXT_A.workArrangements.FIELD` | workday | EXT_A | workArrangements | FIELD | RT | real |  |
+| `workday.EXT_A.workAuthorizationRegions.FIELD` | workday | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
+| `workday.EXT_A.workAuthorizationRequirement.FIELD` | workday | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
+| `workable.API.additionalNotes.FIELD` | workable | API | additionalNotes | FIELD | EXP | — |  |
+| `workable.API.applicationUrl.FIELD` | workable | API | applicationUrl | FIELD | RT | real |  |
+| `workable.API.atsPlatform.FIELD` | workable | API | atsPlatform | FIELD | RT | real |  |
+| `workable.API.atsRequisitionId.FIELD` | workable | API | atsRequisitionId | FIELD | RT | real |  |
+| `workable.API.benefits.FIELD` | workable | API | benefits | FIELD | EXP | — |  |
+| `workable.API.bonus.FIELD` | workable | API | bonus | FIELD | RT | real |  |
+| `workable.API.canonicalUrl.FIELD` | workable | API | canonicalUrl | FIELD | RT | real |  |
+| `workable.API.closingDate.FIELD` | workable | API | closingDate | FIELD | RT | real |  |
+| `workable.API.companyId.FIELD` | workable | API | companyId | FIELD | NA | — |  |
+| `workable.API.compensationBasis.FIELD` | workable | API | compensationBasis | FIELD | RT | real |  |
+| `workable.API.compensationNotes.FIELD` | workable | API | compensationNotes | FIELD | EXP | — |  |
+| `workable.API.compensationTiers.FIELD` | workable | API | compensationTiers | FIELD | RT | real |  |
+| `workable.API.currency.FIELD` | workable | API | currency | FIELD | RT | real |  |
+| `workable.API.department.FIELD` | workable | API | department | FIELD | RT | real |  |
+| `workable.API.employerOfRecordRegions.FIELD` | workable | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `workable.API.employmentType.FIELD` | workable | API | employmentType | FIELD | RT | real |  |
+| `workable.API.equity.FIELD` | workable | API | equity | FIELD | EXP | — |  |
+| `workable.API.externalListingId.FIELD` | workable | API | externalListingId | FIELD | RT | real |  |
+| `workable.API.jobDescription.FIELD` | workable | API | jobDescription | FIELD | RT | real |  |
+| `workable.API.location.FIELD` | workable | API | location | FIELD | RT | real |  |
+| `workable.API.postingDate.FIELD` | workable | API | postingDate | FIELD | RT | real |  |
+| `workable.API.relocationSupport.FIELD` | workable | API | relocationSupport | FIELD | RT | real |  |
+| `workable.API.remoteStatus.FIELD` | workable | API | remoteStatus | FIELD | RT | real |  |
+| `workable.API.requirements.FIELD` | workable | API | requirements | FIELD | EXP | — |  |
+| `workable.API.residencyExclusions.FIELD` | workable | API | residencyExclusions | FIELD | RT | real |  |
+| `workable.API.residencyRegions.FIELD` | workable | API | residencyRegions | FIELD | DEF | real | Remote jurisdiction (WP3). |
+| `workable.API.residencyRequirement.FIELD` | workable | API | residencyRequirement | FIELD | DEF | real | Remote jurisdiction: 'full-time remote role based in the US' not read (WP3). |
+| `workable.API.responsibilities.FIELD` | workable | API | responsibilities | FIELD | EXP | — |  |
+| `workable.API.salaryMax.FIELD` | workable | API | salaryMax | FIELD | RT | real |  |
+| `workable.API.salaryMin.FIELD` | workable | API | salaryMin | FIELD | RT | real |  |
+| `workable.API.salaryText.FIELD` | workable | API | salaryText | FIELD | RT | real |  |
+| `workable.API.seniority.FIELD` | workable | API | seniority | FIELD | RT | real |  |
+| `workable.API.seniorityLabel.FIELD` | workable | API | seniorityLabel | FIELD | RT | real |  |
+| `workable.API.source.FIELD` | workable | API | source | FIELD | RT | real |  |
+| `workable.API.sourceType.FIELD` | workable | API | sourceType | FIELD | RT | real |  |
+| `workable.API.timeZoneRequirements.FIELD` | workable | API | timeZoneRequirements | FIELD | RT | real |  |
+| `workable.API.title.FIELD` | workable | API | title | FIELD | RT | real |  |
+| `workable.API.visaSponsorship.FIELD` | workable | API | visaSponsorship | FIELD | RT | real |  |
+| `workable.API.workArrangements.FIELD` | workable | API | workArrangements | FIELD | RT | real |  |
+| `workable.API.workAuthorizationRegions.FIELD` | workable | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `workable.API.workAuthorizationRequirement.FIELD` | workable | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `workable.EXT_A.additionalNotes.FIELD` | workable | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `workable.EXT_A.applicationUrl.FIELD` | workable | EXT_A | applicationUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.atsPlatform.FIELD` | workable | EXT_A | atsPlatform | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.atsRequisitionId.FIELD` | workable | EXT_A | atsRequisitionId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.benefits.FIELD` | workable | EXT_A | benefits | FIELD | EXP | — |  |
+| `workable.EXT_A.bonus.FIELD` | workable | EXT_A | bonus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.canonicalUrl.FIELD` | workable | EXT_A | canonicalUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.closingDate.FIELD` | workable | EXT_A | closingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.companyId.FIELD` | workable | EXT_A | companyId | FIELD | NA | — |  |
+| `workable.EXT_A.compensationBasis.FIELD` | workable | EXT_A | compensationBasis | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.compensationNotes.FIELD` | workable | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `workable.EXT_A.compensationTiers.FIELD` | workable | EXT_A | compensationTiers | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.currency.FIELD` | workable | EXT_A | currency | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.department.FIELD` | workable | EXT_A | department | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.employerOfRecordRegions.FIELD` | workable | EXT_A | employerOfRecordRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.employmentType.FIELD` | workable | EXT_A | employmentType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.equity.FIELD` | workable | EXT_A | equity | FIELD | EXP | — |  |
+| `workable.EXT_A.externalListingId.FIELD` | workable | EXT_A | externalListingId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.jobDescription.FIELD` | workable | EXT_A | jobDescription | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.location.FIELD` | workable | EXT_A | location | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.postingDate.FIELD` | workable | EXT_A | postingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.relocationSupport.FIELD` | workable | EXT_A | relocationSupport | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.remoteStatus.FIELD` | workable | EXT_A | remoteStatus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.requirements.FIELD` | workable | EXT_A | requirements | FIELD | EXP | — |  |
+| `workable.EXT_A.residencyExclusions.FIELD` | workable | EXT_A | residencyExclusions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.residencyRegions.FIELD` | workable | EXT_A | residencyRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.residencyRequirement.FIELD` | workable | EXT_A | residencyRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.responsibilities.FIELD` | workable | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `workable.EXT_A.salaryMax.FIELD` | workable | EXT_A | salaryMax | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.salaryMin.FIELD` | workable | EXT_A | salaryMin | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.salaryText.FIELD` | workable | EXT_A | salaryText | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.seniority.FIELD` | workable | EXT_A | seniority | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.seniorityLabel.FIELD` | workable | EXT_A | seniorityLabel | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.source.FIELD` | workable | EXT_A | source | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.sourceType.FIELD` | workable | EXT_A | sourceType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.timeZoneRequirements.FIELD` | workable | EXT_A | timeZoneRequirements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.title.FIELD` | workable | EXT_A | title | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.visaSponsorship.FIELD` | workable | EXT_A | visaSponsorship | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.workArrangements.FIELD` | workable | EXT_A | workArrangements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.workAuthorizationRegions.FIELD` | workable | EXT_A | workAuthorizationRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `workable.EXT_A.workAuthorizationRequirement.FIELD` | workable | EXT_A | workAuthorizationRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EMBEDDED.additionalNotes.FIELD` | wellfound | EMBEDDED | additionalNotes | FIELD | EXP | — |  |
+| `wellfound.EMBEDDED.applicationUrl.FIELD` | wellfound | EMBEDDED | applicationUrl | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.atsPlatform.FIELD` | wellfound | EMBEDDED | atsPlatform | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.atsRequisitionId.FIELD` | wellfound | EMBEDDED | atsRequisitionId | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.benefits.FIELD` | wellfound | EMBEDDED | benefits | FIELD | EXP | — |  |
+| `wellfound.EMBEDDED.bonus.FIELD` | wellfound | EMBEDDED | bonus | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.canonicalUrl.FIELD` | wellfound | EMBEDDED | canonicalUrl | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.closingDate.FIELD` | wellfound | EMBEDDED | closingDate | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.companyId.FIELD` | wellfound | EMBEDDED | companyId | FIELD | NA | — |  |
+| `wellfound.EMBEDDED.compensationBasis.FIELD` | wellfound | EMBEDDED | compensationBasis | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.compensationNotes.FIELD` | wellfound | EMBEDDED | compensationNotes | FIELD | EXP | — |  |
+| `wellfound.EMBEDDED.compensationTiers.FIELD` | wellfound | EMBEDDED | compensationTiers | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.currency.FIELD` | wellfound | EMBEDDED | currency | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.department.FIELD` | wellfound | EMBEDDED | department | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.employerOfRecordRegions.FIELD` | wellfound | EMBEDDED | employerOfRecordRegions | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.employmentType.FIELD` | wellfound | EMBEDDED | employmentType | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.equity.FIELD` | wellfound | EMBEDDED | equity | FIELD | EXP | — |  |
+| `wellfound.EMBEDDED.externalListingId.FIELD` | wellfound | EMBEDDED | externalListingId | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.jobDescription.FIELD` | wellfound | EMBEDDED | jobDescription | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.location.FIELD` | wellfound | EMBEDDED | location | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.postingDate.FIELD` | wellfound | EMBEDDED | postingDate | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.relocationSupport.FIELD` | wellfound | EMBEDDED | relocationSupport | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.remoteStatus.FIELD` | wellfound | EMBEDDED | remoteStatus | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.requirements.FIELD` | wellfound | EMBEDDED | requirements | FIELD | EXP | — |  |
+| `wellfound.EMBEDDED.residencyExclusions.FIELD` | wellfound | EMBEDDED | residencyExclusions | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.residencyRegions.FIELD` | wellfound | EMBEDDED | residencyRegions | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.residencyRequirement.FIELD` | wellfound | EMBEDDED | residencyRequirement | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.responsibilities.FIELD` | wellfound | EMBEDDED | responsibilities | FIELD | EXP | — |  |
+| `wellfound.EMBEDDED.salaryMax.FIELD` | wellfound | EMBEDDED | salaryMax | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.salaryMin.FIELD` | wellfound | EMBEDDED | salaryMin | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.salaryText.FIELD` | wellfound | EMBEDDED | salaryText | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.seniority.FIELD` | wellfound | EMBEDDED | seniority | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.seniorityLabel.FIELD` | wellfound | EMBEDDED | seniorityLabel | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.source.FIELD` | wellfound | EMBEDDED | source | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.sourceType.FIELD` | wellfound | EMBEDDED | sourceType | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.timeZoneRequirements.FIELD` | wellfound | EMBEDDED | timeZoneRequirements | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.title.FIELD` | wellfound | EMBEDDED | title | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.visaSponsorship.FIELD` | wellfound | EMBEDDED | visaSponsorship | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.workArrangements.FIELD` | wellfound | EMBEDDED | workArrangements | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.workAuthorizationRegions.FIELD` | wellfound | EMBEDDED | workAuthorizationRegions | FIELD | RT | real |  |
+| `wellfound.EMBEDDED.workAuthorizationRequirement.FIELD` | wellfound | EMBEDDED | workAuthorizationRequirement | FIELD | RT | real |  |
+| `wellfound.EXT_A.additionalNotes.FIELD` | wellfound | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `wellfound.EXT_A.applicationUrl.FIELD` | wellfound | EXT_A | applicationUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.atsPlatform.FIELD` | wellfound | EXT_A | atsPlatform | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.atsRequisitionId.FIELD` | wellfound | EXT_A | atsRequisitionId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.benefits.FIELD` | wellfound | EXT_A | benefits | FIELD | EXP | — |  |
+| `wellfound.EXT_A.bonus.FIELD` | wellfound | EXT_A | bonus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.canonicalUrl.FIELD` | wellfound | EXT_A | canonicalUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.closingDate.FIELD` | wellfound | EXT_A | closingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.companyId.FIELD` | wellfound | EXT_A | companyId | FIELD | NA | — |  |
+| `wellfound.EXT_A.compensationBasis.FIELD` | wellfound | EXT_A | compensationBasis | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.compensationNotes.FIELD` | wellfound | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `wellfound.EXT_A.compensationTiers.FIELD` | wellfound | EXT_A | compensationTiers | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.currency.FIELD` | wellfound | EXT_A | currency | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.department.FIELD` | wellfound | EXT_A | department | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.employerOfRecordRegions.FIELD` | wellfound | EXT_A | employerOfRecordRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.employmentType.FIELD` | wellfound | EXT_A | employmentType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.equity.FIELD` | wellfound | EXT_A | equity | FIELD | EXP | — |  |
+| `wellfound.EXT_A.externalListingId.FIELD` | wellfound | EXT_A | externalListingId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.jobDescription.FIELD` | wellfound | EXT_A | jobDescription | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.location.FIELD` | wellfound | EXT_A | location | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.postingDate.FIELD` | wellfound | EXT_A | postingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.relocationSupport.FIELD` | wellfound | EXT_A | relocationSupport | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.remoteStatus.FIELD` | wellfound | EXT_A | remoteStatus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.requirements.FIELD` | wellfound | EXT_A | requirements | FIELD | EXP | — |  |
+| `wellfound.EXT_A.residencyExclusions.FIELD` | wellfound | EXT_A | residencyExclusions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.residencyRegions.FIELD` | wellfound | EXT_A | residencyRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.residencyRequirement.FIELD` | wellfound | EXT_A | residencyRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.responsibilities.FIELD` | wellfound | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `wellfound.EXT_A.salaryMax.FIELD` | wellfound | EXT_A | salaryMax | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.salaryMin.FIELD` | wellfound | EXT_A | salaryMin | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.salaryText.FIELD` | wellfound | EXT_A | salaryText | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.seniority.FIELD` | wellfound | EXT_A | seniority | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.seniorityLabel.FIELD` | wellfound | EXT_A | seniorityLabel | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.source.FIELD` | wellfound | EXT_A | source | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.sourceType.FIELD` | wellfound | EXT_A | sourceType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.timeZoneRequirements.FIELD` | wellfound | EXT_A | timeZoneRequirements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.title.FIELD` | wellfound | EXT_A | title | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.visaSponsorship.FIELD` | wellfound | EXT_A | visaSponsorship | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.workArrangements.FIELD` | wellfound | EXT_A | workArrangements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.workAuthorizationRegions.FIELD` | wellfound | EXT_A | workAuthorizationRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `wellfound.EXT_A.workAuthorizationRequirement.FIELD` | wellfound | EXT_A | workAuthorizationRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `remote-ok.API.additionalNotes.FIELD` | remote-ok | API | additionalNotes | FIELD | EXP | — |  |
+| `remote-ok.API.applicationUrl.FIELD` | remote-ok | API | applicationUrl | FIELD | RT | real |  |
+| `remote-ok.API.atsPlatform.FIELD` | remote-ok | API | atsPlatform | FIELD | RT | real |  |
+| `remote-ok.API.atsRequisitionId.FIELD` | remote-ok | API | atsRequisitionId | FIELD | RT | real |  |
+| `remote-ok.API.benefits.FIELD` | remote-ok | API | benefits | FIELD | EXP | — |  |
+| `remote-ok.API.bonus.FIELD` | remote-ok | API | bonus | FIELD | RT | real |  |
+| `remote-ok.API.canonicalUrl.FIELD` | remote-ok | API | canonicalUrl | FIELD | RT | real |  |
+| `remote-ok.API.closingDate.FIELD` | remote-ok | API | closingDate | FIELD | RT | real |  |
+| `remote-ok.API.companyId.FIELD` | remote-ok | API | companyId | FIELD | NA | — |  |
+| `remote-ok.API.compensationBasis.FIELD` | remote-ok | API | compensationBasis | FIELD | RT | real |  |
+| `remote-ok.API.compensationNotes.FIELD` | remote-ok | API | compensationNotes | FIELD | EXP | — |  |
+| `remote-ok.API.compensationTiers.FIELD` | remote-ok | API | compensationTiers | FIELD | RT | real |  |
+| `remote-ok.API.currency.FIELD` | remote-ok | API | currency | FIELD | RT | real |  |
+| `remote-ok.API.department.FIELD` | remote-ok | API | department | FIELD | RT | real |  |
+| `remote-ok.API.employerOfRecordRegions.FIELD` | remote-ok | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `remote-ok.API.employmentType.FIELD` | remote-ok | API | employmentType | FIELD | RT | real |  |
+| `remote-ok.API.equity.FIELD` | remote-ok | API | equity | FIELD | EXP | — |  |
+| `remote-ok.API.externalListingId.FIELD` | remote-ok | API | externalListingId | FIELD | RT | real |  |
+| `remote-ok.API.jobDescription.FIELD` | remote-ok | API | jobDescription | FIELD | RT | real |  |
+| `remote-ok.API.location.FIELD` | remote-ok | API | location | FIELD | RT | real |  |
+| `remote-ok.API.postingDate.FIELD` | remote-ok | API | postingDate | FIELD | RT | real |  |
+| `remote-ok.API.relocationSupport.FIELD` | remote-ok | API | relocationSupport | FIELD | RT | real |  |
+| `remote-ok.API.remoteStatus.FIELD` | remote-ok | API | remoteStatus | FIELD | RT | real |  |
+| `remote-ok.API.requirements.FIELD` | remote-ok | API | requirements | FIELD | EXP | — |  |
+| `remote-ok.API.residencyExclusions.FIELD` | remote-ok | API | residencyExclusions | FIELD | RT | real |  |
+| `remote-ok.API.residencyRegions.FIELD` | remote-ok | API | residencyRegions | FIELD | DEF | real | S2 (WP3). |
+| `remote-ok.API.residencyRequirement.FIELD` | remote-ok | API | residencyRequirement | FIELD | DEF | real | S2: 'can be located anywhere in the US or Canada' not read (WP3). |
+| `remote-ok.API.responsibilities.FIELD` | remote-ok | API | responsibilities | FIELD | EXP | — |  |
+| `remote-ok.API.salaryMax.FIELD` | remote-ok | API | salaryMax | FIELD | RT | real |  |
+| `remote-ok.API.salaryMin.FIELD` | remote-ok | API | salaryMin | FIELD | RT | real |  |
+| `remote-ok.API.salaryText.FIELD` | remote-ok | API | salaryText | FIELD | RT | real |  |
+| `remote-ok.API.seniority.FIELD` | remote-ok | API | seniority | FIELD | RT | real |  |
+| `remote-ok.API.seniorityLabel.FIELD` | remote-ok | API | seniorityLabel | FIELD | RT | real |  |
+| `remote-ok.API.source.FIELD` | remote-ok | API | source | FIELD | RT | real |  |
+| `remote-ok.API.sourceType.FIELD` | remote-ok | API | sourceType | FIELD | RT | real |  |
+| `remote-ok.API.timeZoneRequirements.FIELD` | remote-ok | API | timeZoneRequirements | FIELD | RT | real |  |
+| `remote-ok.API.title.FIELD` | remote-ok | API | title | FIELD | RT | real |  |
+| `remote-ok.API.visaSponsorship.FIELD` | remote-ok | API | visaSponsorship | FIELD | RT | real |  |
+| `remote-ok.API.workArrangements.FIELD` | remote-ok | API | workArrangements | FIELD | RT | real |  |
+| `remote-ok.API.workAuthorizationRegions.FIELD` | remote-ok | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `remote-ok.API.workAuthorizationRequirement.FIELD` | remote-ok | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `remote-ok.EXT_A.additionalNotes.FIELD` | remote-ok | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `remote-ok.EXT_A.applicationUrl.FIELD` | remote-ok | EXT_A | applicationUrl | FIELD | RT | real |  |
+| `remote-ok.EXT_A.atsPlatform.FIELD` | remote-ok | EXT_A | atsPlatform | FIELD | RT | real |  |
+| `remote-ok.EXT_A.atsRequisitionId.FIELD` | remote-ok | EXT_A | atsRequisitionId | FIELD | RT | real |  |
+| `remote-ok.EXT_A.benefits.FIELD` | remote-ok | EXT_A | benefits | FIELD | EXP | — |  |
+| `remote-ok.EXT_A.bonus.FIELD` | remote-ok | EXT_A | bonus | FIELD | RT | real |  |
+| `remote-ok.EXT_A.canonicalUrl.FIELD` | remote-ok | EXT_A | canonicalUrl | FIELD | RT | real |  |
+| `remote-ok.EXT_A.closingDate.FIELD` | remote-ok | EXT_A | closingDate | FIELD | RT | real |  |
+| `remote-ok.EXT_A.companyId.FIELD` | remote-ok | EXT_A | companyId | FIELD | NA | — |  |
+| `remote-ok.EXT_A.compensationBasis.FIELD` | remote-ok | EXT_A | compensationBasis | FIELD | RT | real |  |
+| `remote-ok.EXT_A.compensationNotes.FIELD` | remote-ok | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `remote-ok.EXT_A.compensationTiers.FIELD` | remote-ok | EXT_A | compensationTiers | FIELD | RT | real |  |
+| `remote-ok.EXT_A.currency.FIELD` | remote-ok | EXT_A | currency | FIELD | RT | real |  |
+| `remote-ok.EXT_A.department.FIELD` | remote-ok | EXT_A | department | FIELD | RT | real |  |
+| `remote-ok.EXT_A.employerOfRecordRegions.FIELD` | remote-ok | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
+| `remote-ok.EXT_A.employmentType.FIELD` | remote-ok | EXT_A | employmentType | FIELD | RT | real |  |
+| `remote-ok.EXT_A.equity.FIELD` | remote-ok | EXT_A | equity | FIELD | EXP | — |  |
+| `remote-ok.EXT_A.externalListingId.FIELD` | remote-ok | EXT_A | externalListingId | FIELD | RT | real |  |
+| `remote-ok.EXT_A.jobDescription.FIELD` | remote-ok | EXT_A | jobDescription | FIELD | RT | real |  |
+| `remote-ok.EXT_A.location.FIELD` | remote-ok | EXT_A | location | FIELD | RT | real |  |
+| `remote-ok.EXT_A.postingDate.FIELD` | remote-ok | EXT_A | postingDate | FIELD | RT | real |  |
+| `remote-ok.EXT_A.relocationSupport.FIELD` | remote-ok | EXT_A | relocationSupport | FIELD | RT | real |  |
+| `remote-ok.EXT_A.remoteStatus.FIELD` | remote-ok | EXT_A | remoteStatus | FIELD | RT | real |  |
+| `remote-ok.EXT_A.requirements.FIELD` | remote-ok | EXT_A | requirements | FIELD | EXP | — |  |
+| `remote-ok.EXT_A.residencyExclusions.FIELD` | remote-ok | EXT_A | residencyExclusions | FIELD | DEF | real | INNERGY 'candidates located in California, Colorado, New York, Illinois, Washington … are not eligible' not read (WP3). |
+| `remote-ok.EXT_A.residencyRegions.FIELD` | remote-ok | EXT_A | residencyRegions | FIELD | DEF | real | Remote jurisdiction (WP3). |
+| `remote-ok.EXT_A.residencyRequirement.FIELD` | remote-ok | EXT_A | residencyRequirement | FIELD | DEF | real | Remote jurisdiction: INNERGY 'This is a U.S.-based remote role … only able to consider candidates residing in certain U.S. states' not read (WP3). |
+| `remote-ok.EXT_A.responsibilities.FIELD` | remote-ok | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `remote-ok.EXT_A.salaryMax.FIELD` | remote-ok | EXT_A | salaryMax | FIELD | RT | real |  |
+| `remote-ok.EXT_A.salaryMin.FIELD` | remote-ok | EXT_A | salaryMin | FIELD | RT | real |  |
+| `remote-ok.EXT_A.salaryText.FIELD` | remote-ok | EXT_A | salaryText | FIELD | RT | real |  |
+| `remote-ok.EXT_A.seniority.FIELD` | remote-ok | EXT_A | seniority | FIELD | RT | real |  |
+| `remote-ok.EXT_A.seniorityLabel.FIELD` | remote-ok | EXT_A | seniorityLabel | FIELD | RT | real |  |
+| `remote-ok.EXT_A.source.FIELD` | remote-ok | EXT_A | source | FIELD | RT | real |  |
+| `remote-ok.EXT_A.sourceType.FIELD` | remote-ok | EXT_A | sourceType | FIELD | RT | real |  |
+| `remote-ok.EXT_A.timeZoneRequirements.FIELD` | remote-ok | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
+| `remote-ok.EXT_A.title.FIELD` | remote-ok | EXT_A | title | FIELD | RT | real |  |
+| `remote-ok.EXT_A.visaSponsorship.FIELD` | remote-ok | EXT_A | visaSponsorship | FIELD | RT | real |  |
+| `remote-ok.EXT_A.workArrangements.FIELD` | remote-ok | EXT_A | workArrangements | FIELD | RT | real |  |
+| `remote-ok.EXT_A.workAuthorizationRegions.FIELD` | remote-ok | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
+| `remote-ok.EXT_A.workAuthorizationRequirement.FIELD` | remote-ok | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
+| `we-work-remotely.FEED.additionalNotes.FIELD` | we-work-remotely | FEED | additionalNotes | FIELD | EXP | — |  |
+| `we-work-remotely.FEED.applicationUrl.FIELD` | we-work-remotely | FEED | applicationUrl | FIELD | RT | real |  |
+| `we-work-remotely.FEED.atsPlatform.FIELD` | we-work-remotely | FEED | atsPlatform | FIELD | RT | real |  |
+| `we-work-remotely.FEED.atsRequisitionId.FIELD` | we-work-remotely | FEED | atsRequisitionId | FIELD | RT | real |  |
+| `we-work-remotely.FEED.benefits.FIELD` | we-work-remotely | FEED | benefits | FIELD | EXP | — |  |
+| `we-work-remotely.FEED.bonus.FIELD` | we-work-remotely | FEED | bonus | FIELD | RT | real |  |
+| `we-work-remotely.FEED.canonicalUrl.FIELD` | we-work-remotely | FEED | canonicalUrl | FIELD | RT | real |  |
+| `we-work-remotely.FEED.closingDate.FIELD` | we-work-remotely | FEED | closingDate | FIELD | RT | real |  |
+| `we-work-remotely.FEED.companyId.FIELD` | we-work-remotely | FEED | companyId | FIELD | NA | — |  |
+| `we-work-remotely.FEED.compensationBasis.FIELD` | we-work-remotely | FEED | compensationBasis | FIELD | RT | real |  |
+| `we-work-remotely.FEED.compensationNotes.FIELD` | we-work-remotely | FEED | compensationNotes | FIELD | EXP | — |  |
+| `we-work-remotely.FEED.compensationTiers.FIELD` | we-work-remotely | FEED | compensationTiers | FIELD | RT | real |  |
+| `we-work-remotely.FEED.currency.FIELD` | we-work-remotely | FEED | currency | FIELD | DEF | real | N1 (WP3). |
+| `we-work-remotely.FEED.department.FIELD` | we-work-remotely | FEED | department | FIELD | RT | real |  |
+| `we-work-remotely.FEED.employerOfRecordRegions.FIELD` | we-work-remotely | FEED | employerOfRecordRegions | FIELD | RT | real |  |
+| `we-work-remotely.FEED.employmentType.FIELD` | we-work-remotely | FEED | employmentType | FIELD | RT | real |  |
+| `we-work-remotely.FEED.equity.FIELD` | we-work-remotely | FEED | equity | FIELD | EXP | — |  |
+| `we-work-remotely.FEED.externalListingId.FIELD` | we-work-remotely | FEED | externalListingId | FIELD | RT | real |  |
+| `we-work-remotely.FEED.jobDescription.FIELD` | we-work-remotely | FEED | jobDescription | FIELD | RT | real |  |
+| `we-work-remotely.FEED.location.FIELD` | we-work-remotely | FEED | location | FIELD | DEF | real | S6: the RSS region is merged into location ('Anywhere in the World, Maryland') (WP4). |
+| `we-work-remotely.FEED.postingDate.FIELD` | we-work-remotely | FEED | postingDate | FIELD | RT | real |  |
+| `we-work-remotely.FEED.relocationSupport.FIELD` | we-work-remotely | FEED | relocationSupport | FIELD | RT | real |  |
+| `we-work-remotely.FEED.remoteStatus.FIELD` | we-work-remotely | FEED | remoteStatus | FIELD | RT | real |  |
+| `we-work-remotely.FEED.requirements.FIELD` | we-work-remotely | FEED | requirements | FIELD | EXP | — |  |
+| `we-work-remotely.FEED.residencyExclusions.FIELD` | we-work-remotely | FEED | residencyExclusions | FIELD | RT | real |  |
+| `we-work-remotely.FEED.residencyRegions.FIELD` | we-work-remotely | FEED | residencyRegions | FIELD | DEF | real | S6 (WP4). |
+| `we-work-remotely.FEED.residencyRequirement.FIELD` | we-work-remotely | FEED | residencyRequirement | FIELD | DEF | real | S6: region 'USA Only' never read as hiring eligibility (WP4). |
+| `we-work-remotely.FEED.responsibilities.FIELD` | we-work-remotely | FEED | responsibilities | FIELD | EXP | — |  |
+| `we-work-remotely.FEED.salaryMax.FIELD` | we-work-remotely | FEED | salaryMax | FIELD | DEF | real | N1 (WP3). |
+| `we-work-remotely.FEED.salaryMin.FIELD` | we-work-remotely | FEED | salaryMin | FIELD | DEF | real | N1: 'Compensation: $45–60K' (shared K suffix) not read (WP3). |
+| `we-work-remotely.FEED.salaryText.FIELD` | we-work-remotely | FEED | salaryText | FIELD | RT | real |  |
+| `we-work-remotely.FEED.seniority.FIELD` | we-work-remotely | FEED | seniority | FIELD | RT | real |  |
+| `we-work-remotely.FEED.seniorityLabel.FIELD` | we-work-remotely | FEED | seniorityLabel | FIELD | RT | real |  |
+| `we-work-remotely.FEED.source.FIELD` | we-work-remotely | FEED | source | FIELD | RT | real |  |
+| `we-work-remotely.FEED.sourceType.FIELD` | we-work-remotely | FEED | sourceType | FIELD | RT | real |  |
+| `we-work-remotely.FEED.timeZoneRequirements.FIELD` | we-work-remotely | FEED | timeZoneRequirements | FIELD | RT | real |  |
+| `we-work-remotely.FEED.title.FIELD` | we-work-remotely | FEED | title | FIELD | RT | real |  |
+| `we-work-remotely.FEED.visaSponsorship.FIELD` | we-work-remotely | FEED | visaSponsorship | FIELD | RT | real |  |
+| `we-work-remotely.FEED.workArrangements.FIELD` | we-work-remotely | FEED | workArrangements | FIELD | RT | real |  |
+| `we-work-remotely.FEED.workAuthorizationRegions.FIELD` | we-work-remotely | FEED | workAuthorizationRegions | FIELD | RT | real |  |
+| `we-work-remotely.FEED.workAuthorizationRequirement.FIELD` | we-work-remotely | FEED | workAuthorizationRequirement | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.additionalNotes.FIELD` | we-work-remotely | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `we-work-remotely.EXT_A.applicationUrl.FIELD` | we-work-remotely | EXT_A | applicationUrl | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.atsPlatform.FIELD` | we-work-remotely | EXT_A | atsPlatform | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.atsRequisitionId.FIELD` | we-work-remotely | EXT_A | atsRequisitionId | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.benefits.FIELD` | we-work-remotely | EXT_A | benefits | FIELD | EXP | — |  |
+| `we-work-remotely.EXT_A.bonus.FIELD` | we-work-remotely | EXT_A | bonus | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.canonicalUrl.FIELD` | we-work-remotely | EXT_A | canonicalUrl | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.closingDate.FIELD` | we-work-remotely | EXT_A | closingDate | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.companyId.FIELD` | we-work-remotely | EXT_A | companyId | FIELD | NA | — |  |
+| `we-work-remotely.EXT_A.compensationBasis.FIELD` | we-work-remotely | EXT_A | compensationBasis | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.compensationNotes.FIELD` | we-work-remotely | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `we-work-remotely.EXT_A.compensationTiers.FIELD` | we-work-remotely | EXT_A | compensationTiers | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.currency.FIELD` | we-work-remotely | EXT_A | currency | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.department.FIELD` | we-work-remotely | EXT_A | department | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.employerOfRecordRegions.FIELD` | we-work-remotely | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.employmentType.FIELD` | we-work-remotely | EXT_A | employmentType | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.equity.FIELD` | we-work-remotely | EXT_A | equity | FIELD | EXP | — |  |
+| `we-work-remotely.EXT_A.externalListingId.FIELD` | we-work-remotely | EXT_A | externalListingId | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.jobDescription.FIELD` | we-work-remotely | EXT_A | jobDescription | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.location.FIELD` | we-work-remotely | EXT_A | location | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.postingDate.FIELD` | we-work-remotely | EXT_A | postingDate | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.relocationSupport.FIELD` | we-work-remotely | EXT_A | relocationSupport | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.remoteStatus.FIELD` | we-work-remotely | EXT_A | remoteStatus | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.requirements.FIELD` | we-work-remotely | EXT_A | requirements | FIELD | EXP | — |  |
+| `we-work-remotely.EXT_A.residencyExclusions.FIELD` | we-work-remotely | EXT_A | residencyExclusions | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.residencyRegions.FIELD` | we-work-remotely | EXT_A | residencyRegions | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.residencyRequirement.FIELD` | we-work-remotely | EXT_A | residencyRequirement | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.responsibilities.FIELD` | we-work-remotely | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `we-work-remotely.EXT_A.salaryMax.FIELD` | we-work-remotely | EXT_A | salaryMax | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.salaryMin.FIELD` | we-work-remotely | EXT_A | salaryMin | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.salaryText.FIELD` | we-work-remotely | EXT_A | salaryText | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.seniority.FIELD` | we-work-remotely | EXT_A | seniority | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.seniorityLabel.FIELD` | we-work-remotely | EXT_A | seniorityLabel | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.source.FIELD` | we-work-remotely | EXT_A | source | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.sourceType.FIELD` | we-work-remotely | EXT_A | sourceType | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.timeZoneRequirements.FIELD` | we-work-remotely | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.title.FIELD` | we-work-remotely | EXT_A | title | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.visaSponsorship.FIELD` | we-work-remotely | EXT_A | visaSponsorship | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.workArrangements.FIELD` | we-work-remotely | EXT_A | workArrangements | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.workAuthorizationRegions.FIELD` | we-work-remotely | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
+| `we-work-remotely.EXT_A.workAuthorizationRequirement.FIELD` | we-work-remotely | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
+| `himalayas.API.additionalNotes.FIELD` | himalayas | API | additionalNotes | FIELD | EXP | — |  |
+| `himalayas.API.applicationUrl.FIELD` | himalayas | API | applicationUrl | FIELD | RT | real |  |
+| `himalayas.API.atsPlatform.FIELD` | himalayas | API | atsPlatform | FIELD | RT | real |  |
+| `himalayas.API.atsRequisitionId.FIELD` | himalayas | API | atsRequisitionId | FIELD | RT | real |  |
+| `himalayas.API.benefits.FIELD` | himalayas | API | benefits | FIELD | EXP | — |  |
+| `himalayas.API.bonus.FIELD` | himalayas | API | bonus | FIELD | RT | real |  |
+| `himalayas.API.canonicalUrl.FIELD` | himalayas | API | canonicalUrl | FIELD | RT | real |  |
+| `himalayas.API.closingDate.FIELD` | himalayas | API | closingDate | FIELD | RT | real |  |
+| `himalayas.API.companyId.FIELD` | himalayas | API | companyId | FIELD | NA | — |  |
+| `himalayas.API.compensationBasis.FIELD` | himalayas | API | compensationBasis | FIELD | RT | real |  |
+| `himalayas.API.compensationNotes.FIELD` | himalayas | API | compensationNotes | FIELD | EXP | — |  |
+| `himalayas.API.compensationTiers.FIELD` | himalayas | API | compensationTiers | FIELD | RT | real |  |
+| `himalayas.API.currency.FIELD` | himalayas | API | currency | FIELD | RT | real |  |
+| `himalayas.API.department.FIELD` | himalayas | API | department | FIELD | RT | real |  |
+| `himalayas.API.employerOfRecordRegions.FIELD` | himalayas | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `himalayas.API.employmentType.FIELD` | himalayas | API | employmentType | FIELD | RT | real |  |
+| `himalayas.API.equity.FIELD` | himalayas | API | equity | FIELD | EXP | — |  |
+| `himalayas.API.externalListingId.FIELD` | himalayas | API | externalListingId | FIELD | RT | real |  |
+| `himalayas.API.jobDescription.FIELD` | himalayas | API | jobDescription | FIELD | RT | real |  |
+| `himalayas.API.location.FIELD` | himalayas | API | location | FIELD | RT | real |  |
+| `himalayas.API.postingDate.FIELD` | himalayas | API | postingDate | FIELD | RT | real |  |
+| `himalayas.API.relocationSupport.FIELD` | himalayas | API | relocationSupport | FIELD | RT | real |  |
+| `himalayas.API.remoteStatus.FIELD` | himalayas | API | remoteStatus | FIELD | RT | real |  |
+| `himalayas.API.requirements.FIELD` | himalayas | API | requirements | FIELD | EXP | — |  |
+| `himalayas.API.residencyExclusions.FIELD` | himalayas | API | residencyExclusions | FIELD | RT | real |  |
+| `himalayas.API.residencyRegions.FIELD` | himalayas | API | residencyRegions | FIELD | DEF | real | S4 (D4, WP6). |
+| `himalayas.API.residencyRequirement.FIELD` | himalayas | API | residencyRequirement | FIELD | DEF | real | S4: 'Estonia, Latvia, Lithuania, Poland, Spain' makes the whole list Unknown (D4, WP6). |
+| `himalayas.API.responsibilities.FIELD` | himalayas | API | responsibilities | FIELD | EXP | — |  |
+| `himalayas.API.salaryMax.FIELD` | himalayas | API | salaryMax | FIELD | RT | real |  |
+| `himalayas.API.salaryMin.FIELD` | himalayas | API | salaryMin | FIELD | RT | real |  |
+| `himalayas.API.salaryText.FIELD` | himalayas | API | salaryText | FIELD | RT | real |  |
+| `himalayas.API.seniority.FIELD` | himalayas | API | seniority | FIELD | RT | real |  |
+| `himalayas.API.seniorityLabel.FIELD` | himalayas | API | seniorityLabel | FIELD | RT | real |  |
+| `himalayas.API.source.FIELD` | himalayas | API | source | FIELD | RT | real |  |
+| `himalayas.API.sourceType.FIELD` | himalayas | API | sourceType | FIELD | RT | real |  |
+| `himalayas.API.timeZoneRequirements.FIELD` | himalayas | API | timeZoneRequirements | FIELD | RT | real |  |
+| `himalayas.API.title.FIELD` | himalayas | API | title | FIELD | RT | real |  |
+| `himalayas.API.visaSponsorship.FIELD` | himalayas | API | visaSponsorship | FIELD | RT | real |  |
+| `himalayas.API.workArrangements.FIELD` | himalayas | API | workArrangements | FIELD | RT | real |  |
+| `himalayas.API.workAuthorizationRegions.FIELD` | himalayas | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `himalayas.API.workAuthorizationRequirement.FIELD` | himalayas | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `himalayas.EXT_A.additionalNotes.FIELD` | himalayas | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `himalayas.EXT_A.applicationUrl.FIELD` | himalayas | EXT_A | applicationUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.atsPlatform.FIELD` | himalayas | EXT_A | atsPlatform | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.atsRequisitionId.FIELD` | himalayas | EXT_A | atsRequisitionId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.benefits.FIELD` | himalayas | EXT_A | benefits | FIELD | EXP | — |  |
+| `himalayas.EXT_A.bonus.FIELD` | himalayas | EXT_A | bonus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.canonicalUrl.FIELD` | himalayas | EXT_A | canonicalUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.closingDate.FIELD` | himalayas | EXT_A | closingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.companyId.FIELD` | himalayas | EXT_A | companyId | FIELD | NA | — |  |
+| `himalayas.EXT_A.compensationBasis.FIELD` | himalayas | EXT_A | compensationBasis | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.compensationNotes.FIELD` | himalayas | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `himalayas.EXT_A.compensationTiers.FIELD` | himalayas | EXT_A | compensationTiers | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.currency.FIELD` | himalayas | EXT_A | currency | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.department.FIELD` | himalayas | EXT_A | department | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.employerOfRecordRegions.FIELD` | himalayas | EXT_A | employerOfRecordRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.employmentType.FIELD` | himalayas | EXT_A | employmentType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.equity.FIELD` | himalayas | EXT_A | equity | FIELD | EXP | — |  |
+| `himalayas.EXT_A.externalListingId.FIELD` | himalayas | EXT_A | externalListingId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.jobDescription.FIELD` | himalayas | EXT_A | jobDescription | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.location.FIELD` | himalayas | EXT_A | location | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.postingDate.FIELD` | himalayas | EXT_A | postingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.relocationSupport.FIELD` | himalayas | EXT_A | relocationSupport | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.remoteStatus.FIELD` | himalayas | EXT_A | remoteStatus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.requirements.FIELD` | himalayas | EXT_A | requirements | FIELD | EXP | — |  |
+| `himalayas.EXT_A.residencyExclusions.FIELD` | himalayas | EXT_A | residencyExclusions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.residencyRegions.FIELD` | himalayas | EXT_A | residencyRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.residencyRequirement.FIELD` | himalayas | EXT_A | residencyRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.responsibilities.FIELD` | himalayas | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `himalayas.EXT_A.salaryMax.FIELD` | himalayas | EXT_A | salaryMax | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.salaryMin.FIELD` | himalayas | EXT_A | salaryMin | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.salaryText.FIELD` | himalayas | EXT_A | salaryText | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.seniority.FIELD` | himalayas | EXT_A | seniority | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.seniorityLabel.FIELD` | himalayas | EXT_A | seniorityLabel | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.source.FIELD` | himalayas | EXT_A | source | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.sourceType.FIELD` | himalayas | EXT_A | sourceType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.timeZoneRequirements.FIELD` | himalayas | EXT_A | timeZoneRequirements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.title.FIELD` | himalayas | EXT_A | title | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.visaSponsorship.FIELD` | himalayas | EXT_A | visaSponsorship | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.workArrangements.FIELD` | himalayas | EXT_A | workArrangements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.workAuthorizationRegions.FIELD` | himalayas | EXT_A | workAuthorizationRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `himalayas.EXT_A.workAuthorizationRequirement.FIELD` | himalayas | EXT_A | workAuthorizationRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.API.additionalNotes.FIELD` | working-nomads | API | additionalNotes | FIELD | EXP | — |  |
+| `working-nomads.API.applicationUrl.FIELD` | working-nomads | API | applicationUrl | FIELD | RT | real |  |
+| `working-nomads.API.atsPlatform.FIELD` | working-nomads | API | atsPlatform | FIELD | RT | real |  |
+| `working-nomads.API.atsRequisitionId.FIELD` | working-nomads | API | atsRequisitionId | FIELD | RT | real |  |
+| `working-nomads.API.benefits.FIELD` | working-nomads | API | benefits | FIELD | EXP | — |  |
+| `working-nomads.API.bonus.FIELD` | working-nomads | API | bonus | FIELD | RT | real |  |
+| `working-nomads.API.canonicalUrl.FIELD` | working-nomads | API | canonicalUrl | FIELD | RT | real |  |
+| `working-nomads.API.closingDate.FIELD` | working-nomads | API | closingDate | FIELD | RT | real |  |
+| `working-nomads.API.companyId.FIELD` | working-nomads | API | companyId | FIELD | NA | — |  |
+| `working-nomads.API.compensationBasis.FIELD` | working-nomads | API | compensationBasis | FIELD | RT | real |  |
+| `working-nomads.API.compensationNotes.FIELD` | working-nomads | API | compensationNotes | FIELD | EXP | — |  |
+| `working-nomads.API.compensationTiers.FIELD` | working-nomads | API | compensationTiers | FIELD | RT | real |  |
+| `working-nomads.API.currency.FIELD` | working-nomads | API | currency | FIELD | RT | real |  |
+| `working-nomads.API.department.FIELD` | working-nomads | API | department | FIELD | RT | real |  |
+| `working-nomads.API.employerOfRecordRegions.FIELD` | working-nomads | API | employerOfRecordRegions | FIELD | RT | real |  |
+| `working-nomads.API.employmentType.FIELD` | working-nomads | API | employmentType | FIELD | DEF | real | N3: '1099 independent contractor' / 'Independent Contractor' statement not read (WP3). |
+| `working-nomads.API.equity.FIELD` | working-nomads | API | equity | FIELD | EXP | — |  |
+| `working-nomads.API.externalListingId.FIELD` | working-nomads | API | externalListingId | FIELD | RT | real |  |
+| `working-nomads.API.jobDescription.FIELD` | working-nomads | API | jobDescription | FIELD | RT | real |  |
+| `working-nomads.API.location.FIELD` | working-nomads | API | location | FIELD | RT | real |  |
+| `working-nomads.API.postingDate.FIELD` | working-nomads | API | postingDate | FIELD | RT | real |  |
+| `working-nomads.API.relocationSupport.FIELD` | working-nomads | API | relocationSupport | FIELD | RT | real |  |
+| `working-nomads.API.remoteStatus.FIELD` | working-nomads | API | remoteStatus | FIELD | DEF | real | Compound header: 'Remote, U.S.-based, 1099 independent contractor' and 'Remote / Independent Contractor' not read (WP3). |
+| `working-nomads.API.requirements.FIELD` | working-nomads | API | requirements | FIELD | EXP | — |  |
+| `working-nomads.API.residencyExclusions.FIELD` | working-nomads | API | residencyExclusions | FIELD | RT | real |  |
+| `working-nomads.API.residencyRegions.FIELD` | working-nomads | API | residencyRegions | FIELD | DEF | real | S2 (WP3). |
+| `working-nomads.API.residencyRequirement.FIELD` | working-nomads | API | residencyRequirement | FIELD | DEF | real | S2: 'USA, Canada, Ireland or UK only' and 'U.S.-based' not read (WP3). |
+| `working-nomads.API.responsibilities.FIELD` | working-nomads | API | responsibilities | FIELD | EXP | — |  |
+| `working-nomads.API.salaryMax.FIELD` | working-nomads | API | salaryMax | FIELD | RT | real |  |
+| `working-nomads.API.salaryMin.FIELD` | working-nomads | API | salaryMin | FIELD | RT | real |  |
+| `working-nomads.API.salaryText.FIELD` | working-nomads | API | salaryText | FIELD | RT | real |  |
+| `working-nomads.API.seniority.FIELD` | working-nomads | API | seniority | FIELD | RT | real |  |
+| `working-nomads.API.seniorityLabel.FIELD` | working-nomads | API | seniorityLabel | FIELD | RT | real |  |
+| `working-nomads.API.source.FIELD` | working-nomads | API | source | FIELD | RT | real |  |
+| `working-nomads.API.sourceType.FIELD` | working-nomads | API | sourceType | FIELD | RT | real |  |
+| `working-nomads.API.timeZoneRequirements.FIELD` | working-nomads | API | timeZoneRequirements | FIELD | RT | real |  |
+| `working-nomads.API.title.FIELD` | working-nomads | API | title | FIELD | RT | real |  |
+| `working-nomads.API.visaSponsorship.FIELD` | working-nomads | API | visaSponsorship | FIELD | RT | real |  |
+| `working-nomads.API.workArrangements.FIELD` | working-nomads | API | workArrangements | FIELD | DEF | real | Compound header (WP3). |
+| `working-nomads.API.workAuthorizationRegions.FIELD` | working-nomads | API | workAuthorizationRegions | FIELD | RT | real |  |
+| `working-nomads.API.workAuthorizationRequirement.FIELD` | working-nomads | API | workAuthorizationRequirement | FIELD | RT | real |  |
+| `working-nomads.EXT_A.additionalNotes.FIELD` | working-nomads | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `working-nomads.EXT_A.applicationUrl.FIELD` | working-nomads | EXT_A | applicationUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.atsPlatform.FIELD` | working-nomads | EXT_A | atsPlatform | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.atsRequisitionId.FIELD` | working-nomads | EXT_A | atsRequisitionId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.benefits.FIELD` | working-nomads | EXT_A | benefits | FIELD | EXP | — |  |
+| `working-nomads.EXT_A.bonus.FIELD` | working-nomads | EXT_A | bonus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.canonicalUrl.FIELD` | working-nomads | EXT_A | canonicalUrl | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.closingDate.FIELD` | working-nomads | EXT_A | closingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.companyId.FIELD` | working-nomads | EXT_A | companyId | FIELD | NA | — |  |
+| `working-nomads.EXT_A.compensationBasis.FIELD` | working-nomads | EXT_A | compensationBasis | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.compensationNotes.FIELD` | working-nomads | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `working-nomads.EXT_A.compensationTiers.FIELD` | working-nomads | EXT_A | compensationTiers | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.currency.FIELD` | working-nomads | EXT_A | currency | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.department.FIELD` | working-nomads | EXT_A | department | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.employerOfRecordRegions.FIELD` | working-nomads | EXT_A | employerOfRecordRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.employmentType.FIELD` | working-nomads | EXT_A | employmentType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.equity.FIELD` | working-nomads | EXT_A | equity | FIELD | EXP | — |  |
+| `working-nomads.EXT_A.externalListingId.FIELD` | working-nomads | EXT_A | externalListingId | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.jobDescription.FIELD` | working-nomads | EXT_A | jobDescription | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.location.FIELD` | working-nomads | EXT_A | location | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.postingDate.FIELD` | working-nomads | EXT_A | postingDate | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.relocationSupport.FIELD` | working-nomads | EXT_A | relocationSupport | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.remoteStatus.FIELD` | working-nomads | EXT_A | remoteStatus | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.requirements.FIELD` | working-nomads | EXT_A | requirements | FIELD | EXP | — |  |
+| `working-nomads.EXT_A.residencyExclusions.FIELD` | working-nomads | EXT_A | residencyExclusions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.residencyRegions.FIELD` | working-nomads | EXT_A | residencyRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.residencyRequirement.FIELD` | working-nomads | EXT_A | residencyRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.responsibilities.FIELD` | working-nomads | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `working-nomads.EXT_A.salaryMax.FIELD` | working-nomads | EXT_A | salaryMax | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.salaryMin.FIELD` | working-nomads | EXT_A | salaryMin | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.salaryText.FIELD` | working-nomads | EXT_A | salaryText | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.seniority.FIELD` | working-nomads | EXT_A | seniority | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.seniorityLabel.FIELD` | working-nomads | EXT_A | seniorityLabel | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.source.FIELD` | working-nomads | EXT_A | source | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.sourceType.FIELD` | working-nomads | EXT_A | sourceType | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.timeZoneRequirements.FIELD` | working-nomads | EXT_A | timeZoneRequirements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.title.FIELD` | working-nomads | EXT_A | title | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.visaSponsorship.FIELD` | working-nomads | EXT_A | visaSponsorship | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.workArrangements.FIELD` | working-nomads | EXT_A | workArrangements | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.workAuthorizationRegions.FIELD` | working-nomads | EXT_A | workAuthorizationRegions | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `working-nomads.EXT_A.workAuthorizationRequirement.FIELD` | working-nomads | EXT_A | workAuthorizationRequirement | FIELD | PROPOSED_DEFER | — | PROPOSED_DEFER (—, —): Needs Alex's approval: no real sample for this source and path. |
+| `linkedin.EXT_A.additionalNotes.FIELD` | linkedin | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `linkedin.EXT_A.applicationUrl.FIELD` | linkedin | EXT_A | applicationUrl | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.atsPlatform.FIELD` | linkedin | EXT_A | atsPlatform | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.atsRequisitionId.FIELD` | linkedin | EXT_A | atsRequisitionId | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.benefits.FIELD` | linkedin | EXT_A | benefits | FIELD | EXP | — |  |
+| `linkedin.EXT_A.bonus.FIELD` | linkedin | EXT_A | bonus | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.canonicalUrl.FIELD` | linkedin | EXT_A | canonicalUrl | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.closingDate.FIELD` | linkedin | EXT_A | closingDate | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.companyId.FIELD` | linkedin | EXT_A | companyId | FIELD | NA | — |  |
+| `linkedin.EXT_A.compensationBasis.FIELD` | linkedin | EXT_A | compensationBasis | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.compensationNotes.FIELD` | linkedin | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `linkedin.EXT_A.compensationTiers.FIELD` | linkedin | EXT_A | compensationTiers | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.currency.FIELD` | linkedin | EXT_A | currency | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.department.FIELD` | linkedin | EXT_A | department | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.employerOfRecordRegions.FIELD` | linkedin | EXT_A | employerOfRecordRegions | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.employmentType.FIELD` | linkedin | EXT_A | employmentType | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.equity.FIELD` | linkedin | EXT_A | equity | FIELD | EXP | — |  |
+| `linkedin.EXT_A.externalListingId.FIELD` | linkedin | EXT_A | externalListingId | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.jobDescription.FIELD` | linkedin | EXT_A | jobDescription | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.location.FIELD` | linkedin | EXT_A | location | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.postingDate.FIELD` | linkedin | EXT_A | postingDate | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.relocationSupport.FIELD` | linkedin | EXT_A | relocationSupport | FIELD | DEF | real, real | Relocation offer: TENEX 'option of a company paid relocation package' not read (WP6). |
+| `linkedin.EXT_A.remoteStatus.FIELD` | linkedin | EXT_A | remoteStatus | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.requirements.FIELD` | linkedin | EXT_A | requirements | FIELD | EXP | — |  |
+| `linkedin.EXT_A.residencyExclusions.FIELD` | linkedin | EXT_A | residencyExclusions | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.residencyRegions.FIELD` | linkedin | EXT_A | residencyRegions | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.residencyRequirement.FIELD` | linkedin | EXT_A | residencyRequirement | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.responsibilities.FIELD` | linkedin | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `linkedin.EXT_A.salaryMax.FIELD` | linkedin | EXT_A | salaryMax | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.salaryMin.FIELD` | linkedin | EXT_A | salaryMin | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.salaryText.FIELD` | linkedin | EXT_A | salaryText | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.seniority.FIELD` | linkedin | EXT_A | seniority | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.seniorityLabel.FIELD` | linkedin | EXT_A | seniorityLabel | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.source.FIELD` | linkedin | EXT_A | source | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.sourceType.FIELD` | linkedin | EXT_A | sourceType | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.timeZoneRequirements.FIELD` | linkedin | EXT_A | timeZoneRequirements | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.title.FIELD` | linkedin | EXT_A | title | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.visaSponsorship.FIELD` | linkedin | EXT_A | visaSponsorship | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.workArrangements.FIELD` | linkedin | EXT_A | workArrangements | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.workAuthorizationRegions.FIELD` | linkedin | EXT_A | workAuthorizationRegions | FIELD | RT | real, real |  |
+| `linkedin.EXT_A.workAuthorizationRequirement.FIELD` | linkedin | EXT_A | workAuthorizationRequirement | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.additionalNotes.FIELD` | linkedin | EXT_B | additionalNotes | FIELD | EXP | — |  |
+| `linkedin.EXT_B.applicationUrl.FIELD` | linkedin | EXT_B | applicationUrl | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.atsPlatform.FIELD` | linkedin | EXT_B | atsPlatform | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.atsRequisitionId.FIELD` | linkedin | EXT_B | atsRequisitionId | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.benefits.FIELD` | linkedin | EXT_B | benefits | FIELD | EXP | — |  |
+| `linkedin.EXT_B.bonus.FIELD` | linkedin | EXT_B | bonus | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.canonicalUrl.FIELD` | linkedin | EXT_B | canonicalUrl | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.closingDate.FIELD` | linkedin | EXT_B | closingDate | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.companyId.FIELD` | linkedin | EXT_B | companyId | FIELD | NA | — |  |
+| `linkedin.EXT_B.compensationBasis.FIELD` | linkedin | EXT_B | compensationBasis | FIELD | DEF | real, real | D1: Juniper Square 'U.S. base salary range … Canadian base salary range' tiers; basis not recorded (WP6). |
+| `linkedin.EXT_B.compensationNotes.FIELD` | linkedin | EXT_B | compensationNotes | FIELD | EXP | — |  |
+| `linkedin.EXT_B.compensationTiers.FIELD` | linkedin | EXT_B | compensationTiers | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.currency.FIELD` | linkedin | EXT_B | currency | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.department.FIELD` | linkedin | EXT_B | department | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.employerOfRecordRegions.FIELD` | linkedin | EXT_B | employerOfRecordRegions | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.employmentType.FIELD` | linkedin | EXT_B | employmentType | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.equity.FIELD` | linkedin | EXT_B | equity | FIELD | EXP | — |  |
+| `linkedin.EXT_B.externalListingId.FIELD` | linkedin | EXT_B | externalListingId | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.jobDescription.FIELD` | linkedin | EXT_B | jobDescription | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.location.FIELD` | linkedin | EXT_B | location | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.postingDate.FIELD` | linkedin | EXT_B | postingDate | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.relocationSupport.FIELD` | linkedin | EXT_B | relocationSupport | FIELD | DEF | real, real | Relocation offer (WP6). |
+| `linkedin.EXT_B.remoteStatus.FIELD` | linkedin | EXT_B | remoteStatus | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.requirements.FIELD` | linkedin | EXT_B | requirements | FIELD | EXP | — |  |
+| `linkedin.EXT_B.residencyExclusions.FIELD` | linkedin | EXT_B | residencyExclusions | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.residencyRegions.FIELD` | linkedin | EXT_B | residencyRegions | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.residencyRequirement.FIELD` | linkedin | EXT_B | residencyRequirement | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.responsibilities.FIELD` | linkedin | EXT_B | responsibilities | FIELD | EXP | — |  |
+| `linkedin.EXT_B.salaryMax.FIELD` | linkedin | EXT_B | salaryMax | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.salaryMin.FIELD` | linkedin | EXT_B | salaryMin | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.salaryText.FIELD` | linkedin | EXT_B | salaryText | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.seniority.FIELD` | linkedin | EXT_B | seniority | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.seniorityLabel.FIELD` | linkedin | EXT_B | seniorityLabel | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.source.FIELD` | linkedin | EXT_B | source | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.sourceType.FIELD` | linkedin | EXT_B | sourceType | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.timeZoneRequirements.FIELD` | linkedin | EXT_B | timeZoneRequirements | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.title.FIELD` | linkedin | EXT_B | title | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.visaSponsorship.FIELD` | linkedin | EXT_B | visaSponsorship | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.workArrangements.FIELD` | linkedin | EXT_B | workArrangements | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.workAuthorizationRegions.FIELD` | linkedin | EXT_B | workAuthorizationRegions | FIELD | RT | real, real |  |
+| `linkedin.EXT_B.workAuthorizationRequirement.FIELD` | linkedin | EXT_B | workAuthorizationRequirement | FIELD | RT | real, real |  |
+| `welcome-to-the-jungle.EXT_A.additionalNotes.FIELD` | welcome-to-the-jungle | EXT_A | additionalNotes | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_A.applicationUrl.FIELD` | welcome-to-the-jungle | EXT_A | applicationUrl | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.atsPlatform.FIELD` | welcome-to-the-jungle | EXT_A | atsPlatform | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.atsRequisitionId.FIELD` | welcome-to-the-jungle | EXT_A | atsRequisitionId | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.benefits.FIELD` | welcome-to-the-jungle | EXT_A | benefits | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_A.bonus.FIELD` | welcome-to-the-jungle | EXT_A | bonus | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.canonicalUrl.FIELD` | welcome-to-the-jungle | EXT_A | canonicalUrl | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.closingDate.FIELD` | welcome-to-the-jungle | EXT_A | closingDate | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.companyId.FIELD` | welcome-to-the-jungle | EXT_A | companyId | FIELD | NA | — |  |
+| `welcome-to-the-jungle.EXT_A.compensationBasis.FIELD` | welcome-to-the-jungle | EXT_A | compensationBasis | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.compensationNotes.FIELD` | welcome-to-the-jungle | EXT_A | compensationNotes | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_A.compensationTiers.FIELD` | welcome-to-the-jungle | EXT_A | compensationTiers | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.currency.FIELD` | welcome-to-the-jungle | EXT_A | currency | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.department.FIELD` | welcome-to-the-jungle | EXT_A | department | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.employerOfRecordRegions.FIELD` | welcome-to-the-jungle | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.employmentType.FIELD` | welcome-to-the-jungle | EXT_A | employmentType | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.equity.FIELD` | welcome-to-the-jungle | EXT_A | equity | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_A.externalListingId.FIELD` | welcome-to-the-jungle | EXT_A | externalListingId | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.jobDescription.FIELD` | welcome-to-the-jungle | EXT_A | jobDescription | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.location.FIELD` | welcome-to-the-jungle | EXT_A | location | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.postingDate.FIELD` | welcome-to-the-jungle | EXT_A | postingDate | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.relocationSupport.FIELD` | welcome-to-the-jungle | EXT_A | relocationSupport | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.remoteStatus.FIELD` | welcome-to-the-jungle | EXT_A | remoteStatus | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.requirements.FIELD` | welcome-to-the-jungle | EXT_A | requirements | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_A.residencyExclusions.FIELD` | welcome-to-the-jungle | EXT_A | residencyExclusions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.residencyRegions.FIELD` | welcome-to-the-jungle | EXT_A | residencyRegions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.residencyRequirement.FIELD` | welcome-to-the-jungle | EXT_A | residencyRequirement | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.responsibilities.FIELD` | welcome-to-the-jungle | EXT_A | responsibilities | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_A.salaryMax.FIELD` | welcome-to-the-jungle | EXT_A | salaryMax | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.salaryMin.FIELD` | welcome-to-the-jungle | EXT_A | salaryMin | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.salaryText.FIELD` | welcome-to-the-jungle | EXT_A | salaryText | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.seniority.FIELD` | welcome-to-the-jungle | EXT_A | seniority | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.seniorityLabel.FIELD` | welcome-to-the-jungle | EXT_A | seniorityLabel | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.source.FIELD` | welcome-to-the-jungle | EXT_A | source | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.sourceType.FIELD` | welcome-to-the-jungle | EXT_A | sourceType | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.timeZoneRequirements.FIELD` | welcome-to-the-jungle | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.title.FIELD` | welcome-to-the-jungle | EXT_A | title | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.visaSponsorship.FIELD` | welcome-to-the-jungle | EXT_A | visaSponsorship | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.workArrangements.FIELD` | welcome-to-the-jungle | EXT_A | workArrangements | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.workAuthorizationRegions.FIELD` | welcome-to-the-jungle | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_A.workAuthorizationRequirement.FIELD` | welcome-to-the-jungle | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.additionalNotes.FIELD` | welcome-to-the-jungle | EXT_B | additionalNotes | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_B.applicationUrl.FIELD` | welcome-to-the-jungle | EXT_B | applicationUrl | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.atsPlatform.FIELD` | welcome-to-the-jungle | EXT_B | atsPlatform | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.atsRequisitionId.FIELD` | welcome-to-the-jungle | EXT_B | atsRequisitionId | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.benefits.FIELD` | welcome-to-the-jungle | EXT_B | benefits | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_B.bonus.FIELD` | welcome-to-the-jungle | EXT_B | bonus | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.canonicalUrl.FIELD` | welcome-to-the-jungle | EXT_B | canonicalUrl | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.closingDate.FIELD` | welcome-to-the-jungle | EXT_B | closingDate | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.companyId.FIELD` | welcome-to-the-jungle | EXT_B | companyId | FIELD | NA | — |  |
+| `welcome-to-the-jungle.EXT_B.compensationBasis.FIELD` | welcome-to-the-jungle | EXT_B | compensationBasis | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.compensationNotes.FIELD` | welcome-to-the-jungle | EXT_B | compensationNotes | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_B.compensationTiers.FIELD` | welcome-to-the-jungle | EXT_B | compensationTiers | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.currency.FIELD` | welcome-to-the-jungle | EXT_B | currency | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.department.FIELD` | welcome-to-the-jungle | EXT_B | department | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.employerOfRecordRegions.FIELD` | welcome-to-the-jungle | EXT_B | employerOfRecordRegions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.employmentType.FIELD` | welcome-to-the-jungle | EXT_B | employmentType | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.equity.FIELD` | welcome-to-the-jungle | EXT_B | equity | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_B.externalListingId.FIELD` | welcome-to-the-jungle | EXT_B | externalListingId | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.jobDescription.FIELD` | welcome-to-the-jungle | EXT_B | jobDescription | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.location.FIELD` | welcome-to-the-jungle | EXT_B | location | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.postingDate.FIELD` | welcome-to-the-jungle | EXT_B | postingDate | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.relocationSupport.FIELD` | welcome-to-the-jungle | EXT_B | relocationSupport | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.remoteStatus.FIELD` | welcome-to-the-jungle | EXT_B | remoteStatus | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.requirements.FIELD` | welcome-to-the-jungle | EXT_B | requirements | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_B.residencyExclusions.FIELD` | welcome-to-the-jungle | EXT_B | residencyExclusions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.residencyRegions.FIELD` | welcome-to-the-jungle | EXT_B | residencyRegions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.residencyRequirement.FIELD` | welcome-to-the-jungle | EXT_B | residencyRequirement | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.responsibilities.FIELD` | welcome-to-the-jungle | EXT_B | responsibilities | FIELD | EXP | — |  |
+| `welcome-to-the-jungle.EXT_B.salaryMax.FIELD` | welcome-to-the-jungle | EXT_B | salaryMax | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.salaryMin.FIELD` | welcome-to-the-jungle | EXT_B | salaryMin | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.salaryText.FIELD` | welcome-to-the-jungle | EXT_B | salaryText | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.seniority.FIELD` | welcome-to-the-jungle | EXT_B | seniority | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.seniorityLabel.FIELD` | welcome-to-the-jungle | EXT_B | seniorityLabel | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.source.FIELD` | welcome-to-the-jungle | EXT_B | source | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.sourceType.FIELD` | welcome-to-the-jungle | EXT_B | sourceType | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.timeZoneRequirements.FIELD` | welcome-to-the-jungle | EXT_B | timeZoneRequirements | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.title.FIELD` | welcome-to-the-jungle | EXT_B | title | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.visaSponsorship.FIELD` | welcome-to-the-jungle | EXT_B | visaSponsorship | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.workArrangements.FIELD` | welcome-to-the-jungle | EXT_B | workArrangements | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.workAuthorizationRegions.FIELD` | welcome-to-the-jungle | EXT_B | workAuthorizationRegions | FIELD | RT | real |  |
+| `welcome-to-the-jungle.EXT_B.workAuthorizationRequirement.FIELD` | welcome-to-the-jungle | EXT_B | workAuthorizationRequirement | FIELD | RT | real |  |
+| `manual.MANUAL.additionalNotes.FIELD` | manual | MANUAL | additionalNotes | FIELD | EXP | — |  |
+| `manual.MANUAL.applicationUrl.FIELD` | manual | MANUAL | applicationUrl | FIELD | RT | real, real |  |
+| `manual.MANUAL.atsPlatform.FIELD` | manual | MANUAL | atsPlatform | FIELD | RT | real, real |  |
+| `manual.MANUAL.atsRequisitionId.FIELD` | manual | MANUAL | atsRequisitionId | FIELD | RT | real, real |  |
+| `manual.MANUAL.benefits.FIELD` | manual | MANUAL | benefits | FIELD | EXP | — |  |
+| `manual.MANUAL.bonus.FIELD` | manual | MANUAL | bonus | FIELD | RT | real, real |  |
+| `manual.MANUAL.canonicalUrl.FIELD` | manual | MANUAL | canonicalUrl | FIELD | RT | real, real |  |
+| `manual.MANUAL.closingDate.FIELD` | manual | MANUAL | closingDate | FIELD | RT | real, real |  |
+| `manual.MANUAL.companyId.FIELD` | manual | MANUAL | companyId | FIELD | NA | — |  |
+| `manual.MANUAL.compensationBasis.FIELD` | manual | MANUAL | compensationBasis | FIELD | DEF | real, real | D1: Juniper Square base tiers (WP6). |
+| `manual.MANUAL.compensationNotes.FIELD` | manual | MANUAL | compensationNotes | FIELD | EXP | — |  |
+| `manual.MANUAL.compensationTiers.FIELD` | manual | MANUAL | compensationTiers | FIELD | RT | real, real |  |
+| `manual.MANUAL.currency.FIELD` | manual | MANUAL | currency | FIELD | RT | real, real |  |
+| `manual.MANUAL.department.FIELD` | manual | MANUAL | department | FIELD | RT | real, real |  |
+| `manual.MANUAL.employerOfRecordRegions.FIELD` | manual | MANUAL | employerOfRecordRegions | FIELD | RT | real, real |  |
+| `manual.MANUAL.employmentType.FIELD` | manual | MANUAL | employmentType | FIELD | RT | real, real |  |
+| `manual.MANUAL.equity.FIELD` | manual | MANUAL | equity | FIELD | RT | real, real |  |
+| `manual.MANUAL.externalListingId.FIELD` | manual | MANUAL | externalListingId | FIELD | RT | real, real |  |
+| `manual.MANUAL.jobDescription.FIELD` | manual | MANUAL | jobDescription | FIELD | RT | real, real |  |
+| `manual.MANUAL.location.FIELD` | manual | MANUAL | location | FIELD | RT | real, real |  |
+| `manual.MANUAL.postingDate.FIELD` | manual | MANUAL | postingDate | FIELD | RT | real, real |  |
+| `manual.MANUAL.relocationSupport.FIELD` | manual | MANUAL | relocationSupport | FIELD | DEF | real, real | Relocation offer (WP6). |
+| `manual.MANUAL.remoteStatus.FIELD` | manual | MANUAL | remoteStatus | FIELD | RT | real, real |  |
+| `manual.MANUAL.requirements.FIELD` | manual | MANUAL | requirements | FIELD | EXP | — |  |
+| `manual.MANUAL.residencyExclusions.FIELD` | manual | MANUAL | residencyExclusions | FIELD | RT | real, real |  |
+| `manual.MANUAL.residencyRegions.FIELD` | manual | MANUAL | residencyRegions | FIELD | RT | real, real |  |
+| `manual.MANUAL.residencyRequirement.FIELD` | manual | MANUAL | residencyRequirement | FIELD | RT | real, real |  |
+| `manual.MANUAL.responsibilities.FIELD` | manual | MANUAL | responsibilities | FIELD | EXP | — |  |
+| `manual.MANUAL.salaryMax.FIELD` | manual | MANUAL | salaryMax | FIELD | RT | real, real |  |
+| `manual.MANUAL.salaryMin.FIELD` | manual | MANUAL | salaryMin | FIELD | RT | real, real |  |
+| `manual.MANUAL.salaryText.FIELD` | manual | MANUAL | salaryText | FIELD | RT | real, real |  |
+| `manual.MANUAL.seniority.FIELD` | manual | MANUAL | seniority | FIELD | RT | real, real |  |
+| `manual.MANUAL.seniorityLabel.FIELD` | manual | MANUAL | seniorityLabel | FIELD | RT | real, real |  |
+| `manual.MANUAL.source.FIELD` | manual | MANUAL | source | FIELD | RT | real, real |  |
+| `manual.MANUAL.sourceType.FIELD` | manual | MANUAL | sourceType | FIELD | RT | real, real |  |
+| `manual.MANUAL.timeZoneRequirements.FIELD` | manual | MANUAL | timeZoneRequirements | FIELD | RT | real, real |  |
+| `manual.MANUAL.title.FIELD` | manual | MANUAL | title | FIELD | RT | real, real |  |
+| `manual.MANUAL.visaSponsorship.FIELD` | manual | MANUAL | visaSponsorship | FIELD | RT | real, real |  |
+| `manual.MANUAL.workArrangements.FIELD` | manual | MANUAL | workArrangements | FIELD | RT | real, real |  |
+| `manual.MANUAL.workAuthorizationRegions.FIELD` | manual | MANUAL | workAuthorizationRegions | FIELD | RT | real, real |  |
+| `manual.MANUAL.workAuthorizationRequirement.FIELD` | manual | MANUAL | workAuthorizationRequirement | FIELD | RT | real, real |  |
+| `manual.PASTE.additionalNotes.FIELD` | manual | PASTE | additionalNotes | FIELD | EXP | — |  |
+| `manual.PASTE.applicationUrl.FIELD` | manual | PASTE | applicationUrl | FIELD | RT | real, real |  |
+| `manual.PASTE.atsPlatform.FIELD` | manual | PASTE | atsPlatform | FIELD | RT | real, real |  |
+| `manual.PASTE.atsRequisitionId.FIELD` | manual | PASTE | atsRequisitionId | FIELD | RT | real, real |  |
+| `manual.PASTE.benefits.FIELD` | manual | PASTE | benefits | FIELD | EXP | — |  |
+| `manual.PASTE.bonus.FIELD` | manual | PASTE | bonus | FIELD | RT | real, real |  |
+| `manual.PASTE.canonicalUrl.FIELD` | manual | PASTE | canonicalUrl | FIELD | RT | real, real |  |
+| `manual.PASTE.closingDate.FIELD` | manual | PASTE | closingDate | FIELD | RT | real, real |  |
+| `manual.PASTE.companyId.FIELD` | manual | PASTE | companyId | FIELD | NA | — |  |
+| `manual.PASTE.compensationBasis.FIELD` | manual | PASTE | compensationBasis | FIELD | DEF | real, real | D1: Juniper Square base tiers (WP6). |
+| `manual.PASTE.compensationNotes.FIELD` | manual | PASTE | compensationNotes | FIELD | EXP | — |  |
+| `manual.PASTE.compensationTiers.FIELD` | manual | PASTE | compensationTiers | FIELD | RT | real, real |  |
+| `manual.PASTE.currency.FIELD` | manual | PASTE | currency | FIELD | RT | real, real |  |
+| `manual.PASTE.department.FIELD` | manual | PASTE | department | FIELD | RT | real, real |  |
+| `manual.PASTE.employerOfRecordRegions.FIELD` | manual | PASTE | employerOfRecordRegions | FIELD | RT | real, real |  |
+| `manual.PASTE.employmentType.FIELD` | manual | PASTE | employmentType | FIELD | RT | real, real |  |
+| `manual.PASTE.equity.FIELD` | manual | PASTE | equity | FIELD | RT | real, real |  |
+| `manual.PASTE.externalListingId.FIELD` | manual | PASTE | externalListingId | FIELD | RT | real, real |  |
+| `manual.PASTE.jobDescription.FIELD` | manual | PASTE | jobDescription | FIELD | RT | real, real |  |
+| `manual.PASTE.location.FIELD` | manual | PASTE | location | FIELD | RT | real, real |  |
+| `manual.PASTE.postingDate.FIELD` | manual | PASTE | postingDate | FIELD | RT | real, real |  |
+| `manual.PASTE.relocationSupport.FIELD` | manual | PASTE | relocationSupport | FIELD | DEF | real, real | Relocation offer (WP6). |
+| `manual.PASTE.remoteStatus.FIELD` | manual | PASTE | remoteStatus | FIELD | RT | real, real |  |
+| `manual.PASTE.requirements.FIELD` | manual | PASTE | requirements | FIELD | EXP | — |  |
+| `manual.PASTE.residencyExclusions.FIELD` | manual | PASTE | residencyExclusions | FIELD | RT | real, real |  |
+| `manual.PASTE.residencyRegions.FIELD` | manual | PASTE | residencyRegions | FIELD | RT | real, real |  |
+| `manual.PASTE.residencyRequirement.FIELD` | manual | PASTE | residencyRequirement | FIELD | RT | real, real |  |
+| `manual.PASTE.responsibilities.FIELD` | manual | PASTE | responsibilities | FIELD | EXP | — |  |
+| `manual.PASTE.salaryMax.FIELD` | manual | PASTE | salaryMax | FIELD | RT | real, real |  |
+| `manual.PASTE.salaryMin.FIELD` | manual | PASTE | salaryMin | FIELD | RT | real, real |  |
+| `manual.PASTE.salaryText.FIELD` | manual | PASTE | salaryText | FIELD | RT | real, real |  |
+| `manual.PASTE.seniority.FIELD` | manual | PASTE | seniority | FIELD | RT | real, real |  |
+| `manual.PASTE.seniorityLabel.FIELD` | manual | PASTE | seniorityLabel | FIELD | RT | real, real |  |
+| `manual.PASTE.source.FIELD` | manual | PASTE | source | FIELD | RT | real, real |  |
+| `manual.PASTE.sourceType.FIELD` | manual | PASTE | sourceType | FIELD | RT | real, real |  |
+| `manual.PASTE.timeZoneRequirements.FIELD` | manual | PASTE | timeZoneRequirements | FIELD | RT | real, real |  |
+| `manual.PASTE.title.FIELD` | manual | PASTE | title | FIELD | DEF | real, real | N4: the pasted-posting reader shortens the leading line 'Customer Success Manager - Global Trade' to 'Customer Success Manager' and rejects 'Customer Success Manager, Scaled Mid-Market' (title Unknown) (WP3). |
+| `manual.PASTE.visaSponsorship.FIELD` | manual | PASTE | visaSponsorship | FIELD | RT | real, real |  |
+| `manual.PASTE.workArrangements.FIELD` | manual | PASTE | workArrangements | FIELD | RT | real, real |  |
+| `manual.PASTE.workAuthorizationRegions.FIELD` | manual | PASTE | workAuthorizationRegions | FIELD | RT | real, real |  |
+| `manual.PASTE.workAuthorizationRequirement.FIELD` | manual | PASTE | workAuthorizationRequirement | FIELD | RT | real, real |  |
 
 ## Open problems
 
 - Structural: 0
 - Interim workstream: 0
-- Product-wide: 1148
+- Product-wide: 245
 
