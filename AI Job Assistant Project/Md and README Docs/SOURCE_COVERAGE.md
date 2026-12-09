@@ -8,7 +8,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 
 | Scope | Cells | Pending | RT | DEFER | SY | EXP/EXT/NA | UV | DEF | Other |
 |---|---|---|---|---|---|---|---|---|---|
-| INTERIM_WORKSTREAM | 121 | 0 | 75 | 46 | 0 | 0 | 0 | 0 | 0 |
+| INTERIM_WORKSTREAM | 125 | 0 | 82 | 43 | 0 | 0 | 0 | 0 | 0 |
 | PRODUCT_WIDE | 1148 | 1148 | 0 | 0 | 0 | 0 | 1148 | 0 | 0 |
 
 ## Workstream and non-placeholder cells
@@ -93,12 +93,15 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `*.*.languageRequirements.MANDATORY` | * | * | languageRequirements | MANDATORY | RT | real |  |
 | `*.*.languageRequirements.ANY_OF_REAL` | * | * | languageRequirements | ANY_OF_REAL | RT | real |  |
 | `*.*.languageRequirements.MODALITY_BOTH_REAL` | * | * | languageRequirements | MODALITY_BOTH_REAL | RT | real |  |
+| `*.*.languageRequirements.REAL_EMPLOYER_STATEMENTS` | * | * | languageRequirements | REAL_EMPLOYER_STATEMENTS | RT | real | 11 postings plus one page-residue statement; every statement informed the December 9 corrections (none is held out) |
+| `*.*.languageRequirements.REAL_INCIDENTAL_CONTROLS` | * | * | languageRequirements | REAL_INCIDENTAL_CONTROLS | RT | real |  |
+| `*.*.languageRequirements.SECTION_CONTEXT` | * | * | languageRequirements | SECTION_CONTEXT | RT | real |  |
 | `*.*.languageRequirements.MINIMUM_LEVEL_SCALES` | * | * | languageRequirements | MINIMUM_LEVEL_SCALES | DEFER | synthetic | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: level parsing validated on synthetic text only. |
 | `*.*.languageRequirements.NATIVE_CATEGORY` | * | * | languageRequirements | NATIVE_CATEGORY | DEFER | synthetic | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: synthetic only. |
-| `*.*.languageRequirements.EMPLOYER_TERMS` | * | * | languageRequirements | EMPLOYER_TERMS | DEFER | synthetic | DEFER (Alex, 2026-12-07): CEFR / ILR / ACTFL levels in postings: synthetic only. |
-| `*.*.languageRequirements.PREFERRED_OPTIONAL` | * | * | languageRequirements | PREFERRED_OPTIONAL | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.EMPLOYER_TERMS` | * | * | languageRequirements | EMPLOYER_TERMS | RT | synthetic, real | Upgraded from DEFER on December 9, 2026 (real samples, §8.4): natural employer terms (fluent, excellent, professional fluency, working proficiency, native or fluent) asserted on real statements RS01–RS09. Earlier approved deferral: CEFR / ILR / ACTFL levels in postings: synthetic only. |
+| `*.*.languageRequirements.PREFERRED_OPTIONAL` | * | * | languageRequirements | PREFERRED_OPTIONAL | RT | synthetic, real | Upgraded from DEFER on December 9, 2026 (real samples, §8.4): a preference under "Bonus points" asserted on real statement RS09; optional remains synthetic only. Earlier approved deferral: Validated on synthetic evidence only. |
 | `*.*.languageRequirements.NOT_REQUIRED` | * | * | languageRequirements | NOT_REQUIRED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Explicitly not required: synthetic only. |
-| `*.*.languageRequirements.ALL_OF` | * | * | languageRequirements | ALL_OF | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
+| `*.*.languageRequirements.ALL_OF` | * | * | languageRequirements | ALL_OF | RT | synthetic, real | Upgraded from DEFER on December 9, 2026 (real samples, §8.4): simultaneous requirements asserted on real statements RS06, RS07, RS08. Earlier approved deferral: Validated on synthetic evidence only. |
 | `*.*.languageRequirements.NESTED_L1` | * | * | languageRequirements | NESTED_L1 | DEFER | synthetic | DEFER (Alex, 2026-12-07): Validated on synthetic evidence only. |
 | `*.*.languageRequirements.COMPANY_WORKING_LANGUAGE` | * | * | languageRequirements | COMPANY_WORKING_LANGUAGE | DEFER | synthetic | DEFER (Alex, 2026-12-07): Company and role working language: synthetic only. |
 | `*.*.languageRequirements.ROLE_WORKING_LANGUAGE` | * | * | languageRequirements | ROLE_WORKING_LANGUAGE | DEFER | synthetic | DEFER (Alex, 2026-12-07): Company and role working language: synthetic only. |
@@ -129,6 +132,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `*.*.eligibility:language.CONFIRMED_OVERRIDE` | * | * | eligibility:language | CONFIRMED_OVERRIDE | RT | real, real |  |
 | `*.*.eligibility:language.FINGERPRINT_NEUTRAL_SAVE` | * | * | eligibility:language | FINGERPRINT_NEUTRAL_SAVE | RT | real, real |  |
 | `*.*.eligibility:language.FINGERPRINT_NEUTRAL_WORKER` | * | * | eligibility:language | FINGERPRINT_NEUTRAL_WORKER | RT | real, real |  |
+| `*.*.eligibility:language.REAL_EMPLOYER_STATEMENTS` | * | * | eligibility:language | REAL_EMPLOYER_STATEMENTS | RT | real | no real complete parallel version exists in retained evidence, so bilingual comparison is covered by REQ_UNINTERPRETED_B (approved DEFER, §8.4) |
 | `*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS` | * | * | eligibility:language | FINGERPRINT_ASSESSED_INPUTS | RT | real |  |
 | `*.*.eligibility:language.SEMANTIC_PARITY` | * | * | eligibility:language | SEMANTIC_PARITY | RT | real |  |
 | `*.*.eligibility:language.NOT_CONFIGURED` | * | * | eligibility:language | NOT_CONFIGURED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |

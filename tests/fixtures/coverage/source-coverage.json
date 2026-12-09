@@ -1957,6 +1957,76 @@
       "pending": false
     },
     {
+      "id": "*.*.languageRequirements.REAL_EMPLOYER_STATEMENTS",
+      "source": "*",
+      "path": "*",
+      "field": "languageRequirements",
+      "class": "REAL_EMPLOYER_STATEMENTS",
+      "expected": "every professional language statement in the retained real corpus (RS01–RS12, JD_LANGUAGE_PATTERNS §4) gives the facts set from the specification, read in its full original posting by the production reader",
+      "impl": "packages/normalization/src/language-requirements.ts readLanguageRequirements, classifyRequirementSentence",
+      "evidence": [
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
+        }
+      ],
+      "tests": [
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.REAL_EMPLOYER_STATEMENTS"
+      ],
+      "status": "RT",
+      "limitation": "11 postings plus one page-residue statement; every statement informed the December 9 corrections (none is held out)",
+      "deferral": null,
+      "scope": "INTERIM_WORKSTREAM",
+      "pending": false
+    },
+    {
+      "id": "*.*.languageRequirements.REAL_INCIDENTAL_CONTROLS",
+      "source": "*",
+      "path": "*",
+      "field": "languageRequirements",
+      "class": "REAL_INCIDENTAL_CONTROLS",
+      "expected": "real incidental, idiomatic, country-name, programming-language and communication-only wording adds no requirement (RN01–RN08)",
+      "impl": "packages/normalization/src/language-requirements.ts",
+      "evidence": [
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
+        }
+      ],
+      "tests": [
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.REAL_INCIDENTAL_CONTROLS"
+      ],
+      "status": "RT",
+      "limitation": null,
+      "deferral": null,
+      "scope": "INTERIM_WORKSTREAM",
+      "pending": false
+    },
+    {
+      "id": "*.*.languageRequirements.SECTION_CONTEXT",
+      "source": "*",
+      "path": "*",
+      "field": "languageRequirements",
+      "class": "SECTION_CONTEXT",
+      "expected": "a requirement takes the strength of its section or lead-in (Required, Essential, Bonus points, \"ensure you are:\"), also as a short bullet; a short noun heading or a neutral heading ends the section; an unclear section never makes a requirement mandatory",
+      "impl": "packages/normalization/src/language-requirements.ts readLanguageRequirements (running section strength), headingRole; packages/normalization/src/language-detection.ts headingRun",
+      "evidence": [
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
+        }
+      ],
+      "tests": [
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.SECTION_CONTEXT",
+        "tests/unit/language-requirements-association.test.ts::*.*.languageRequirements.SECTION_CONTEXT"
+      ],
+      "status": "RT",
+      "limitation": null,
+      "deferral": null,
+      "scope": "INTERIM_WORKSTREAM",
+      "pending": false
+    },
+    {
       "id": "*.*.languageRequirements.MINIMUM_LEVEL_SCALES",
       "source": "*",
       "path": "*",
@@ -2024,19 +2094,20 @@
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.EMPLOYER_TERMS"
+        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.EMPLOYER_TERMS",
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.EMPLOYER_TERMS",
+        "tests/unit/language-requirements-association.test.ts::*.*.languageRequirements.EMPLOYER_TERMS"
       ],
-      "status": "DEFER",
-      "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "CEFR / ILR / ACTFL levels in postings: synthetic only."
-      },
+      "status": "RT",
+      "limitation": "Upgraded from DEFER on December 9, 2026 (real samples, §8.4): natural employer terms (fluent, excellent, professional fluency, working proficiency, native or fluent) asserted on real statements RS01–RS09. Earlier approved deferral: CEFR / ILR / ACTFL levels in postings: synthetic only.",
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2052,19 +2123,19 @@
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL"
+        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL",
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL"
       ],
-      "status": "DEFER",
-      "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
-      },
+      "status": "RT",
+      "limitation": "Upgraded from DEFER on December 9, 2026 (real samples, §8.4): a preference under \"Bonus points\" asserted on real statement RS09; optional remains synthetic only. Earlier approved deferral: Validated on synthetic evidence only.",
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2108,19 +2179,19 @@
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.ALL_OF"
+        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.ALL_OF",
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.ALL_OF"
       ],
-      "status": "DEFER",
-      "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
-      },
+      "status": "RT",
+      "limitation": "Upgraded from DEFER on December 9, 2026 (real samples, §8.4): simultaneous requirements asserted on real statements RS06, RS07, RS08. Earlier approved deferral: Validated on synthetic evidence only.",
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2139,7 +2210,8 @@
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.NESTED_L1"
+        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.NESTED_L1",
+        "tests/unit/language-requirements-association.test.ts::*.*.languageRequirements.NESTED_L1"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2410,7 +2482,7 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "UNINTERPRETED_SIGNATURE",
-      "expected": "non-English content recorded with counterpart and language-mention signature (ICU names, compounds, CEFR); complete counterparts also record per-statement cues (strength, and/or, written/spoken, condition; reader language-requirements/3, LE-01)",
+      "expected": "non-English content recorded with counterpart and language-mention signature (ICU names, compounds, CEFR); complete counterparts also record per-statement cues (strength, and/or, written/spoken, condition; reader language-requirements/3, LE-01) Reader /4: per-language associations (strength with its basis, level as CEFR / native / employer term / unrecognized / none, modality, condition, list group) bound within each clause.",
       "impl": "packages/normalization/src/language-requirements.ts; packages/normalization/src/language-counterpart-cues.ts",
       "evidence": [
         {
@@ -2747,7 +2819,7 @@
       "path": "*",
       "field": "eligibility:language",
       "class": "REQ_UNINTERPRETED_B",
-      "expected": "§6.2(b) as amended by LE-01 (Alex, December 9, 2026): a complete counterpart is equivalent only when its recognized cues match the interpreted version; differing cues → Review (language-requirement-versions-differ, a disputed requirement never rejects); no recognized strength cue → Review only when the strictest reading would change the outcome; equal cues → no reason",
+      "expected": "§6.2(b) as amended by LE-01 (Alex, December 9, 2026; generalized the same day): a complete counterpart is compared language by language using the cues bound to each language (reader /4 associations). Material difference (mandatory vs not; level, modality, condition or one-of vs all-of on a mandatory requirement; a required language the counterpart never names) → Review (language-requirement-versions-differ) even when the profile meets both versions, and a disputed requirement never rejects; unresolved (unrecognized level wording, a level in one version only, /3 facts without associations, no strength cue) → Review only when the strictest reading would change the outcome; differences between non-mandatory classes → recorded as immaterial; matching cues per language → equivalent",
       "impl": "packages/core/src/language.ts languageEligibility; domains/customer-success triage",
       "evidence": [
         {
@@ -2757,7 +2829,8 @@
       ],
       "tests": [
         "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B",
-        "tests/unit/language-bilingual.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B"
+        "tests/unit/language-bilingual.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B",
+        "tests/unit/language-requirements-association.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2813,7 +2886,8 @@
         }
       ],
       "tests": [
-        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.RECURSIVE_EVALUATION"
+        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.RECURSIVE_EVALUATION",
+        "tests/unit/language-requirements-association.test.ts::*.*.eligibility:language.RECURSIVE_EVALUATION"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2959,12 +3033,35 @@
       "pending": false
     },
     {
+      "id": "*.*.eligibility:language.REAL_EMPLOYER_STATEMENTS",
+      "source": "*",
+      "path": "*",
+      "field": "eligibility:language",
+      "class": "REAL_EMPLOYER_STATEMENTS",
+      "expected": "the eligibility of every real statement (RS01–RS12) for Alex's configuration and for profiles with and without the named languages, set from the specification",
+      "impl": "packages/core/src/language.ts languageEligibility",
+      "evidence": [
+        {
+          "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
+          "kind": "real"
+        }
+      ],
+      "tests": [
+        "tests/unit/language-requirements-real.test.ts::*.*.eligibility:language.REAL_EMPLOYER_STATEMENTS"
+      ],
+      "status": "RT",
+      "limitation": "no real complete parallel version exists in retained evidence, so bilingual comparison is covered by REQ_UNINTERPRETED_B (approved DEFER, §8.4)",
+      "deferral": null,
+      "scope": "INTERIM_WORKSTREAM",
+      "pending": false
+    },
+    {
       "id": "*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS",
       "source": "*",
       "path": "*",
       "field": "eligibility:language",
       "class": "FINGERPRINT_ASSESSED_INPUTS",
-      "expected": "§3.6 (LE-02): an assessed job's triage becomes stale on any change to its language facts, confirmed language facts, language profile or language rules, even when the outcome is unchanged (German B2 → C1); incidental description edits and reordering do not",
+      "expected": "§3.6 (LE-02): an assessed job's triage becomes stale on any change to its language facts, confirmed language facts, language profile or language rules, even when the outcome is unchanged (German B2 → C1); incidental description edits and reordering do not Unordered inputs (confirmed simultaneous requirements, complete versions, group members, associations, accepted languages) are canonical: the same requirements in another order never make a job stale (LE-02 canonical ordering, December 9); the employer's wording of a level (`stated`) is display-only.",
       "impl": "packages/core/src/language.ts languageFingerprintComponent; apps/web/src/server/pre-evaluator-triage-service.ts",
       "evidence": [
         {
@@ -2973,7 +3070,8 @@
         }
       ],
       "tests": [
-        "tests/integration/language-fingerprint.test.ts::*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS"
+        "tests/integration/language-fingerprint.test.ts::*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS",
+        "tests/unit/language-fingerprint.test.ts::*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS"
       ],
       "status": "RT",
       "limitation": null,

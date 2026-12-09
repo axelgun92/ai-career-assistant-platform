@@ -77,6 +77,59 @@ describe("the assessed-language fingerprint component", () => {
     expect(requirements).toContain('"level":"B1"');
   });
 
+  // LE-02 canonical ordering (December 9, independently reproduced): two
+  // simultaneous confirmed requirements in either order are the same input.
+  const requirement = (language: string, level: string, modality = "ANY", strength = "REQUIRED") => ({ language, strength, native: false, proficiency: { scale: "CEFR", level }, modality });
+  const confirmed = (requirements: unknown[]) => [{ fieldName: "languageRequirements", value: { none: false, requirements } }];
+  const text = `${duties} German at B1 level or above is required.`;
+
+  it("is the same for every semantically equivalent permutation", () => {
+    const base = component(text, profile("B2"), confirmed([requirement("de", "B1"), requirement("fr", "B2")]));
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(text, profile("B2"), confirmed([requirement("fr", "B2"), requirement("de", "B1")]))).toEqual(base);
+    const jd = (versions: string[]) => [{ fieldName: "jdLanguages", value: { completeVersions: versions } }];
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(text, profile("B2"), jd(["en", "fr"]))).toEqual(component(text, profile("B2"), jd(["fr", "en"])));
+    // A confirmed expression: group children in any order, nested groups too.
+    const leaf = (language: string) => ({ type: "LANGUAGE", language, strength: "REQUIRED", basis: "EXPLICIT", proficiency: { stated: null, source: "UNSPECIFIED", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "UNSPECIFIED" }, modality: "ANY", condition: null, evidenceIds: ["confirmed"] });
+    const expression = (outer: unknown[]) => [{ fieldName: "languageRequirements", value: { none: false, requirements: [], expression: { type: "ALL_OF", evidenceIds: [], children: outer } } }];
+    const nested = (a: string, b: string) => ({ type: "ANY_OF", evidenceIds: [], children: [leaf(a), leaf(b)] });
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(text, profile("B2"), expression([leaf("en"), nested("de", "fr")]))).toEqual(component(text, profile("B2"), expression([nested("fr", "de"), leaf("en")])));
+    // Captured expressions and accepted languages in another order.
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(`${duties} English and either German or French are required.`, profile("B2"))).toEqual(component(`${duties} English and either French or German are required.`, profile("B2")));
+    const accepted = (order: string[]) => languageProfileSchema.parse({ ...profile("B2"), acceptedJdLanguages: order });
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(text, accepted(["en", "fr"]))).toEqual(component(text, accepted(["fr", "en"])));
+  });
+
+  it("differs for every meaningful change, even one that keeps the outcome", () => {
+    const base = component(text, profile("B2"), confirmed([requirement("de", "B1"), requirement("fr", "B2")]));
+    for (const changed of [
+      confirmed([requirement("de", "A2"), requirement("fr", "B2")]), // proficiency
+      confirmed([requirement("de", "B1"), requirement("es", "B2")]), // language
+      confirmed([requirement("de", "B1"), requirement("fr", "B2", "ANY", "PREFERRED")]), // strength
+      confirmed([requirement("de", "B1", "WRITTEN"), requirement("fr", "B2")]), // modality
+      confirmed([requirement("de", "B1")]), // one requirement removed
+    ]) {
+      // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+      expect(component(text, profile("B2"), changed)).not.toEqual(base);
+    }
+    // A captured condition, logical relationship, or level term.
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(`${duties} English and either German or French are required.`, profile("B2"))).not.toEqual(component(`${duties} English, German and French are required.`, profile("B2")));
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(`${duties} German is required.`, profile("B2"))).not.toEqual(component(`${duties} If assigned to DACH accounts, German is required.`, profile("B2")));
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(`${duties} Fluent German is required.`, profile("B2"))).not.toEqual(component(`${duties} Conversational German is required.`, profile("B2")));
+  });
+
+  it("does not churn when only the employer's wording of the same level changes", () => {
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(component(`${duties} Fluent German is required.`, profile("B2"))).toEqual(component(`${duties} Fluency in German is required.`, profile("B2")));
+  });
+
   it("is null for unassessed facts and no profile", () => {
     expect(canonicalJdLanguageFacts({})).toBeNull();
     expect(canonicalLanguageRequirementFacts({})).toBeNull();
