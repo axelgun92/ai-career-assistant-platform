@@ -1,6 +1,9 @@
 // Professional language requirements (Amendment L; Language Eligibility Plan
-// rev 2.1 §3.3, reader `language-requirements/3` since the LE-01 counterpart
-// statements, December 9, 2026). Shared and deterministic:
+// rev 2.1 §3.3). Reader `language-requirements/4` (December 9, 2026): the
+// LE-01 counterpart associations; section strength that runs through the
+// description so short bullets keep their section; lists that share a level
+// or modality stated before or after them; and "either/both" nesting, with
+// UNCERTAIN where and/or precedence is not established. Shared and deterministic:
 // one implementation for every source and acquisition path, no source- or
 // employer-specific phrases. It interprets English text only — every English
 // chunk, boilerplate sections included (correction E) — and records other
@@ -43,8 +46,9 @@ const nameAlternation = allNames.map((name) => name.replace(/ /g, "\\s+")).join(
 const nameRegex = new RegExp(`(?<![\\p{L}-])(${nameAlternation})(?![\\p{L}])`, "gu");
 const codeOfName = (name: string) => englishNames.get(name.replace(/\s+/g, " ")) ?? extraRequirementNames[name] ?? null;
 
-const cefrPattern = /\b(Pre-?A1|[ABC][12]\+?)\b/;
-const cefrGlobal = /\b(?:Pre-?A1|[ABC][12]\+?)\b/g;
+// A level ends at a non-word character; "B2+" keeps its plus before ")".
+const cefrPattern = /\b(Pre-?A1|[ABC][12]\+?)(?![\p{L}\d+])/u;
+const cefrGlobal = /\b(?:Pre-?A1|[ABC][12]\+?)(?![\p{L}\d+])/gu;
 
 // --- Signatures (language mentions) for uninterpreted text ----------------
 type NamesTable = Record<string, Record<string, string>>;
@@ -83,11 +87,16 @@ export function languageMentionPositions(text: string, locale: string): Array<{ 
 
 // --- Sentence classes ------------------------------------------------------
 const requiredCue = /\b(must|required|requirement|essential|mandatory|need to|needs to|necessary|is a must|non-negotiable|looking for|seeking|we need|we require)\b|\(required\)/i;
-const preferredCue = /\b(preferred|preferably|desirable|an advantage|advantageous|a plus|nice to have|nice-to-have|ideally|bonus|is an asset|an asset|beneficial|welcome)\b/i;
+const preferredCue = /\b(preferred|preferably|desirable|an advantage|advantageous|a plus|nice to have|nice-to-have|ideally|bonus|is an asset|an asset|beneficial|welcome|helpful|useful|appreciated|valued|valuable|would be (great|nice|good)|great to have|good to have)\b/i;
 const optionalCue = /\b(optional)\b/i;
 const notRequiredCue = /\b(not required|not necessary|not a requirement|no need|isn't required|is not needed|not needed|don't need|do not need)\b/i;
-const requiredHeading = /(requirement|qualification|must.have|what you bring|what we('|’)re looking for|what we are looking for|about you|who you are|you have|skills|profile|languages?)/i;
-const preferredHeading = /(nice to have|nice-to-have|preferred|bonus|plus|desirable|good to have)/i;
+const requiredHeading =
+  /(requirement|required|qualification|must.have|essential|mandatory|minimum|what you bring|what we('|’)re looking for|what we are looking for|looking for|about you|who you are|you have|you will need|what you need|you need|we need|we expect|expectations|ensure you|make sure you|you must|skills|knowledge and experience|experience required|profile|criteria|competenc|languages?)/i;
+const preferredHeading = /(nice to have|nice-to-have|preferred|bonus|plus|desirable|good to have|advantage|would be great|great if|ideally|extra|optional)/i;
+// Headings that open a section with no requirement strength (they end the
+// previous section's default).
+const neutralHeading =
+  /^(about|our |who we are|what we do|the role|role\b|responsibilit|key responsibilit|what you('|’)ll do|what you will do|your (role|day|mission|impact|responsibilities)|day to day|in this role|benefits|perks|what we offer|why (join|us|you)|how (we|to)|compensation|salary|pay\b|location|culture|values|mission|apply|application|equal|eeo|diversity|team\b|the team|company|overview|summary|job description|position|interview|hiring|recruit|process|the opportunity|the job)/i;
 const companyWorkingLanguage =
   /\b(our|the) (company|team|organi[sz]ation|business|workplace|group|office)('s)? (working|official|corporate|internal|common|business) language\b|\b(working|official|corporate|company) language (is|at)\b|\bwe are an? [\p{L}-]+-speaking (company|team|organi[sz]ation|business|workplace)\b/iu;
 const roleWorkingLanguage =
@@ -98,10 +107,19 @@ const conditionalCue =
   /\b(if|when|where|should you be|depending on|in case|for (one|some|certain) of)\b[^.]*\b(assign\w*|allocated|placed|territor\w*|markets?|regions?|accounts?|portfolio)|\bmay (occasionally |sometimes |also )?be assigned\b|\bdepending on (the |your )?(assignment|territory|market|region|portfolio)\b/i;
 const geographyNoun = /^(?:-speaking\s+)?\s*(customers?|clients?|markets?|accounts?|companies|businesses|partners|users|subsidiar\w+|offices?|headquarters|teams?|entity|entities|colleagues|region|territory)\b/i;
 const useBefore = /\b(speak|speaks|speaking|spoken|write|writes|writing|written|read|reading|fluent|fluency|fluently|native|proficien\w*|command of|knowledge of|mother tongue|bilingual|level|skills in|communicate in|communicating in|conduct\w* in|work(ing)? in|business|professional|excellent|good|strong|advanced|basic|conversational|intermediate|working|verbal|oral)\s+(\S+\s+){0,3}$/i;
-const useAfter = /^\s*(\(|language|languages|skills|speaker|speakers|speaking|proficiency|fluency|level|native|fluent|required|preferred|desirable|essential|mandatory|optional|a plus|is (required|essential|mandatory|a plus|preferred|desirable|an advantage|a must|not required|optional)|are (required|essential|mandatory|a plus|preferred|desirable)|at\s+(a\s+)?[ABC][12]|[ABC][12]\b|\s*-\s*(native|fluent|[ABC][12]))/i;
+const useAfter = /^\s*,?\s*(\(|language|languages|skills|speaker|speakers|speaking|proficiency|fluency|level|native|fluent|required|preferred|desirable|essential|mandatory|optional|a plus|(is|are|would be) (required|essential|mandatory|a plus|preferred|desirable|an advantage|a must|not required|optional|helpful|useful|beneficial|welcome|appreciated|valued|valuable|an asset|a bonus|advantageous|nice to have|great|nice)|at\s+(a\s+)?[ABC][12]|[ABC][12]\b|\s*-\s*(native|fluent|[ABC][12])|((working|business|professional|native|fluent|conversational|full|limited|written|spoken|verbal|oral|good|strong|excellent|basic|advanced)\s+){1,2}(language|skills|proficiency|fluency|knowledge|level|command)\b)/i;
 
 function stripBullet(text: string) {
   return text.replace(/^[\s\-•*·–]+/, "").trim();
+}
+
+// A connector inside a level or modality phrase ("native or fluent",
+// "speaking and writing") joins wording about one language, not two
+// languages: masked (same length) before list and clause limits are found.
+const phraseWord = "native|fluent|written|spoken|verbal|oral|speaking|writing|reading|write|speak|read";
+const phraseConnector = new RegExp(`\\b(${phraseWord})(\\s+)(and|or|&)(\\s+)(?=(${phraseWord})\\b)`, "gi");
+function maskPhraseConnectors(text: string) {
+  return text.replace(phraseConnector, (_match, left: string, space: string, connector: string, after: string) => `${left}${space}${"_".repeat(connector.length)}${after}`);
 }
 
 function sentencesOf(segment: LanguageSegment): string[] {
@@ -148,6 +166,10 @@ const ilrNamed: Array<[RegExp, string]> = [
 ];
 const termPatterns: Array<[RegExp, string]> = [
   [/\b(near[\s-]native|native[\s-]level|native[\s-]like)\b/i, "near-native"],
+  // "Professional fluency": fluency in a professional context (L-D1), not the
+  // weaker "professional" term.
+  [/\bprofessional(ly)?\s+(working\s+)?fluen(t|cy)\b/i, "fluent"],
+  [/\bworking proficiency\b/i, "working proficiency"],
   [/\bworking knowledge\b/i, "working knowledge"],
   [/\bgood command\b/i, "good command"],
   [/\bgood level\b/i, "good level"],
@@ -213,7 +235,7 @@ function proficiencyFrom(window: string, sentence: string, requirementSentence =
 
 function modalityFrom(rawWindow: string): Leaf["modality"] {
   const window = rawWindow.replace(/[\p{L}]+-speaking/gu, " ");
-  if (/\b(written and (spoken|verbal|oral)|(spoken|verbal|oral) (and|&) written|written & (spoken|verbal|oral)|both written and)\b/i.test(window)) return "BOTH";
+  if (/\b(written (and|&) (spoken|verbal|oral)|(spoken|verbal|oral) (and|&) written|both written and|(speaking|speak) (and|&) (writing|write)|(writing|write) (and|&) (speaking|speak))\b/i.test(window)) return "BOTH";
   if (/\bwritten\b/i.test(window) || /\bwriting\b/i.test(window)) return "WRITTEN";
   if (/\b(spoken|verbal|oral|speaking)\b/i.test(window)) return "SPOKEN";
   return "ANY";
@@ -244,15 +266,15 @@ interface SentenceResult {
 // Per-language windows: the text between the previous mention and the next
 // conjunction boundary after this mention.
 function windows(sentence: string, mentions: Mention[]): string[] {
+  const masked = maskPhraseConnectors(sentence);
   return mentions.map((mention, index) => {
     const previousEnd = index > 0 ? mentions[index - 1].end : 0;
     const nextStart = index < mentions.length - 1 ? mentions[index + 1].start : sentence.length;
-    const rawBefore = sentence.slice(previousEnd, mention.start);
-    const cut = Math.max(...[...rawBefore.matchAll(/,|;|\bor\b|\band\b|\binstead of\b|\bas well as\b|\bplus\b/gi)].map((match) => (match.index ?? 0) + match[0].length), 0);
-    const before = rawBefore.slice(cut);
-    const afterRaw = sentence.slice(mention.end, nextStart);
-    const boundary = afterRaw.search(/,\s|\s(and|or(?!\s+(above|higher|better|equivalent|more)\b)|and\/or|as well as|plus|instead of)\s|;/i);
-    const after = boundary >= 0 ? afterRaw.slice(0, boundary) : afterRaw;
+    const maskedBefore = masked.slice(previousEnd, mention.start);
+    const cut = Math.max(...[...maskedBefore.matchAll(/,|;|\bor\b|\band\b|\binstead of\b|\bas well as\b|\bplus\b/gi)].map((match) => (match.index ?? 0) + match[0].length), 0);
+    const before = sentence.slice(previousEnd + cut, mention.start);
+    const boundary = masked.slice(mention.end, nextStart).search(/,\s|\s(and|or(?!\s+(above|higher|better|equivalent|more)\b)|and\/or|as well as|plus|instead of)\s|;/i);
+    const after = sentence.slice(mention.end, boundary >= 0 ? mention.end + boundary : nextStart);
     return `${before} ${mention.name}${after}`;
   });
 }
@@ -269,9 +291,18 @@ export function classifyRequirementSentence(sentence: string, sectionDefault: St
   // own strength ("Fluent English required, German a plus").
   let clauses = sentence.split(/;\s+/).filter((clause) => clause.trim());
   if (clauses.length === 1) {
-    const parts = sentence.split(/,\s+(?:and\s+|but\s+|while\s+|with\s+)?/).filter((part) => part.trim());
-    const stated = parts.filter((part) => mentionsIn(part).length > 0);
-    if (stated.length > 1 && !parts.some((part) => /^(or|either)\b/i.test(part.trim())) && stated.every((part) => strengthOf(part, null) !== null) && parts.every((part) => mentionsIn(part).length > 0 || strengthOf(part, null) === null)) clauses = parts;
+    // Each part names a language and states its own strength; a part
+    // without a language states none.
+    const independent = (parts: string[]) => {
+      const stated = parts.filter((part) => mentionsIn(part).length > 0);
+      return stated.length > 1 && !parts.some((part) => /^(or|either)\b/i.test(part.trim())) && stated.every((part) => strengthOf(part, null) !== null) && parts.every((part) => mentionsIn(part).length > 0 || strengthOf(part, null) === null);
+    };
+    const byComma = sentence.split(/,\s+(?:and\s+|but\s+|while\s+|with\s+)?/).filter((part) => part.trim());
+    // Independent clauses joined by a conjunction ("English is required and
+    // German or French is a plus"): split only before a clause with its own verb.
+    const byConjunction = sentence.split(/,\s+(?:and\s+|but\s+|while\s+|whereas\s+|with\s+)?|\s+(?:and|but|while|whereas)\s+(?=[^,;]*\b(?:is|are)\b)/i).filter((part) => part && part.trim());
+    if (independent(byComma)) clauses = byComma;
+    else if (independent(byConjunction)) clauses = byConjunction;
   }
   if (clauses.length > 1) {
     const results = clauses.map((clause) => classifyRequirementSentence(clause, sectionDefault, evidenceId));
@@ -374,6 +405,20 @@ export function classifyRequirementSentence(sentence: string, sectionDefault: St
   const strength = strengthOf(sentence, labelled ? (sectionDefault ?? "REQUIRED") : sectionDefault);
   const listWindows = windows(sentence, used);
   const firstOfGroup = (mention: Mention) => mentions[group[mentions.indexOf(mention)]];
+  const lastOfGroup = (mention: Mention) => {
+    const own = group[mentions.indexOf(mention)];
+    return mentions[group.lastIndexOf(own)];
+  };
+  // The text after a list, up to the next named language or the clause end:
+  // a level word or native category there governs the whole list ("French
+  // and English fluency"); a scale level there may belong to the last
+  // language only, so it is not shared. A modality phrase set off after the
+  // list (", spoken and written,") applies to every member.
+  const tailOf = (mention: Mention) => {
+    const last = lastOfGroup(mention);
+    const next = mentions.find((other) => other.start > last.end);
+    return sentence.slice(last.end, next ? next.start : sentence.length).split(";")[0];
+  };
   const basis: Leaf["basis"] = labelled ? "LABELLED_LIST" : dutyVerb.test(sentence) && !companySubject.test(subject) ? "DUTY" : "EXPLICIT";
   const build = (resolvedStrength: Strength) =>
     used.map((mention, index) => {
@@ -384,10 +429,20 @@ export function classifyRequirementSentence(sentence: string, sectionDefault: St
       // takes the sentence's level.
       const own = proficiencyFrom(window, sentence, requirementSentence);
       const shared = proficiencyFrom(sentence.slice(0, firstOfGroup(mention).start), sentence, requirementSentence);
-      const proficiency = own.source !== "UNSPECIFIED" ? own : used.length === 1 ? proficiencyFrom(sentence, sentence, requirementSentence) : shared;
+      const tail = tailOf(mention);
+      const postposed = mention === lastOfGroup(mention) ? unspecified() : proficiencyFrom(tail, sentence, requirementSentence);
+      const sharedAfter = postposed.source === "EMPLOYER_TERM" || postposed.source === "NATIVE_CATEGORY" ? postposed : unspecified();
+      // A member with its own modifier ("spoken German") starts its own noun
+      // phrase: a level stated for another member is not shared with it.
+      const ownModifier = /\b(written|spoken|verbal|oral)\b/i.test(window);
+      const proficiency =
+        own.source !== "UNSPECIFIED" ? own : used.length === 1 ? proficiencyFrom(sentence, sentence, requirementSentence) : ownModifier ? own : shared.source !== "UNSPECIFIED" ? shared : sharedAfter;
       const uncutBefore = sentence.slice(index > 0 ? used[index - 1].end : 0, mention.start);
       const ownModality = modalityFrom(uncutBefore) === "BOTH" ? "BOTH" : modalityFrom(window);
-      const modality = ownModality === "ANY" ? modalityFrom(sentence.slice(0, used[0].start)) : ownModality;
+      const setOff = /^\s*,\s*(?:both\s+)?(?:written|spoken|verbal|oral|speaking|writing)\b/i.test(tail) ? tail.replace(/^\s*,/, "").split(",")[0] : "";
+      const tailModality = setOff ? modalityFrom(setOff) : "ANY";
+      const leading = ownModality === "ANY" ? modalityFrom(sentence.slice(0, used[0].start)) : ownModality;
+      const modality = leading === "ANY" ? tailModality : leading;
       return { mention, node: leaf(mention.code, resolvedStrength, basis, proficiency, modality, condition, evidenceId) };
     });
   const unknownLanguages = used.filter((mention) => !knownCode(mention.code));
@@ -410,11 +465,70 @@ export function classifyRequirementSentence(sentence: string, sectionDefault: St
         return { type: "ALL_OF", children, evidenceIds: [evidenceId] };
       }
     }
-    const between = (index: number) => sentence.slice(known[index].mention.end, known[index + 1]?.mention.start ?? known[index].mention.end);
-    const anyOr = known.slice(0, -1).some((_, index) => /\b(or|either|and\/or)\b/i.test(between(index))) || /\bspeakers? of\b/i.test(sentence) || /\bapply only for languages\b/i.test(sentence);
-    const allAnd = known.slice(0, -1).some((_, index) => /\band\b|,|\bas well as\b|\bplus\b|\bboth\b/i.test(between(index)));
-    const type = anyOr && !(/\bboth\b/i.test(sentence)) ? "ANY_OF" : allAnd ? "ALL_OF" : "ALL_OF";
-    return { type, children: nodes, evidenceIds: [evidenceId] };
+    // "Speakers of A, B and C" for separate language projects: one of them.
+    if (/\bspeakers? of\b/i.test(sentence) || /\bapply only for languages\b/i.test(sentence)) return { type: "ANY_OF", children: nodes, evidenceIds: [evidenceId] };
+    return withUnknown(grouped(known), unknownLanguages.length ? nodes[nodes.length - 1]! : null);
+  };
+  // Logical structure of a list of languages (December 9, English nesting
+  // correction). "either … or" and "both … and" group their members first;
+  // the remaining connectors decide the top level. Where "and" and "or" mix
+  // without such a marker or a comma that separates the groups, the
+  // grouping is not established: both readings are kept as UNCERTAIN.
+  const masked = maskPhraseConnectors(sentence);
+  type Link = { kind: "AND" | "OR" | "COMMA" | "UNKNOWN"; comma: boolean };
+  const linkOf = (text: string): Link => {
+    const comma = text.includes(",");
+    if (/\band\/or\b|\bor\b/i.test(text)) return { kind: "OR", comma };
+    if (/\band\b|\bas well as\b|\bplus\b|&/i.test(text)) return { kind: "AND", comma };
+    return { kind: comma ? "COMMA" : "UNKNOWN", comma };
+  };
+  const grouped = (known: Array<{ mention: Mention; node: Leaf }>): LanguageRequirementNode => {
+    const links = known.slice(0, -1).map((item, index) => linkOf(masked.slice(item.mention.end, known[index + 1].mention.start)));
+    const opener = (index: number) => {
+      const before = masked.slice(index > 0 ? known[index - 1].mention.end : 0, known[index].mention.start);
+      if (/\beither\b/i.test(before)) return "OR";
+      if (/\bboth\b(?!\s+(written|spoken|verbal|oral))/i.test(before)) return "AND";
+      return null;
+    };
+    const group = (type: "ALL_OF" | "ANY_OF", children: LanguageRequirementNode[]): LanguageRequirementNode =>
+      children.length === 1 ? children[0]! : { type, children, evidenceIds: [evidenceId] };
+    // Units: a marked group, or a single language.
+    const units: Array<{ node: LanguageRequirementNode; last: number }> = [];
+    for (let index = 0; index < known.length; index += 1) {
+      const kind = opener(index);
+      let last = index;
+      if (kind) while (last < links.length && (links[last].kind === kind || links[last].kind === "COMMA")) last += 1;
+      units.push({ node: group(kind === "OR" ? "ANY_OF" : "ALL_OF", known.slice(index, last + 1).map((item) => item.node)), last });
+      index = last;
+    }
+    const top = units.slice(0, -1).map((unit) => links[unit.last]);
+    const kinds = new Set(top.map((link) => link.kind).filter((kind) => kind !== "COMMA"));
+    const nodesOf = units.map((unit) => unit.node);
+    if (kinds.has("UNKNOWN")) return { type: "UNCERTAIN", reason: "UNPARSED", readings: [group("ALL_OF", nodesOf), group("ANY_OF", nodesOf)], evidenceIds: [evidenceId] };
+    if (!kinds.has("OR")) return group("ALL_OF", nodesOf);
+    if (!kinds.has("AND")) return group("ANY_OF", nodesOf);
+    // Split at the links of one kind; each part joins by the other kind.
+    const splitAt = (kind: "AND" | "OR", only?: (link: Link) => boolean) => {
+      const parts: LanguageRequirementNode[][] = [[nodesOf[0]!]];
+      top.forEach((link, index) => {
+        if (link.kind === kind && (!only || only(link))) parts.push([nodesOf[index + 1]!]);
+        else parts[parts.length - 1]!.push(nodesOf[index + 1]!);
+      });
+      const inner = kind === "OR" ? "ALL_OF" : "ANY_OF";
+      return group(kind === "OR" ? "ANY_OF" : "ALL_OF", parts.map((part) => group(inner, part)));
+    };
+    // A comma before every connector of one kind, and none before the other,
+    // separates the groups ("English and German, or French").
+    for (const kind of ["OR", "AND"] as const) {
+      const other = kind === "OR" ? "AND" : "OR";
+      if (top.filter((link) => link.kind === kind).every((link) => link.comma) && top.filter((link) => link.kind === other).every((link) => !link.comma)) return splitAt(kind);
+    }
+    return { type: "UNCERTAIN", reason: "UNPARSED", readings: [splitAt("OR"), splitAt("AND")], evidenceIds: [evidenceId] };
+  };
+  const withUnknown = (node: LanguageRequirementNode, unknown: LanguageRequirementNode | null): LanguageRequirementNode => {
+    if (!unknown) return node;
+    if (node.type === "ALL_OF" || node.type === "ANY_OF") return { ...node, children: [...node.children, unknown] };
+    return { type: "ALL_OF", children: [node, unknown], evidenceIds: [evidenceId] };
   };
   if (!strength) {
     // Requirement-like language statement with no strength: both readings kept.
@@ -430,6 +544,29 @@ function sectionDefaultOf(heading: string | null): Strength | null {
   if (!heading) return null;
   if (preferredHeading.test(heading)) return "PREFERRED";
   if (requiredHeading.test(heading)) return "REQUIRED";
+  return null;
+}
+
+// The role of a heading-like line or a lead-in that names no language:
+// a section strength, a neutral heading (ends the previous section), or
+// none (a short content line such as a bullet: the section continues).
+// Real postings put many short requirement bullets under one heading
+// ("Essential Skills & Experience", "Bonus points", "To sign up, ensure
+// you are:"), and those bullets look like headings themselves.
+function headingRole(line: string): { strength: Strength | null } | null {
+  // A bulleted line is list content, never a heading.
+  if (/^\s*[-•*·–]\s/.test(line)) return null;
+  const text = stripBullet(line).replace(/:\s*$/, "").trim();
+  if (!text) return null;
+  const strength = sectionDefaultOf(text);
+  if (strength) return { strength };
+  const words = text.match(/\p{L}[\p{L}'’-]*/gu) ?? [];
+  const titled = words.length >= 2 && words.filter((word) => /^\p{Lu}/u.test(word) || /^(and|or|of|the|a|an|to|for|in|on|at|with|&)$/i.test(word)).length === words.length;
+  // A short noun line ("Additional information", "Benefits") is a heading;
+  // a longer sentence-case line is usually a list bullet. When unsure the
+  // section ends: an unclear strength is reviewed, never assumed mandatory.
+  const short = words.length <= 3 && !/\d/.test(text);
+  if (/:\s*$/.test(line) || titled || short || neutralHeading.test(text)) return { strength: null };
   return null;
 }
 
@@ -481,19 +618,38 @@ export function readLanguageRequirements(description: string | null | undefined,
   const nodes: LanguageRequirementNode[] = [];
   const notes: AssessedLanguageRequirements["notes"] = [];
   const evidence: AssessedLanguageRequirements["evidence"] = [];
-  for (const segment of english) {
-    for (const sentence of sentencesOf(segment)) {
-      if (!nameRegex.test(sentence)) {
-        nameRegex.lastIndex = 0;
-        continue;
+  // The section strength runs through the description in order: a heading
+  // or lead-in sets it, a neutral heading clears it, and a short content
+  // line keeps it (December 9, real-evidence correction G1).
+  let section: Strength | null = null;
+  const names = (text: string) => {
+    nameRegex.lastIndex = 0;
+    const found = nameRegex.test(text);
+    nameRegex.lastIndex = 0;
+    return found;
+  };
+  for (const segment of segments) {
+    const interpreted = english.includes(segment);
+    const lines = segment.headingRun ? segment.text.split("\n") : [segment.text];
+    if (!segment.headingRun && segment.heading && headingRole(segment.heading) && !segments.some((other) => other.headingRun && other.section === segment.section)) {
+      section = headingRole(segment.heading)!.strength;
+    }
+    for (const line of lines) {
+      const sentences = segment.headingRun ? [stripBullet(line)].filter(Boolean) : sentencesOf(segment);
+      for (const sentence of sentences) {
+        if (!names(sentence)) {
+          const role = segment.headingRun ? headingRole(line) : /:\s*$/.test(sentence) ? headingRole(sentence) : null;
+          if (role) section = role.strength;
+          continue;
+        }
+        if (!interpreted) continue;
+        const evidenceId = `lr-${evidence.length + 1}`;
+        const result = classifyRequirementSentence(sentence, section, evidenceId);
+        if (!result.node && !result.notes.length) continue;
+        evidence.push({ id: evidenceId, text: sentence.slice(0, 600), sourceField: "description", section: segment.boilerplate ? "BOILERPLATE" : "SUBSTANTIVE" });
+        if (result.node) nodes.push(result.node);
+        notes.push(...result.notes);
       }
-      nameRegex.lastIndex = 0;
-      const evidenceId = `lr-${evidence.length + 1}`;
-      const result = classifyRequirementSentence(sentence, sectionDefaultOf(segment.heading), evidenceId);
-      if (!result.node && !result.notes.length) continue;
-      evidence.push({ id: evidenceId, text: sentence.slice(0, 600), sourceField: "description", section: segment.boilerplate ? "BOILERPLATE" : "SUBSTANTIVE" });
-      if (result.node) nodes.push(result.node);
-      notes.push(...result.notes);
     }
   }
   const resolved = resolveConflicts(nodes);
@@ -529,7 +685,7 @@ export function readLanguageRequirements(description: string | null | undefined,
   return {
     status: "ASSESSED",
     schemaVersion: 2,
-    reader: "language-requirements/3",
+    reader: "language-requirements/4",
     summary: !expression ? "NONE_STATED" : hasConflict ? "CONFLICTING" : hasUncertain ? "AMBIGUOUS" : "STATED",
     expression,
     notes: dedupeNotes(notes),

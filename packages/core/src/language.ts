@@ -264,6 +264,36 @@ const mentionsSchema = z.object({ languages: z.array(languageCodeSchema), cefrLe
 // (LE-01 amendment, December 9, 2026): the languages and CEFR levels it
 // names and the cues it carries. A cue the bounded lexicon does not know is
 // null; nothing here is an interpreted requirement.
+//
+// Reader `/4` (LE-01 generalized correction) adds, per named language, the
+// cues bound to that language inside its own clause and list group
+// (`associations`), and the list groups with their connector (`groups`).
+// Statement-wide fields stay for display and for facts written by `/3`,
+// which hold no associations: those are never read as if they did.
+export const counterpartLevelSchema = z
+  .object({
+    // CEFR: a scale level; NATIVE: a native or mother-tongue category; TERM: a
+    // recognized employer term, mapped to the English term category;
+    // UNRECOGNIZED: level wording the bounded lexicon does not know; NONE: no
+    // level wording.
+    kind: z.enum(["CEFR", "NATIVE", "TERM", "UNRECOGNIZED", "NONE"]),
+    value: z.string().nullable(),
+  })
+  .strict();
+export const counterpartAssociationSchema = z
+  .object({
+    language: languageCodeSchema,
+    strength: z.enum(["REQUIRED", "PREFERRED", "OPTIONAL", "NOT_REQUIRED"]).nullable(),
+    // CUE: a strength word in the language's own clause; SECTION: only the
+    // section heading's default.
+    strengthBasis: z.enum(["CUE", "SECTION"]).nullable(),
+    level: counterpartLevelSchema,
+    modality: z.enum(["WRITTEN", "SPOKEN", "BOTH"]).nullable(),
+    conditional: z.boolean(),
+    group: z.number().int().min(0),
+  })
+  .strict();
+export type CounterpartAssociation = z.infer<typeof counterpartAssociationSchema>;
 export const counterpartStatementSchema = z
   .object({
     languages: z.array(languageCodeSchema),
@@ -272,13 +302,21 @@ export const counterpartStatementSchema = z
     operator: z.enum(["ALL_OF", "ANY_OF", "UNKNOWN"]).nullable(),
     modality: z.enum(["WRITTEN", "SPOKEN", "BOTH"]).nullable(),
     conditional: z.boolean(),
+    associations: z.array(counterpartAssociationSchema).optional(),
+    // List groups (index = association `group`) and how the groups relate:
+    // ALL_OF when they are separate clauses, UNKNOWN when an "or" joins
+    // groups (a nesting the cues cannot establish).
+    groups: z.array(z.object({ operator: z.enum(["ALL_OF", "ANY_OF", "UNKNOWN"]) }).strict()).optional(),
+    between: z.enum(["ALL_OF", "UNKNOWN"]).optional(),
   })
   .strict();
 export type CounterpartStatement = z.infer<typeof counterpartStatementSchema>;
 
 // `language-requirements/3` (LE-01) adds the counterpart statements; facts
-// written by `/2` stay valid and are read as statements without cues.
-export const languageRequirementsReaders = ["language-requirements/2", "language-requirements/3"] as const;
+// written by `/2` stay valid and are read as statements without cues. `/4`
+// (December 9, 2026, generalized LE-01 and the English association and
+// nesting corrections) adds the per-language associations.
+export const languageRequirementsReaders = ["language-requirements/2", "language-requirements/3", "language-requirements/4"] as const;
 
 export const assessedLanguageRequirementsSchema = z
   .object({
@@ -376,10 +414,15 @@ export function canonicalJdLanguageFacts(value: unknown) {
 // Volatile keys of the requirement facts: where a statement was found, not
 // what it requires. Notes (company working language, geography) are inputs
 // only as {kind, language}: the LE-01 comparison reads them.
-const requirementVolatileKeys = new Set(["evidence", "evidenceIds", "evidenceId", "text"]);
-// Group members, uncertain readings, mention lists and uninterpreted
-// portions have no meaningful order.
-const unorderedKeys = new Set(["children", "readings", "languages", "cefrLevels", "uninterpreted", "statements"]);
+// `stated` is the employer's original wording of a level: shown to the
+// user, never read by a decision (scale, level, term, axis and mapping are).
+const requirementVolatileKeys = new Set(["evidence", "evidenceIds", "evidenceId", "text", "stated"]);
+// Group members, uncertain readings, mention lists, uninterpreted portions,
+// counterpart statements and their associations, and the user's confirmed
+// simultaneous requirements (LE-02 canonical-ordering correction) have no
+// meaningful order. Ordered: an axis [low, high], and counterpart `groups`
+// (each association's `group` is an index into them).
+const unorderedKeys = new Set(["children", "readings", "languages", "cefrLevels", "uninterpreted", "statements", "associations", "requirements", "completeVersions"]);
 function canonicalRequirementValue(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonicalRequirementValue);
   if (!value || typeof value !== "object") return value;
@@ -521,6 +564,9 @@ export const employerTermAxis: Record<string, [number, number]> = {
   conversational: [1, 2],
   intermediate: [1.5, 2.5],
   "working knowledge": [1.5, 2.5],
+  // "Working proficiency" without "limited" or "professional" spans both ILR
+  // working levels (December 9, real evidence RS09).
+  "working proficiency": [2, 3],
   "good command": [2, 3],
   "good level": [2, 3],
   professional: [2.5, 3.5],
@@ -709,7 +755,7 @@ export function evaluateRequirementExpression(node: LanguageRequirementNode, pro
 // and level; dispositions follow the profile switches.
 // ---------------------------------------------------------------------------
 
-export const languageEligibilityRulesVersion = "language-eligibility-2026-12-09";
+export const languageEligibilityRulesVersion = "language-eligibility-2026-12-09.2";
 
 export type LanguageReasonCode =
   | "language-jd-unsupported"
@@ -736,6 +782,9 @@ export interface LanguageEligibilityResult {
   jd: "NOT_ASSESSED" | "COMPATIBLE" | "REVIEW" | "UNSUPPORTED";
   requirements: "NOT_ASSESSED" | "COMPATIBLE" | "REVIEW" | "UNMET";
   reasons: LanguageEligibilityReason[];
+  // How each complete non-English counterpart compares with the English
+  // version (LE-01); present only when the posting has one.
+  counterparts?: CounterpartComparison[];
 }
 
 const names = (codes: Iterable<string>) => [...new Set(codes)].map(languageName).join(", ");
@@ -843,24 +892,116 @@ function interpretedOperator(paths: LeafPath[]): "ALL_OF" | "ANY_OF" | "UNKNOWN"
 }
 
 // LE-01 (December 9, 2026; the amendment to §3.3, §6.2(b) and correction C
-// that Alex authorized). A complete non-English counterpart of the
-// interpreted English version is equivalent only when its statements carry
-// the same requirement cues. For each counterpart statement:
-// - recognized cues that differ from the interpreted version (mandatory vs
-//   not, the levels, written/spoken, a condition, and vs or) → the versions
-//   differ (Needs Review, whatever the profile);
-// - no strength cue: equivalence is not established; the English version
-//   explains the mention when it names those languages only as company or
-//   geography notes; otherwise the statement's strictest reading (every
-//   named language required together, at the highest named level) is
-//   compared with the profile, and the statement needs review only when that
-//   reading would change the outcome.
+// that Alex authorized; generalized the same day after independent
+// verification). A complete non-English counterpart of the interpreted
+// English version is compared language by language, using the cues the
+// counterpart binds to each language (reader `/4`). Each comparison ends in
+// one of four states:
+// - EQUIVALENT: every named language carries the same requirement;
+// - DIFFERS (material): one version requires a language the other does not,
+//   or, where both require it, they state a different level, modality,
+//   condition, or alternative-versus-simultaneous relationship. Needs
+//   Review whatever the profile, and a disputed requirement never rejects
+//   on its own;
+// - UNRESOLVED: equivalence is not established (a cue or level the bounded
+//   lexicon does not recognize, a level stated in one version only, cues
+//   recorded without associations by reader `/3`). The counterpart's
+//   strictest reading is compared with the profile; Needs Review only when
+//   that reading would change the outcome;
+// - IMMATERIAL: differences between non-mandatory classes (preferred,
+//   optional, not required, not stated) or unresolved wording that cannot
+//   change any outcome. Recorded, no review.
+// Matching sets of names or levels never establish equivalence by
+// themselves: each cue is compared for the language it belongs to.
+export type CounterpartComparisonState = "EQUIVALENT" | "DIFFERS" | "UNRESOLVED" | "IMMATERIAL";
+export interface CounterpartComparison {
+  language: string;
+  state: CounterpartComparisonState;
+  differences: string[];
+  unresolved: string[];
+  immaterial: string[];
+}
 interface CounterpartFinding {
   language: string;
   differs: string[];
   differingLanguages: string[];
   unresolved: string[];
+  immaterial: string[];
 }
+type Association = CounterpartAssociation & { modalityKnown: boolean; conditionalKnown: boolean };
+
+// The level category a requirement leaf states, comparable with a
+// counterpart level (same scale and level, a native category, or the same
+// employer term category).
+const termCategory: Record<string, string> = {
+  fluent: "fluent",
+  excellent: "excellent",
+  professional: "professional",
+  "business level": "business",
+  "good level": "good",
+  "good command": "good",
+  good: "good",
+  basic: "basic",
+  beginner: "basic",
+  advanced: "advanced",
+  bilingual: "bilingual",
+};
+function leafLevel(proficiency: Proficiency): string {
+  if (proficiency.source === "NATIVE_CATEGORY") return "NATIVE";
+  if (proficiency.source === "SCALE") return `${proficiency.scale}:${proficiency.level}`;
+  if (proficiency.source === "EMPLOYER_TERM") return `TERM:${termCategory[proficiency.term ?? ""] ?? proficiency.term}`;
+  return "NONE";
+}
+function counterpartLevel(level: CounterpartAssociation["level"]): string {
+  if (level.kind === "CEFR") return `CEFR:${level.value}`;
+  if (level.kind === "TERM") return `TERM:${level.value}`;
+  return level.kind;
+}
+const termAxisKey: Record<string, string> = {
+  fluent: "fluent:professional",
+  professional: "professional",
+  business: "business level",
+  good: "good level",
+  basic: "basic",
+  advanced: "advanced",
+  excellent: "excellent",
+  bilingual: "bilingual",
+};
+function counterpartProficiency(level: CounterpartAssociation["level"]): Proficiency {
+  if (level.kind === "CEFR" && level.value && proficiencyAxis.CEFR[level.value]) {
+    return { stated: level.value, source: "SCALE", scale: "CEFR", level: level.value, term: null, context: null, minimum: true, axis: proficiencyAxis.CEFR[level.value]!, mapping: "APPROXIMATE" };
+  }
+  if (level.kind === "NATIVE") return { stated: "native", source: "NATIVE_CATEGORY", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "CATEGORY" };
+  const axis = level.kind === "TERM" && level.value ? employerTermAxis[termAxisKey[level.value] ?? ""] : undefined;
+  if (axis) return { stated: level.value, source: "EMPLOYER_TERM", scale: null, level: null, term: level.value, context: "PROFESSIONAL", minimum: false, axis, mapping: "APPROXIMATE" };
+  return { stated: null, source: "UNSPECIFIED", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "UNSPECIFIED" };
+}
+
+// Reader `/3` statements hold statement-wide cues only. A single-language
+// statement's cues belong to that language; a statement naming several
+// languages is never read as if its cues were bound: its levels, modality,
+// condition and negation stay unresolved.
+function legacyAssociations(statement: CounterpartStatement): { associations: Association[]; groups: Array<{ operator: "ALL_OF" | "ANY_OF" | "UNKNOWN" }> } {
+  const single = statement.languages.length === 1;
+  const associations = statement.languages.map((code) => ({
+    language: code,
+    strength: single || statement.strength !== "NOT_REQUIRED" ? statement.strength : null,
+    strengthBasis: statement.strength === null ? null : ("CUE" as const),
+    level:
+      statement.cefrLevels.length === 0
+        ? { kind: "NONE" as const, value: null }
+        : single && statement.cefrLevels.length === 1
+          ? { kind: "CEFR" as const, value: statement.cefrLevels[0]! }
+          : { kind: "UNRECOGNIZED" as const, value: null },
+    modality: statement.modality,
+    modalityKnown: single || statement.modality === null,
+    conditional: statement.conditional,
+    conditionalKnown: single || !statement.conditional,
+    group: 0,
+  }));
+  return { associations, groups: [{ operator: statement.operator ?? "UNKNOWN" }] };
+}
+
 function compareCounterpart(
   entry: AssessedLanguageRequirements["uninterpreted"][number],
   requirements: AssessedLanguageRequirements,
@@ -868,7 +1009,7 @@ function compareCounterpart(
   interpretedResult: "MET" | "UNMET" | "UNCERTAIN" | "NA",
 ): CounterpartFinding {
   const paths = requirements.expression ? leafPaths(requirements.expression) : [];
-  const finding: CounterpartFinding = { language: entry.language, differs: [], differingLanguages: [], unresolved: [] };
+  const finding: CounterpartFinding = { language: entry.language, differs: [], differingLanguages: [], unresolved: [], immaterial: [] };
   // Facts written before the statements existed (reader /2): one statement
   // without cues holding every mention.
   const statements: CounterpartStatement[] =
@@ -877,54 +1018,120 @@ function compareCounterpart(
       ? [{ languages: entry.mentions.languages, cefrLevels: entry.mentions.cefrLevels, strength: null, operator: entry.mentions.languages.length > 1 ? "UNKNOWN" : null, modality: null, conditional: false }]
       : []);
   const notedOnly = (code: string) => requirements.notes.some((note) => note.language === code) && !paths.some((path) => path.leaf.language === code);
+  const differ = (what: string, codes: string[]) => {
+    finding.differs.push(what);
+    finding.differingLanguages.push(...codes);
+  };
+  const pending: Association[] = [];
+  const mentioned = new Set<string>(entry.mentions.languages);
   for (const statement of statements) {
-    const unresolved = () => {
-      if (statement.languages.length && statement.languages.every(notedOnly) && statement.cefrLevels.length === 0) return;
-      if (interpretedResult !== "MET" && interpretedResult !== "NA") return;
-      const levels = statement.cefrLevels.filter((level) => proficiencyAxis.CEFR[level]);
-      const highest = levels.sort((a, b) => (proficiencyAxis.CEFR[b]![0] ?? 0) - (proficiencyAxis.CEFR[a]![0] ?? 0))[0];
-      const proficiency: Proficiency = highest
-        ? { stated: highest, source: "SCALE", scale: "CEFR", level: highest, term: null, context: null, minimum: true, axis: proficiencyAxis.CEFR[highest]!, mapping: "EXACT" }
-        : { stated: null, source: "UNSPECIFIED", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "UNSPECIFIED" };
-      const strictest: LanguageRequirementNode = {
-        type: "ALL_OF",
-        evidenceIds: [],
-        children: statement.languages.map((code) => ({ type: "LANGUAGE", language: code, strength: "REQUIRED", basis: "EXPLICIT", proficiency, modality: statement.modality ?? "ANY", condition: null, evidenceIds: [] })),
-      };
-      const result = statement.languages.length ? evaluateRequirementExpression(strictest, profile).result : "NA";
-      if (result === "UNMET" || result === "UNCERTAIN") finding.unresolved.push(...statement.languages);
-    };
-    if (statement.strength === null) {
-      unresolved();
+    const bound = statement.associations
+      ? { associations: statement.associations.map((association) => ({ ...association, modalityKnown: true, conditionalKnown: true })), groups: statement.groups ?? [] }
+      : legacyAssociations(statement);
+    for (const association of bound.associations) mentioned.add(association.language);
+    const bothMandatory = new Set<Association>();
+    for (const association of bound.associations) {
+      const name = languageName(association.language);
+      const own = paths.filter((path) => path.leaf.language === association.language);
+      const mandatory = own.filter((path) => mandatoryLeaf(path.leaf));
+      const interpreted: RequirementLeaf["strength"] | "NOT_STATED" = mandatory.length ? "REQUIRED" : (own[0]?.leaf.strength ?? "NOT_STATED");
+      if (association.strength === null) {
+        pending.push(association);
+        continue;
+      }
+      const foreignMandatory = association.strength === "REQUIRED";
+      if (foreignMandatory !== (interpreted === "REQUIRED")) {
+        // A section default alone never disputes a language the English
+        // version does not require or only notes (a market or company).
+        if (foreignMandatory && association.strengthBasis === "SECTION" && (String(interpreted) === "NOT_STATED" || notedOnly(association.language))) pending.push(association);
+        else differ(`${name} ${association.strength.toLowerCase().replace("_", " ")} vs ${interpreted.toLowerCase().replace("_", " ")}`, [association.language]);
+        continue;
+      }
+      if (!foreignMandatory) {
+        if (association.strength !== interpreted) finding.immaterial.push(`${name} ${association.strength.toLowerCase().replace("_", " ")} vs ${interpreted.toLowerCase().replace("_", " ")}`);
+        continue;
+      }
+      bothMandatory.add(association);
+      // Level.
+      const interpretedLevels = new Set(mandatory.map((path) => leafLevel(path.leaf.proficiency)));
+      const foreignLevel = counterpartLevel(association.level);
+      if (foreignLevel === "UNRECOGNIZED") pending.push(association);
+      else if (foreignLevel === "NONE" || interpretedLevels.has("NONE")) {
+        if (!(foreignLevel === "NONE" && interpretedLevels.size === 1 && interpretedLevels.has("NONE"))) pending.push(association);
+      } else if (!interpretedLevels.has(foreignLevel)) {
+        differ(`${name} level ${foreignLevel.replace(/^(CEFR|TERM):/, "").toLowerCase()} vs ${[...interpretedLevels].map((level) => level.replace(/^[A-Z_]+:/, "").toLowerCase()).join("/")}`, [association.language]);
+      }
+      // Modality (a version silent on modality leaves it unresolved).
+      const interpretedModalities = new Set(mandatory.map((path) => path.leaf.modality));
+      if (!association.modalityKnown) pending.push(association);
+      else if (association.modality && !interpretedModalities.has(association.modality)) {
+        if (interpretedModalities.size === 1 && interpretedModalities.has("ANY")) pending.push(association);
+        else differ(`${name} ${association.modality.toLowerCase()} vs ${[...interpretedModalities].map((value) => value.toLowerCase()).join("/")}`, [association.language]);
+      } else if (!association.modality && !interpretedModalities.has("ANY")) pending.push(association);
+      // Condition.
+      const interpretedConditional = mandatory.some((path) => path.leaf.condition !== null);
+      if (!association.conditionalKnown) pending.push(association);
+      else if (association.conditional !== interpretedConditional) differ(`${name} ${association.conditional ? "conditional vs unconditional" : "unconditional vs conditional"}`, [association.language]);
+    }
+    // Alternatives versus simultaneous, per list group.
+    bound.groups.forEach((group, index) => {
+      const members = bound.associations.filter((association) => association.group === index && bothMandatory.has(association));
+      const codes = [...new Set(members.map((association) => association.language))];
+      if (codes.length < 2) return;
+      if (group.operator === "UNKNOWN" || statement.between === "UNKNOWN") {
+        pending.push(...members);
+        return;
+      }
+      const interpreted = interpretedOperator(paths.filter((path) => codes.includes(path.leaf.language) && mandatoryLeaf(path.leaf)));
+      if (interpreted === "UNKNOWN") pending.push(...members);
+      else if (interpreted !== group.operator) differ(`${group.operator === "ALL_OF" ? "all of" : "one of"} vs ${interpreted === "ALL_OF" ? "all of" : "one of"} ${names(codes)}`, codes);
+    });
+  }
+  // A language the English version requires that the complete counterpart
+  // never names.
+  for (const path of paths.filter((item) => mandatoryLeaf(item.leaf) && !item.leaf.condition)) {
+    if (!mentioned.has(path.leaf.language)) differ(`${languageName(path.leaf.language)} required vs not stated`, [path.leaf.language]);
+  }
+  // Unresolved associations: their strictest reading against the profile.
+  const seen = new Set<string>();
+  for (const association of pending) {
+    if (seen.has(association.language) || finding.differingLanguages.includes(association.language)) continue;
+    seen.add(association.language);
+    const name = languageName(association.language);
+    if (notedOnly(association.language) && association.level.kind === "NONE") {
+      finding.immaterial.push(`${name}: mentioned as a market or company language`);
       continue;
     }
-    const foreignMandatory = statement.strength === "REQUIRED";
-    const differ = (what: string, codes: string[] = statement.languages) => {
-      finding.differs.push(what);
-      finding.differingLanguages.push(...codes);
+    if (interpretedResult !== "MET" && interpretedResult !== "NA") {
+      finding.immaterial.push(`${name}: equivalence not established`);
+      continue;
+    }
+    const strictest: LanguageRequirementNode = {
+      type: "LANGUAGE",
+      language: association.language,
+      strength: "REQUIRED",
+      basis: "EXPLICIT",
+      proficiency: counterpartProficiency(association.level),
+      modality: association.modality ?? "ANY",
+      condition: null,
+      evidenceIds: [],
     };
-    const mandatoryPaths = paths.filter((path) => statement.languages.includes(path.leaf.language) && mandatoryLeaf(path.leaf));
-    for (const code of statement.languages) {
-      const interpretedMandatory = mandatoryPaths.some((path) => path.leaf.language === code);
-      if (foreignMandatory !== interpretedMandatory) differ(`${languageName(code)} ${foreignMandatory ? "required" : "not required"} vs ${interpretedMandatory ? "required" : "not required"}`, [code]);
-    }
-    if (!foreignMandatory || finding.differs.length) continue;
-    if (statement.cefrLevels.length) {
-      const interpretedLevels = new Set(mandatoryPaths.filter((path) => path.leaf.proficiency.scale === "CEFR").map((path) => path.leaf.proficiency.level));
-      if (statement.cefrLevels.some((level) => !interpretedLevels.has(level))) differ(`level ${statement.cefrLevels.join("/")} vs ${[...interpretedLevels].join("/") || "unspecified"}`);
-    }
-    if (statement.modality && !mandatoryPaths.some((path) => path.leaf.modality === statement.modality)) differ(`${statement.modality.toLowerCase()} vs ${[...new Set(mandatoryPaths.map((path) => path.leaf.modality.toLowerCase()))].join("/")}`);
-    const interpretedConditional = mandatoryPaths.some((path) => path.leaf.condition !== null);
-    if (statement.conditional !== interpretedConditional) differ(statement.conditional ? "conditional vs unconditional" : "unconditional vs conditional");
-    if (statement.languages.length > 1) {
-      if (statement.operator === "UNKNOWN" || statement.operator === null) unresolved();
-      else {
-        const interpreted = interpretedOperator(mandatoryPaths);
-        if (interpreted !== "UNKNOWN" && interpreted !== statement.operator) differ(`${statement.operator === "ALL_OF" ? "all of" : "one of"} vs ${interpreted === "ALL_OF" ? "all of" : "one of"} ${names(statement.languages)}`);
-      }
-    }
+    const combined: LanguageRequirementNode = { type: "ALL_OF", evidenceIds: [], children: [...(requirements.expression ? [requirements.expression] : []), strictest] };
+    const result = evaluateRequirementExpression(combined, profile).result;
+    if (result === "UNMET" || result === "UNCERTAIN") finding.unresolved.push(association.language);
+    else finding.immaterial.push(`${name}: equivalence not established, no effect on the outcome`);
   }
   return finding;
+}
+
+function comparisonOf(finding: CounterpartFinding): CounterpartComparison {
+  return {
+    language: finding.language,
+    state: finding.differs.length ? "DIFFERS" : finding.unresolved.length ? "UNRESOLVED" : finding.immaterial.length ? "IMMATERIAL" : "EQUIVALENT",
+    differences: [...new Set(finding.differs)],
+    unresolved: [...new Set(finding.unresolved)],
+    immaterial: [...new Set(finding.immaterial)],
+  };
 }
 
 // §6.2 requirements (and the uninterpreted-content safeguards, as amended by
@@ -934,7 +1141,7 @@ export function requirementEligibility(
   profile: LanguageProfile,
   jdCompatible: boolean,
   acceptedNonEnglishOnly: boolean,
-): Pick<LanguageEligibilityResult, "requirements" | "reasons"> {
+): Pick<LanguageEligibilityResult, "requirements" | "reasons" | "counterparts"> {
   const reasons: LanguageEligibilityReason[] = [];
   let outcome: LanguageEligibilityResult["requirements"] = "COMPATIBLE";
   const evaluation = requirements.expression ? evaluateRequirementExpression(requirements.expression, profile) : null;
@@ -1011,7 +1218,7 @@ export function requirementEligibility(
       if (outcome === "COMPATIBLE") outcome = "REVIEW";
     }
   }
-  return { requirements: outcome, reasons };
+  return { requirements: outcome, reasons, ...(findings.length ? { counterparts: findings.map(comparisonOf) } : {}) };
 }
 
 export function languageEligibility(input: {
@@ -1036,5 +1243,5 @@ export function languageEligibility(input: {
     : reasons.length
       ? "REVIEW"
       : "COMPATIBLE";
-  return { status, jd: jd.jd, requirements: requirements.requirements, reasons };
+  return { status, jd: jd.jd, requirements: requirements.requirements, reasons, ...("counterparts" in requirements && requirements.counterparts ? { counterparts: requirements.counterparts } : {}) };
 }

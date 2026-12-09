@@ -486,6 +486,9 @@ export interface LanguageSegment {
   // False when the segment is too short for a reliable language of its own
   // (the reader then uses the posting's complete language).
   reliable: boolean;
+  // True for a run of heading-like (short) lines: real headings and short
+  // bullet items look alike, so the reader decides line by line.
+  headingRun: boolean;
 }
 export function languageSegments(description: string | null | undefined): LanguageSegment[] {
   const sections = sectionsOf(description ?? "");
@@ -505,6 +508,7 @@ export function languageSegments(description: string | null | undefined): Langua
         boilerplate: own.length > 0 && own.every((chunk) => chunk.boilerplate),
         code,
         reliable: false,
+        headingRun: true,
       });
     }
     for (const chunk of own) {
@@ -515,6 +519,7 @@ export function languageSegments(description: string | null | undefined): Langua
         boilerplate: chunk.boilerplate,
         code: toCode(chunk.franc),
         reliable: chunk.letters >= jdLanguageDetectionParameters.minChunkLetters,
+        headingRun: false,
       });
     }
   });
