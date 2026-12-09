@@ -49,7 +49,7 @@ describe("the reproduced failures and their controls, in every complete counterp
       const differs = assess(bilingual("German is preferred.", version, version.required(version.german)), englishOnly);
       // The counterpart is complete and its statement carries a recognized cue.
       // coverage: *.*.languageRequirements.UNINTERPRETED_SIGNATURE
-      expect(differs.facts.languageRequirements).toMatchObject({ reader: "language-requirements/3", uninterpreted: [expect.objectContaining({ language: version.code, coverage: "COMPLETE", counterpartOf: "en" })] });
+      expect(differs.facts.languageRequirements).toMatchObject({ reader: "language-requirements/4", uninterpreted: [expect.objectContaining({ language: version.code, coverage: "COMPLETE", counterpartOf: "en" })] });
       // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
       expect(differs).toMatchObject({ status: "REVIEW", codes: ["language-requirement-versions-differ"] });
       // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B

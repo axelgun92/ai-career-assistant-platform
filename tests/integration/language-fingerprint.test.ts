@@ -206,6 +206,41 @@ describe("assessed-language fingerprint (LE-02)", () => {
     expect(await staleness(id)).toBe("CURRENT");
   });
 
+  it("keeps the same fingerprint for confirmed requirements stated in another order (LE-02 canonical ordering)", async () => {
+    await eligibility.save({ languageProfile: profile() });
+    const id = await job(germanB1);
+    await evaluation.assessTriage(id);
+    const german = { language: "de", strength: "REQUIRED", native: false, proficiency: { scale: "CEFR", level: "B1" }, modality: "ANY" };
+    const english = { language: "en", strength: "REQUIRED", native: true, proficiency: null, modality: "ANY" };
+    const confirm = (requirements: unknown[]) =>
+      facts.save(new Request("http://test", { method: "POST", body: JSON.stringify({ fieldName: "languageRequirements", value: { none: false, requirements } }) }), id);
+    await confirm([german, english]);
+    const first = await stored(id);
+    expect(await staleness(id)).toBe("CURRENT");
+    // The same two simultaneous requirements, stored in the other order.
+    await database.userConfirmedFact.update({
+      where: { opportunityId_fieldName: { opportunityId: id, fieldName: "languageRequirements" } },
+      data: { value: { none: false, requirements: [english, german] } },
+    });
+    const history = await historyLength(id);
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(await staleness(id)).toBe("CURRENT");
+    // Saving them again in that order through the production handler keeps
+    // the assessment's fingerprint and outcome.
+    await confirm([english, german]);
+    const second = await stored(id);
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect({ fingerprint: second.inputFingerprint, outcome: second.outcome }).toEqual({ fingerprint: first.inputFingerprint, outcome: first.outcome });
+    expect(await historyLength(id)).toBeGreaterThanOrEqual(history);
+    // A meaningful change (the German level) is still stale-making.
+    await database.userConfirmedFact.update({
+      where: { opportunityId_fieldName: { opportunityId: id, fieldName: "languageRequirements" } },
+      data: { value: { none: false, requirements: [english, { ...german, proficiency: { scale: "CEFR", level: "A2" } }] } },
+    });
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(await staleness(id)).toBe("INPUT_CHANGED");
+  });
+
   it("makes every same-outcome profile change stale: accepted languages, professional languages, switches", async () => {
     await eligibility.save({ languageProfile: profile() });
     const id = await job(germanB1);
