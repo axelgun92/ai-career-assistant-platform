@@ -1478,6 +1478,29 @@
       "pending": false
     },
     {
+      "id": "*.*.jdLanguage.DETECTOR_REAL_CORPUS",
+      "source": "*",
+      "path": "*",
+      "field": "jdLanguage",
+      "class": "DETECTOR_REAL_CORPUS",
+      "expected": "the pinned 75-document LV2 real corpus (69 English, 5 French, 1 Russian) → CONFIDENT with exactly the expected language COMPLETE",
+      "impl": "packages/normalization/src/language-detection.ts",
+      "evidence": [
+        {
+          "path": "tests/fixtures/real-evidence/language/lv2/corpus-docs.json.gz",
+          "kind": "real"
+        }
+      ],
+      "tests": [
+        "tests/unit/language-detection-lv2.test.ts::*.*.jdLanguage.DETECTOR_REAL_CORPUS"
+      ],
+      "status": "RT",
+      "limitation": "detector gate only; says nothing about requirement interpretation",
+      "deferral": null,
+      "scope": "INTERIM_WORKSTREAM",
+      "pending": false
+    },
+    {
       "id": "*.*.jdLanguage.BREADTH_31_LANGUAGES",
       "source": "*",
       "path": "*",
