@@ -77,6 +77,8 @@ const reasonCatalog: Record<string, { family: Family; kind: Kind; signal?: Famil
   "language-requirement-ambiguous": { family: "language", kind: "PRESENT_UNDECIDED" },
   "language-requirement-condition-unresolved": { family: "language", kind: "PRESENT_UNDECIDED" },
   "language-requirements-not-interpreted": { family: "language", kind: "PRESENT_UNDECIDED" },
+  // LE-01 (December 9, 2026): the language versions state it differently.
+  "language-requirement-versions-differ": { family: "language", kind: "PRESENT_UNDECIDED" },
 };
 
 export const reasonInfo = (code: string) => reasonCatalog[code] ?? { family: "other" as Family, kind: "PRESENT_UNDECIDED" as Kind };

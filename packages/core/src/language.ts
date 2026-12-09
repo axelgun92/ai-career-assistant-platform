@@ -260,11 +260,31 @@ export const languageRequirementNodeSchema: z.ZodType<LanguageRequirementNode> =
 
 const mentionsSchema = z.object({ languages: z.array(languageCodeSchema), cefrLevels: z.array(z.string()) }).strict();
 
+// One sentence (or clause) of a non-English portion that names a language
+// (LE-01 amendment, December 9, 2026): the languages and CEFR levels it
+// names and the cues it carries. A cue the bounded lexicon does not know is
+// null; nothing here is an interpreted requirement.
+export const counterpartStatementSchema = z
+  .object({
+    languages: z.array(languageCodeSchema),
+    cefrLevels: z.array(z.string()),
+    strength: z.enum(["REQUIRED", "PREFERRED", "OPTIONAL", "NOT_REQUIRED"]).nullable(),
+    operator: z.enum(["ALL_OF", "ANY_OF", "UNKNOWN"]).nullable(),
+    modality: z.enum(["WRITTEN", "SPOKEN", "BOTH"]).nullable(),
+    conditional: z.boolean(),
+  })
+  .strict();
+export type CounterpartStatement = z.infer<typeof counterpartStatementSchema>;
+
+// `language-requirements/3` (LE-01) adds the counterpart statements; facts
+// written by `/2` stay valid and are read as statements without cues.
+export const languageRequirementsReaders = ["language-requirements/2", "language-requirements/3"] as const;
+
 export const assessedLanguageRequirementsSchema = z
   .object({
     status: z.literal("ASSESSED"),
     schemaVersion: z.literal(2),
-    reader: z.literal("language-requirements/2"),
+    reader: z.enum(languageRequirementsReaders),
     summary: z.enum(["NONE_STATED", "STATED", "AMBIGUOUS", "CONFLICTING"]),
     expression: languageRequirementNodeSchema.nullable(),
     notes: z.array(
@@ -284,6 +304,7 @@ export const assessedLanguageRequirementsSchema = z
           coverage: z.enum(["COMPLETE", "PARTIAL", "INCIDENTAL", "BOILERPLATE"]),
           counterpartOf: languageCodeSchema.nullable(),
           mentions: mentionsSchema,
+          statements: z.array(counterpartStatementSchema).optional(),
           evidenceIds: z.array(z.string()),
         })
         .strict(),
@@ -353,9 +374,9 @@ export function canonicalJdLanguageFacts(value: unknown) {
 }
 
 // Volatile keys of the requirement facts: where a statement was found, not
-// what it requires. Notes (company working language, geography) never
-// create or change a requirement (§3.3), so they are not inputs either.
-const requirementVolatileKeys = new Set(["evidence", "evidenceIds", "evidenceId", "notes", "text"]);
+// what it requires. Notes (company working language, geography) are inputs
+// only as {kind, language}: the LE-01 comparison reads them.
+const requirementVolatileKeys = new Set(["evidence", "evidenceIds", "evidenceId", "text"]);
 // Group members, uncertain readings, mention lists and uninterpreted
 // portions have no meaningful order.
 const unorderedKeys = new Set(["children", "readings", "languages", "cefrLevels", "uninterpreted", "statements"]);
@@ -375,7 +396,9 @@ function canonicalRequirementValue(value: unknown): unknown {
 // The requirement facts §5.4 and §6.2 read.
 export function canonicalLanguageRequirementFacts(value: unknown) {
   const parsed = assessedLanguageRequirementsSchema.safeParse(value);
-  return parsed.success ? canonicalRequirementValue(parsed.data) : null;
+  if (!parsed.success) return null;
+  const notes = [...new Set(parsed.data.notes.map((note) => JSON.stringify({ kind: note.kind, language: note.language })))].sort();
+  return { ...(canonicalRequirementValue({ ...parsed.data, notes: [] }) as Record<string, unknown>), notes };
 }
 
 export function canonicalLanguageProfile(profile: LanguageProfile | null) {
@@ -686,7 +709,7 @@ export function evaluateRequirementExpression(node: LanguageRequirementNode, pro
 // and level; dispositions follow the profile switches.
 // ---------------------------------------------------------------------------
 
-export const languageEligibilityRulesVersion = "language-eligibility-2026-12-08";
+export const languageEligibilityRulesVersion = "language-eligibility-2026-12-09";
 
 export type LanguageReasonCode =
   | "language-jd-unsupported"
@@ -696,7 +719,8 @@ export type LanguageReasonCode =
   | "language-requirement-unmet"
   | "language-requirement-ambiguous"
   | "language-requirement-condition-unresolved"
-  | "language-requirements-not-interpreted";
+  | "language-requirements-not-interpreted"
+  | "language-requirement-versions-differ";
 
 export interface LanguageEligibilityReason {
   code: LanguageReasonCode;
@@ -790,7 +814,121 @@ function leaves(node: LanguageRequirementNode | null): Array<Extract<LanguageReq
   return node.children.flatMap(leaves);
 }
 
-// §6.2 requirements (and the uninterpreted-content safeguards).
+type RequirementLeaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
+interface LeafPath {
+  leaf: RequirementLeaf;
+  ancestors: LanguageRequirementNode[];
+}
+function leafPaths(node: LanguageRequirementNode, ancestors: LanguageRequirementNode[] = []): LeafPath[] {
+  if (node.type === "LANGUAGE") return [{ leaf: node, ancestors }];
+  const children = node.type === "UNCERTAIN" ? node.readings : node.children;
+  return children.flatMap((child) => leafPaths(child, [...ancestors, node]));
+}
+// A leaf that requires its language (an explicit "never applies" condition
+// makes it not applicable, §5.4).
+const mandatoryLeaf = (leaf: RequirementLeaf) => leaf.strength === "REQUIRED" && leaf.condition?.sourceApplicability !== "NEVER";
+
+// The connector the interpreted version puts between these languages' leaves:
+// the type of their nearest common group.
+function interpretedOperator(paths: LeafPath[]): "ALL_OF" | "ANY_OF" | "UNKNOWN" {
+  if (!paths.length) return "UNKNOWN";
+  let common = paths[0].ancestors;
+  for (const path of paths.slice(1)) {
+    let length = 0;
+    while (length < common.length && length < path.ancestors.length && common[length] === path.ancestors[length]) length += 1;
+    common = common.slice(0, length);
+  }
+  const nearest = common[common.length - 1];
+  return nearest && (nearest.type === "ALL_OF" || nearest.type === "ANY_OF") ? nearest.type : "UNKNOWN";
+}
+
+// LE-01 (December 9, 2026; the amendment to §3.3, §6.2(b) and correction C
+// that Alex authorized). A complete non-English counterpart of the
+// interpreted English version is equivalent only when its statements carry
+// the same requirement cues. For each counterpart statement:
+// - recognized cues that differ from the interpreted version (mandatory vs
+//   not, the levels, written/spoken, a condition, and vs or) → the versions
+//   differ (Needs Review, whatever the profile);
+// - no strength cue: equivalence is not established; the English version
+//   explains the mention when it names those languages only as company or
+//   geography notes; otherwise the statement's strictest reading (every
+//   named language required together, at the highest named level) is
+//   compared with the profile, and the statement needs review only when that
+//   reading would change the outcome.
+interface CounterpartFinding {
+  language: string;
+  differs: string[];
+  differingLanguages: string[];
+  unresolved: string[];
+}
+function compareCounterpart(
+  entry: AssessedLanguageRequirements["uninterpreted"][number],
+  requirements: AssessedLanguageRequirements,
+  profile: LanguageProfile,
+  interpretedResult: "MET" | "UNMET" | "UNCERTAIN" | "NA",
+): CounterpartFinding {
+  const paths = requirements.expression ? leafPaths(requirements.expression) : [];
+  const finding: CounterpartFinding = { language: entry.language, differs: [], differingLanguages: [], unresolved: [] };
+  // Facts written before the statements existed (reader /2): one statement
+  // without cues holding every mention.
+  const statements: CounterpartStatement[] =
+    entry.statements ??
+    (entry.mentions.languages.length + entry.mentions.cefrLevels.length > 0
+      ? [{ languages: entry.mentions.languages, cefrLevels: entry.mentions.cefrLevels, strength: null, operator: entry.mentions.languages.length > 1 ? "UNKNOWN" : null, modality: null, conditional: false }]
+      : []);
+  const notedOnly = (code: string) => requirements.notes.some((note) => note.language === code) && !paths.some((path) => path.leaf.language === code);
+  for (const statement of statements) {
+    const unresolved = () => {
+      if (statement.languages.length && statement.languages.every(notedOnly) && statement.cefrLevels.length === 0) return;
+      if (interpretedResult !== "MET" && interpretedResult !== "NA") return;
+      const levels = statement.cefrLevels.filter((level) => proficiencyAxis.CEFR[level]);
+      const highest = levels.sort((a, b) => (proficiencyAxis.CEFR[b]![0] ?? 0) - (proficiencyAxis.CEFR[a]![0] ?? 0))[0];
+      const proficiency: Proficiency = highest
+        ? { stated: highest, source: "SCALE", scale: "CEFR", level: highest, term: null, context: null, minimum: true, axis: proficiencyAxis.CEFR[highest]!, mapping: "EXACT" }
+        : { stated: null, source: "UNSPECIFIED", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "UNSPECIFIED" };
+      const strictest: LanguageRequirementNode = {
+        type: "ALL_OF",
+        evidenceIds: [],
+        children: statement.languages.map((code) => ({ type: "LANGUAGE", language: code, strength: "REQUIRED", basis: "EXPLICIT", proficiency, modality: statement.modality ?? "ANY", condition: null, evidenceIds: [] })),
+      };
+      const result = statement.languages.length ? evaluateRequirementExpression(strictest, profile).result : "NA";
+      if (result === "UNMET" || result === "UNCERTAIN") finding.unresolved.push(...statement.languages);
+    };
+    if (statement.strength === null) {
+      unresolved();
+      continue;
+    }
+    const foreignMandatory = statement.strength === "REQUIRED";
+    const differ = (what: string, codes: string[] = statement.languages) => {
+      finding.differs.push(what);
+      finding.differingLanguages.push(...codes);
+    };
+    const mandatoryPaths = paths.filter((path) => statement.languages.includes(path.leaf.language) && mandatoryLeaf(path.leaf));
+    for (const code of statement.languages) {
+      const interpretedMandatory = mandatoryPaths.some((path) => path.leaf.language === code);
+      if (foreignMandatory !== interpretedMandatory) differ(`${languageName(code)} ${foreignMandatory ? "required" : "not required"} vs ${interpretedMandatory ? "required" : "not required"}`, [code]);
+    }
+    if (!foreignMandatory || finding.differs.length) continue;
+    if (statement.cefrLevels.length) {
+      const interpretedLevels = new Set(mandatoryPaths.filter((path) => path.leaf.proficiency.scale === "CEFR").map((path) => path.leaf.proficiency.level));
+      if (statement.cefrLevels.some((level) => !interpretedLevels.has(level))) differ(`level ${statement.cefrLevels.join("/")} vs ${[...interpretedLevels].join("/") || "unspecified"}`);
+    }
+    if (statement.modality && !mandatoryPaths.some((path) => path.leaf.modality === statement.modality)) differ(`${statement.modality.toLowerCase()} vs ${[...new Set(mandatoryPaths.map((path) => path.leaf.modality.toLowerCase()))].join("/")}`);
+    const interpretedConditional = mandatoryPaths.some((path) => path.leaf.condition !== null);
+    if (statement.conditional !== interpretedConditional) differ(statement.conditional ? "conditional vs unconditional" : "unconditional vs conditional");
+    if (statement.languages.length > 1) {
+      if (statement.operator === "UNKNOWN" || statement.operator === null) unresolved();
+      else {
+        const interpreted = interpretedOperator(mandatoryPaths);
+        if (interpreted !== "UNKNOWN" && interpreted !== statement.operator) differ(`${statement.operator === "ALL_OF" ? "all of" : "one of"} vs ${interpreted === "ALL_OF" ? "all of" : "one of"} ${names(statement.languages)}`);
+      }
+    }
+  }
+  return finding;
+}
+
+// §6.2 requirements (and the uninterpreted-content safeguards, as amended by
+// LE-01).
 export function requirementEligibility(
   requirements: AssessedLanguageRequirements,
   profile: LanguageProfile,
@@ -799,53 +937,76 @@ export function requirementEligibility(
 ): Pick<LanguageEligibilityResult, "requirements" | "reasons"> {
   const reasons: LanguageEligibilityReason[] = [];
   let outcome: LanguageEligibilityResult["requirements"] = "COMPATIBLE";
-  if (requirements.expression) {
-    const evaluation = evaluateRequirementExpression(requirements.expression, profile);
-    if (evaluation.result === "UNMET") {
-      const details = leaves(requirements.expression)
-        .filter((leaf) => evaluation.unmetLanguages.includes(leaf.language))
-        .map((leaf) => `${languageName(leaf.language)} (${levelText(leaf.proficiency)})`);
-      reasons.push({
-        code: "language-requirement-unmet",
-        fields: ["languageRequirements"],
-        disposition: profile.rejectUnmetMandatory ? "REJECT" : "NEEDS_REVIEW",
-        message: `The job requires ${[...new Set(details)].join(", ") || names(evaluation.unmetLanguages)}, which your language profile does not meet.`,
-      });
-      outcome = "UNMET";
-    } else if (evaluation.result === "UNCERTAIN") {
-      reasons.push(
-        evaluation.conditionOnly
-          ? {
-              code: "language-requirement-condition-unresolved",
-              fields: ["languageRequirements"],
-              disposition: "NEEDS_REVIEW",
-              message: `A language requirement (${names(evaluation.uncertainLanguages)}) applies only under a condition that could not be resolved.`,
-            }
-          : {
-              code: "language-requirement-ambiguous",
-              fields: ["languageRequirements"],
-              disposition: "NEEDS_REVIEW",
-              message: `A language requirement${evaluation.uncertainLanguages.length ? ` (${names(evaluation.uncertainLanguages)})` : ""} could not be compared reliably with your profile.`,
-            },
-      );
-      outcome = "REVIEW";
-    }
+  const evaluation = requirements.expression ? evaluateRequirementExpression(requirements.expression, profile) : null;
+  // Complete counterparts of the interpreted version (LE-01).
+  const findings =
+    jdCompatible && !acceptedNonEnglishOnly
+      ? requirements.uninterpreted
+          .filter((entry) => entry.counterpartOf)
+          .map((entry) => compareCounterpart(entry, requirements, profile, evaluation?.result ?? "NA"))
+      : [];
+  const differing = findings.filter((finding) => finding.differs.length);
+  if (evaluation?.result === "UNMET") {
+    const details = leaves(requirements.expression)
+      .filter((leaf) => evaluation.unmetLanguages.includes(leaf.language))
+      .map((leaf) => `${languageName(leaf.language)} (${levelText(leaf.proficiency)})`);
+    // A requirement the versions state differently is not established: it
+    // never rejects on its own (LE-01).
+    const disputed = differing.length > 0 && evaluation.unmetLanguages.every((code) => differing.some((finding) => finding.differingLanguages.includes(code)));
+    reasons.push({
+      code: "language-requirement-unmet",
+      fields: ["languageRequirements"],
+      disposition: profile.rejectUnmetMandatory && !disputed ? "REJECT" : "NEEDS_REVIEW",
+      message: `The job requires ${[...new Set(details)].join(", ") || names(evaluation.unmetLanguages)}, which your language profile does not meet.`,
+    });
+    outcome = disputed ? "REVIEW" : "UNMET";
+  } else if (evaluation?.result === "UNCERTAIN") {
+    reasons.push(
+      evaluation.conditionOnly
+        ? {
+            code: "language-requirement-condition-unresolved",
+            fields: ["languageRequirements"],
+            disposition: "NEEDS_REVIEW",
+            message: `A language requirement (${names(evaluation.uncertainLanguages)}) applies only under a condition that could not be resolved.`,
+          }
+        : {
+            code: "language-requirement-ambiguous",
+            fields: ["languageRequirements"],
+            disposition: "NEEDS_REVIEW",
+            message: `A language requirement${evaluation.uncertainLanguages.length ? ` (${names(evaluation.uncertainLanguages)})` : ""} could not be compared reliably with your profile.`,
+          },
+    );
+    outcome = "REVIEW";
+  }
+  for (const finding of differing) {
+    reasons.push({
+      code: "language-requirement-versions-differ",
+      fields: ["languageRequirements"],
+      disposition: "NEEDS_REVIEW",
+      message: `The ${languageName(finding.language)} version states the language requirements differently from the English version (${[...new Set(finding.differs)].join("; ")}).`,
+    });
+    if (outcome === "COMPATIBLE") outcome = "REVIEW";
   }
   if (jdCompatible) {
-    const covered = new Set(requirements.interpretedMentions.languages);
-    const coveredLevels = new Set(requirements.interpretedMentions.cefrLevels);
+    // (a) content that is not a counterpart, or every portion when the only
+    // accepted complete version is non-English: any mention needs review
+    // (unchanged); counterparts: statements without cues whose strictest
+    // reading would change the outcome (LE-01).
     const material = requirements.uninterpreted.filter((entry) => {
       const mentions = entry.mentions.languages.length + entry.mentions.cefrLevels.length > 0;
-      if (acceptedNonEnglishOnly) return mentions;
-      if (!entry.counterpartOf) return mentions;
-      return entry.mentions.languages.some((code) => !covered.has(code)) || entry.mentions.cefrLevels.some((level) => !coveredLevels.has(level));
+      if (acceptedNonEnglishOnly || !entry.counterpartOf) return mentions;
+      return findings.some((finding) => finding.language === entry.language && finding.unresolved.length > 0 && finding.differs.length === 0);
     });
     if (material.length) {
+      const named = material.flatMap((entry) => {
+        const finding = findings.find((item) => item.language === entry.language);
+        return finding?.unresolved.length ? finding.unresolved : entry.mentions.languages;
+      });
       reasons.push({
         code: "language-requirements-not-interpreted",
         fields: ["languageRequirements"],
         disposition: "NEEDS_REVIEW",
-        message: `Text in ${names(material.map((entry) => entry.language))} mentions ${names(material.flatMap((entry) => entry.mentions.languages)) || "language levels"} and could not be interpreted.`,
+        message: `Text in ${names(material.map((entry) => entry.language))} mentions ${names([...new Set(named)]) || "language levels"} and could not be interpreted.`,
       });
       if (outcome === "COMPATIBLE") outcome = "REVIEW";
     }
