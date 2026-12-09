@@ -2387,8 +2387,8 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "UNINTERPRETED_SIGNATURE",
-      "expected": "non-English content recorded with counterpart and language-mention signature (ICU names, compounds, CEFR)",
-      "impl": "packages/normalization/src/language-requirements.ts",
+      "expected": "non-English content recorded with counterpart and language-mention signature (ICU names, compounds, CEFR); complete counterparts also record per-statement cues (strength, and/or, written/spoken, condition; reader language-requirements/3, LE-01)",
+      "impl": "packages/normalization/src/language-requirements.ts; packages/normalization/src/language-counterpart-cues.ts",
       "evidence": [
         {
           "path": "tests/fixtures/real-evidence/language/wttj-fr-93cde265.txt",
@@ -2396,7 +2396,8 @@
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.UNINTERPRETED_SIGNATURE"
+        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.UNINTERPRETED_SIGNATURE",
+        "tests/unit/language-bilingual.test.ts::*.*.languageRequirements.UNINTERPRETED_SIGNATURE"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2723,7 +2724,7 @@
       "path": "*",
       "field": "eligibility:language",
       "class": "REQ_UNINTERPRETED_B",
-      "expected": "§6.2(b) counterpart mentions not covered → Review; consistent counterpart → no reason",
+      "expected": "§6.2(b) as amended by LE-01 (Alex, December 9, 2026): a complete counterpart is equivalent only when its recognized cues match the interpreted version; differing cues → Review (language-requirement-versions-differ, a disputed requirement never rejects); no recognized strength cue → Review only when the strictest reading would change the outcome; equal cues → no reason",
       "impl": "packages/core/src/language.ts languageEligibility; domains/customer-success triage",
       "evidence": [
         {
@@ -2732,7 +2733,8 @@
         }
       ],
       "tests": [
-        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B"
+        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B",
+        "tests/unit/language-bilingual.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B"
       ],
       "status": "DEFER",
       "limitation": null,

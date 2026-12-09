@@ -1,5 +1,6 @@
 // Professional language requirements (Amendment L; Language Eligibility Plan
-// rev 2.1 §3.3, reader `language-requirements/2`). Shared and deterministic:
+// rev 2.1 §3.3, reader `language-requirements/3` since the LE-01 counterpart
+// statements, December 9, 2026). Shared and deterministic:
 // one implementation for every source and acquisition path, no source- or
 // employer-specific phrases. It interprets English text only — every English
 // chunk, boilerplate sections included (correction E) — and records other
@@ -22,6 +23,7 @@ import {
   type LanguageRequirementNode,
   type Proficiency,
 } from "@ai-career/core";
+import { counterpartStatements } from "./language-counterpart-cues";
 import { languageSegments, type LanguageSegment } from "./language-detection";
 
 type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
@@ -65,6 +67,18 @@ export function languageMentions(text: string, locale: string | null): { languag
   for (const word of words) for (const [stem, code] of stems) if (word.startsWith(stem)) found.add(code);
   const levels = new Set((text.match(cefrGlobal) ?? []).map((level) => level.toUpperCase().replace("PRE-A1", "PRE_A1").replace("PREA1", "PRE_A1")));
   return { languages: [...found].filter((code) => languageByCode.has(code)).sort(), cefrLevels: [...levels].sort() };
+}
+
+// The same mentions with their positions (for counterpart statements).
+export function languageMentionPositions(text: string, locale: string): Array<{ code: string; start: number; end: number }> {
+  const stems = stemsFor(namesTable[locale] ? [locale] : Object.keys(namesTable));
+  const found: Array<{ code: string; start: number; end: number }> = [];
+  for (const match of text.matchAll(/\p{L}+/gu)) {
+    const word = match[0].toLowerCase();
+    const stem = stems.find(([candidate]) => word.startsWith(candidate));
+    if (stem && languageByCode.has(stem[1])) found.push({ code: stem[1], start: match.index ?? 0, end: (match.index ?? 0) + match[0].length });
+  }
+  return found;
 }
 
 // --- Sentence classes ------------------------------------------------------
@@ -446,8 +460,24 @@ export function readLanguageRequirements(description: string | null | undefined,
   const segments = languageSegments(description);
   const englishComplete = detection.languages.some((language) => language.code === "en" && language.coverage === "COMPLETE");
   // English text: segments detected as English, plus segments too short for
-  // a reliable language of their own when English is a complete version.
-  const english = segments.filter((segment) => segment.code === "en" || (!segment.reliable && englishComplete));
+  // a reliable language of their own when English is a complete version
+  // (LE-01, December 9, 2026: unless the short segment's own detection and
+  // the nearest reliable segment agree on another language and it names no
+  // language in English, so a short requirement line of a non-English
+  // version stays with that version instead of disappearing into English).
+  const contextOf = (index: number) => {
+    for (let other = index - 1; other >= 0; other -= 1) if (segments[other].reliable) return segments[other].code;
+    for (let other = index + 1; other < segments.length; other += 1) if (segments[other].reliable) return segments[other].code;
+    return null;
+  };
+  const staysForeign = (segment: LanguageSegment, index: number) => {
+    if (segment.code === "en" || segment.code === "und" || contextOf(index) !== segment.code) return false;
+    nameRegex.lastIndex = 0;
+    const namesEnglish = nameRegex.test(segment.text);
+    nameRegex.lastIndex = 0;
+    return !namesEnglish;
+  };
+  const english = segments.filter((segment, index) => segment.code === "en" || (!segment.reliable && englishComplete && !staysForeign(segment, index)));
   const nodes: LanguageRequirementNode[] = [];
   const notes: AssessedLanguageRequirements["notes"] = [];
   const evidence: AssessedLanguageRequirements["evidence"] = [];
@@ -482,11 +512,14 @@ export function readLanguageRequirements(description: string | null | undefined,
     const detected = detection.languages.find((language) => language.code === code);
     const coverage = kind === "B" ? "BOILERPLATE" : (detected?.coverage ?? "INCIDENTAL");
     const text = list.map((segment) => segment.text).join(" ");
+    const counterpartOf = englishComplete && coverage === "COMPLETE" ? "en" : null;
     uninterpreted.push({
       language: code,
       coverage,
-      counterpartOf: englishComplete && coverage === "COMPLETE" ? "en" : null,
+      counterpartOf,
       mentions: languageMentions(text, code === "und" ? null : code),
+      // LE-01: a complete counterpart's statements and their cues.
+      ...(counterpartOf ? { statements: counterpartStatements(list, code, languageMentionPositions) } : {}),
       evidenceIds: [],
     });
   }
@@ -496,7 +529,7 @@ export function readLanguageRequirements(description: string | null | undefined,
   return {
     status: "ASSESSED",
     schemaVersion: 2,
-    reader: "language-requirements/2",
+    reader: "language-requirements/3",
     summary: !expression ? "NONE_STATED" : hasConflict ? "CONFLICTING" : hasUncertain ? "AMBIGUOUS" : "STATED",
     expression,
     notes: dedupeNotes(notes),

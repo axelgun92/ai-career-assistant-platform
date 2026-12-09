@@ -1,8 +1,8 @@
 // LE-02 (December 9, 2026): the canonical projections of the assessed-
 // language fingerprint component (Language Eligibility Plan rev 2.1 §3.6).
-// What the language decision reads is in; evidence text, excerpts, evidence
-// ids, character counts, raw shares and confidence figures, notes and
-// meaningless order are out. The production service is tested on the test
+// What the language decision reads is in (notes only as {kind, language});
+// evidence text, excerpts, evidence ids, character counts, raw shares and
+// confidence figures and meaningless order are out. The production service is tested on the test
 // database in tests/integration/language-fingerprint.test.ts.
 import { describe, expect, it } from "vitest";
 import {
@@ -68,7 +68,11 @@ describe("the assessed-language fingerprint component", () => {
     expect(Object.keys(jd).sort()).toEqual(["detector", "languages", "materialScripts", "state", "structuredDisagreement", "structuredPostingLanguage"]);
     expect(jd.languages[0]).toEqual({ code: "en", coverage: "COMPLETE", alternatives: expect.any(Array) });
     const requirements = JSON.stringify(canonicalLanguageRequirementFacts(facts.languageRequirements));
-    for (const volatile of ['"evidence"', '"evidenceIds"', '"evidenceId"', '"notes"', '"text"']) expect(requirements).not.toContain(volatile);
+    for (const volatile of ['"evidence"', '"evidenceIds"', '"evidenceId"', '"text"']) expect(requirements).not.toContain(volatile);
+    // Notes (company working language, geography) are inputs of the LE-01
+    // counterpart comparison, as {kind, language} only.
+    const noted = canonicalLanguageRequirementFacts(read(`${duties} You will support our German customers.`).languageRequirements) as { notes: string[] };
+    expect(noted.notes.map((note) => JSON.parse(note))).toEqual([{ kind: "NATIONALITY_OR_GEOGRAPHY", language: "de" }]);
     expect(requirements).toContain('"strength":"REQUIRED"');
     expect(requirements).toContain('"level":"B1"');
   });
