@@ -3015,7 +3015,7 @@
       "path": "*",
       "field": "eligibility:language",
       "class": "EVALUATOR_SUBJECT_UNCHANGED",
-      "expected": "language fields omitted; evaluator subjects byte-identical",
+      "expected": "language fields omitted; evaluator subjects byte-identical; with populated language facts, profile and confirmed facts, the subject, every stage operation input, the stages and versions are byte-identical (December 9, 2026)",
       "impl": "packages/core/src/language.ts languageEligibility; domains/customer-success triage",
       "evidence": [
         {
@@ -3064,7 +3064,8 @@
         }
       ],
       "tests": [
-        "tests/integration/evaluator-subject-regression.test.ts::*.*.eligibility:language.EVALUATOR_SUBJECT_UNCHANGED"
+        "tests/integration/evaluator-subject-regression.test.ts::*.*.eligibility:language.EVALUATOR_SUBJECT_UNCHANGED",
+        "tests/integration/evaluator-language-boundary.test.ts::*.*.eligibility:language.EVALUATOR_SUBJECT_UNCHANGED"
       ],
       "status": "RT",
       "limitation": null,
