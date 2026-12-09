@@ -2934,6 +2934,29 @@
       "pending": false
     },
     {
+      "id": "*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS",
+      "source": "*",
+      "path": "*",
+      "field": "eligibility:language",
+      "class": "FINGERPRINT_ASSESSED_INPUTS",
+      "expected": "§3.6 (LE-02): an assessed job's triage becomes stale on any change to its language facts, confirmed language facts, language profile or language rules, even when the outcome is unchanged (German B2 → C1); incidental description edits and reordering do not",
+      "impl": "packages/core/src/language.ts languageFingerprintComponent; apps/web/src/server/pre-evaluator-triage-service.ts",
+      "evidence": [
+        {
+          "path": "tests/fixtures/sources/greenhouse/response.json",
+          "kind": "real"
+        }
+      ],
+      "tests": [
+        "tests/integration/language-fingerprint.test.ts::*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS"
+      ],
+      "status": "RT",
+      "limitation": null,
+      "deferral": null,
+      "scope": "INTERIM_WORKSTREAM",
+      "pending": false
+    },
+    {
       "id": "*.*.eligibility:language.SEMANTIC_PARITY",
       "source": "*",
       "path": "*",

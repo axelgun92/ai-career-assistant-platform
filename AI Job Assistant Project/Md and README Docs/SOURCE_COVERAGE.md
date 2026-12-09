@@ -8,7 +8,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 
 | Scope | Cells | Pending | RT | DEFER | SY | EXP/EXT/NA | UV | DEF | Other |
 |---|---|---|---|---|---|---|---|---|---|
-| INTERIM_WORKSTREAM | 119 | 0 | 73 | 46 | 0 | 0 | 0 | 0 | 0 |
+| INTERIM_WORKSTREAM | 120 | 0 | 74 | 46 | 0 | 0 | 0 | 0 | 0 |
 | PRODUCT_WIDE | 1148 | 1148 | 0 | 0 | 0 | 0 | 1148 | 0 | 0 |
 
 ## Workstream and non-placeholder cells
@@ -128,6 +128,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `*.*.eligibility:language.CONFIRMED_OVERRIDE` | * | * | eligibility:language | CONFIRMED_OVERRIDE | RT | real, real |  |
 | `*.*.eligibility:language.FINGERPRINT_NEUTRAL_SAVE` | * | * | eligibility:language | FINGERPRINT_NEUTRAL_SAVE | RT | real, real |  |
 | `*.*.eligibility:language.FINGERPRINT_NEUTRAL_WORKER` | * | * | eligibility:language | FINGERPRINT_NEUTRAL_WORKER | RT | real, real |  |
+| `*.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS` | * | * | eligibility:language | FINGERPRINT_ASSESSED_INPUTS | RT | real |  |
 | `*.*.eligibility:language.SEMANTIC_PARITY` | * | * | eligibility:language | SEMANTIC_PARITY | RT | real |  |
 | `*.*.eligibility:language.NOT_CONFIGURED` | * | * | eligibility:language | NOT_CONFIGURED | DEFER | synthetic | DEFER (Alex, 2026-12-07): Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use. |
 | `*.*.eligibility:language.EVALUATOR_SUBJECT_UNCHANGED` | * | * | eligibility:language | EVALUATOR_SUBJECT_UNCHANGED | RT | real, real, real, real, real, real, real, real, real, real, real |  |
