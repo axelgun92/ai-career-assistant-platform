@@ -1,6 +1,12 @@
 # Changelog
 
-## December 8, 2026: language eligibility (Amendment L), awaiting approval
+## December 9, 2026: language eligibility corrections LE-01 and LE-02 (not yet accepted)
+
+- Bilingual postings: a foreign-language version that states a language requirement differently from the English version (preferred vs required, one of vs all of, level, written/spoken, condition) is held for review instead of silently accepted. A requirement the versions dispute never rejects on its own. Reason `language-requirement-versions-differ`; rules version `language-eligibility-2026-12-09`; reader `language-requirements/3`.
+- Triage freshness: a language-assessed job is re-triaged when its language facts, confirmed language facts, language profile or rules change, even when the outcome would stay the same.
+- No migration. The evaluator is unchanged.
+
+## December 8, 2026: language eligibility (Amendment L), not yet accepted (corrections December 9)
 
 - Added configurable language eligibility: Profile → Work eligibility → Languages; the profile-independent normalized facts `jdLanguage` and `languageRequirements` on every acquisition path; language reasons in pre-evaluator triage; opportunity-page rows and note; confirmed language facts with a read-only suggestion. Migration `20261208090000_language_eligibility` (additive).
 - Permanent coverage infrastructure (source coverage matrix, completeness check, real-corpus differential `pnpm normalization:differential`, `pnpm coverage:report`, `pnpm language:names`) and the Extraction / Normalization Change Workflow in AGENTS.md.

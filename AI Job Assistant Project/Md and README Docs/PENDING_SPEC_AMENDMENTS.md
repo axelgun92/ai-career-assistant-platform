@@ -96,6 +96,33 @@ This file holds every amendment the unified implementation needs. It covers Work
   - comprehensive multilingual requirement parsing and translation are out of scope.
 - **Approved decisions applied:** L-D1 to L-D7, X1(a) (re-observation, no backfill), Q-L6 deferrals.
 
+### LE-01 and LE-02 corrections (December 9, 2026; to carry into the consolidated documents)
+
+**Core Platform TDD §51 (Language Eligibility).** Amend the counterpart safeguard (the rule Alex authorized on December 9, replacing rev 2.1 §6.2(b) and correction C):
+
+- A complete non-English counterpart records, for each sentence that names a language, a bounded statement signature: the languages and CEFR levels it names, plus recognized strength, and/or, written/spoken and condition cues from a fixed lexicon (fr, de, es, nl, pl, it, pt), with section-heading defaults. Non-English text is still never interpreted into requirement expressions.
+- Equal cues are equivalent.
+- Recognized cues that differ from the interpreted version give Needs Review (`language-requirement-versions-differ`), and a requirement the versions dispute never rejects on its own.
+- A statement with no strength cue gives Needs Review only when its strictest reading (all named languages required, at the highest named level) would change the outcome. An English company or geography note explains the mention.
+- A short segment stays with its non-English version when its own detection and the nearest reliable segment agree and it names no language in English.
+- Reader `language-requirements/3`; facts written by `/2` stay valid. Rules version `language-eligibility-2026-12-09`.
+
+**Fingerprint (rev 2.1 §3.6, as implemented by LE-02).** The language fingerprint component is `{rules, facts, confirmed, profile}`, made of canonical projections:
+
+- facts without evidence, ids, text, counts or raw detector figures;
+- notes only as {kind, language};
+- the confirmed facts themselves;
+- an order-independent profile.
+
+**Customer Success TDD.** Add the reason code `language-requirement-versions-differ` (NEEDS_REVIEW).
+
+**Customer Success PRD outcome table.** Add these rows:
+
+| Case | Outcome |
+|---|---|
+| Bilingual JD whose versions state a language requirement differently | Needs Review |
+| The same, where one version requires a language you do not have | Needs Review (not Reject) |
+
 ## Workstream B — Remaining normalization (WP0–WP6)
 
 To be added as each work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; Adzuna removal; S1–S7 corrections. Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.

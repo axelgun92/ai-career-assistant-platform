@@ -1,6 +1,13 @@
 ## Dedicated Implementation Plan — Language Eligibility and JD Language Detection (WP-L0, revision 2.1; December 8 dependency reconciliation)
 
 **Status:** Revision 2 reviewed; Alex approved R1–R5 on December 7, with the revised R3 below. Awaiting applicable parent-plan dependencies and explicit implementation approval. Nothing is implemented, nothing is committed, and no database was touched.\
+
+**Implementation record (December 9, 2026; this note does not change the approved text below).** The plan was implemented as WP-C1 and WP-L1 to WP-L4. Independent verification found two blockers:
+
+- **LE-01:** the §6.2(b) mention-signature rule lets materially different bilingual requirements pass as equivalent. Alex authorized an amendment on December 9: counterpart statement cues with a materiality fallback. It is recorded in `PENDING_SPEC_AMENDMENTS.md` and supersedes §6.2(b) and correction C for complete counterparts.
+- **LE-02:** the implementation did not follow §3.6.
+
+Both are corrected; they await independent re-verification and Alex's acceptance.
 **Date:** December 7, 2026.\
 **Parent roadmap:** `Larger_Normalization_Implementation_Plan.md` (saved separately; not modified by this document).\
 **Baseline:** `axelgun92/ai-career-assistant-platform`, `integration/final-evaluator-product` at `d87635111a6340490af8bbd18cfacf3cfe3c4ab0` (re-verified: the remote head equals d876351).

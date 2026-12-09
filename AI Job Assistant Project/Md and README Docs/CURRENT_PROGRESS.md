@@ -1,6 +1,18 @@
 # Current Progress
 
-## Language eligibility implemented and verified offline (December 8, 2026; awaiting Alex's approval; not yet on `integration/final-evaluator-product`)
+## Language eligibility corrections LE-01 and LE-02 (December 9, 2026; language-only branch; not accepted)
+
+Codex's independent verification confirmed two acceptance blockers. Both are corrected on `claude/language-eligibility-corrections-2026-12-09`, which is built from the isolated language implementation (`7fc5693`) plus the reconciled documentation (`20f7b18`) and excludes WP0, WP1 and WP2.
+
+- **LE-01, bilingual comparison:** a complete foreign version is no longer treated as equivalent just because it names the same languages. Its requirement cues (required/preferred/optional/not required, and/or, written/spoken, condition) are compared with the English version.
+  - Differing cues → Needs Review (`language-requirement-versions-differ`); a disputed requirement never rejects on its own.
+  - No recognizable cue → Needs Review only when the strictest reading would change the outcome.
+  - This is the amendment Alex authorized on December 9 to plan rev 2.1 §3.3, §6.2(b) and correction C.
+- **LE-02, triage fingerprint:** an assessed job's triage becomes stale when its language facts, confirmed language facts, language profile or rules change, even if the outcome stays the same (plan §3.6). Jobs never assessed are unaffected.
+- **Evaluator:** with populated language data, the evaluator subject, every stage input, the stages and the versions are byte-identical. No evaluator file changed.
+- **Status:** gate results and the re-verification request are in `HANDOFFS.md`. Not accepted; nothing published to `integration/final-evaluator-product`.
+
+## Language eligibility implemented and verified offline (December 8, 2026; not accepted: independent verification found LE-01 and LE-02 (corrected December 9, see above); not yet on `integration/final-evaluator-product`)
 
 Amendment L (Language Eligibility Implementation Plan rev 2.1) is implemented as WP-C1 and WP-L1 to WP-L4 on top of the frozen baseline `d876351`. The evaluator is untouched. The work sits on the backup branch `claude/gallant-pasteur-y1ou3i` until Alex approves; nothing ran against Alex's acceptance database, and no paid call or live capture was made. The step-by-step record is [Implementation Ledger](IMPLEMENTATION_LEDGER.md).
 

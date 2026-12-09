@@ -26,10 +26,10 @@ Read this first after any context compaction, session interruption or usage-limi
 | 2 | WP-L1 detection / interpretation / comparison | complete |
 | 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (f770950; backup pushed) |
 | 4 | WP-L3 triage / fingerprints | complete (23c8785; integration 630/630) |
-| 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | implemented; full gate green; STOPPED at the checkpoint for Alex approval and Codex verification |
-| 6 | WP0 reconcile | pending |
-| 7 | WP1 Adzuna removal | pending |
-| 8 | WP2 coverage PRODUCT_WIDE | pending |
+| 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | implemented; Codex's independent verification confirmed LE-01 and LE-02; both corrected on this branch on December 9 (`8e34b9b`, `f2a33e9`); **not accepted**: Codex re-verification and Alex's approval pending |
+| 6 | WP0 reconcile | not on this language-only branch; implemented early on `claude/gallant-pasteur-y1ou3i` (`0f85572`), unaccepted |
+| 7 | WP1 Adzuna removal | not on this branch (Adzuna is still present here); implemented early on `claude/gallant-pasteur-y1ou3i` (`be28cd0`), unaccepted |
+| 8 | WP2 coverage PRODUCT_WIDE | paused; unfinished draft only on `claude/wp2-unaccepted-holding-2026-12-08` (`cf32ba4`) |
 | 9 | WP3 shared corrections (Codex verification) | pending |
 | 10 | WP4 source mappings (V4 gate) | pending |
 | 11 | WP5 alternatives / downstream eligibility (Codex verification) | pending |
@@ -39,7 +39,7 @@ Read this first after any context compaction, session interruption or usage-limi
 ## Decisions taken during implementation (within approved scope)
 - WP-C1: semantic class cells for the language fields are shared (`source "*"`, `path "*"`) because the readers are source-independent by design (one shared implementation, no source parsers); every retained source × path carries `PATH_INTEGRATION` cells (asserted by the semantic parity tests) and Greenhouse/SmartRecruiters/Workable API carry `STRUCTURED_POSTING_LANGUAGE` cells.
 - WP-C1: an approved real-evidence deferral is recorded as status `DEFER` with `deferral {state: DEFER, approver: Alex, date: 2026-12-07, limitation}` and still requires annotated synthetic regression tests.
-- WP-C1: the matrix `enforcement` switches gate scopes: INTERIM_WORKSTREAM → "enforce" at WP-L4; PRODUCT_WIDE → "enforce" at the end of WP2. Structural rules always block.
+- WP-C1: the matrix `enforcement` switches gate scopes: INTERIM_WORKSTREAM → "enforce" at WP-L4; PRODUCT_WIDE → "enforce" from the end of step 6 (approved Normalization Plan §D rule 4; the earlier "end of WP2" wording was wrong, corrected December 9, 2026). Structural rules always block.
 - WP-C1: differential corpus = every distinct normalizer input recorded by the d876351 unit suite (506 entries; 119 tagged real by matching committed real fixtures). Baseline records committed as `tests/fixtures/normalization-differential/records-d876351.json.gz` (deliberate, documented; the CLI itself never writes fixtures). Triage replay uses `reference-context.json` (test tooling, not Alex's saved data).
 
 - WP-L1: the validated allowlist has 54 languages (46 trigram + 8 script); the plan's "55" is a counting slip in the prose — the list itself is identical to the L-V2 list.
@@ -73,8 +73,17 @@ Read this first after any context compaction, session interruption or usage-limi
 
 - WP-L1: detector on 75 real documents: all CONFIDENT, correct language; 35 unsupported languages: 33 caught (residual Occitan, Scots as documented). Language unit tests: detection 16, requirements 16, eligibility/proficiency 40, posting-language facts 4. Differential vs d876351: 1,672 INTENDED (new fields + their provenance), 0 UNINTENDED, triage unchanged. Frozen baseline `non-linkedin.json.gz` regenerated with a guard that fails on any non-language change. Unit suite 3008 passed / 1 known worktree failure; typecheck and lint clean. Coverage: 64 interim cells pending (path integration and WP-L2–L4 cells).
 
+## Language eligibility corrections (December 9, 2026)
+
+This is the language-only correction branch `claude/language-eligibility-corrections-2026-12-09`, built from Reference A (`7fc5693`) plus the reconciled documentation (`20f7b18`, merged in `a12f552`). It excludes WP0, WP1 and WP2. Full detail, references and the re-verification request are in `HANDOFFS.md`.
+
+- **LE-02 (`8e34b9b`):** the assessed-language triage fingerprint follows rev 2.1 §3.6 `{rules, facts, confirmed, profile}` (canonical projections). Before the fix it held only the rules and the result.
+- **LE-01 (`f2a33e9`):** the authorized amendment to §3.3, §6.2(b) and correction C. It adds counterpart statement cues (reader `language-requirements/3`), keeps short counterpart lines with their version, and adds the reason `language-requirement-versions-differ`. A requirement the versions dispute never rejects on its own; a cue-less statement needs review only when its strictest reading would change the outcome. The rules version is now `language-eligibility-2026-12-09`.
+- **Evaluator boundary with populated language data (`42763f5`):** the subject, the stage inputs, the stages and the versions are byte-identical.
+- **Diagnosis correction:** the December 9 recovery note attributed LE-01 to `resolveConflicts`. The verified causes are the mention-only equivalence in `requirementEligibility` and the assignment of short segments to English in `readLanguageRequirements`.
+
 ## Open blockers
 - None.
 
 ## Next action
-- STOP at the language closeout checkpoint (required approval): Alex approves; Codex verifies per HANDOFFS.md. Then push to `integration/final-evaluator-product`, verify the remote SHA, give Alex the local sync commands, and start Workstream B at WP0.
+- STOPPED. Waiting for Alex's explicit authorization. Next: Codex re-verifies the corrected candidates (the HANDOFFS.md references), then Alex decides on acceptance, then the language-only publication if separately approved. WP0 and WP1 stay unaccepted; WP2–WP6 stay paused.

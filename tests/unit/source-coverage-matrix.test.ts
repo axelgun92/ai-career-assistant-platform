@@ -2,7 +2,8 @@
 // Implementation Plan §D rule 4, Language Eligibility Plan §9).
 // Structural rules always block. The INTERIM_WORKSTREAM and PRODUCT_WIDE
 // gates block only once the matrix's `enforcement` switches them to
-// "enforce" (language acceptance, then the end of WP2). A passing check is
+// "enforce" (language acceptance, then the end of step 6 per Normalization
+// Plan §D rule 4). A passing check is
 // not proof of semantic correctness; the annotated assertions are reviewed.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
