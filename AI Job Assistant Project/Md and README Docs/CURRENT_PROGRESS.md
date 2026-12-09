@@ -1,5 +1,17 @@
 # Current Progress
 
+## Language eligibility corrections LE-01 and LE-02 (December 9, 2026; language-only branch; not accepted)
+
+Codex's independent verification confirmed two acceptance blockers. Both are corrected on `claude/language-eligibility-corrections-2026-12-09`, which is built from the isolated language implementation (`7fc5693`) plus the reconciled documentation (`20f7b18`) and excludes WP0, WP1 and WP2. The same commits are cherry-picked onto this synchronized branch (`7c7daac`, `82ab91e`, `5a8b581`, `162d6e8`), which keeps WP0 and WP1.
+
+- **LE-01, bilingual comparison:** a complete foreign version is no longer treated as equivalent just because it names the same languages. Its requirement cues (required/preferred/optional/not required, and/or, written/spoken, condition) are compared with the English version.
+  - Differing cues → Needs Review (`language-requirement-versions-differ`); a disputed requirement never rejects on its own.
+  - No recognizable cue → Needs Review only when the strictest reading would change the outcome.
+  - This is the amendment Alex authorized on December 9 to plan rev 2.1 §3.3, §6.2(b) and correction C.
+- **LE-02, triage fingerprint:** an assessed job's triage becomes stale when its language facts, confirmed language facts, language profile or rules change, even if the outcome stays the same (plan §3.6). Jobs never assessed are unaffected.
+- **Evaluator:** with populated language data, the evaluator subject, every stage input, the stages and the versions are byte-identical. No evaluator file changed.
+- **Status:** gate results and the re-verification request are in `HANDOFFS.md`. Not accepted; nothing published to `integration/final-evaluator-product`.
+
 ## Recovery checkpoint (December 9, 2026; coordination only; implementation stopped pending Alex's authorization)
 
 - **What happened.** WP0, WP1 and part of WP2 were started before the language closeout checkpoint, without authorization. The approved sequence requires Alex's approval and independent Codex verification first. Alex stopped all implementation on December 9.
@@ -11,8 +23,8 @@
   - B, the synchronized implementation: `a740024` plus this records commit.
   - C, WP2 holding only.
 - **Language acceptance is not complete:**
-  - Codex confirmed a bilingual requirement comparison defect (preferred versus mandatory, AND versus OR across language versions); it is not corrected.
-  - Codex's evaluator byte comparison is incomplete (cleanup-hook timeout; no mismatch established).
+  - Codex confirmed a bilingual requirement comparison defect (preferred versus mandatory, AND versus OR across language versions); corrected on December 9 as LE-01 (see above).
+  - Codex's evaluator byte comparison was incomplete when written (cleanup-hook timeout); Codex has since completed it: A 38/38, B 36/36 after exactly two Adzuna exclusions.
 - **WP1 dependency check.** WP1 changed the shared adapter fixture harness and the evaluator-subject regression filter. The six dependent language and evaluator test files passed again at `a740024` (integration 11/11, unit 20/20; Claude's evidence, not independent).
 - **Documents.**
   - Authoritative now: Core PRD v1.21, Core TDD v1.24, CS PRD v1.18, CS TDD v1.18, Playbook v1.4.

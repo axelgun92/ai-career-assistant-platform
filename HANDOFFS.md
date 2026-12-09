@@ -4,6 +4,227 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility corrections LE-01 and LE-02 and the re-verification request (December 9, 2026)
+
+**Status:** both blockers Codex confirmed are corrected and verified offline by Claude. This is implementation-side evidence only:
+
+- **Not accepted.** Language eligibility is accepted only after Codex re-verifies it independently and Alex explicitly approves.
+- **Not published** to `integration/final-evaluator-product`.
+- **WP0 and WP1** remain unaccepted.
+- **WP2–WP6** remain paused.
+
+Alex and ChatGPT will issue the consolidated re-verification prompt. Codex resumes from its completed results; it does not restart.
+
+### References
+
+| Reference | Branch | SHA |
+|---|---|---|
+| Frozen evaluator | — | `d87635111a6340490af8bbd18cfacf3cfe3c4ab0` |
+| Authoritative integration (unchanged) | `integration/final-evaluator-product` | `20f7b180b0668fb89951e5ae712fff1fb16e4714` |
+| Original language gate | — | `9c834af6f748a02af69eee3c0b17892e08fd3302` |
+| Reference A (isolated language, before the corrections) | — | `7fc56938365d50523d0311909778b7cd101ae695` |
+| Reference B (synchronized, before the corrections) | `claude/gallant-pasteur-y1ou3i` | `fca98e4c57084667a4f0eafd4a8e35dcc5c58f8c` |
+| Reference C (unfinished WP2; unchanged; never integrate) | `claude/wp2-unaccepted-holding-2026-12-08` | `cf32ba4f94f900001fe86c56ba44cbf69e8f1552` |
+| **Corrected language-only candidate** (future publication candidate) | `claude/language-eligibility-corrections-2026-12-09` | code `7a990bc8f631a7ef994e7c249935423e451131bd`; the branch tip is the records commit that follows it (Markdown only) |
+| **Corrected synchronized branch** | `claude/gallant-pasteur-y1ou3i` | code `162d6e80f7af5538a83dd6bac19bbd7e49d8c52b`; the branch tip is the records commit that follows it (Markdown only) |
+
+**Commit boundaries.** On the language-only branch:
+
+1. `a12f552`: merges `20f7b18` into A. Documentation only; the status-file conflicts are resolved as on the synchronized branch, and no WP0/WP1 content is included.
+2. `8e34b9b`: LE-02.
+3. `f2a33e9`: LE-01.
+4. `42763f5`: the populated-profile evaluator boundary test.
+5. `7a990bc`: the reader-only update of the frozen non-LinkedIn baseline.
+6. Then the records commit.
+
+On the synchronized branch, the same four changes are cherry-picked with `-x` as `7c7daac` (LE-02), `82ab91e` (LE-01), `5a8b581` (boundary test) and `162d6e8` (baseline). Their code diff is byte-identical to `a12f552..7a990bc`.
+
+**Excluded from the language-only candidate:**
+
+- WP0: `NORMALIZATION_IMPLEMENTATION_PLAN.md` is as at A.
+- WP1: the Adzuna adapter, registry entry, known-site host and harness entry are all present.
+- WP2: no WP2 file exists.
+
+### LE-01: bilingual comparison
+
+**Verified root cause** (it corrects the December 9 recovery note, which attributed the defect to `resolveConflicts`). There are two parts:
+
+1. `requirementEligibility` (`packages/core/src/language.ts`) treated a complete counterpart as equivalent whenever its language and CEFR mention sets were covered by the English version. Mentions say nothing about strength or about and/or structure.
+2. `readLanguageRequirements` (`packages/normalization/src/language-requirements.ts`) assigned every short "unreliable" segment to English whenever English was complete. A counterpart's short requirement line, such as "Allemand obligatoire." under "Profil recherché", therefore disappeared from both versions.
+
+**Correction.** Alex authorized it on December 9, 2026, as an amendment to plan rev 2.1 §3.3, §6.2(b) and correction C:
+
+- **Statement cues** (`packages/normalization/src/language-counterpart-cues.ts`). For each sentence of a complete counterpart that names a language, a bounded statement signature records the languages and CEFR levels it names and its recognized cues:
+  - strength: required, preferred, optional or not required;
+  - and/or;
+  - written/spoken;
+  - condition.
+
+  The fixed lexicon covers fr, de, es, nl, pl, it and pt, with heading defaults. No foreign expression trees are built.
+- **Reader** (`language-requirements/3`): the counterpart now records its statements. A short segment stays with its non-English version when its own detection and the nearest reliable segment agree and it names no language in English.
+- **Eligibility** (`compareCounterpart` and `requirementEligibility`):
+  - Recognized cues that differ from the interpreted version give `language-requirement-versions-differ` (Needs Review). This covers mandatory vs not mandatory, level, written/spoken, condition, and and/or.
+  - A requirement the versions dispute never rejects on its own.
+  - A statement with no strength cue gives Review only when its strictest reading (all named languages required, at the highest named level) would change the outcome. An English company/geography note explains the mention.
+  - Equal cues are equivalent.
+  - `/2` facts are read as statements with no cues.
+- **Rules version:** `language-eligibility-2026-12-09`.
+- **No migration**, and the detector is unchanged.
+
+**Evidence** (`tests/unit/language-bilingual.test.ts`, 26 tests):
+
+- Codex's two cases now go to Needs Review. Their controls stay compatible: preferred/preferred, mandatory/mandatory, and equivalent alternatives or simultaneous requirements in another order. These run with French, German, Spanish, Polish and Portuguese counterparts.
+- Generalized cases:
+  - required vs not required (the disputed requirement does not reject);
+  - optional vs mandatory;
+  - and/or both ways;
+  - nested logic;
+  - levels;
+  - written vs spoken;
+  - conditional vs unconditional, both ways;
+  - cue-less statements and unknown connectors, which are material only when the outcome would change;
+  - partial versions (Italian; Dutch split with Afrikaans), which keep §6.2(a);
+  - incidental content.
+- The six R3 controls pass unchanged.
+
+**Limitations:**
+
+- Cues are recognized only in the lexicon languages, and nested logic is never established from foreign text; both fall back to the conservative materiality rule.
+- Dutch/Afrikaans and Italian versions are not detected as complete (detector role-lexicon coverage), so they keep the unchanged §6.2(a).
+
+### LE-02: assessed-language fingerprint
+
+**Verified root cause:** `createPreEvaluatorTriageService` (`apps/web/src/server/pre-evaluator-triage-service.ts`) fingerprinted `{rules, result}` only.
+
+**Correction:** `languageFingerprintComponent` (`packages/core/src/language.ts`) follows rev 2.1 §3.6, `{rules, facts, confirmed, profile}`. Each part is a canonical projection:
+
+- **JD-language facts:** state, the counting languages with their coverage and alternatives, scripts at the S5 threshold, and the structured posting language.
+- **Requirement facts:** without evidence, evidence ids or text; notes only as {kind, language}; unordered arrays sorted.
+- **Confirmed language facts:** included themselves.
+- **Profile:** order-independent.
+
+Unchanged:
+
+- unassessed jobs (byte-identical);
+- the non-language components;
+- the `{authorizedRegions, citizenshipRegions}` projection;
+- the evaluator.
+
+**Evidence** (`tests/integration/language-fingerprint.test.ts`, 8 tests, production service and repository on the test database; 5 of them fail on the Reference A code):
+
+- **Same-outcome changes become stale:** the B2 → C1 case on a real Greenhouse posting and on a constructed one; same-outcome changes to assessed facts and to confirmed facts (confirmations preserved); accepted languages, professional languages and both switches.
+- **Correctly re-triaged or kept:** outcome-changing input is re-triaged; the same canonical input (reordered) keeps the fingerprint; incidental edits cause no churn; a legitimate re-observation re-triages.
+- **Safety:** unassessed jobs stay byte-identical; a geographic change still reaches every job; staleness checks write nothing; no evaluation or task is created.
+
+Plus `tests/unit/language-fingerprint.test.ts` (6 tests).
+
+**Deployment note:** once deployed, every language-assessed job is re-triaged once, deterministically and without any paid call, because its fingerprint shape changes. Alex's acceptance database has no language columns, so none are affected there today.
+
+### Frozen evaluator
+
+- **All-source subject comparison:** 38/38 on the language-only candidate (Adzuna included) and 36/36 on the synchronized branch (exactly the two Adzuna subjects excluded).
+- **Populated-profile boundary** (`tests/integration/evaluator-language-boundary.test.ts`): one opportunity is evaluated twice through the production executor and the Customer Success evaluator, with deterministic fixture operations and no provider. The first run has no language data. The second has assessed language facts including a German requirement, a three-language profile and a confirmed language fact. The subject, every stage operation input (in order), the nine stage results and the recorded versions are byte-identical.
+- No evaluator file changed.
+
+### Differential (`pnpm normalization:differential`, corpus `corpus-d876351.json.gz`)
+
+- **At `42763f5` vs `records-d876351`:** 506 records compared, 0 missing, 0 added, 1,672 intended, 0 unintended.
+- **Against the pre-correction code** (same corpus, recorded with the Reference B worktree, whose normalization code equals A's): the only change in all 506 records is `languageRequirements.reader`, `/2` → `/3`. There are no other normalization or triage differences, because no corpus posting has a complete English-plus-foreign counterpart.
+
+### Implementation gate (language-only candidate `42763f5`)
+
+All results are at `7a990bc8f631a7ef994e7c249935423e451131bd` (the code of the candidate; the later records commit changes Markdown only). The test database is the isolated `ai_career_assistant_test` (33 migrations).
+
+| Check | Command | Result |
+|---|---|---|
+| Typecheck | `pnpm typecheck` | pass |
+| Lint | `pnpm lint` | pass |
+| Prisma validation | `pnpm prisma:validate` | pass |
+| Migration verification | `pnpm db:verify-migrations` (33) | pass |
+| Extension build | `pnpm extension:build` | pass |
+| Web build | `pnpm build` | pass |
+| Unit | `npx vitest run` | 3,075 passed, 8 skipped, 1 failed: the known linked-worktree `gitHead` test, which passes in an ordinary clone (independently confirmed) |
+| Integration | `pnpm test:integration` | 640/640 |
+| E2E | `pnpm test:e2e --retries=0` | 81/81 (12.5 min), with the pre-warmed dev server |
+| Focused browser | `pnpm test:e2e --project=language-eligibility --no-deps --retries=0 --workers=1 --reporter=line` | 2/2 |
+| Differential | `pnpm normalization:differential` | 506 / 0 / 0 / 1,672 intended / 0 unintended |
+
+The integration total of 640 is the earlier 631 plus the 8 LE-02 tests and the boundary test. It includes:
+
+- the all-source evaluator-subject comparison;
+- the 25-job mixed-language Mode B batch: 25 unique reads, 12 Evaluate, 3 Needs Review, 10 Reject, 0 semantic attempts;
+- persistence;
+- fingerprint neutrality;
+- the operational suites (budget, worker, production flow).
+
+**First unit run at `42763f5`:** it also failed `normalization-baseline`. That frozen baseline records full normalizer output, and all 403 differences were the intended `languageRequirements.reader` `/2` → `/3`. The fix in `7a990bc` is a targeted substitution of that single field; a structural diff of the old and new baselines shows 403 changed paths, all of them `reader`, and the baseline was not regenerated.
+
+### Synchronized branch (code `162d6e80f7af5538a83dd6bac19bbd7e49d8c52b`; targeted shared-dependency checks)
+
+| Check | Result |
+|---|---|
+| Typecheck and lint | pass |
+| Unit | 3,074 passed, 8 skipped, plus the same known `gitHead` limitation |
+| Integration | 23/23 across 7 files |
+
+The 7 integration files: `language-fingerprint`, `evaluator-language-boundary`, `evaluator-subject-regression` (36/36), `language-triage`, `language-mode-b-batch`, `language-persistence` and `automatic-triage`.
+
+WP1's separate full acceptance gate stays deferred.
+
+### Browser verification procedure
+
+Codex's run timed out because `playwright.config.ts` sets no `webServer.timeout`, so Playwright's 60-second default applies. A cold `next dev` compile can exceed that. `reuseExistingServer` is on outside CI, so the reliable procedure is to warm the server first:
+
+1. Export the E2E environment and start the dev server:
+
+   ```
+   pnpm exec tsx -e 'import { e2eEnvironment } from "./tests/support/e2e-environment"; for (const [k, v] of Object.entries(e2eEnvironment())) console.log(`export ${k}=${JSON.stringify(v)}`)' > /tmp/e2e-env.sh
+   . /tmp/e2e-env.sh && cd apps/web && node node_modules/next/dist/bin/next dev --hostname 127.0.0.1
+   ```
+
+   The path is `apps/web/node_modules`, exactly as `playwright.config.ts` starts it. The environment holds dummy AI settings; no real key is used.
+2. Wait until `curl -sf http://127.0.0.1:3000/api/health` succeeds. Then load the opportunity page once, so its first compile is done.
+3. In a second terminal: `pnpm test:e2e --project=language-eligibility --no-deps --retries=0 --workers=1 --reporter=line`.
+4. Stop the server, then `git checkout -- apps/web/next-env.d.ts`.
+
+**Validated here at `7a990bc`:** the server was healthy within 3 seconds of starting. The focused command passed 2/2 and the full suite 81/81. On a slower machine, step 2 is what prevents the 60-second timeout. No browser assertion was weakened or skipped.
+
+### Independent re-verification still required
+
+1. LE-01: the reproduced failures and the equivalent controls.
+2. LE-01: the generalized strength, logic, proficiency, modality and condition cases.
+3. LE-02: same-outcome profile, assessed-fact and confirmed-fact changes.
+4. LE-02: unassessed and non-language neutrality.
+5. The frozen evaluator subject comparisons after the corrections.
+6. Populated-profile stage-input and fingerprint neutrality (the new boundary test).
+7. The remaining mandatory operational verification: persistence, settlement, cancellation and deferral. These were not re-exercised here; the existing suites `tests/integration/budget*.test.ts`, `production-evaluation-flow.test.ts` and `evaluation-worker*.test.ts` run within the integration gate.
+8. Focused browser verification (procedure above).
+9. The remaining detector verification. The detector is unchanged by LE-01 and LE-02. The full 75-document investigation evidence is `LV2:*` in the language plan §2 (fixtures `tests/fixtures/real-evidence/language/`, `tests/unit/language-detection.test.ts`).
+10. Static verification pinned to the exact SHA.
+11. Differential and capture-path regression verification.
+12. Compatibility of the corrected synchronized branch.
+13. Readiness of the language-only branch for publication.
+
+**Completed independent results that remain valid (Codex, December 8–9):**
+
+- the six R3 controls;
+- migration 32→33;
+- "Not assessed" for historical jobs;
+- preserved citizenship and authorization values;
+- unassessed neutrality and re-observation;
+- the differential (506 / 1,672 / 0);
+- Mode B (25 reads; 12/3/10; 0 semantic attempts);
+- subject comparisons A 38/38 and B 36/36;
+- B targeted 11/11 and 20/20;
+- evaluator units 118/118;
+- the interim coverage gate;
+- documentation synchronization (90 Word and Archive objects identical);
+- WP2 exclusion.
+
+The `gitHead` failure is a linked-worktree limitation; the test passes in an ordinary clone.
+
+**Deferred final-integration observations** (unchanged): the worker lease enforcement discrepancy, the WTTJ continuation `verified: false`, and outdated stage-record prompt-version labels.
+
 ## Recovery checkpoint and Codex verification continuation (December 9, 2026; supersedes the December 8 language closeout request)
 
 **Status:** recovery and coordination only. No work package is accepted, and nothing is published to `integration/final-evaluator-product`. Codex resumes its existing language verification assignment; it does not restart it. Alex and ChatGPT will issue the full continuation prompt. This entry gives the references and the state.
@@ -79,7 +300,7 @@ Claude ran those six files plus the matrix check at `a740024` on December 9: int
 
 ### Outstanding mandatory verification (Reference A unless stated)
 
-1. **Frozen evaluator byte-for-byte comparison (incomplete).**
+1. **Frozen evaluator byte-for-byte comparison (incomplete when written; since completed by Codex: A 38/38, B 36/36 after exactly two Adzuna exclusions).**
    - Codex's run hit a cleanup-hook timeout, and no byte mismatch has been established. The timeout is not evidence of a regression.
    - Complete `tests/integration/evaluator-subject-regression.test.ts` at Reference A, which has no Adzuna filter, and again at Reference B.
    - Confirm no diff under `packages/evaluation`, the evaluator files or the prompts.
@@ -98,6 +319,8 @@ Claude ran those six files plus the matrix check at `a740024` on December 9: int
    - ALL_OF / ANY_OF structure is never compared.
 
    WP0 and WP1 do not touch this file or its tests, so the correction is independent of them. It waits for the consolidated correction assignment, which follows Codex's completed verification.
+
+   **Correction (December 9, 2026):** this attribution was wrong. Codex established, and Claude verified, that the causes are the mention-only equivalence in `requirementEligibility` (`packages/core/src/language.ts`) and the assignment of short counterpart lines to English in `readLanguageRequirements`. LE-01 is now corrected (see the section above).
 4. **Local checks on Alex's machine, after approval and sync only:** `pnpm app:doctor`, and a count of opportunities whose `jdLanguage` is `{}`.
 
 ### Separate requirements beyond the language scope

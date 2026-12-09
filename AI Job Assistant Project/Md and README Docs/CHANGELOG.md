@@ -1,5 +1,11 @@
 # Changelog
 
+## December 9, 2026: language eligibility corrections LE-01 and LE-02 (not yet accepted)
+
+- Bilingual postings: a foreign-language version that states a language requirement differently from the English version (preferred vs required, one of vs all of, level, written/spoken, condition) is held for review instead of silently accepted. A requirement the versions dispute never rejects on its own. Reason `language-requirement-versions-differ`; rules version `language-eligibility-2026-12-09`; reader `language-requirements/3`.
+- Triage freshness: a language-assessed job is re-triaged when its language facts, confirmed language facts, language profile or rules change, even when the outcome would stay the same.
+- No migration. The evaluator is unchanged.
+
 ## December 8, 2026: Adzuna removed (normalization WP1), on the backup branch (started before the language checkpoint; acceptance pending)
 
 - Removed the Adzuna adapter (never verified, never enabled), its registry entry and export, its known-site host classification and its environment variables. An Adzuna page is now an ordinary capture.

@@ -827,7 +827,7 @@ Recorded in place, per Language Eligibility Plan §13. Approved scope is not reo
 
 - `tests/fixtures/coverage/source-coverage.json` (tracked since `270238e`, after a `.gitignore` fix).
 - All INTERIM_WORKSTREAM cells are RT or DEFER (Q-L6, approver Alex, 2026-12-07), and INTERIM enforcement is on.
-- PRODUCT_WIDE stays in "report" mode until the end of WP2. WP2 extends the same matrix. (Discrepancy recorded December 9, 2026: approved §D rule 4 enforces PRODUCT_WIDE from the end of step 6. The approved rule governs.)
+- PRODUCT_WIDE stays in "report" mode until the end of step 6 (approved §D rule 4; this line said "the end of WP2" until December 9, 2026, which was wrong). WP2 extends the same matrix.
 
 **Inventory additions**
 
