@@ -2,7 +2,7 @@
 
 ## Current workstream handoff (December 5, 2026)
 
-Evaluator accepted and frozen; final product integration testing has not started. Preserve the accepted evaluator and the product boundary. Do not reopen scoring or routing for an isolated disagreement; compare any later material enhancement against [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026). The next handoff is final product integration testing after separate authorization. Historical ownership and branch descriptions below are not current release status.
+Evaluator accepted and frozen; final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending. Preserve the accepted evaluator and the product boundary. Do not reopen scoring or routing for an isolated disagreement; compare any later material enhancement against [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026). Final product integration testing is the current phase; each live or paid step still needs separate authorization. Historical ownership and branch descriptions below are not current release status.
 
 **Project:** AI Career Platform / AI Job Assistant  
 **Last updated:** November 2, 2026
@@ -35,7 +35,7 @@ Primary ownership:
 - deep evaluator debugging/audits;
 - paid/live diagnostics and final live acceptance when explicitly authorized.
 
-The evaluator routing policy is locked. Codex's evaluator work lives on the evaluator branch (`codex/evaluator-live-diagnostic`). That includes the GPT-6 Luna routes for Company Alignment and Burnout Risk, the October 10–13 semantic-contract repairs (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`, `cs-organizational-maturity-v7`) and the Milestone 4 salary-policy alignment (`267124f`). It is combined with the main-product branch only at the final integration checkpoint.
+*(Historical; superseded by the December 5, 2026 evaluator freeze — policy v5 integrated and accepted; see [Evaluator Status §22](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026).)* The evaluator routing policy is locked. Codex's evaluator work lives on the evaluator branch (`codex/evaluator-live-diagnostic`). That includes the GPT-6 Luna routes for Company Alignment and Burnout Risk, the October 10–13 semantic-contract repairs (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`, `cs-organizational-maturity-v7`) and the Milestone 4 salary-policy alignment (`267124f`). It is combined with the main-product branch only at the final integration checkpoint.
 
 Outstanding evaluator work (October 16, 2026): final live acceptance of the integrated evaluator and measurement of the current-contract cost. Both belong to the final integration pass and need explicit paid-call authorization. No evaluator-branch commits after `267124f` (October 15) are recorded, and the repository does not record any newer Codex activity.
 

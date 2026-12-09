@@ -4,6 +4,8 @@
 
 **Scope:** The accepted evaluator baseline on `integration/final-evaluator-product`, not final product integration acceptance.
 
+**Incorporated (December 8, 2026):** this addendum is incorporated into Core AI Framework PRD v1.21, Core Platform TDD v1.24, Customer Success AI Assistant PRD v1.18 and Customer Success Assistant TDD v1.18, which are now authoritative. The text below is kept as approved on December 5, 2026; its section headings name the editions that were current then.
+
 This addendum supplies the accepted implementation facts and status for the four listed specifications. Their current Word editions remain unchanged; older status and route statements in them are historical where this addendum specifies a newer accepted state. Product requirements, semantic definitions, and recommendation thresholds are otherwise unchanged.
 
 ## Core AI Framework PRD v1.18

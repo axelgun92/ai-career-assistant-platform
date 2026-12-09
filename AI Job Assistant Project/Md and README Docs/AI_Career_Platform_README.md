@@ -2,7 +2,7 @@
 
 ## Evaluator release checkpoint (December 5, 2026)
 
-Evaluator accepted and frozen; final product integration testing has not started. Individual and bulk evaluations persist separate evidence and recommendations; queue cancellation before claim is an audited operator action that releases unused budget without discarding history. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) and the repository README for operational details.
+Evaluator accepted and frozen; final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending. Individual and bulk evaluations persist separate evidence and recommendations; queue cancellation before claim is an audited operator action that releases unused budget without discarding history. See [Evaluator Status](EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) and the repository README for operational details.
 
 **Last updated:** November 2, 2026
 
@@ -146,6 +146,7 @@ Set the languages a job description may be written in and the languages you work
 - Task 7 normalized salary/currency/position/residency contract (main-product branch);
 - Customer Success nine-stage evaluator plus deterministic Final Recommendation;
 - Resume Match Optimization #2 and JD Reconstruction State2 accepted;
+- *(The next three items are historical; superseded by the December 5, 2026 evaluator freeze: policy v5, integrated and accepted, with Organizational Maturity v8 and Burnout Risk v3.)*
 - final routing policy locked (GPT-6 Luna routes on `codex/evaluator-live-diagnostic`; not yet merged);
 - Customer Success Milestone 4 aligned to the Task 7 salary/currency/residency facts at commit `267124f` on `codex/evaluator-live-diagnostic` (not yet merged);
 - evaluator semantic-contract repairs of October 10–13 (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`, `cs-organizational-maturity-v7`) on `codex/evaluator-live-diagnostic` (not yet merged; the main-product branch still runs `cs-jd-reconstruction-v3`, `cs-resume-match-v2` and `cs-organizational-maturity-v6`).

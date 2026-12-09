@@ -2,7 +2,7 @@
 
 ## Evaluator release and operator controls
 
-Evaluator accepted and frozen; final product integration testing has not started. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the frozen policy v5 routes, contracts, and individual/bulk acceptance results. The worker lease must cover the longest active timeout plus the safety margin (240 seconds for Resume Match, 300-second lease on the accepted default policy).
+Evaluator accepted and frozen; final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the frozen policy v5 routes, contracts, and individual/bulk acceptance results. The worker lease must cover the longest active timeout plus the safety margin (240 seconds for Resume Match, 300-second lease on the accepted default policy).
 
 For an evaluation that has never been claimed or sent, a scoped operator can use:
 
@@ -203,7 +203,7 @@ The Customer Success salary Hard Filter consumes normalized Core facts rather th
   - exactly Evaluate, Needs Review and Reject; Needs Review exposes exactly Evaluate and Reject actions on the opportunity and `/budget` review backlog;
   - uses normalized salary, residency, work-arrangement and conservative work-authorization evidence; Unknown/conflicting/incomplete hard prerequisites wait for review, and only definite incompatibility rejects;
   - one persisted triage record per opportunity keeps reasons, causal fields, profile version, fingerprint and manual choice; re-observation refreshes the automatic assessment without duplicating the opportunity or erasing provenance/manual choice;
-  - Needs Review and Reject create zero evaluator/admission/deferral/semantic-operation rows. The evaluator's six-released/fifteen-withheld contract and Apply / Review / Skip remain unchanged.
+  - Needs Review and Reject create zero evaluator/admission/deferral/semantic-operation rows. The evaluator's six-released/fifteen-withheld contract (sixteen withheld since `residencyExclusions` was classified on November 30, 2026) and Apply / Review / Skip remain unchanged.
 
 - LinkedIn public evidence (November 28, 2026; verified offline; approved and committed):
   - LinkedIn salary, work arrangement and employment type are read from every public source the page offers (JobPosting data, the job criteria, the salary element) and from the full description: Hybrid needs office attendance plus a flexibility or remote cue; a general salary range with ranges for named locations keeps every tier and applies the one the listing's city and state establish;
@@ -226,6 +226,7 @@ The Customer Success salary Hard Filter consumes normalized Core facts rather th
 
 ### In Progress
 
+- *(Superseded: the evaluator was accepted and frozen on December 5, 2026, and final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending. The following entry is historical.)*
 - Nothing is in progress: main-product features 1–18, final evaluator/product integration (`45d5fff`) and the new pre-evaluator triage enhancement (`5ac3c9d`) are complete. The next separate task is the Milestones 1–10 historical integrity audit, using `45d5fff` as the pre-triage reference.
 - Feature 18, Company Intelligence, is complete (implemented, verified and accepted October 31, 2026):
   - **Companies** (`/companies`, a top-level entry after Market) and a page per company (`/companies/[id]`): what has been observed about each company over time — the distinct roles your sources collected by the month first seen (a job on several sources counts once; a posting is never called a hire), which are still listed, roles listed again after removal or relisted under a new listing ID with the same requisition, recurring role groups (kept apart from reposts), how roles are offered and who may be hired (no "remote-friendly" label), the company type the evaluator identified, and your own applications there with their outcomes and timing (observed listing duration and your process timing instead of "hiring speed");
@@ -266,7 +267,7 @@ The Customer Success salary Hard Filter consumes normalized Core facts rather th
 
 Beyond these add-ons, additional domain assistants remain planned on the same Core platform.
 
-The evaluator branch (Codex) holds the locked routing, the October 10–13 evaluator semantic-contract repairs and the Milestone 4 salary-policy alignment, including its October 25 compensation-basis correction (uncommitted there; `cs-hard-filters-v3`, `cs-salary-policy-v3-ecb-2026-10-14`). Core preserves OTE numeric facts. Milestone 4 treats OTE-only compensation as Unknown for confirmed base-salary eligibility. They reach the product at the final integration checkpoint (see `HANDOFFS.md`, final integration checklist and the October 15 annotations).
+*(Historical; superseded by the December 5, 2026 evaluator freeze, policy v5. See Evaluator Status §22.)* The evaluator branch (Codex) holds the locked routing, the October 10–13 evaluator semantic-contract repairs and the Milestone 4 salary-policy alignment, including its October 25 compensation-basis correction (uncommitted there; `cs-hard-filters-v3`, `cs-salary-policy-v3-ecb-2026-10-14`). Core preserves OTE numeric facts. Milestone 4 treats OTE-only compensation as Unknown for confirmed base-salary eligibility. They reach the product at the final integration checkpoint (see `HANDOFFS.md`, final integration checklist and the October 15 annotations).
 
 ## Architecture
 
