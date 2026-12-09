@@ -1,6 +1,25 @@
 # Current Progress
 
-## Language eligibility implemented and verified offline (December 8, 2026; awaiting Alex's approval; not yet on `integration/final-evaluator-product`)
+## Recovery checkpoint (December 9, 2026; coordination only; implementation stopped pending Alex's authorization)
+
+- **What happened.** WP0, WP1 and part of WP2 were started before the language closeout checkpoint, without authorization. The approved sequence requires Alex's approval and independent Codex verification first. Alex stopped all implementation on December 9.
+- **What was preserved; nothing was discarded:**
+  - WP0 (`0f85572`) and WP1 (`be28cd0`) stay committed, with acceptance pending.
+  - Unfinished WP2 is preserved only on `claude/wp2-unaccepted-holding-2026-12-08` (`cf32ba4`). It is incomplete, unverified and unaccepted, and is not on the implementation branch.
+- **Verification references:** listed in full in `HANDOFFS.md`.
+  - A, the isolated language implementation: `7fc5693`, with code identical to the `9c834af` gate.
+  - B, the synchronized implementation: `a740024` plus this records commit.
+  - C, WP2 holding only.
+- **Language acceptance is not complete:**
+  - Codex confirmed a bilingual requirement comparison defect (preferred versus mandatory, AND versus OR across language versions); it is not corrected.
+  - Codex's evaluator byte comparison is incomplete (cleanup-hook timeout; no mismatch established).
+- **WP1 dependency check.** WP1 changed the shared adapter fixture harness and the evaluator-subject regression filter. The six dependent language and evaluator test files passed again at `a740024` (integration 11/11, unit 20/20; Claude's evidence, not independent).
+- **Documents.**
+  - Authoritative now: Core PRD v1.21, Core TDD v1.24, CS PRD v1.18, CS TDD v1.18, Playbook v1.4.
+  - Provisional next versions, after both workstreams are accepted: v1.22 / v1.25 / v1.19 / v1.19.
+  - Amendments: `PENDING_SPEC_AMENDMENTS.md`.
+
+## Language eligibility implemented and verified offline (December 8, 2026; not accepted: independent verification incomplete and a bilingual comparison defect confirmed; not on `integration/final-evaluator-product`)
 
 Amendment L (Language Eligibility Implementation Plan rev 2.1) is implemented as WP-C1 and WP-L1 to WP-L4 on top of the frozen baseline `d876351`. The evaluator is untouched. The work sits on the backup branch `claude/gallant-pasteur-y1ou3i` until Alex approves; nothing ran against Alex's acceptance database, and no paid call or live capture was made. The step-by-step record is [Implementation Ledger](IMPLEMENTATION_LEDGER.md).
 
@@ -37,10 +56,10 @@ Amendment L (Language Eligibility Implementation Plan rev 2.1) is implemented as
   - real-corpus differential vs `d876351`: 1,672 INTENDED, 0 UNINTENDED, triage unchanged;
   - every INTERIM coverage cell is RT or an approved DEFER, with enforcement on.
 - **Specifications:** no PRD/TDD revision yet. The amendments are kept as provisional references in [Pending Spec Amendments](PENDING_SPEC_AMENDMENTS.md) for consolidation into the reconciled authoritative documents once both workstreams are accepted.
-- **Workstream B (on the backup branch):**
+- **Workstream B (on the backup branch; started before the language checkpoint without authorization; acceptance pending):**
   - WP0: the plan reconciled in place.
   - WP1: Adzuna removed (adapter, registry, known-site host, environment variables, tests and current docs; historical rows handled as unknown adapters; no migration). Unit 3,042 passed (one known worktree-only failure); typecheck, lint, the evaluator-subject regression and the retrieval E2E pass.
-  - Next: WP2 (coverage PRODUCT_WIDE).
+  - WP2: partially started, then stopped; preserved only on the holding branch (see the recovery checkpoint above). No further work package until Alex authorizes it.
 
 ## Formal PRD/TDD documentation reconciliation (December 8, 2026; documentation only; approved December 8, 2026)
 

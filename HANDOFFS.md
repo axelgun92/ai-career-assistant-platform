@@ -4,13 +4,120 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
-## Language eligibility closeout checkpoint and Codex verification request (December 8, 2026)
+## Recovery checkpoint and Codex verification continuation (December 9, 2026; supersedes the December 8 language closeout request)
 
-**State:** WP-C1 and WP-L1 to WP-L4 implemented and verified offline in the cloud session on top of `d876351`; commits on the backup branch `claude/gallant-pasteur-y1ou3i`. Not yet pushed to `integration/final-evaluator-product`; Alex's checkout `~/aija/mode-b-rev3-acceptance` and database `ai_career_assistant_acceptance` are untouched (no migration applied there). Recovery record: `AI Job Assistant Project/Md and README Docs/IMPLEMENTATION_LEDGER.md`.
+**Status:** recovery and coordination only. No work package is accepted, and nothing is published to `integration/final-evaluator-product`. Codex resumes its existing language verification assignment; it does not restart it. Alex and ChatGPT will issue the full continuation prompt. This entry gives the references and the state.
 
-**Waiting on:** (1) Alex's approval of the language closeout; (2) independent Codex verification below. Workstream B (WP0–WP6) continues on the backup branch meanwhile; nothing is pushed to `integration/final-evaluator-product` before the approval.
+### References (full SHAs)
 
-**Documentation:** no PRD/TDD Word revision is part of this checkpoint. The language amendments are provisional references in `AI Job Assistant Project/Md and README Docs/PENDING_SPEC_AMENDMENTS.md`, consolidated into the reconciled authoritative documents (provisionally Core PRD v1.22, Core TDD v1.25, CS PRD v1.19, CS TDD v1.19) only after both workstreams are accepted, coordinated with ChatGPT and Alex before closeout.
+| Reference | SHA | Meaning |
+|---|---|---|
+| Authoritative integration (`integration/final-evaluator-product`, unchanged) | `20f7b180b0668fb89951e5ae712fff1fb16e4714` | Documentation reconciliation on top of the freeze; differs from the freeze in documentation only |
+| Frozen evaluator (accepted December 5, 2026) | `d87635111a6340490af8bbd18cfacf3cfe3c4ab0` | Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6` |
+| Original language gate | `9c834af6f748a02af69eee3c0b17892e08fd3302` | Claude's full offline gate: unit 3,043, integration 631/631, E2E 81/81 |
+| **Reference A: isolated language implementation** | `7fc56938365d50523d0311909778b7cd101ae695` | The language work, with documentation-only changes after the gate. `git diff 9c834af 7fc5693` touches only documentation: `HANDOFFS.md`, `AGENTS.md`, `CLAUDE.md`, four Markdown records, the four withdrawn Word files and the four restored originals. The code is identical to the gate |
+| WP0 | `0f855723964770e8cbafa10c33ed5a7cf06fea95` | Plan and ledger only (2 Markdown files) |
+| WP1 | `be28cd06057ee6cc4a35ba369287fbe0bfa56e66` | Adzuna removal (25 files: code, tests, fixtures, docs) |
+| **Reference B: synchronized implementation** | `a7400249b37e4238e650d14e505c1bcca0c1cf02`, plus the recovery-records commit that follows it on `claude/gallant-pasteur-y1ou3i` | Merge of `20f7b18`; the recovery commit changes coordination records only |
+| **Reference C: unfinished WP2 (holding only)** | branch `claude/wp2-unaccepted-holding-2026-12-08`, tip `cf32ba4f94f900001fe86c56ba44cbf69e8f1552` | Incomplete, unverified, unaccepted. **Outside the current acceptance scope; never integrate it** |
+
+**Documents and plans:**
+
+- Authoritative documents: Core AI Framework PRD v1.21, Core Platform TDD v1.24, Customer Success AI Assistant PRD v1.18, Customer Success Assistant TDD v1.18, Semantic Evaluation Playbook v1.4.
+- Approved plans: `LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md` (rev 2.1) and `NORMALIZATION_IMPLEMENTATION_PLAN.md` (December 8 revision).
+- Pending amendments: `PENDING_SPEC_AMENDMENTS.md`. The provisional next versions are Core PRD v1.22, Core TDD v1.25, CS PRD v1.19 and CS TDD v1.19. Confirm them when the combined update is authorized, after both workstreams are accepted.
+
+### Completed independent Codex results (preserved; reported by Alex, December 9)
+
+- The authoritative integration baseline differs from the freeze in documentation only.
+- All six independent R3 language-requirement controls passed.
+- Isolated PostgreSQL migration from 32 to 33 succeeded.
+- A historical opportunity displayed "Not assessed".
+- Existing citizenship and authorization values remained intact.
+- Normalization differential: 506 records, 1,672 intended changes, 0 unintended.
+- Mixed-language Mode B fixture:
+  - all 25 per-job assertions passed;
+  - outcomes 12 Evaluate, 3 Needs Review, 10 Reject;
+  - 25 unique page reads;
+  - 0 semantic attempts.
+- The actual acceptance database is still at 32 migrations, profile version 2 and 110 opportunities, with no language columns.
+- Test database writes stayed isolated.
+- The `gitHead` failure belongs to linked-worktree diagnostics and passes in a normal clone.
+
+**Tested SHA: not established.** The December 8 request said "check out the backup branch" without naming a commit. The branch tip moved as follows (UTC):
+
+| Commit | Tip from | Content |
+|---|---|---|
+| `9c834af` | December 8, 20:53 | Language gate |
+| `7fc5693` | 21:28 | Reference A |
+| `0f85572` | 21:29 | WP0 |
+| `be28cd0` | 21:40 until December 9, 02:21 | WP1 |
+| `a740024` | December 9, 02:21 | Reference B |
+
+The first result needs `20f7b18`, which was pushed at about 22:07 UTC on December 8. That places Codex's checkout most likely at `be28cd0`, which includes WP1, or later. Codex should state the SHA it used.
+
+**Which results stay valid.** Between `9c834af` and `a740024`, WP0 and WP1 do not change any of these:
+
+- language detection or requirement interpretation;
+- comparison;
+- profile, eligibility or triage;
+- fingerprints;
+- persistence or migrations;
+- evaluator omission;
+- language UI;
+- the differential infrastructure or corpus;
+- the Mode B fixtures.
+
+So the R3, migration, Not-assessed, differential and Mode B results stand for both references.
+
+**Targeted revalidation needed:** only what WP1 touched.
+
+- WP1 changed the shared adapter fixture harness (`tests/support/adapter-fixture-harness.ts`). Six language and evaluator tests import it: path parity, source facts, Mode B batch, persistence, triage and the evaluator-subject regression.
+- WP1 changed the evaluator-subject regression itself, which now filters out the baseline's two Adzuna subjects.
+
+Claude ran those six files plus the matrix check at `a740024` on December 9: integration 4 files, 11 tests passed, and the subject comparison was byte-identical apart from the two filtered Adzuna subjects; unit 3 files, 20 tests passed. That is Claude's evidence, not independent verification.
+
+### Outstanding mandatory verification (Reference A unless stated)
+
+1. **Frozen evaluator byte-for-byte comparison (incomplete).**
+   - Codex's run hit a cleanup-hook timeout, and no byte mismatch has been established. The timeout is not evidence of a regression.
+   - Complete `tests/integration/evaluator-subject-regression.test.ts` at Reference A, which has no Adzuna filter, and again at Reference B.
+   - Confirm no diff under `packages/evaluation`, the evaluator files or the prompts.
+2. The remaining items of the December 8 request that Codex has not completed:
+   - proficiency and expression comparison (`packages/core/src/language.ts`);
+   - unsupported-language safeguards S1–S5 and the script-share fix;
+   - fingerprint neutrality (`tests/integration/language-triage.test.ts`);
+   - semantic parity (`tests/unit/language-path-parity.test.ts`).
+3. **Confirmed bilingual comparison defect (blocks language acceptance; not corrected).** Codex reproduced two cases:
+   - the English version says "German preferred" while the French version says "German mandatory";
+   - one version requires German AND French while another requires German OR French.
+
+   The approved specification requires material bilingual discrepancies to be recognized. The mechanism is `resolveConflicts` in `packages/normalization/src/language-requirements.ts`:
+   - statements from all language versions are pooled with no version identity;
+   - the only conflict detected is the same unconditioned single-language leaf stated REQUIRED in one statement and PREFERRED or OPTIONAL in another;
+   - ALL_OF / ANY_OF structure is never compared.
+
+   WP0 and WP1 do not touch this file or its tests, so the correction is independent of them. It waits for the consolidated correction assignment, which follows Codex's completed verification.
+4. **Local checks on Alex's machine, after approval and sync only:** `pnpm app:doctor`, and a count of opportunities whose `jdLanguage` is `{}`.
+
+### Separate requirements beyond the language scope
+
+- **Integration readiness (Reference B):**
+  - documentation synchronization: `20f7b18` is an ancestor, the three status-file conflicts are resolved, the pointers name v1.21 / v1.24 / v1.18 / v1.18 / Playbook v1.4, and the Archive is intact;
+  - the targeted WP1 revalidation above;
+  - confirm that no WP2 file is present (`tests/support/coverage-evidence.ts`, `tests/support/build-field-coverage.ts`, `tests/unit/source-field-coverage*.ts` and `tests/fixtures/coverage/field-expectations.json` must not exist).
+- **WP0 acceptance:** review the "WP0 reconciliation" section of the plan. It is documentation only.
+- **WP1 acceptance:**
+  - removal regressions: `ADAPTER_UNKNOWN`, a stored row shown as unknown, enabling refused, an Adzuna URL treated as a generic capture;
+  - the remaining content hashes unchanged;
+  - the evaluator-subject filter limited to the two Adzuna subjects;
+  - plan §G historical compatibility (V7 counts on Alex's database);
+  - the full gate once, at Reference B.
+- **WP2:** excluded. The work on Reference C is preserved for later review only.
+
+### Original December 8 request (kept word for word; Codex resumes it)
+
+Where it says "check out the backup branch", use **Reference A** (`7fc56938365d50523d0311909778b7cd101ae695`) for items 1–7. Reference B gets only the separate checks above.
 
 **Codex verification request (read-only; no paid call, no live capture, no write to the acceptance database).** Check out the backup branch in a separate worktree and, against an isolated test database only:
 
@@ -23,7 +130,15 @@ Technical and semantic acceptance is approved; the evaluator is frozen. Preserve
 7. *Semantic parity.* `tests/unit/language-path-parity.test.ts` (every source × path).
 8. *Local database checks (read-only, Alex's machine):* after Alex approves and syncs, `pnpm app:doctor` and a count of opportunities whose `jdLanguage` is `{}` (expected: all historical rows; no backfill).
 
-Report findings in this file; a blocking finding stops the push.
+### Deferred final-integration observations (unchanged; recorded in `CURRENT_PROGRESS.md`)
+
+These stay deferred to final product integration review:
+
+- the worker lease enforcement discrepancy;
+- the WTTJ continuation still marked `verified: false`;
+- outdated stage-record prompt-version labels.
+
+Record verification findings in this file. A blocking finding stops any push.
 
 # AI Job Assistant — Agent Handoffs
 

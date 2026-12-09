@@ -15,7 +15,7 @@
   - the Dec 6 audits.
 - **Not changed:** no code, test, fixture, document or database. The evaluator stays frozen.
 - **Evidence references:** `B:` = bundle path; `T:` = test at d876351; `C:` = code at d876351.
-- **Status:** all decision-register items approved by Alex on December 8. Implementation authorized on December 8 (unified with the Language Eligibility Plan rev 2.1). Step 5 (WP-C1, WP-L1 to WP-L4) is implemented and verified; the language closeout awaits Alex's approval and Codex verification before the push to `integration/final-evaluator-product`. Step 6 continues on the backup branch from WP0 (see "WP0 reconciliation" after section H). Progress: `IMPLEMENTATION_LEDGER.md`.
+- **Status:** all decision-register items approved by Alex on December 8. Implementation authorized on December 8 (unified with the Language Eligibility Plan rev 2.1). Step 5 (WP-C1, WP-L1 to WP-L4) is implemented and has passed Claude's offline gate. It is **not accepted**: independent Codex verification is incomplete, and Codex has confirmed a bilingual comparison defect. Step 6 belongs after the language closeout. WP0 (`0f85572`) and WP1 (`be28cd0`) were started early without authorization and await acceptance. Unfinished WP2 is preserved only on `claude/wp2-unaccepted-holding-2026-12-08`. Implementation is stopped pending Alex's authorization (December 9 recovery; see `HANDOFFS.md` and `IMPLEMENTATION_LEDGER.md`).
 
 ### Integrated technical clarifications (Alex-directed revision)
 1. Conditional language requirements preserve source-established conditions; user-dependent applicability is computed only during eligibility assessment.
@@ -827,7 +827,7 @@ Recorded in place, per Language Eligibility Plan §13. Approved scope is not reo
 
 - `tests/fixtures/coverage/source-coverage.json` (tracked since `270238e`, after a `.gitignore` fix).
 - All INTERIM_WORKSTREAM cells are RT or DEFER (Q-L6, approver Alex, 2026-12-07), and INTERIM enforcement is on.
-- PRODUCT_WIDE stays in "report" mode until the end of WP2. WP2 extends the same matrix.
+- PRODUCT_WIDE stays in "report" mode until the end of WP2. WP2 extends the same matrix. (Discrepancy recorded December 9, 2026: approved §D rule 4 enforces PRODUCT_WIDE from the end of step 6. The approved rule governs.)
 
 **Inventory additions**
 

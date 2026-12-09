@@ -13,7 +13,7 @@ Evaluator accepted and frozen; final product integration testing is underway, in
 
 ## Language eligibility (December 8, 2026)
 
-Implemented and verified offline; awaiting Alex's approval before it is pushed to `integration/final-evaluator-product`. Language preferences live in Profile → Work eligibility → Languages. Jobs are checked before any paid evaluation: a job description clearly written only in other languages, or a required language you do not have, rejects the job when the corresponding switch is on (held for review otherwise); uncertainty is always held for review. Jobs saved before December 8 show "Not assessed" until their next re-observation or until you confirm their language facts. See [Current Progress](CURRENT_PROGRESS.md).
+Implemented and verified offline by Claude, but **not accepted**: Codex's independent verification is incomplete and has found a bilingual requirement comparison defect that awaits correction. It is not on `integration/final-evaluator-product`. The remaining normalization work is paused (December 9 recovery checkpoint). Language preferences live in Profile → Work eligibility → Languages. Jobs are checked before any paid evaluation: a job description clearly written only in other languages, or a required language you do not have, rejects the job when the corresponding switch is on (held for review otherwise); uncertainty is always held for review. Jobs saved before December 8 show "Not assessed" until their next re-observation or until you confirm their language facts. See [Current Progress](CURRENT_PROGRESS.md).
 
 ## Purpose
 

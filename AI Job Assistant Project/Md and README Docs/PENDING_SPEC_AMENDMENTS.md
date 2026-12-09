@@ -4,7 +4,7 @@
 
 ## Purpose and rules
 
-A separate documentation reconciliation is producing the authoritative baseline. Its expected versions are:
+The documentation reconciliation finished at `20f7b180b0668fb89951e5ae712fff1fb16e4714` (December 8, 2026). The authoritative baseline is (with Semantic Evaluation Playbook v1.4):
 
 - Core AI Framework PRD v1.21;
 - Core Platform TDD v1.24;
@@ -29,7 +29,7 @@ This file holds every amendment the unified implementation needs. It covers Work
 
 **History:** on December 8, 2026, Word files numbered PRD v1.19, TDD v1.22, CS PRD v1.17 and CS TDD v1.17 were generated from the then-current repository versions. Those numbers belong to distinct documents in the reconciliation, so the files were withdrawn from the official folders; the original documents were restored unchanged. Their full content is kept below, with the intended placement of each part.
 
-## Workstream A — Language eligibility (Amendment L; implemented and verified December 8, 2026; awaiting approval)
+## Workstream A — Language eligibility (Amendment L; implemented December 8, 2026; not accepted. Independent verification is incomplete, and the bilingual comparison defect below is open)
 
 ### Core AI Framework PRD — Current Product Status: "Configurable Language Eligibility"
 
@@ -96,6 +96,15 @@ This file holds every amendment the unified implementation needs. It covers Work
   - comprehensive multilingual requirement parsing and translation are out of scope.
 - **Approved decisions applied:** L-D1 to L-D7, X1(a) (re-observation, no backfill), Q-L6 deferrals.
 
+### Open acceptance defect (December 9, 2026; confirmed by Codex; not corrected)
+
+**Bilingual requirement comparison.** The approved specification requires a material discrepancy between language versions of a posting to be recognized. Two discrepancies are currently missed:
+
+- one version says German is preferred while another says it is mandatory;
+- one version requires German AND French while another accepts German OR French.
+
+The cause is `resolveConflicts` (`packages/normalization/src/language-requirements.ts`). It pools statements from every version and compares strength only for unconditioned single-language leaves; it never compares ALL_OF / ANY_OF structure. The consolidated documents must state the corrected behavior, not the current one.
+
 ## Workstream B — Remaining normalization (WP0–WP6)
 
 ### WP1 — Adzuna removal (December 8, 2026; implemented and verified on the backup branch)
@@ -114,3 +123,12 @@ This file holds every amendment the unified implementation needs. It covers Work
 - **Decision:** Adzuna removal approved (larger plan section G; V7 recorded 0 Adzuna rows in the acceptance database).
 
 To be added as each further work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; Adzuna removal; S1–S7 corrections. Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.
+
+### Reported findings from unfinished WP2 (December 9, 2026; unverified; disposition belongs in the approved normalization workstream)
+
+These are preserved on `claude/wp2-unaccepted-holding-2026-12-08` (`wp2-holding/README.md`, with evidence and code locations). They are not amendments until verified:
+
+1. The pasted-posting reader shortens the leading title "Customer Success Manager - Global Trade" to "Customer Success Manager".
+2. It rejects the leading title "Customer Success Manager, Scaled Mid-Market", so the title is Unknown.
+3. INNERGY's Remote OK posting states a US residency requirement ("U.S.-based remote role … candidates residing in certain U.S. states"); residency is read as Unknown.
+4. The same posting excludes California, Colorado, New York, Illinois and Washington; no exclusions are read.

@@ -1,12 +1,12 @@
 # Changelog
 
-## December 8, 2026: Adzuna removed (normalization WP1), on the backup branch
+## December 8, 2026: Adzuna removed (normalization WP1), on the backup branch (started before the language checkpoint; acceptance pending)
 
 - Removed the Adzuna adapter (never verified, never enabled), its registry entry and export, its known-site host classification and its environment variables. An Adzuna page is now an ordinary capture.
 - Nothing is transformed or deleted. An existing Adzuna source row is shown as an unknown source type, cannot be enabled, and its run fails as `ADAPTER_UNAVAILABLE`, through the existing unknown-adapter handling. Adding one is refused (`ADAPTER_UNKNOWN`). No migration.
 - The generic platform-name list (never read as a company) still names Adzuna.
 
-## December 8, 2026: language eligibility (Amendment L), awaiting approval
+## December 8, 2026: language eligibility (Amendment L), not yet accepted (independent verification incomplete; bilingual comparison defect open)
 
 - Added configurable language eligibility: Profile → Work eligibility → Languages; the profile-independent normalized facts `jdLanguage` and `languageRequirements` on every acquisition path; language reasons in pre-evaluator triage; opportunity-page rows and note; confirmed language facts with a read-only suggestion. Migration `20261208090000_language_eligibility` (additive).
 - Permanent coverage infrastructure (source coverage matrix, completeness check, real-corpus differential `pnpm normalization:differential`, `pnpm coverage:report`, `pnpm language:names`) and the Extraction / Normalization Change Workflow in AGENTS.md.
