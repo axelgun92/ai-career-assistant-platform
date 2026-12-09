@@ -306,6 +306,106 @@ export function isAssessedLanguageRequirements(value: unknown): value is Assesse
 }
 
 // ---------------------------------------------------------------------------
+// Assessed-language triage fingerprint (Language Eligibility Plan rev 2.1
+// §3.6; LE-02 correction, December 9, 2026). The language component of the
+// pre-evaluator triage fingerprint is {rules, facts, confirmed, profile}:
+// every input the language decision reads, so a change to any of them makes
+// the stored assessment stale even when the outcome would stay the same.
+// The projections are canonical: evidence text, excerpts, evidence ids,
+// character counts, raw detector shares and confidence figures, and array
+// order that carries no meaning are left out, so an edit to the description
+// that changes none of these inputs never makes a job stale.
+
+// Object keys sorted, recursively (a stable serialization).
+function canonicalJson(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalJson);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.keys(value as Record<string, unknown>)
+        .sort()
+        .map((key) => [key, canonicalJson((value as Record<string, unknown>)[key])]),
+    );
+  }
+  return value;
+}
+const byJson = (a: unknown, b: unknown) => JSON.stringify(a).localeCompare(JSON.stringify(b));
+
+// The JD-language facts §6.1 reads: state, the counting languages with
+// their coverage and alternatives, the scripts at the S5 threshold, and the
+// structured posting language.
+export function canonicalJdLanguageFacts(value: unknown) {
+  const parsed = assessedJdLanguageSchema.safeParse(value);
+  if (!parsed.success) return null;
+  const jd = parsed.data;
+  return {
+    detector: jd.detector,
+    state: jd.state,
+    languages: jd.languages
+      .map((language) => ({ code: language.code, coverage: language.coverage, alternatives: [...language.alternatives].sort() }))
+      .sort(byJson),
+    materialScripts: jd.scripts
+      .filter((script) => script.share >= 0.05)
+      .map((script) => script.script)
+      .sort(),
+    structuredPostingLanguage: jd.structuredPostingLanguage,
+    structuredDisagreement: jd.structuredDisagreement,
+  };
+}
+
+// Volatile keys of the requirement facts: where a statement was found, not
+// what it requires. Notes (company working language, geography) never
+// create or change a requirement (§3.3), so they are not inputs either.
+const requirementVolatileKeys = new Set(["evidence", "evidenceIds", "evidenceId", "notes", "text"]);
+// Group members, uncertain readings, mention lists and uninterpreted
+// portions have no meaningful order.
+const unorderedKeys = new Set(["children", "readings", "languages", "cefrLevels", "uninterpreted", "statements"]);
+function canonicalRequirementValue(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalRequirementValue);
+  if (!value || typeof value !== "object") return value;
+  const record = value as Record<string, unknown>;
+  const result: Record<string, unknown> = {};
+  for (const key of Object.keys(record).sort()) {
+    if (requirementVolatileKeys.has(key)) continue;
+    const projected = canonicalRequirementValue(record[key]);
+    result[key] = Array.isArray(projected) && unorderedKeys.has(key) ? [...projected].sort(byJson) : projected;
+  }
+  return result;
+}
+
+// The requirement facts §5.4 and §6.2 read.
+export function canonicalLanguageRequirementFacts(value: unknown) {
+  const parsed = assessedLanguageRequirementsSchema.safeParse(value);
+  return parsed.success ? canonicalRequirementValue(parsed.data) : null;
+}
+
+export function canonicalLanguageProfile(profile: LanguageProfile | null) {
+  if (!profile) return null;
+  return canonicalJson({
+    ...profile,
+    acceptedJdLanguages: [...profile.acceptedJdLanguages].sort(),
+    languages: [...profile.languages].sort((a, b) => a.code.localeCompare(b.code)),
+  });
+}
+
+// The language component of the triage fingerprint. `jdLanguage` and
+// `languageRequirements` are the effective facts (confirmed facts applied);
+// `confirmed` are the user's confirmed language facts themselves, so a
+// confirmation that matches the captured facts still changes the input.
+export function languageFingerprintComponent(input: {
+  jdLanguage: unknown;
+  languageRequirements: unknown;
+  confirmed: Array<{ fieldName: string; value: unknown }>;
+  profile: LanguageProfile | null;
+}) {
+  return {
+    rules: languageEligibilityRulesVersion,
+    facts: { jdLanguage: canonicalJdLanguageFacts(input.jdLanguage), languageRequirements: canonicalLanguageRequirementFacts(input.languageRequirements) },
+    confirmed: input.confirmed.map((fact) => ({ fieldName: fact.fieldName, value: canonicalRequirementValue(fact.value) })).sort(byJson),
+    profile: canonicalLanguageProfile(input.profile),
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Proficiency model (§5).
 // ---------------------------------------------------------------------------
 

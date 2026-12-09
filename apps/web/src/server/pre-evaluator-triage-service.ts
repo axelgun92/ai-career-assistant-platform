@@ -3,8 +3,7 @@ import {
   effectivePreEvaluatorTriageOutcome,
   isAssessedJdLanguage,
   isAssessedLanguageRequirements,
-  languageEligibility,
-  languageEligibilityRulesVersion,
+  languageFingerprintComponent,
   type PreEvaluatorTriageManualDecision,
   type PreEvaluatorTriageReason,
 } from "@ai-career/core";
@@ -113,12 +112,13 @@ export function createPreEvaluatorTriageService(dependencies: {
       preferences: { salary: preferences.salary, location: preferences.location, workArrangement: preferences.workArrangement },
       eligibility: loaded.eligibility,
       profile: input.profile,
-      // The language assessment itself (statuses and reasons, from the
-      // facts with confirmed facts applied and the profile), not the raw
-      // detector output: evidence excerpts and character counts change with
-      // any edit to the description, and must not make a job stale when its
-      // language assessment is unchanged.
-      ...(assessable ? { language: { rules: languageEligibilityRulesVersion, result: languageEligibility(language) } } : {}),
+      // Language Eligibility Plan rev 2.1 §3.6 (LE-02 correction, December
+      // 9, 2026): {rules, facts, confirmed, profile}, each a canonical
+      // projection of what the language decision reads. A change to any of
+      // them makes the assessment stale even when the outcome is unchanged;
+      // evidence text, excerpts and character counts are not inputs, so an
+      // incidental edit to the description does not.
+      ...(assessable ? { language: languageFingerprintComponent({ ...language, confirmed: confirmedLanguage }) } : {}),
     });
     return { assessment, inputFingerprint };
   }
