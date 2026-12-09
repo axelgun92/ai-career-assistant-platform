@@ -8,7 +8,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 
 | Scope | Cells | Pending | RT | DEFER | SY | EXP/EXT/NA | UV | DEF | Other |
 |---|---|---|---|---|---|---|---|---|---|
-| INTERIM_WORKSTREAM | 120 | 0 | 74 | 46 | 0 | 0 | 0 | 0 | 0 |
+| INTERIM_WORKSTREAM | 121 | 0 | 75 | 46 | 0 | 0 | 0 | 0 | 0 |
 | PRODUCT_WIDE | 1148 | 1148 | 0 | 0 | 0 | 0 | 1148 | 0 | 0 |
 
 ## Workstream and non-placeholder cells
@@ -75,6 +75,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `smartrecruiters.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | smartrecruiters | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | RT | real |  |
 | `workable.API.jdLanguage.STRUCTURED_POSTING_LANGUAGE` | workable | API | jdLanguage | STRUCTURED_POSTING_LANGUAGE | RT | real |  |
 | `*.*.jdLanguage.REAL_SINGLE_LANGUAGE` | * | * | jdLanguage | REAL_SINGLE_LANGUAGE | RT | real, real |  |
+| `*.*.jdLanguage.DETECTOR_REAL_CORPUS` | * | * | jdLanguage | DETECTOR_REAL_CORPUS | RT | real | detector gate only; says nothing about requirement interpretation |
 | `*.*.jdLanguage.BREADTH_31_LANGUAGES` | * | * | jdLanguage | BREADTH_31_LANGUAGES | DEFER | synthetic | DEFER (Alex, 2026-12-07): 31-language breadth validated on one written job sentence per language; real postings exist only for English, French and Russian. |
 | `*.*.jdLanguage.SHORT_TEXT_BANDS` | * | * | jdLanguage | SHORT_TEXT_BANDS | DEFER | synthetic | DEFER (Alex, 2026-12-07): Short-text bands validated on constructed and sampled text; few real short postings. |
 | `*.*.jdLanguage.INSUFFICIENT_TEXT` | * | * | jdLanguage | INSUFFICIENT_TEXT | DEFER | synthetic | DEFER (Alex, 2026-12-07): Very short descriptions are synthetic. |
