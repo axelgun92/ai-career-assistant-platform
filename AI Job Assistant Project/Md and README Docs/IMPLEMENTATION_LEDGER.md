@@ -92,6 +92,27 @@ Alex stopped all implementation on December 9. The recovery assignment authorize
   - the pasted-posting title is shortened ("… - Global Trade") or rejected ("…, Scaled Mid-Market");
   - INNERGY's Remote OK US residency requirement and its excluded states are missed.
 
+## Generalized language corrections and permanent standards (December 9, 2026, after re-verification)
+
+Codex's re-verification of `6e36f34` was **not ready**. It found three issues:
+- **LE-01:** cues were pooled per sentence. A CEFR swap was read as COMPATIBLE, or REJECT for a German B2 profile; native vs B2 was COMPATIBLE; and an equivalent "not required" was sent to REVIEW.
+- **English nesting:** "English and either German or French" was read as ANY_OF(en, de, fr).
+- **LE-02:** reversing confirmed requirements changed the fingerprint.
+
+This assignment's commits, on the language-only branch:
+
+| Commit | Content |
+|---|---|
+| `68b0b50` | LV2 corpus recovery: 75 documents, original builder and scripts, manifest with provenance; repository gate 75/75 with the production detector |
+| `dd247d9` | Real-world evidence base: 283 records, 86 unique postings, 11 with language requirements (none uses a standardized scale), statements RS01–RS12 and controls RN01–RN08, pattern analysis (JD_LANGUAGE_PATTERNS §4) |
+| `6a237f0` | Mechanism corrections: counterpart associations and four-state comparison; English section context, list association, nesting; canonical ordering; reader `/4`, rules `language-eligibility-2026-12-09.2` |
+| `5bbc6ac` | Layer 1 real tests, Layer 2 generalized tests, LE-02 unit and integration cases; guarded baseline update (400 reader-only entries + 3 intended real corrections: RS04, RS05, RS09); coverage cells (EMPLOYER_TERMS, ALL_OF, PREFERRED_OPTIONAL upgraded to RT on real samples) |
+| (this records commit) | Records: traceability matrix, AGENTS.md standards |
+
+**Differential:**
+- **vs `d876351`:** 506 compared, 0 missing, 0 added, 1,673 intended, 0 unintended.
+- **vs `6e36f34`:** 500 records change only `reader`; exactly 6 real records change their facts (RS04–RS09), all intended.
+
 ## Open blockers
 - None.
 

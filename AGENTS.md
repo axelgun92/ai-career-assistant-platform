@@ -51,6 +51,8 @@ Project documentation lives in the folders below. There is no `docs/` folder; us
 | Language Eligibility Implementation Plan (rev 2.1) | `AI Job Assistant Project/Md and README Docs/LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md` |
 | Pending spec amendments (provisional; consolidated into the PRD/TDDs after acceptance) | `AI Job Assistant Project/Md and README Docs/PENDING_SPEC_AMENDMENTS.md` |
 | Implementation ledger (current workstream recovery record) | `AI Job Assistant Project/Md and README Docs/IMPLEMENTATION_LEDGER.md` |
+| Language requirement traceability matrix | `AI Job Assistant Project/Md and README Docs/LANGUAGE_REQUIREMENT_TRACEABILITY.md` |
+| Real-world evidence sets (original evidence, manifests, provenance) | `tests/fixtures/real-evidence/` |
 | Repository README | `README.md` (repository root) |
 
 Freelance Writing PRD/TDD documents also live in the PRD and TDD folders above; they are not current implementation targets.
@@ -305,6 +307,70 @@ Applies to every change to source adapters, extension readers, capture site rule
 - **Adding a source:** a real sample per class, a schema-inventory entry and matrix cells before enabling it.
 - **Removing a source:** delete its cells; keep historical records readable.
 - Content hashes may change only for listings named by an approved correction (larger plan §D rule 6).
+
+## Implementation and Acceptance Standards
+
+These are permanent project-wide requirements, approved by Alex on December 9, 2026. They apply to every coding agent and every implementation assignment. They matter most for semantic normalization and eligibility (language, employment type, work arrangement, geography, residency, work authorization, citizenship, sponsorship, relocation, compensation and its components, conditional and alternative requirements), source acquisition, source-specific field interpretation and shared cross-source mechanisms. They work alongside the Extraction / Normalization Change Workflow above, the source coverage matrix, the differential, the evaluator freeze and the safety rules; none of those is relaxed.
+
+1. **Correct the root cause.** Before you implement, establish:
+   - the approved requirement that is violated;
+   - the shared mechanism (representation, parser, comparison or canonicalization) that causes the defect;
+   - the whole class of inputs it affects, and how those inputs appear in real source evidence;
+   - the other consumers of that mechanism and its downstream dependencies;
+   - the behaviour that must stay unchanged.
+
+   Fix the mechanism for the whole class. Never patch only the reported examples.
+2. **Ground semantic work in real evidence.** Before you design or materially change an interpretation mechanism:
+   - Examine the retained real job descriptions first: their full statements in context, how employers actually phrase the information (direct, indirect, conditional, ambiguous, contradictory and incidental), and whether the source's presentation matters.
+   - Keep source-specific extraction separate from shared interpretation.
+   - Derive the mechanism from the classes you observe, then verify it against the actual retained postings.
+   - Preserve the original wording, its context and its provenance. A real example that has been edited, translated, combined or otherwise transformed is a **derived synthetic** example and must be labelled as one.
+   - Do not design around conveniently structured or standardized terminology. Recognizing a requirement and establishing its precise level are separate questions.
+   - This rule authorizes no new live retrieval and no paid calls. Use retained evidence; where it is insufficient, record the precise gap and what it means for acceptance.
+3. **Verify in three layers.**
+   - (1) Original real evidence, with expected values set from the specification, never from the current parser's output.
+   - (2) Generalized synthetic and derived variations: positive and negative controls, equivalent permutations, contradictions, grouping, boundaries, natural paraphrases, ambiguous or insufficient evidence, rule interactions, historical compatibility, and cross-component or cross-source cases. Use parameterized or combinatorial tests where they fit, not piles of example-specific tests.
+   - (3) Independent unseen verification at acceptance checkpoints. Codex chooses further real examples and builds its own variations. Where evidence allows, keep a held-out real subset and record which examples informed the implementation; never tune against the held-out subset. If no meaningful held-out subset exists, say so; never invent one.
+4. **Trace every requirement to code and tests.** Keep a matrix for each workstream (language: `LANGUAGE_REQUIREMENT_TRACEABILITY.md`). For each approved requirement, record:
+   - the governing document and reference;
+   - the implementing file and function;
+   - the input classes and invariants;
+   - the real-world evidence;
+   - the test and the assertion that proves compliance;
+   - the evidence classification: original real description, real source metadata, real excerpt with context, derived synthetic, independent synthetic, held-out real, retained previously verified evidence, or missing evidence;
+   - the result, remaining limitations and acceptance implications.
+
+   Note that:
+   - a test that only runs the code proves nothing;
+   - a populated cell without a meaningful assertion proves nothing;
+   - a real posting used only for language detection is not evidence for requirement interpretation;
+   - a large corpus does not cover a semantic class it does not contain.
+5. **Close gaps before declaring completion.** Review the specification against the implementation, the implementation against the tests, and both against the retained real evidence. Look for:
+   - missing assertions;
+   - real wording classes with no test;
+   - incomplete shared mechanisms;
+   - possible false compatibility, false rejection, false review and unintended state changes.
+
+   Correct what is in scope and rerun. Do not leave predictable variations of a known defect for the independent verifier to find.
+6. **Completion standard.** Passing unit, integration and E2E counts is necessary but not sufficient. Never declare work complete while a known applicable requirement is violated or unverified. Report each item as one of:
+   - verified;
+   - confirmed defect;
+   - unverified;
+   - approved limitation;
+   - proposed limitation awaiting approval;
+   - missing real evidence;
+   - environment-only problem.
+
+   Never turn an unverified requirement into an approved limitation silently, and never claim real-world coverage from synthetic tests or from a corpus that lacks the class.
+7. **Verify independently and efficiently.** Claude implements and runs the complete implementation-side verification before handing off. Codex runs risk-based independent verification at meaningful checkpoints. The handoff names:
+   - the exact affected dependencies;
+   - the evidence used during implementation and the evidence that remains unseen;
+   - the previous independent results that are still valid;
+   - the targeted reruns required.
+
+   Never reduce a mandatory acceptance standard to save usage.
+
+Formal PRD/TDD wording for these standards waits for the combined Word update; until then this section is authoritative for agents.
 
 ## Safety Against Architectural Drift
 

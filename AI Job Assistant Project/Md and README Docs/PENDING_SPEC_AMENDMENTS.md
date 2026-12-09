@@ -112,7 +112,7 @@ The cause is `resolveConflicts` (`packages/normalization/src/language-requiremen
 **Core Platform TDD §51 (Language Eligibility).** Amend the counterpart safeguard (the rule Alex authorized on December 9, replacing rev 2.1 §6.2(b) and correction C):
 
 - A complete non-English counterpart records, for each sentence that names a language, a bounded statement signature: the languages and CEFR levels it names, plus recognized strength, and/or, written/spoken and condition cues from a fixed lexicon (fr, de, es, nl, pl, it, pt), with section-heading defaults. Non-English text is still never interpreted into requirement expressions.
-- Equal cues are equivalent.
+- Equal cues are equivalent. *(Superseded on December 9, 2026 by the generalized correction below: independent verification showed that equal sets of cues do not establish equivalence.)*
 - Recognized cues that differ from the interpreted version give Needs Review (`language-requirement-versions-differ`), and a requirement the versions dispute never rejects on its own.
 - A statement with no strength cue gives Needs Review only when its strictest reading (all named languages required, at the highest named level) would change the outcome. An English company or geography note explains the mention.
 - A short segment stays with its non-English version when its own detection and the nearest reliable segment agree and it names no language in English.
@@ -133,6 +133,69 @@ The cause is `resolveConflicts` (`packages/normalization/src/language-requiremen
 |---|---|
 | Bilingual JD whose versions state a language requirement differently | Needs Review |
 | The same, where one version requires a language you do not have | Needs Review (not Reject) |
+
+### Generalized LE-01, English nesting and section context, LE-02 canonical ordering (December 9, 2026, after independent re-verification; to carry into the consolidated documents)
+
+**Core Platform TDD §51, counterpart comparison** (replaces the "equal cues" rule above):
+
+- **Counterpart statements** record, for each named language, the cues bound to it in its own clause and list group:
+  - strength, with its basis (a cue, or only a section default);
+  - negation scoped to the clause;
+  - condition;
+  - level: a CEFR level, a native category, a recognized employer term mapped to the English term category, unrecognized level wording, or none;
+  - modality;
+  - list group, with its operator.
+
+  The per-locale level lexicons are fixed and bounded (fr, de, es, nl, pl, it, pt). Non-English text is still never interpreted into requirement expressions.
+- **The comparison** runs language by language and ends in one of four states:
+  - **Equivalent:** no reason.
+  - **Material difference:** mandatory versus not; a different level, modality, condition or one-of versus all-of on a mandatory requirement; or a required language the counterpart never names. Gives Needs Review (`language-requirement-versions-differ`) even when the profile meets both versions, and a disputed requirement never rejects on its own.
+  - **Unresolved:** unrecognized level wording, a level stated in one version only, no strength cue, or reader `/3` statements, which hold no associations. Gives Needs Review only when the strictest reading would change the outcome.
+  - **Immaterial:** a difference only between preferred, optional, not required and not stated. Recorded, no review.
+- Matching sets of language names or levels never establish equivalence by themselves.
+- The eligibility result lists each counterpart's state.
+
+**Core Platform TDD §51, English requirement interpretation:**
+
+- **Section strength** runs through the description: headings and lead-ins ending in ":" set it; short bullets keep it; a bulleted line is never a heading; a short noun heading or a neutral heading ends it.
+- **Lexicons:** the requirement-heading lexicon includes "Required", "Essential", "ensure you are"; the preference lexicon includes "Bonus points", "helpful", "useful".
+- **Shared level:** a level stated before a list is shared by its members; a level word or native category stated after a list ("French and English fluency") is shared; a scale level after a list is not. A member with its own modifier ("spoken German") does not inherit another member's level.
+- **Shared modality:** a modality phrase set off after a list (", spoken and written,") applies to every member.
+- **Masked connectors:** connectors inside level or modality phrases ("native or fluent", "speaking and writing") never split a list.
+- **Nesting:** "either … or" and "both … and" group their members first, and a comma before every connector of one kind separates the groups. Otherwise mixed and/or is UNCERTAIN, with both readings kept.
+- **New mappings:**
+  - "Professional fluency" is the fluent professional term;
+  - "working proficiency" is an approximate employer term (ILR 2–3);
+  - "B2+" keeps its plus.
+
+**Versions:** reader `language-requirements/4`, with `/2` and `/3` facts still valid; rules version `language-eligibility-2026-12-09.2`. No migration.
+
+**Fingerprint (rev 2.1 §3.6, canonical ordering):**
+
+- Confirmed simultaneous requirements, complete versions, counterpart associations, group members and accepted languages are unordered.
+- The employer's wording of a level (`stated`) is display-only and is not an input.
+- An axis and the counterpart `groups` keep their order.
+
+**Reassessment (correction to the December 9 deployment note):**
+
+- Deployment does not re-triage every assessed job at once.
+- A changed fingerprint marks an assessment stale. The read-only staleness check writes nothing.
+- The existing profile-save and idle-worker paths refresh eligible stored assessments, and an opportunity detail-page GET refreshes an already stored stale assessment.
+- No backfill or automatic semantic re-evaluation exists.
+
+**Permanent implementation and acceptance standards (Alex, December 9, 2026):**
+
+- Record in the Core Platform TDD's development-process section:
+  - root-cause correction;
+  - real-world evidence first for semantic work;
+  - the three-layer verification model;
+  - requirement-to-implementation-to-test traceability;
+  - proactive gap analysis;
+  - the completion standard;
+  - efficient independent verification.
+- Wording as in `AGENTS.md` → Implementation and Acceptance Standards.
+
+**Customer Success PRD outcome table:** add a row "Bilingual JD whose versions differ only in preferred vs optional wording → as the English version (no review)".
 
 ## Workstream B — Remaining normalization (WP0–WP6)
 

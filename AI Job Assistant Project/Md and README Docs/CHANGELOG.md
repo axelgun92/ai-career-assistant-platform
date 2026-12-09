@@ -1,8 +1,21 @@
 # Changelog
 
+## December 9, 2026: language eligibility generalized corrections and permanent standards (not yet accepted)
+
+- Bilingual postings: a foreign version is compared language by language. Swapped levels, a native requirement against a scale level, a negation in one clause only, and a required language the other version omits are now held for review, even when you meet both versions. Genuinely equivalent versions stay compatible, and differences only between preferred, optional and not-required wording cause no review.
+- English requirements:
+  - "English and either German or French" keeps its structure;
+  - short bullets under "Required", "Essential" or "Bonus points" keep their section;
+  - "French and English fluency" applies fluency to both languages;
+  - "Portuguese working proficiency", "professional fluency", "B2+" and "speaking and writing" are read correctly.
+- Triage freshness: confirmed requirements saved in another order no longer re-triage a job.
+- Versions: reader `language-requirements/4`, rules `language-eligibility-2026-12-09.2`. No migration. The evaluator is unchanged.
+- Evidence: the original 75-document detector corpus is restored as a repository gate, and a real-world language requirement evidence base and traceability matrix were added.
+- Permanent implementation and acceptance standards were added to `AGENTS.md`.
+
 ## December 9, 2026: language eligibility corrections LE-01 and LE-02 (not yet accepted)
 
-- Bilingual postings: a foreign-language version that states a language requirement differently from the English version (preferred vs required, one of vs all of, level, written/spoken, condition) is held for review instead of silently accepted. A requirement the versions dispute never rejects on its own. Reason `language-requirement-versions-differ`; rules version `language-eligibility-2026-12-09`; reader `language-requirements/3`.
+- Bilingual postings *(generalized the same day; see the entry above)*: a foreign-language version that states a language requirement differently from the English version (preferred vs required, one of vs all of, level, written/spoken, condition) is held for review instead of silently accepted. A requirement the versions dispute never rejects on its own. Reason `language-requirement-versions-differ`; rules version `language-eligibility-2026-12-09`; reader `language-requirements/3`.
 - Triage freshness: a language-assessed job is re-triaged when its language facts, confirmed language facts, language profile or rules change, even when the outcome would stay the same.
 - No migration. The evaluator is unchanged.
 
