@@ -27,7 +27,7 @@ import type { CounterpartAssociation, CounterpartStatement } from "@ai-career/co
 import type { LanguageSegment } from "./language-detection";
 
 type Strength = NonNullable<CounterpartStatement["strength"]>;
-interface Lexicon {
+export interface Lexicon {
   notRequired: string[];
   required: string[];
   preferred: string[];
@@ -45,9 +45,9 @@ interface Lexicon {
   terms: Partial<Record<TermCategory, string[]>>;
   levelWords: string[];
 }
-type TermCategory = "fluent" | "professional" | "business" | "good" | "basic" | "advanced" | "excellent" | "bilingual";
+export type TermCategory = "fluent" | "professional" | "business" | "good" | "basic" | "advanced" | "excellent" | "bilingual";
 
-const lexicons: Record<string, Lexicon> = {
+export const lexicons: Record<string, Lexicon> = {
   fr: {
     notRequired: ["pas obligatoire", "pas nécessaire", "pas requis", "pas requise", "non requis", "non requise", "n'est pas exigé", "n'est pas exigée", "pas exigé", "pas exigée", "non obligatoire", "facultatif", "facultative"],
     required: ["obligatoire", "obligatoires", "exigé", "exigée", "exigés", "exigées", "requis", "requise", "requises", "indispensable", "indispensables", "impératif", "impérative", "nécessaire", "nécessaires", "doit", "devez", "devrez", "devra", "maîtrise impérative"],
