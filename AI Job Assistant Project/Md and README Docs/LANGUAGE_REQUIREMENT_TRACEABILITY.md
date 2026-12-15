@@ -21,6 +21,8 @@ Where the amendment and rev 2.1 disagree, the amendment governs.
 
 **Result:** implementation-side result at the candidate tip (Claude, December 9). It is not independent acceptance.
 
+**Update (December 15, 2026):** the oracle-driven requirement matrix for the approved restructuring is in `LANGUAGE_READER_VERIFICATION_DESIGN.md` §D.2. The rows below stay valid as existing evidence. Where an independent oracle class disagrees with a PASS below, the oracle class governs; for example, rows covering bilingual comparison, nesting and section context fail generalized classes at `e21a711`.
+
 ## A. Posting-language detection
 
 | ID | Requirement (§) | Implementation | Input classes / invariants | Real evidence | Synthetic / derived evidence | Assertion (test) | Class | Result | Limitation / acceptance implication |

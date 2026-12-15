@@ -4,6 +4,38 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language requirement reader restructuring: P1 verification design for Codex review (December 15, 2026)
+
+**Status:**
+- Alex approved Option 2 (a deterministic layered restructuring with one shared representation, fail-closed) and decisions K1–K8.
+- **P1 (verification first) is complete. P2–P8 are not started.** Nothing is implemented, accepted or published.
+
+**Where:**
+- local branch `p1/language-reader-verification`, from `e21a7117c64eeffbb341a5811f6870417a210bc5`; not pushed;
+- reviewable patch in the completion report.
+
+**Read:** `AI Job Assistant Project/Md and README Docs/LANGUAGE_READER_VERIFICATION_DESIGN.md`:
+- §D independent oracle and requirement matrix;
+- §E construct families;
+- §H baseline at `e21a711`: 651 checks, 332 pass;
+- §I the fixed P8 gate;
+- §J the `/5` contract and the scoped fingerprint and versioning strategy;
+- §L proposed choices L1–L5;
+- §M the review requested.
+
+**Codex review requested (P1 only):**
+- oracle fidelity against rev 2.1, the LE-01 amendment and K3/K4;
+- natural-language validity of the realisations (English, fr, de, es, pt);
+- coverage sufficiency;
+- property definitions;
+- L1–L5.
+
+**Not requested:**
+- detector, evaluator, browser or documentation re-verification;
+- production code review (no production code changed).
+
+**Workflow:** after P1 approval, Claude completes P2–P8 as one workstream without routine Codex handoffs; Codex performs focused independent acceptance after P8 with its held-out evidence (design §N).
+
 ## Language eligibility: generalized corrections, real-world evidence and the focused re-verification request (December 9, 2026, second round)
 
 **Status:**

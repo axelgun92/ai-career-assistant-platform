@@ -118,3 +118,30 @@ This assignment's commits, on the language-only branch:
 
 ## Next action
 - STOPPED. Waiting for Alex's explicit authorization. Next: Codex re-verifies the corrected candidates (the HANDOFFS.md references), then Alex decides on acceptance, then the language-only publication if separately approved. WP0 and WP1 stay unaccepted; WP2–WP6 stay paused.
+
+## Language requirement reader restructuring (December 15, 2026)
+
+**Authority:** Alex's approval of Option 2 with the fail-closed principle and decisions K1–K8, after the December 14 Codex report and the December 14 architecture investigation.
+
+**Status:**
+- **P1 complete:** verification design, independent oracle, generated and bilingual suites, the Qevlar real-evidence case, the capture-path sample and the historical-compatibility pin.
+- **Branch:** local `p1/language-reader-verification` from `e21a711`; not pushed.
+- **Baseline:** 651 checks, 332 pass, 319 fail. The failures are the restructuring's targets: every reproduced December 14 defect plus new findings N1–N9.
+- **Not authorized yet:** P2–P8.
+- **Design and gate:** `LANGUAGE_READER_VERIFICATION_DESIGN.md`.
+
+**Approved Claude–Codex workflow (Alex, December 15, 2026; supplements the Implementation and Acceptance Standards; to be added to `AGENTS.md` in the authorized documentation update):**
+- **Roles:** Claude is the primary architecture, implementation, comprehensive testing, documentation and repository maintenance agent. Codex performs targeted independent verification at significant, high-risk milestones and the necessary local operations.
+- **What verification covers:** independent verification assesses approved requirements and acceptance criteria. It does not introduce new ones.
+- **Blockers:**
+  - Findings become acceptance blockers only when they are reproducible, materially relevant and in scope.
+  - Safely handled unusual inputs and approved limitations are not automatically blockers.
+- **Disagreements:** resolved through specifications, reproducible evidence and actual product behaviour. Architectural preference alone does not justify replacing a functioning, compliant implementation.
+- **Repeat audits:** previously verified functionality is not re-audited unless affected by later changes or required by a regression safeguard.
+- **How work is done:**
+  - Correct systemic mechanisms, not individual posting examples.
+  - Keep reusable, industry-independent core functionality and configurable career-specific behaviour.
+- **Closure:** close a workstream once its approved acceptance criteria are met. Scope expansions need explicit approval.
+- **This workstream:** Codex reviews P1 and performs focused independent acceptance after P8. There are no routine Codex handoffs between P2 and P8.
+
+**Next action:** STOPPED after P1. Waiting for Codex's P1 design review and Alex's authorization of P2–P8.
