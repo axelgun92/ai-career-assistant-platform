@@ -59,10 +59,14 @@ export function parseLevel(value: string): { native: boolean; proficiency: { sca
 // simultaneous required or preferred languages, each with a native, scale or
 // unstated level and no condition. Anything else is confirmed as read.
 export function rowsFromExpression(node: LanguageRequirementNode): RequirementRow[] | null {
-  const leaves = node.type === "ALL_OF" ? node.children : [node];
+  // Simultaneous statements nest as groups of the same kind: flattened.
+  const flat = (current: LanguageRequirementNode): LanguageRequirementNode[] => (current.type === "ALL_OF" ? current.children.flatMap(flat) : [current]);
+  const leaves = flat(node);
   const rows: RequirementRow[] = [];
   for (const leaf of leaves) {
-    if (leaf.type !== "LANGUAGE" || leaf.condition || (leaf.strength !== "REQUIRED" && leaf.strength !== "PREFERRED")) return null;
+    // Level alternatives ("native or near-native") and conditions cannot be
+    // rows without losing them: confirmed as read.
+    if (leaf.type !== "LANGUAGE" || leaf.condition || leaf.proficiencyAlternatives?.length || (leaf.strength !== "REQUIRED" && leaf.strength !== "PREFERRED")) return null;
     const proficiency = leaf.proficiency;
     const level =
       proficiency.source === "NATIVE_CATEGORY"
