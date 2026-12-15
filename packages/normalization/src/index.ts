@@ -592,5 +592,6 @@ export {
 export { postingRoles, type PostingRole } from "./language-roles";
 export { languageProvenanceSourceFields, readLanguageFacts } from "./language-facts";
 export { languageMentionPositions, languageMentions, readLanguageRequirements } from "./language-requirements";
-export { counterpartCueLanguages, counterpartStatements } from "./language-counterpart-cues";
+export { counterpartCueLanguages } from "./language-counterpart-cues";
+export { boundedForeignLocales } from "./language-lexicon";
 export type { LanguageSegment } from "./language-detection";
