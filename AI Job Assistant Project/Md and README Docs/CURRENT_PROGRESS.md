@@ -1,5 +1,21 @@
 # Current Progress
 
+## Language requirement reader restructuring: P1 verification design (December 15, 2026; not implemented; not accepted)
+
+- **Approval:** Alex approved Option 2 (a deterministic layered restructuring with one shared requirement representation and a fail-closed uncertainty contract) and decisions K1–K8.
+- **P1 built the verification before any runtime change:**
+  - an independent oracle derived from rev 2.1, the LE-01 amendment and K3/K4;
+  - 124 generated English construct cases (455 realisations) and 25 bilingual cases (90 realisations, fr, de, es, pt);
+  - the disclosed Qevlar AI posting as a real case;
+  - a capture-path sample;
+  - a pin of 493 stored reader `/4` fact sets for historical compatibility.
+- **Baseline at `e21a711`:** 332 of 651 checks pass.
+  - Every December 14 defect in scope reproduces.
+  - Nine further findings (N1–N9) share the same mechanisms.
+- **Design, gate and fingerprint/versioning strategy:** `LANGUAGE_READER_VERIFICATION_DESIGN.md`.
+- **Branch:** local `p1/language-reader-verification`; not pushed.
+- **Next:** Codex reviews the verification design; then Alex authorizes P2–P8.
+
 ## Language eligibility: generalized corrections, real-world evidence and permanent standards (December 9, 2026; language-only branch; not accepted)
 
 Codex's independent re-verification of the first corrections found the workstream **not ready**: the bilingual comparison still pooled cues, English mixed and/or lists were flattened, and confirmed requirements in another order changed the fingerprint. This round corrects the shared mechanisms and grounds them in real postings. Branch: `claude/language-eligibility-corrections-2026-12-09` (excludes WP0, WP1, WP2).
