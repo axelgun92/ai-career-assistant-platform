@@ -134,4 +134,17 @@ This assignment's commits, on the language-only branch:
 - **Closure:** close a workstream once its approved acceptance criteria are met. Scope expansions need explicit approval.
 - **This workstream:** Codex reviews P1 and performs focused independent acceptance after P8. There are no routine Codex handoffs between P2 and P8.
 
-**Next action:** STOPPED after P1. Waiting for Codex's P1 design review and Alex's authorization of P2–P8.
+**Revision 2 (December 15, 2026):**
+- **Codex's review:** found the P1 baseline reproduced exactly, and four verification-design issues.
+- **Alex and ChatGPT accepted all four and authorized the corrections:**
+  - **C1:** clause identity and grouped uncertainty in the bilingual oracle.
+  - **C2:** post-list scale per the December 9 amendment.
+  - **C3:** order-preserving condition identity with kind, negation and established scope.
+  - **C4:** fingerprint inputs; invariance tightened; a new fingerprint-input suite.
+- **Pin:** whole assessments, re-recorded from the unchanged runtime (528 fact sets).
+- **L1–L5 resolved:** L1 approved; L2 and L3 corrected; L4 approved; L5 approved in principle.
+- **Baseline:** 711 checks, 275 pass (§H of the design explains every change).
+- **New production finding N10:** a complete version with two clauses for one language is compared as equivalent.
+- **Runtime code:** none changed.
+
+**Next action:** STOPPED after P1 revision 2. Waiting for Alex's authorization of P2–P8.

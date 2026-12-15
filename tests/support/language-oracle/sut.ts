@@ -74,6 +74,13 @@ export function fingerprint(facts: Facts, options: { withoutNotes?: boolean } = 
   return JSON.stringify(component);
 }
 
+// The requirement-facts part of the fingerprint component alone (the
+// posting-language detector facts are a separate input, outside the reader).
+export function requirementFingerprint(facts: Facts): string {
+  const component = languageFingerprintComponent({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, confirmed: [], profile: fixedProfile });
+  return JSON.stringify(component.facts.languageRequirements);
+}
+
 // ---------------------------------------------------------------------------
 // Projection of the production expression into the oracle model.
 // ---------------------------------------------------------------------------
@@ -98,7 +105,7 @@ export function levelOf(proficiency: Proficiency): Level {
 
 type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }> & {
   proficiencyAlternatives?: Proficiency[];
-  condition: (NonNullable<Extract<LanguageRequirementNode, { type: "LANGUAGE" }>["condition"]> & { scope?: { target?: string } }) | null;
+  condition: (NonNullable<Extract<LanguageRequirementNode, { type: "LANGUAGE" }>["condition"]> & { scope?: { target?: string; kind?: "ASSIGNMENT" | "DUTY_SCOPE" | "OTHER"; negated?: boolean; established?: boolean } }) | null;
 };
 
 export function project(node: LanguageRequirementNode | null): SpecNode | null {
@@ -106,10 +113,20 @@ export function project(node: LanguageRequirementNode | null): SpecNode | null {
   if (node.type === "LANGUAGE") {
     const leaf = node as Leaf;
     const levels = [leaf.proficiency, ...(leaf.proficiencyAlternatives ?? [])].map(levelOf);
+    // A stored condition without a scope (readers up to /4) projects to an
+    // unestablished scope: nothing is invented. The /5 field names read here
+    // are the proposal in the design (§J.2); P3 may rename them in this
+    // adapter without touching the oracle.
+    const scope = leaf.condition?.scope;
     const condition =
       !leaf.condition || leaf.condition.sourceApplicability === "ALWAYS"
         ? null
-        : { target: leaf.condition.sourceApplicability === "NEVER" ? "NEVER" : (leaf.condition.scope?.target ?? "UNESTABLISHED") };
+        : {
+            target: leaf.condition.sourceApplicability === "NEVER" ? "NEVER" : (scope?.target ?? "UNESTABLISHED"),
+            kind: scope?.kind ?? leaf.condition.kind,
+            negated: scope?.negated ?? false,
+            established: scope?.established ?? false,
+          };
     return { t: "lang", lang: leaf.language, strength: leaf.strength, levels, modality: leaf.modality, condition };
   }
   if (node.type === "UNCERTAIN") {

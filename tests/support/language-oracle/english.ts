@@ -12,7 +12,9 @@ import {
   all,
   any,
   cefr,
+  condition,
   lang,
+  unestablishedCondition,
   NATIVE,
   NONE,
   posting,
@@ -343,7 +345,12 @@ add({ id: "SHL.fluent-pre-list", family: "SHL", construct: "shared-level-pre-lis
 add({ id: "SHL.both-at-B2", family: "SHL", construct: "shared-level-explicit-distributive", requirements: ["REQ-LEVEL", "REQ-SCOPE"], spec: posting(all(lang("en", "REQUIRED", { levels: [cefr("B2")] }), lang("de", "REQUIRED", { levels: [cefr("B2")] }))), realisations: sentencesIn("SHL.b2", ["English and German are required, both at B2.", "English and German, both at B2 level, are required.", "You will need English and German, each at B2 level or above."]), group: "SHL.en-de", origin: "codex-dec14" });
 add({ id: "SHL.modality-set-off", family: "SHL", construct: "shared-modality-set-off", requirements: ["REQ-MODALITY", "REQ-SCOPE"], spec: posting(all(lang("fr", "REQUIRED", { modality: "BOTH" }), lang("de", "REQUIRED", { modality: "BOTH" }))), realisations: sentencesIn("SHL.mod", ["French and German, spoken and written, are required.", "Written and spoken French and German are essential."]), group: "SHL.fr-de" });
 add({ id: "SHL.own-modifier", family: "SHL", construct: "member-own-level", requirements: ["REQ-LEVEL", "REQ-SCOPE"], spec: posting(all(lang("fr", "REQUIRED", { levels: [term("fluent")] }), lang("de", "REQUIRED", { modality: "SPOKEN" }))), realisations: sentencesIn("SHL.own", ["Fluent French and spoken German are required."]), group: "SHL.fr-de" });
-add({ id: "SHL.post-list-scale", family: "SHL", construct: "shared-level-post-list-ambiguous", requirements: ["REQ-LEVEL", "REQ-UNCERTAINTY"], spec: posting(unresolved("scale level after a list: shared or last member only", [all(lang("en", "REQUIRED", { levels: [cefr("C1")] }), lang("de", "REQUIRED", { levels: [cefr("C1")] })), all(lang("en"), lang("de", "REQUIRED", { levels: [cefr("C1")] }))])), realisations: sentencesIn("SHL.post", ["English and German at C1 level are required."], ["prose", "bullet"]) });
+// The December 9 amendment: a scale level after an unmarked list is not
+// shared; it belongs to the last member (C2 correction, December 15).
+add({ id: "SHL.post-list-scale", family: "SHL", construct: "post-list-scale-not-shared", requirements: ["REQ-LEVEL", "REQ-SCOPE"], spec: posting(all(lang("en"), lang("de", "REQUIRED", { levels: [cefr("C1")] }))), realisations: sentencesIn("SHL.post", ["English and German at C1 level are required.", "You need English and German at C1 level."], ["prose", "bullet"]), group: "SHL.post" });
+add({ id: "SHL.each-at-C1", family: "SHL", construct: "shared-level-explicit-distributive", requirements: ["REQ-LEVEL", "REQ-SCOPE"], spec: posting(all(lang("en", "REQUIRED", { levels: [cefr("C1")] }), lang("de", "REQUIRED", { levels: [cefr("C1")] }))), realisations: sentencesIn("SHL.each", ["English and German, both at C1 level, are required.", "English and German are required, each at C1 level."], ["prose", "bullet"]), group: "SHL.post" });
+add({ id: "SHL.per-member-scale", family: "SHL", construct: "per-member-level", requirements: ["REQ-LEVEL", "REQ-SCOPE"], spec: posting(all(lang("en", "REQUIRED", { levels: [cefr("B2")] }), lang("de", "REQUIRED", { levels: [cefr("C1")] }))), realisations: sentencesIn("SHL.member", ["English at B2 level and German at C1 level are required.", "German at C1 level and English at B2 level are required."], ["prose", "bullet"]), group: "SHL.post" });
+add({ id: "SHL.pre-list-scale", family: "SHL", construct: "shared-level-pre-list", requirements: ["REQ-LEVEL", "REQ-SCOPE"], spec: posting(all(lang("en", "REQUIRED", { levels: [cefr("C1")] }), lang("de", "REQUIRED", { levels: [cefr("C1")] }))), realisations: sentencesIn("SHL.pre", ["C1-level English and German are required."], ["prose"]) });
 
 // MIX — mixed strengths and negation in one statement or list.
 const mixed: Array<{ id: string; spec: SpecNode; sentences: string[]; section?: [string[], string[]]; origin?: Case["origin"] }> = [
@@ -387,11 +394,11 @@ for (const item of mixed) {
 // CND — conditional applicability and its scope (§3.3 Conditional
 // assignment; K2 canonical condition scope).
 const conditions: Array<[string, string, string, Level]> = [
-  ["de", "DACH", "assignment:region:dach", NONE],
-  ["de", "Swiss", "assignment:country:ch", NONE],
-  ["de", "DACH", "assignment:region:dach", term("fluent")],
-  ["nl", "Benelux", "assignment:region:benelux", NONE],
-  ["es", "LATAM", "assignment:region:latam", NONE],
+  ["de", "DACH", "region:dach", NONE],
+  ["de", "Swiss", "country:ch", NONE],
+  ["de", "DACH", "region:dach", term("fluent")],
+  ["nl", "Benelux", "region:benelux", NONE],
+  ["es", "LATAM", "region:latam", NONE],
 ];
 for (const [code, target, key, level] of conditions) {
   const phrase = levelPhrases(code, level)[0]!;
@@ -403,11 +410,19 @@ for (const [code, target, key, level] of conditions) {
     family: "CND",
     construct: "conditional-assignment",
     requirements: ["REQ-CONDITION"],
-    spec: posting(lang(code, "REQUIRED", { levels: [level], condition: { target: key } })),
+    spec: posting(lang(code, "REQUIRED", { levels: [level], condition: condition(key) })),
     realisations: sentencesIn(id, [`If you are assigned to ${target} accounts, ${np} is required.`, `${NP} is required if you are assigned to ${target} accounts.`, `Should you be assigned to the ${target} region, ${np} will be required.`], ["prose", "bullet", "intro"]),
     group: `CND.${code}`,
   });
 }
+// Condition identity (C3): negation and relationship direction are part of
+// what a condition means. An unestablished condition keeps its own clause in
+// order, so "the rollout follows the pilot" and "the pilot follows the
+// rollout" are different conditions; the same clause in another sentence
+// position is the same condition.
+add({ id: "CND.de.DACH.negated", family: "CND", construct: "conditional-negated", requirements: ["REQ-CONDITION", "REQ-CONDITION-IDENTITY"], spec: posting(lang("de", "REQUIRED", { condition: condition("region:dach", { negated: true }) })), realisations: sentencesIn("CND.neg", ["German is required unless you are assigned to DACH accounts.", "Unless you are assigned to DACH accounts, German is required."], ["prose", "bullet"]), group: "CND.de" });
+add({ id: "CND.de.relation.rollout-after-pilot", family: "CND", construct: "conditional-unestablished-relation", requirements: ["REQ-CONDITION", "REQ-CONDITION-IDENTITY"], spec: posting(lang("de", "REQUIRED", { condition: unestablishedCondition("the rollout follows the pilot") })), realisations: sentencesIn("CND.rel1", ["If the rollout follows the pilot, German is required.", "German is required if the rollout follows the pilot."], ["prose", "bullet"]), group: "CND.de" });
+add({ id: "CND.de.relation.pilot-after-rollout", family: "CND", construct: "conditional-unestablished-relation", requirements: ["REQ-CONDITION", "REQ-CONDITION-IDENTITY"], spec: posting(lang("de", "REQUIRED", { condition: unestablishedCondition("the pilot follows the rollout") })), realisations: sentencesIn("CND.rel2", ["If the pilot follows the rollout, German is required.", "German is required if the pilot follows the rollout."], ["prose", "bullet"]), group: "CND.de" });
 add({ id: "CND.de.unconditional", family: "CND", construct: "conditional-contrast", requirements: ["REQ-CONDITION"], spec: posting(lang("de")), realisations: sentencesIn("CND.de.u", ["German is required."], ["prose"]), group: "CND.de" });
 
 // CTX — explicit requirements outside the qualifications list, and duty
@@ -474,7 +489,7 @@ const policy: Array<[string, SpecNode | null, DocumentSlots]> = [
   ["no-requirements", null, {}],
   ["ambiguous-mandatory", unresolved("unnamed language"), { required: ["Excellent communication skills in the local language are required."] }],
   ["speak-german-dach", lang("de"), { intro: ["You must speak German to support assigned DACH customers."] }],
-  ["german-one-of-markets", lang("de", "REQUIRED", { condition: { target: "assignment:region:dach" } }), { intro: ["You may be assigned to one of several markets; for the DACH market, German is required."] }],
+  ["german-one-of-markets", lang("de", "REQUIRED", { condition: condition("region:dach") }), { intro: ["You may be assigned to one of several markets; for the DACH market, German is required."] }],
   ["german-preferred-dach", lang("de", "PREFERRED"), { intro: ["German is preferred when supporting DACH customers."] }],
   ["german-customers-in-english", lang("en"), { intro: ["You will support German customers in English."] }],
   ["customers-throughout-germany", null, { intro: ["You will support customers throughout Germany."] }],
@@ -484,7 +499,7 @@ const policy: Array<[string, SpecNode | null, DocumentSlots]> = [
   ["french-speaking-clients", lang("fr"), { intro: ["You will manage relationships with French-speaking clients."] }],
   ["serves-german-speaking-markets", null, { company: ["Our company serves German-speaking markets."] }],
   ["german-speaking-in-english", lang("en"), { intro: ["You will support German-speaking customers in English."] }],
-  ["occasionally-assigned", lang("de", "REQUIRED", { condition: { target: "assignment:population:de-speaking" } }), { intro: ["You may occasionally be assigned German-speaking customers."] }],
+  ["occasionally-assigned", lang("de", "REQUIRED", { condition: condition("population:de-speaking") }), { intro: ["You may occasionally be assigned German-speaking customers."] }],
 ];
 for (const [id, node, slots] of policy) {
   add({ id: `POL.${id}`, family: "POL", construct: "outcome-table-6.4", requirements: ["REQ-POLICY-6.4"], spec: node ? posting(node) : posting(), realisations: [{ id: `POL.${id}`, text: document(slots) }], profiles: alex, checkRepresentation: false, origin: "plan-6.4" });

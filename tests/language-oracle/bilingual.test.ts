@@ -31,6 +31,18 @@ for (const item of bilingualCases) {
       expect(mismatches).toEqual([]);
     });
 
+    if (item.differentFingerprint?.length) {
+      it("different comparisons with the same outcome keep different fingerprints", () => {
+        const mismatches: string[] = [];
+        for (const [a, b] of item.differentFingerprint!) {
+          const text = (id: string) => item.realisations.find((realisation) => realisation.id === id)!.text;
+          if (fingerprint(read(text(a!))) === fingerprint(read(text(b!)))) mismatches.push(`${a} / ${b}: one fingerprint`);
+        }
+        log({ suite: "bilingual", family: "BIL", construct: item.construct, id: item.id, property: "contrast", mismatches });
+        expect(mismatches).toEqual([]);
+      });
+    }
+
     if (item.sameFingerprint?.length) {
       it("reordered equivalent counterparts keep one fingerprint", () => {
         const mismatches: string[] = [];

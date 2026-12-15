@@ -14,7 +14,14 @@
   - Nine further findings (N1–N9) share the same mechanisms.
 - **Design, gate and fingerprint/versioning strategy:** `LANGUAGE_READER_VERIFICATION_DESIGN.md`.
 - **Branch:** local `p1/language-reader-verification`; not pushed.
-- **Next:** Codex reviews the verification design; then Alex authorizes P2–P8.
+- **Revision 2 (Codex review corrections):**
+  - **C1:** the bilingual oracle keeps clause identity and evaluates unresolved content in its own group.
+  - **C2:** the post-list scale follows the approved amendment.
+  - **C3:** condition identity keeps the relationship's direction, its kind and its negation.
+  - **C4:** the fingerprint keeps decision-relevant mentions and drops incidental ones.
+  - The historical pin compares whole assessments.
+- **Revision 2 baseline:** 275 of 711 checks pass.
+- **Next:** Alex's authorization of P2–P8.
 
 ## Language eligibility: generalized corrections, real-world evidence and permanent standards (December 9, 2026; language-only branch; not accepted)
 

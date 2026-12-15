@@ -1,7 +1,7 @@
 // Language requirement verification oracle (P1): the reference evaluator.
 // Written from the approved policy, independently of the production code
 // (see spec.ts for the independence rule and sources).
-import { identityOf, normalizeSpec, type Level, type Modality, type OracleProfile, type PostingSpec, type ProfileLanguage, type SpecNode, type UserLevel } from "./spec";
+import { identityOf, languagesOf, normalizeSpec, type Level, type Modality, type OracleProfile, type PostingSpec, type ProfileLanguage, type SpecNode, type UserLevel } from "./spec";
 
 export type Comparison = "MET" | "UNMET" | "UNCERTAIN";
 export type Result = Comparison | "NA";
@@ -136,6 +136,16 @@ export function expectedOutcome(spec: PostingSpec, profile: OracleProfile): Expe
   return { status: "COMPATIBLE", reason: null };
 }
 
+// §6.2(a): non-English content that is not a complete counterpart of the
+// interpreted version is never interpreted; when it mentions a language or
+// level, the uncertainty is material (Needs Review) unless the posting is
+// already rejected.
+export function expectedWithUninterpretedMention(spec: PostingSpec, profile: OracleProfile, mentions: boolean): Expected {
+  const own = expectedOutcome(spec, profile);
+  if (!mentions || own.status === "REJECT") return own;
+  return { status: "REVIEW", reason: own.status === "REVIEW" ? own.reason : "counterpart-unresolved" };
+}
+
 // ---------------------------------------------------------------------------
 // Complete parallel versions (LE-01 amendment, generalized; K3). The English
 // version is interpreted; the counterpart is the bounded reading of the
@@ -161,14 +171,17 @@ export interface ExpectedBilingual extends Expected {
   disputed: string[];
 }
 
-interface LeafFacts {
-  mandatory: boolean;
-  strength: string;
-  identity: string;
-}
+type Leaf = Extract<SpecNode, { t: "lang" }>;
 type Op = "all" | "any";
 
-function establishedLeaves(node: SpecNode | null): Array<Extract<SpecNode, { t: "lang" }>> {
+// Clause identity (C1): every leaf is compared with its own strength, level
+// set, modality and condition scope; several clauses for one language stay
+// separate (written C1 and spoken B2 are two requirements, not one).
+const clauseKey = (leaf: Leaf) => identityOf(normalizeSpec({ ...leaf, strength: "REQUIRED" }));
+const clauseKeyWithoutLevel = (leaf: Leaf) => identityOf(normalizeSpec({ ...leaf, strength: "REQUIRED", levels: [{ kind: "NONE" }] }));
+const levelUnstated = (leaf: Leaf) => leaf.levels.every((level) => level.kind === "NONE");
+
+function establishedLeaves(node: SpecNode | null): Leaf[] {
   if (!node || node.t === "unresolved") return [];
   if (node.t === "lang") return [node];
   return node.children.flatMap(establishedLeaves);
@@ -179,31 +192,38 @@ function unresolvedNodes(node: SpecNode | null): Array<Extract<SpecNode, { t: "u
   if (node.t === "lang") return [];
   return node.children.flatMap(unresolvedNodes);
 }
-function perLanguage(node: SpecNode | null): Map<string, LeafFacts> {
-  const map = new Map<string, LeafFacts>();
-  for (const leaf of establishedLeaves(node)) {
-    const mandatory = leaf.strength === "REQUIRED";
-    const identity = identityOf(normalizeSpec({ ...leaf, strength: "REQUIRED" }));
-    const previous = map.get(leaf.lang);
-    if (!previous || (mandatory && !previous.mandatory)) map.set(leaf.lang, { mandatory, strength: leaf.strength, identity });
-  }
-  return map;
+// The established part of a version: unresolved nodes removed from their
+// groups (their effect is judged in place, below), empty groups dropped.
+function established(node: SpecNode | null): SpecNode | null {
+  if (!node || node.t === "unresolved") return null;
+  if (node.t === "lang") return node;
+  const children = node.children.map(established).filter((child): child is SpecNode => child !== null);
+  return children.length ? { t: node.t, children } : null;
 }
-// The nearest common group operator between every pair of mandatory leaves.
+function mandatoryOnly(node: SpecNode | null): SpecNode | null {
+  if (!node || node.t === "unresolved") return null;
+  if (node.t === "lang") return node.strength === "REQUIRED" ? node : null;
+  const children = node.children.map(mandatoryOnly).filter((child): child is SpecNode => child !== null);
+  return children.length ? { t: node.t, children } : null;
+}
+// The nearest common group operator between every pair of mandatory clauses,
+// keyed by clause identity (not by language).
 function relations(node: SpecNode | null): Map<string, Op> {
   const result = new Map<string, Op>();
-  const walk = (current: SpecNode, path: Array<{ op: Op; id: number }>, counter: { n: number }, leaves: Array<{ lang: string; path: Array<{ op: Op; id: number }> }>) => {
+  const leaves: Array<{ key: string; path: Array<{ op: Op; id: number }> }> = [];
+  let counter = 0;
+  const walk = (current: SpecNode, path: Array<{ op: Op; id: number }>) => {
     if (current.t === "lang") {
-      if (current.strength === "REQUIRED") leaves.push({ lang: current.lang, path });
+      if (current.strength === "REQUIRED") leaves.push({ key: clauseKey(current), path });
       return;
     }
     if (current.t === "unresolved") return;
-    const id = counter.n++;
-    for (const child of current.children) walk(child, [...path, { op: current.t, id }], counter, leaves);
+    const id = counter++;
+    for (const child of current.children) walk(child, [...path, { op: current.t, id }]);
   };
-  if (!node) return result;
-  const leaves: Array<{ lang: string; path: Array<{ op: Op; id: number }> }> = [];
-  walk(normalizeSpec(node), [], { n: 0 }, leaves);
+  const root = mandatoryOnly(node);
+  if (!root) return result;
+  walk(normalizeSpec(root), []);
   for (let i = 0; i < leaves.length; i += 1) {
     for (let j = i + 1; j < leaves.length; j += 1) {
       const a = leaves[i]!;
@@ -211,7 +231,7 @@ function relations(node: SpecNode | null): Map<string, Op> {
       let k = 0;
       while (k < a.path.length && k < b.path.length && a.path[k]!.id === b.path[k]!.id) k += 1;
       const common = a.path[k - 1];
-      if (common) result.set([a.lang, b.lang].sort().join("+"), common.op);
+      if (common) result.set([a.key, b.key].sort().join(" & "), common.op);
     }
   }
   return result;
@@ -222,54 +242,96 @@ function mask(node: SpecNode | null, disputed: Set<string>): SpecNode | null {
   if (node.t === "unresolved") return node;
   return { t: node.t, children: node.children.map((child) => mask(child, disputed)!).filter(Boolean) };
 }
+const resolved = (result: Result) => result === "MET" || result === "NA";
+
+export interface VersionComparison {
+  disputed: string[];
+  unresolved: boolean;
+  immaterial: boolean;
+}
+
+// Compares the interpreted English version with a complete counterpart.
+export function compareVersions(english: PostingSpec, counterpart: PostingSpec): VersionComparison {
+  const ours = establishedLeaves(english.root);
+  const theirsRoot = established(counterpart.root);
+  const theirs = establishedLeaves(theirsRoot);
+  const openNodes = unresolvedNodes(counterpart.root);
+  const openLanguages = new Set(openNodes.flatMap((node) => (node.readings ?? []).flatMap((reading) => languagesOf(reading))));
+  const disputed = new Set<string>();
+  let unresolvedClauses = false;
+  let immaterial = false;
+  for (const code of new Set([...ours, ...theirs].map((leaf) => leaf.lang))) {
+    const ourMandatory = ours.filter((leaf) => leaf.lang === code && leaf.strength === "REQUIRED");
+    const theirMandatory = theirs.filter((leaf) => leaf.lang === code && leaf.strength === "REQUIRED");
+    // A language the counterpart states only in unresolved content is not
+    // disputed: its effect is judged by the unresolved rule.
+    if (!theirs.some((leaf) => leaf.lang === code) && openLanguages.has(code)) continue;
+    // Exactly matching clauses cancel; what remains is compared clause by
+    // clause.
+    const remainingTheirs = [...theirMandatory];
+    const remainingOurs: Leaf[] = [];
+    for (const leaf of ourMandatory) {
+      const index = remainingTheirs.findIndex((other) => clauseKey(other) === clauseKey(leaf));
+      if (index >= 0) remainingTheirs.splice(index, 1);
+      else remainingOurs.push(leaf);
+    }
+    // A level stated in one version only is unresolved, not a difference
+    // (LE-01 amendment).
+    for (const leaf of [...remainingOurs]) {
+      const index = remainingTheirs.findIndex((other) => clauseKeyWithoutLevel(other) === clauseKeyWithoutLevel(leaf) && (levelUnstated(other) || levelUnstated(leaf)));
+      if (index >= 0) {
+        remainingTheirs.splice(index, 1);
+        remainingOurs.splice(remainingOurs.indexOf(leaf), 1);
+        unresolvedClauses = true;
+      }
+    }
+    if (remainingOurs.length || remainingTheirs.length) {
+      disputed.add(code);
+      continue;
+    }
+    if (!ourMandatory.length && !theirMandatory.length) {
+      const strengths = (leaves: Leaf[]) => leaves.filter((leaf) => leaf.lang === code).map((leaf) => leaf.strength).sort().join(",") || "NOT_STATED";
+      if (strengths(ours) !== strengths(theirs)) immaterial = true;
+    }
+  }
+  // One-of versus all-of between the same mandatory clauses.
+  const ourRelations = relations(english.root);
+  for (const [pair, op] of relations(theirsRoot)) {
+    const other = ourRelations.get(pair);
+    if (other && other !== op) for (const leaf of [...ours, ...theirs]) if (pair.includes(clauseKey(leaf))) disputed.add(leaf.lang);
+  }
+  // Any remaining structural difference between the mandatory parts.
+  if (!disputed.size && !unresolvedClauses && !openNodes.length) {
+    const left = mandatoryOnly(english.root);
+    const right = mandatoryOnly(theirsRoot);
+    if (identityOf(left ? normalizeSpec(left) : null) !== identityOf(right ? normalizeSpec(right) : null)) {
+      for (const leaf of [...ours, ...theirs]) if (leaf.strength === "REQUIRED") disputed.add(leaf.lang);
+    }
+  }
+  return { disputed: [...disputed].sort(), unresolved: unresolvedClauses || openNodes.length > 0, immaterial };
+}
 
 export function expectedBilingual(english: PostingSpec, counterpart: PostingSpec, profile: OracleProfile): ExpectedBilingual {
-  const e = perLanguage(english.root);
-  const f = perLanguage(counterpart.root);
-  const unresolvedInCounterpart = unresolvedNodes(counterpart.root);
-  const unresolvedLanguages = new Set(unresolvedInCounterpart.flatMap((node) => (node.readings ?? []).flatMap((reading) => establishedLeaves(reading).map((leaf) => leaf.lang))));
-  const disputed = new Set<string>();
-  let immaterial = false;
-  for (const code of new Set([...e.keys(), ...f.keys()])) {
-    const ours = e.get(code);
-    const theirs = f.get(code);
-    if (!theirs && unresolvedLanguages.has(code)) continue;
-    const oursMandatory = ours?.mandatory ?? false;
-    const theirsMandatory = theirs?.mandatory ?? false;
-    if (oursMandatory !== theirsMandatory) disputed.add(code);
-    else if (oursMandatory && ours!.identity !== theirs!.identity) disputed.add(code);
-    else if (!oursMandatory && (ours?.strength ?? "NOT_STATED") !== (theirs?.strength ?? "NOT_STATED")) immaterial = true;
-  }
-  const relE = relations(english.root);
-  const relF = relations(counterpart.root);
-  for (const [pair, op] of relF) {
-    const ours = relE.get(pair);
-    if (ours && ours !== op) for (const code of pair.split("+")) disputed.add(code);
-  }
-  const base = evaluate(english.root, profile);
-  if (disputed.size) {
-    const masked = evaluate(mask(english.root, disputed), profile);
+  const comparison = compareVersions(english, counterpart);
+  if (comparison.disputed.length) {
+    const masked = evaluate(mask(english.root, new Set(comparison.disputed)), profile);
     return {
       status: masked.result === "UNMET" ? "REJECT" : "REVIEW",
       reason: masked.result === "UNMET" ? "unmet" : "versions-differ",
       state: "DIFFERS",
       acceptableStates: ["DIFFERS"],
-      disputed: [...disputed].sort(),
+      disputed: comparison.disputed,
     };
   }
   const own = expectedOutcome(english, profile);
-  if (unresolvedInCounterpart.length) {
-    const material =
-      (base.result === "MET" || base.result === "NA") &&
-      unresolvedInCounterpart.some((node) => {
-        const readings = node.readings && node.readings.length ? node.readings : [null];
-        return readings.some((reading) => {
-          const combined = evaluate({ t: "all", children: [...(english.root ? [english.root] : []), reading ?? { t: "unresolved", readings: null, why: node.why }] }, profile);
-          return combined.result === "UNMET" || combined.result === "UNCERTAIN";
-        });
-      });
+  if (comparison.unresolved) {
+    // Unresolved content is judged where it stands (C1): the counterpart is
+    // evaluated with its unresolved clauses and nodes in their own groups. It
+    // is material only when the English version is met and the counterpart,
+    // so read, is not.
+    const material = resolved(evaluate(english.root, profile).result) && !resolved(evaluate(counterpart.root, profile).result);
     if (material) return { status: "REVIEW", reason: "counterpart-unresolved", state: "UNRESOLVED", acceptableStates: ["UNRESOLVED"], disputed: [] };
     return { ...own, state: "IMMATERIAL", acceptableStates: ["IMMATERIAL", "UNRESOLVED", "EQUIVALENT"], disputed: [] };
   }
-  return { ...own, state: immaterial ? "IMMATERIAL" : "EQUIVALENT", acceptableStates: [immaterial ? "IMMATERIAL" : "EQUIVALENT"], disputed: [] };
+  return { ...own, state: comparison.immaterial ? "IMMATERIAL" : "EQUIVALENT", acceptableStates: [comparison.immaterial ? "IMMATERIAL" : "EQUIVALENT"], disputed: [] };
 }

@@ -18,7 +18,7 @@ import { bilingualCases } from "./foreign";
 import { legacyProfiles } from "./legacy-profiles";
 import { read, toProductionProfile } from "./sut";
 
-const target = "tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz";
+export const target = "tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz";
 if (existsSync(target)) throw new Error(`${target} exists; the pin is recorded once`);
 
 interface Entry {
@@ -39,10 +39,17 @@ for (const item of bilingualCases) {
 }
 
 const fixed = toProductionProfile(legacyProfiles[0]!);
+// The assessment for each profile: status, reason codes and the counterpart
+// comparison states. A comparison that changes (DIFFERS → UNRESOLVED) while
+// the status stays REVIEW is an assessment change too (C4 refinement).
+const assessment = (entry: Entry, item: (typeof legacyProfiles)[number]) => {
+  const result = languageEligibility({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, profile: toProductionProfile(item) });
+  return { status: result.status, reasons: result.reasons.map((reason) => reason.code).sort(), counterparts: (result.counterparts ?? []).map((item) => `${item.language}:${item.state}`).sort() };
+};
 const pinned = entries.map((entry) => ({
   ...entry,
   fingerprint: createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile: fixed }))).digest("hex"),
-  outcomes: Object.fromEntries(legacyProfiles.map((item) => [item.name, languageEligibility({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, profile: toProductionProfile(item) }).status])),
+  assessments: Object.fromEntries(legacyProfiles.map((item) => [item.name, assessment(entry, item)])),
 }));
 writeFileSync(target, gzipSync(JSON.stringify({ recordedAt: "e21a7117c64eeffbb341a5811f6870417a210bc5", note: "Historical-compatibility pin (P1). Facts are stored reader /4 facts; see LANGUAGE_READER_VERIFICATION_DESIGN.md §J.", entries: pinned })));
 console.log(`${pinned.length} entries → ${target}`);

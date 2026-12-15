@@ -5,8 +5,8 @@
 // tests/language-oracle/ (pnpm test:language-oracle).
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compareLevel, evaluate, expectedBilingual, expectedOutcome } from "../support/language-oracle/evaluate";
-import { all, any, cefr, has, identityOf, lang, NATIVE, NONE, normalizeSpec, posting, profile, term, unresolved } from "../support/language-oracle/spec";
+import { compareLevel, compareVersions, evaluate, expectedBilingual, expectedOutcome, expectedWithUninterpretedMention } from "../support/language-oracle/evaluate";
+import { all, any, cefr, condition, conditionKey, has, identityOf, lang, NATIVE, NONE, normalizeSpec, posting, profile, term, unestablishedCondition, unresolved } from "../support/language-oracle/spec";
 
 const user = (level: "NATIVE" | "C2" | "C1" | "B2" | "B1") => (level === "NATIVE" ? { native: true, level: null } : { native: false, level });
 const alex = profile("alex", has("en"));
@@ -45,8 +45,8 @@ describe("oracle §5.4 recursive evaluation and K4 alternatives", () => {
     expect(evaluate(unresolved("x"), p).result).toBe("UNCERTAIN");
   });
   it("an unresolved condition keeps MET and otherwise gives a condition-only uncertainty", () => {
-    expect(evaluate(lang("de", "REQUIRED", { condition: { target: "assignment:region:dach" } }), p)).toEqual({ result: "UNCERTAIN", conditionOnly: true });
-    expect(evaluate(lang("en", "REQUIRED", { condition: { target: "assignment:region:dach" } }), p)).toEqual({ result: "MET", conditionOnly: false });
+    expect(evaluate(lang("de", "REQUIRED", { condition: condition("region:dach") }), p)).toEqual({ result: "UNCERTAIN", conditionOnly: true });
+    expect(evaluate(lang("en", "REQUIRED", { condition: condition("region:dach") }), p)).toEqual({ result: "MET", conditionOnly: false });
   });
   it("K4: met when any alternative is met, unmet only when all are clearly unmet", () => {
     const nativeOrNear = lang("de", "REQUIRED", { levels: [NATIVE, term("near-native")] });
@@ -75,7 +75,7 @@ describe("oracle §6.4 outcomes with Alex's profile (English rows)", () => {
     ["English and German required", posting(all(lang("en"), lang("de"))), "REJECT"],
     ["no requirements", posting(), "COMPATIBLE"],
     ["ambiguous mandatory requirement", posting(unresolved("unnamed")), "REVIEW"],
-    ["German for one of several optional assignments", posting(lang("de", "REQUIRED", { condition: { target: "assignment:region:dach" } })), "REVIEW"],
+    ["German for one of several optional assignments", posting(lang("de", "REQUIRED", { condition: condition("region:dach") })), "REVIEW"],
   ] as const)("%s → %s", (_label, spec, status) => {
     expect(expectedOutcome(spec, alex).status).toBe(status);
   });
@@ -101,10 +101,66 @@ describe("oracle LE-01 (generalized) complete parallel versions", () => {
     expect(expectedBilingual(posting(lang("en")), posting(lang("en"), unresolved("unnamed")), alex)).toMatchObject({ status: "REVIEW", state: "UNRESOLVED" });
   });
   it("matching names with a different condition scope differ", () => {
-    const dach = posting(lang("de", "REQUIRED", { condition: { target: "assignment:region:dach" } }));
-    const france = posting(lang("de", "REQUIRED", { condition: { target: "assignment:country:fr" } }));
+    const dach = posting(lang("de", "REQUIRED", { condition: condition("region:dach") }));
+    const france = posting(lang("de", "REQUIRED", { condition: condition("country:fr") }));
     expect(expectedBilingual(dach, france, profile("de", has("en"), has("de")))).toMatchObject({ status: "REVIEW", state: "DIFFERS" });
     expect(expectedBilingual(dach, dach, profile("de", has("en"), has("de")))).toMatchObject({ status: "COMPATIBLE", state: "EQUIVALENT" });
+  });
+});
+
+describe("oracle C1: clause identity and grouped uncertainty in complete parallel versions", () => {
+  const writtenSpoken = (written: "C1" | "B2", spoken: "C1" | "B2") => all(lang("de", "REQUIRED", { levels: [cefr(written)], modality: "WRITTEN" }), lang("de", "REQUIRED", { levels: [cefr(spoken)], modality: "SPOKEN" }));
+  const writerC1SpeakerB2 = profile("w-C1-s-B2", has("en"), has("de", "B2", { written: "C1", spoken: "B2" }));
+  it("keeps several clauses for one language: written C1 + spoken B2 vs written C1 + spoken C1 differs", () => {
+    expect(compareVersions(posting(writtenSpoken("C1", "B2")), posting(writtenSpoken("C1", "C1"))).disputed).toEqual(["de"]);
+    expect(expectedBilingual(posting(writtenSpoken("C1", "B2")), posting(writtenSpoken("C1", "C1")), writerC1SpeakerB2)).toMatchObject({ status: "REVIEW", state: "DIFFERS" });
+  });
+  it("reordering equivalent clauses is equivalent", () => {
+    const reordered = all(lang("de", "REQUIRED", { levels: [cefr("B2")], modality: "SPOKEN" }), lang("de", "REQUIRED", { levels: [cefr("C1")], modality: "WRITTEN" }));
+    expect(compareVersions(posting(writtenSpoken("C1", "B2")), posting(reordered))).toEqual({ disputed: [], unresolved: false, immaterial: false });
+    expect(expectedBilingual(posting(writtenSpoken("C1", "B2")), posting(reordered), writerC1SpeakerB2)).toMatchObject({ status: "COMPATIBLE", state: "EQUIVALENT" });
+  });
+  it("a level stated in one version only is unresolved, not a difference; the native-speaker control stays compatible", () => {
+    const c1 = posting(lang("de", "REQUIRED", { levels: [cefr("C1")] }));
+    const unstated = posting(lang("de"));
+    expect(compareVersions(c1, unstated)).toEqual({ disputed: [], unresolved: true, immaterial: false });
+    expect(expectedBilingual(c1, unstated, profile("native", has("en"), has("de"))).status).toBe("COMPATIBLE");
+    expect(expectedBilingual(c1, unstated, profile("de-C1", has("en"), has("de", "C1")))).toMatchObject({ status: "REVIEW", state: "UNRESOLVED" });
+  });
+  it("an unresolved alternative stays in its one-of group: a user meeting the English alternative is compatible", () => {
+    const counterpart = posting(any(lang("en"), unresolved("unnamed language")));
+    expect(expectedBilingual(posting(lang("en")), counterpart, profile("native-en", has("en"))).status).toBe("COMPATIBLE");
+    expect(expectedBilingual(posting(lang("en")), counterpart, profile("no-en", has("fr"))).status).toBe("REJECT");
+    // The same unresolved requirement as an additional simultaneous one is material.
+    expect(expectedBilingual(posting(lang("en")), posting(all(lang("en"), unresolved("unnamed language"))), profile("native-en", has("en")))).toMatchObject({ status: "REVIEW", state: "UNRESOLVED" });
+  });
+  it("generalizes across languages, levels, modality, conditions and nesting", () => {
+    const nested = all(lang("en"), any(lang("de"), lang("fr")));
+    expect(compareVersions(posting(nested), posting(all(any(lang("fr"), lang("de")), lang("en")))).disputed).toEqual([]);
+    expect(compareVersions(posting(nested), posting(all(lang("en"), lang("de"), lang("fr")))).disputed.length).toBeGreaterThan(0);
+    const conditional = (target: string) => lang("es", "REQUIRED", { levels: [term("fluent")], condition: condition(target) });
+    expect(compareVersions(posting(conditional("region:latam")), posting(conditional("region:iberia"))).disputed).toEqual(["es"]);
+    expect(compareVersions(posting(lang("pt", "REQUIRED", { modality: "BOTH" })), posting(lang("pt", "REQUIRED", { modality: "WRITTEN" }))).disputed).toEqual(["pt"]);
+  });
+});
+
+describe("oracle C3: condition identity keeps target, kind, negation and relationship", () => {
+  it("a reversed relationship is a different condition; the same clause is the same condition", () => {
+    expect(conditionKey(unestablishedCondition("If implementation follows onboarding"))).not.toBe(conditionKey(unestablishedCondition("If onboarding follows implementation")));
+    expect(conditionKey(unestablishedCondition("If implementation follows onboarding,"))).toBe(conditionKey(unestablishedCondition("if Implementation follows onboarding")));
+  });
+  it("negation, kind and established scope are part of the identity", () => {
+    expect(conditionKey(condition("region:dach"))).not.toBe(conditionKey(condition("region:dach", { negated: true })));
+    expect(conditionKey(condition("region:dach"))).not.toBe(conditionKey(condition("region:dach", { kind: "DUTY_SCOPE" })));
+    expect(conditionKey(condition("region:dach"))).not.toBe(conditionKey(unestablishedCondition("region:dach")));
+  });
+});
+
+describe("oracle C4: §6.2(a) uninterpreted non-English mentions", () => {
+  it("a mention gives Review unless the posting is already rejected", () => {
+    expect(expectedWithUninterpretedMention(posting(), alex, true).status).toBe("REVIEW");
+    expect(expectedWithUninterpretedMention(posting(), alex, false).status).toBe("COMPATIBLE");
+    expect(expectedWithUninterpretedMention(posting(lang("de")), alex, true).status).toBe("REJECT");
   });
 });
 
@@ -119,11 +175,11 @@ describe("oracle semantic identity (K2, K6)", () => {
       any(lang("de"), lang("fr")),
       all(lang("de", "REQUIRED", { levels: [NATIVE, term("fluent")] }), lang("fr")),
       all(lang("de", "REQUIRED", { modality: "BOTH" }), lang("fr")),
-      all(lang("de", "REQUIRED", { condition: { target: "assignment:region:dach" } }), lang("fr")),
+      all(lang("de", "REQUIRED", { condition: condition("region:dach") }), lang("fr")),
     ]) {
       expect(identityOf(normalizeSpec(other))).not.toBe(base);
     }
-    expect(identityOf(normalizeSpec(lang("de", "REQUIRED", { condition: { target: "assignment:region:dach" } })))).not.toBe(identityOf(normalizeSpec(lang("de", "REQUIRED", { condition: { target: "assignment:region:nordics" } }))));
+    expect(identityOf(normalizeSpec(lang("de", "REQUIRED", { condition: condition("region:dach") })))).not.toBe(identityOf(normalizeSpec(lang("de", "REQUIRED", { condition: condition("region:nordics") }))));
   });
 });
 
