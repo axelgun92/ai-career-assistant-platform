@@ -25,6 +25,11 @@ function asConfirmed(node: LanguageRequirementNode): LanguageRequirementNode {
   return { ...node, children: node.children.map(asConfirmed), evidenceIds: ["confirmed"] };
 }
 
+function usesReaderFiveFields(node: LanguageRequirementNode): boolean {
+  if (node.type === "LANGUAGE") return !!node.proficiencyAlternatives?.length || !!node.condition?.scope || node.basis === "SECTION_DEFAULT";
+  return (node.type === "UNCERTAIN" ? node.readings : node.children).some(usesReaderFiveFields);
+}
+
 function expressionLanguages(node: LanguageRequirementNode): string[] {
   if (node.type === "LANGUAGE") return [node.language];
   return (node.type === "UNCERTAIN" ? node.readings : node.children).flatMap(expressionLanguages);
@@ -226,7 +231,11 @@ export function confirmedLanguageRequirements(value: ConfirmedFactValue<"languag
   return {
     status: "ASSESSED",
     schemaVersion: 2,
-    reader: "language-requirements/2",
+    // A confirmation of an expression read by reader /5 keeps its /5 fields
+    // (level alternatives, condition scope) and is read as /5; every other
+    // confirmation stays /2, so existing confirmations are read exactly as
+    // before.
+    reader: expression && usesReaderFiveFields(expression) ? "language-requirements/5" : "language-requirements/2",
     summary: expression ? "STATED" : "NONE_STATED",
     expression,
     notes: [],

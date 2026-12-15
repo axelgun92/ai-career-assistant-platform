@@ -52,17 +52,45 @@ const uncertainText: Record<string, string> = {
   AMBIGUOUS_STRENGTH: "unclear whether required or preferred",
   AMBIGUOUS_LANGUAGE: "unclear which language",
   SPEAKER_POPULATION: "a customer population that speaks the language",
+  UNNAMED_LANGUAGE: "a language the posting does not name (such as “the local language”)",
+  UNRESOLVED: "wording that could not be read reliably",
 };
 
-function levelText(node: Extract<LanguageRequirementNode, { type: "LANGUAGE" }>): string | null {
-  const proficiency = node.proficiency;
+type Proficiency = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>["proficiency"];
+function oneLevel(proficiency: Proficiency): string | null {
   if (proficiency.source === "NATIVE_CATEGORY") return "native";
   if (proficiency.source === "UNSPECIFIED") return null;
   if (proficiency.scale && proficiency.level) {
     const label = proficiency.scale === "ILR" ? `ILR ${proficiency.level}` : (proficiencyLevelLabels[proficiency.level] ?? proficiency.level);
     return `${label}${proficiency.minimum ? " or above" : ""}`;
   }
-  return proficiency.stated;
+  return proficiency.term ?? proficiency.stated;
+}
+// Level alternatives (reader /5) read "native or near-native".
+function levelText(node: Extract<LanguageRequirementNode, { type: "LANGUAGE" }>): string | null {
+  const levels = [node.proficiency, ...(node.proficiencyAlternatives ?? [])].map(oneLevel).filter((level): level is string => !!level);
+  return levels.length ? [...new Set(levels)].join(" or ") : null;
+}
+
+// A condition by its scope (reader /5): the canonical target when the posting
+// establishes it, else the posting's own wording.
+const regionNames: Record<string, string> = { dach: "DACH", benelux: "Benelux", latam: "LATAM", emea: "EMEA", apac: "APAC", nordics: "the Nordics", cee: "Central and Eastern Europe", mena: "MENA", "north-america": "North America", iberia: "Iberia" };
+const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
+const scopeLabel = (target: string) =>
+  target
+    .split("|")
+    .map((part) => {
+      const [kind, value = ""] = part.split(":");
+      if (kind === "population") return `${languageName(value.replace(/-speaking$/, ""))}-speaking customers`;
+      if (kind === "region") return regionNames[value] ?? value;
+      if (kind === "country") return countryNames.of(value.toUpperCase()) ?? value.toUpperCase();
+      return value;
+    })
+    .join(" or ");
+function conditionText(condition: NonNullable<Extract<LanguageRequirementNode, { type: "LANGUAGE" }>["condition"]>): string {
+  const scope = condition.scope;
+  if (scope?.established) return `, only ${scope.negated ? "unless" : "if"} assigned to ${scopeLabel(scope.target)}`;
+  return `, only ${condition.text.replace(/^(only\s+)/i, "")}`;
 }
 
 function renderNode(node: LanguageRequirementNode, evidence: Map<string, string>, nested: boolean): string {
@@ -76,7 +104,7 @@ function renderNode(node: LanguageRequirementNode, evidence: Map<string, string>
   }
   if (node.type !== "LANGUAGE") return "";
   const details = [strengthText[node.strength], levelText(node), modalityText[node.modality]].filter(Boolean);
-  const condition = node.condition ? `, only ${node.condition.text.replace(/^(only\s+)/i, "")}` : "";
+  const condition = node.condition && node.condition.sourceApplicability !== "ALWAYS" ? conditionText(node.condition) : "";
   return `${languageName(node.language)} (${details.join(", ")}${condition})`;
 }
 
