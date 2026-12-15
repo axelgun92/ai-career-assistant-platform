@@ -95,6 +95,11 @@ Where the amendment and rev 2.1 disagree, the amendment governs.
 | X4 | Interim coverage gate | `source-coverage-matrix.test.ts` | INTERIM cells RT/DEFER | — | — | matrix test | — | PASS | Product-wide enforcement is due at the end of step 6 |
 | X5 | Frozen evaluator: subjects and stage inputs unchanged | evaluation repository withheld fields | 38 subjects; populated profile | real subjects (R) | (S) | `evaluator-subject-regression.test.ts`, `evaluator-language-boundary.test.ts` | R + P | PASS (see gate) | No evaluator code changed |
 
+## G. Restructured reader (`language-requirements/5`, December 15, 2026)
+
+The requirement → implementation → verification matrix for the restructured reader is design §D.2 (`LANGUAGE_READER_VERIFICATION_DESIGN.md`) together with `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §§2–5. Every construct class in §D.2 now passes (oracle 751/751). Rows A–F above remain valid; where they cite reader `/4` behaviour, the `/5` reader supersedes it for new facts, and stored `/4` facts are governed by the scoped historical contract (§5.2 of the P2–P8 record).
+
+
 ## Evidence summary
 
 - **Real professional language requirements:** 11 postings plus one page-residue statement (`tests/fixtures/real-evidence/language/requirements/statements.json`). All of them informed the December 9 corrections, so none is held out.

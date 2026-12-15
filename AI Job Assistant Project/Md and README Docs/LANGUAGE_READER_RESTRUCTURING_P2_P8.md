@@ -1,0 +1,347 @@
+# Language Requirement Reader Restructuring: P2–P8 Implementation and Verification Record
+
+**Date:** December 15, 2026.
+
+**Authorization:** "P1 Closure and Consolidated P2–P8 Implementation Authorization" (Alex and ChatGPT, December 15, 2026).
+- Option 2 (a deterministic layered restructuring with one shared representation) with the fail-closed principle.
+- K1–K8 and L1–L5.
+- The confirmed disputed-requirement interpretation (design §L): a rejection must be established without any disputed clause.
+
+**Status:**
+- **Implemented and verified by Claude**, awaiting Codex's focused independent P8 acceptance and Alex's approval.
+- **Not accepted, not published.** Integration is untouched. WP0–WP6 are not advanced.
+
+**Binding gate:** [`LANGUAGE_READER_VERIFICATION_DESIGN.md`](LANGUAGE_READER_VERIFICATION_DESIGN.md), revision 3 §I. It was accepted unchanged: no oracle expectation, catalogue entry or oracle support module was altered.
+
+---
+
+## 1. Repository references
+
+| Reference | Commit |
+|---|---|
+| Frozen evaluator | `d87635111a6340490af8bbd18cfacf3cfe3c4ab0` |
+| Integration (unchanged) | `20f7b180b0668fb89951e5ae712fff1fb16e4714` |
+| Accepted P1 (verification-design baseline, preserved) | `p1/language-reader-verification` at `39336c5bded481927c40f991509683d94a54a792` |
+| Candidate A before P2 | `e21a7117c64eeffbb341a5811f6870417a210bc5` |
+| Candidate B before P2 | `ed3d11ca8d217078ee4228df82d6eaa017b5c39e` |
+| WP2 holding (unchanged) | `cf32ba4f94f900001fe86c56ba44cbf69e8f1552` |
+
+**Candidate A** (`claude/language-eligibility-corrections-2026-12-09`) is fast-forwarded through the accepted P1 commits. It then carries:
+
+| Commit | Phase |
+|---|---|
+| `e1f8e31` | P5–P6 (core: `/5` schema, comparison, eligibility, fingerprint, frozen legacy module) |
+| `663692d` | P2–P4 (normalization: document structure, roles, one constituent interpreter, bounded foreign lexicons) |
+| `90b2c0f` | P7 (consumers: confirmed facts, opportunity page, confirmation dialog) |
+| `75ec66b` | P8 (oracle in the default suite, variations, production-service transitions, classified baseline) |
+| records | this record, AGENTS.md and the coordination files |
+
+**Candidate B** (`claude/gallant-pasteur-y1ou3i`) receives the same commits by `cherry-pick -x`, so every B commit names its A source: the three P1 commits, then the four implementation commits, then the records.
+- No conflicts.
+- After the sync, A and B differ only in WP0/WP1 content (the Adzuna adapter, registry, `known-sites`, `.env.example`, the WP1 tests and fixture hashes) and the coordination records.
+- The language runtime and every language test are byte-identical on both.
+
+---
+
+## 2. Implementation summary (P2–P7)
+
+### P2 — Typed document structure and mention roles (`packages/normalization/src/language-requirements.ts`, `language-lexicon.ts`)
+
+- **Line typing:** `lineKind` types each line of a version as one of:
+  - a heading, classified by a heading lexicon: qualifications, preferred, responsibilities, benefits, company, neutral "additional information";
+  - a list item;
+  - a paragraph.
+  Item boundaries are kept. A list item under a heading takes that heading's default strength.
+- **Heading defaults are contextual, not exclusions (K3, L1).** An explicit requirement in an introduction, duties or policy text is read. A mention under a qualifications heading becomes a requirement only when its role is professional use. Explicit wording overrides a heading default.
+- **Mention roles (`roleOf`):** professional use, duty medium, speaker population, working language, versus incidental references. Incidental means nationality and market adjectives, products, customers, regions, company descriptions and benefits classes.
+  - A head-word rule decides "German customers" (incidental) versus "German speakers" (population).
+  - Experience frames ("experience with German enterprise customers") are not duties.
+  - Coordinated nationality adjectives stay incidental.
+- **Unaffected:** the posting-language detector (LV2) and its facts.
+
+### P3 — English constituent interpreter and the shared representation (`language-interpreter.ts`)
+
+- **One interpreter (`interpretSentence`)** reads every version into the shared expression tree:
+  - **Mentions first**, then conditions. Exclusive condition spans are blanked; "may be assigned" is non-exclusive and ends at ";". Conditions apply per semicolon segment.
+  - **Then roles**, parenthetical modifiers, member adverbs and clause splitting. Hard contrast or ";" splits a clause, and so does a predicate on both sides.
+  - **Then strength classes:** not-required first, then "no X required", ellipsis ("is / is not"). Non-mandatory mixes give PREFERRED; hedged wording gives ambiguous.
+- **Constituent-level attachment (`buildClause`):**
+  - a level stated per member;
+  - a level shared before the list (first segment only);
+  - a distributive tail ("both / each at C1", "(both C1)");
+  - a post-list scale applies to the last member only (December 9 amendment, L3);
+  - a set-off tail modality is shared ("German and French, written and spoken");
+  - substitution ("instead of").
+- **Coordination grammar:**
+  - "either / both / one of" openers;
+  - strong OR and AND split first; comma precedence;
+  - mixed unmarked and/or gives an UNCERTAIN node with both readings (N9b stays Review);
+  - "speakers of X or Y" gives ANY_OF.
+- **Proficiency alternatives (K4):** "native or fluent", "C1 or C2" and similar are kept as alternatives on one leaf.
+- **Unknown CEFR tokens** (for example "C1+") are unmapped, so they fail closed.
+- **Negation is clause-scoped:** "German is not required, but English is" keeps English.
+
+### P4 — Bounded foreign interpretation into the same representation (`language-lexicon.ts`)
+
+- **The seven approved locales** (fr, de, es, nl, pl, it, pt) are `Locale` objects. Each is built from the existing counterpart lexicons (`language-counterpart-cues.ts`, now exported) plus bounded extras: required and copula forms, plural inflections (N5), neutral and unnamed-language words, contrast and conditional markers, country names.
+- **The same `interpretSentence` runs on them.** There is no separate foreign parser, no translation and no new dependency.
+- **Fail-closed:** a foreign sentence with words outside the bounded lexicon that could carry meaning (`unknownWords`) becomes an UNCERTAIN leaf (UNRESOLVED) in its original group. An unnamed-language requirement becomes an UNKNOWN_LANGUAGE leaf. Nothing is dropped.
+- **Corrected modality:** "in Wort und Schrift" is BOTH (N7); "Schriftliches / Mündliches" are written and spoken (N6).
+
+### P5 — Comparison and eligibility (`packages/core/src/language.ts`)
+
+- **`compareVersions`** compares clauses by identity: language, level set, modality and condition identity.
+  - Exact matches cancel.
+  - A level stated in one version only → UNRESOLVED.
+  - An unestablished condition scope on either side → UNRESOLVED.
+  - A counterpart section-default leaf for a language the English version does not state → UNRESOLVED.
+  - Remaining clauses → DIFFERS, recording the disputed English clause keys.
+  - Different logical relations between paired clauses (nearest common group) → disputed.
+- **States follow the exact LE-01 contract:** EQUIVALENT, DIFFERS, UNRESOLVED, IMMATERIAL.
+  - IMMATERIAL only for established differences without effect.
+  - Unresolved content is never EQUIVALENT or IMMATERIAL (N11).
+- **Eligibility (`requirementEligibility`):**
+  - Masking is per clause (`maskClauses`). A rejection must hold with every disputed clause masked, so an undisputed unmet requirement still rejects beside a dispute.
+  - A disputed clause alone never rejects (N12). It gives `language-requirement-versions-differ` Review.
+  - K4 alternatives are evaluated in `evaluateRequirementExpression`.
+  - An UNCERTAIN node with a non-REQUIRED strength has no effect.
+  - The proficiency comparison policy and thresholds are unchanged.
+  - **Pathways:**
+    - English accepted: the interpreted expression;
+    - only a non-English complete version accepted: its mentions (rev 2.1 §6.2);
+    - uninterpreted portions: §6.2(a).
+- **Unchanged:** `languageEligibility`'s outer structure and the posting-language (§6.1) rules.
+
+### P6 — `/5` representation, semantic fingerprint and historical compatibility
+
+**`language-requirements/5`** (additive; no migration). The leaf gains:
+- `proficiencyAlternatives`;
+- `basis: SECTION_DEFAULT` (counterparts only);
+- `condition.scope {target, kind, negated, established}`:
+  - an established target from a bounded lexicon (regions, countries, speaker populations), kind ASSIGNMENT;
+  - an unestablished scope is the normalized clause in original word order, kind OTHER (C3);
+- UNCERTAIN reasons `UNNAMED_LANGUAGE` / `UNRESOLVED` with an optional strength;
+- each complete counterpart carries its own `expression`;
+- the reader enum adds `/5`. `/2`–`/4` stay valid and readable without invented content.
+
+**Fingerprint (`languageFingerprintComponent`), for `/5` facts:**
+- `{rules, facts, confirmed, profile}`. The rules version is **unchanged** (`language-eligibility-2026-12-09.2`); there is no global bump.
+- `facts.jdLanguage` is the detector projection minus languages the detector marked INCIDENTAL (decision-irrelevant).
+- `facts.languageRequirements` is `{reader, pathway, expression, portions}`:
+  - the expression is canonical: unordered members, content-addressed groups, level sets, modality, strength, condition identity, unresolved dimensions in place;
+  - pathway INTERPRETED: each counterpart's expression;
+  - pathway ACCEPTED_NON_ENGLISH: per portion, the language, coverage and mention set (C4);
+  - otherwise only portions with mentions.
+- **Not inputs:** notes, interpreted mentions, summary, evidence, `stated`, `basis`.
+- Confirmed values use a canonical semantic form, so confirmed alternatives in another order hash identically.
+
+**Stored `/2`–`/4` facts:**
+- The component is the frozen `e21a711` projection, byte for byte.
+- It additionally carries `reassessment` (the canonical new assessment) only when the restructured assessment differs from the frozen `e21a711` assessment: status, reason codes or comparison states.
+- The frozen module `packages/core/src/language-legacy-e21a711.ts` is a verbatim copy of the e21a711 functions under private names. It is not exported from the package index; it is deterministic, pure and read-only. `/5` processing never calls it.
+- No writes during staleness reads, no backfill, no renormalization, no migration.
+
+### P7 — Consumers and confirmed facts
+
+- **Confirmed facts (`packages/core/src/confirmed-facts.ts`):** the expression schema accepts the additive fields. A confirmed value uses reader `/5` only when it uses `/5` fields, so existing confirmations stay valid.
+- **Opportunity page (`apps/web/src/components/language-facts.ts`):** renders level alternatives, condition scope labels (region map, `Intl.DisplayNames`) and the new uncertain texts.
+- **Confirmation dialog (`confirmed-facts/language-fact-inputs.tsx`):** flattens ALL_OF rows. Alternatives or conditions are not flattened into editable rows; they stay as stated.
+- **Frozen evaluator boundary:** unchanged. The language fields stay withheld, and the populated-profile boundary test passes.
+
+---
+
+## 3. Root-cause corrections (mechanisms, not examples)
+
+| Root cause (investigation §R) | Mechanism now | Defects closed |
+|---|---|---|
+| R1 untyped text, no section context | `lineKind` and heading lexicon; contextual defaults, explicit override | N1, N9a (headings) |
+| R2 cue attachment by proximity | constituent attachment in `buildClause` (own, pre-list, distributive, post-list last member, set-off modality) | N3, N6, N9a (levels, distributive) |
+| R3 coordination flattened | coordination grammar into nested ALL_OF / ANY_OF; UNCERTAIN with readings when unmarked | Dec 14 nesting, N9b (Review kept) |
+| R4 alternatives and conditions lost | `proficiencyAlternatives`; condition scope with kind, negation and word order | RS05, N8, C3 class |
+| R5 unresolved content dropped | UNKNOWN_LANGUAGE and UNRESOLVED leaves in place; fail-closed foreign reading | Dec 14 finding 5 |
+| R6 separate foreign path | one interpreter, seven bounded locales | N5, N6, N7, foreign between-clause relations |
+| R7 comparison by language | clause identity, relation disputes, exact states, per-clause masking | N10, N11, N12 |
+| R8 fingerprint of display fields | semantic projection per pathway; frozen legacy plus scoped reassessment | C4, positional groups, condition changes |
+| R9 verification by example | P1 oracle (720 checks), now in the default unit suite, plus 31 natural variations | — |
+
+**Role errors closed:** N2 ("You will need X"), N4 (experience with German customers is not a requirement), N9a ("X is not a requirement", "We require X and Y", "X as your native language", "X at a conversational / business level", "Should you be assigned …, X will be required", "X, written and spoken").
+
+---
+
+## 4. Interpretations recorded (within approved requirements; no new policy)
+
+1. **Conditions:** two unestablished condition scopes compare as UNRESOLVED, never as equal, even with identical wording in both versions. The condition's meaning is not established (C3: never invent certainty).
+2. **Detector-INCIDENTAL languages** are excluded from the `/5` posting-language fingerprint projection. No eligibility pathway reads them. This keeps equivalent postings CURRENT.
+3. **Counterpart notes** are no longer fingerprint inputs. Their decision effect is carried by the counterpart expressions.
+4. **Foreign comma-grammar nesting:** an established foreign grouping ("A, B ou C") is read with the same grammar as English. A mixed foreign grouping stays UNCERTAIN.
+5. **Counterpart section-default leaf** for a language the English version does not state → UNRESOLVED, not DIFFERS. The strength comes only from a heading.
+6. **"when …" conditions** require an assignment word. "When working with customers" is not a condition.
+7. **Experience frames** ("experience with X customers") are not duties.
+8. **Unknown CEFR values** ("C1+", "B2-") are unmapped, so the level is unresolved.
+9. **Two inherited unit expectations were superseded** because the accepted oracle requires otherwise. These are not weakened assertions:
+   - `language-requirements-association.test.ts`: two IMMATERIAL expectations → UNRESOLVED (N11, exact LE-01 states).
+   - `language-bilingual.test.ts`: "Anglais/allemand" with no English requirement → REVIEW, UNRESOLVED (unresolved counterpart content is never IMMATERIAL). The nested-logic test now asserts that an established foreign grouping is EQUIVALENT and a mixed one is UNRESOLVED / Review.
+
+Every other inherited language test kept its assertions. Only the reader version `/4` → `/5` changed where a test pinned it.
+
+---
+
+## 5. Verification results
+
+All commands were run in isolated worktrees against the isolated database `ai_career_assistant_test`. There were no paid calls and no live retrieval.
+
+### 5.1 Semantic oracle (binding gate §I.1)
+
+**`pnpm test:language-oracle` on A: 751/751.** That is the 720 P1 checks plus 31 new variations. The accepted baseline was 274/720 at `e21a711`.
+
+| Family | Checks | Pass |
+|---|---|---|
+| GRP coordination and nesting | 182 | 182 |
+| STR strength | 72 | 72 |
+| LVL levels | 72 | 72 |
+| CND conditions (assignment, negated, relation direction, identity) | 54 | 54 |
+| MOD modality | 52 | 52 |
+| SHL shared and per-member levels | 46 | 46 |
+| MIX mixed strengths | 30 | 30 |
+| ALT level alternatives | 29 | 29 |
+| CTX contextual recognition | 23 | 23 |
+| INC incidental references | 22 | 22 |
+| POL polarity / negation | 22 | 22 |
+| AMB unsettled and/or (Review) | 8 | 8 |
+| UNR unnamed and unresolved | 4 | 4 |
+| Contrasts and metamorphic properties (generated, untagged) | 25 | 25 |
+| BIL bilingual comparison | 39 | 39 |
+| FPI fingerprint inputs (all pathways) | 15 | 15 |
+| PATH capture paths | 18 | 18 |
+| REAL real evidence (Qevlar, full context) | 4 | 4 |
+| LEGACY historical contract (534 fact sets, 2,136 profile assessments) | 3 | 3 |
+| VAR natural variations (new; derived independently from the specification) | 24 | 24 |
+| FOREIGN reader-level preservation of the seven bounded locales (new) | 7 | 7 |
+
+- **Oracle self-tests** (`tests/unit/language-oracle.test.ts`): 53/53, unchanged.
+- **B:** identical. 751/751, and the per-test results are identical to A (compared test by test).
+- **N1–N8, N9a, N10–N12** pass in their classes. N9b stays Review (AMB). N9c stays the corrected test expectation.
+- **Real evidence:** Qevlar passes in full original context. RS01–RS12 and RN01–RN08 (`language-requirements-real.test.ts`) pass.
+
+### 5.2 Historical compatibility (§J.3)
+
+**Legacy contract** over 534 pinned `/4` fact sets × 4 profiles = 2,136 assessments, both directions:
+- **104 assessments change.** They are on 32 of the 131 fact sets with complete counterparts. They carry a reassessment, so they become INPUT_CHANGED.
+- **The other 2,032 keep their exact fingerprints**, so they stay CURRENT.
+- **Fact sets without a complete counterpart:** zero changes.
+
+**What the 104 changes are:**
+
+| Change | Count | Why |
+|---|---|---|
+| Comparison state only, outcome unchanged (REJECT→REJECT 47, COMPATIBLE→COMPATIBLE 31, REVIEW→REVIEW 4) | 82 | Exact LE-01 states (N11) and clause identity (N10) |
+| REJECT → REVIEW | 11 | The rejection relied on a disputed clause (N12, the confirmed interpretation) |
+| COMPATIBLE → REVIEW | 11 | A counterpart discrepancy or unresolved counterpart content that `e21a711` compared as equivalent (N10, Dec 14 bilingual findings) is now material |
+
+These are the intended corrections. Stored jobs reach them only by the scoped INPUT_CHANGED re-triage; nothing is rewritten.
+
+**Named controls:**
+- `BIL.equivalent.required.fr` and `BIL.equivalent.fluent.de` stay CURRENT;
+- `BIL.unresolved.vague-level.fr` (native German) and `BIL.unresolved.alternative-in-group.fr` (native English) become INPUT_CHANGED with an unchanged outcome (IMMATERIAL → UNRESOLVED).
+
+### 5.3 Production-service transitions (§I.2; `tests/integration/language-reader-transitions.test.ts`, 17 tests)
+
+These use `createPreEvaluatorTriageService` on the test database:
+- **CURRENT** for equivalent wording, reordered equivalent clauses, reordered counterpart clauses, text naming no language, product languages and benefits classes.
+- **INPUT_CHANGED with an unchanged outcome** for: condition scope DACH → Swiss; preferred → optional; counterpart DIFFERS → UNRESOLVED; an uninterpreted mention of one language → another; written C1 → spoken C1.
+- **Stored `/4` facts:** the two named CURRENT controls, the two named INPUT_CHANGED controls, and facts without a counterpart staying CURRENT. A legitimate re-triage restores CURRENT.
+- **Nothing is written** during the staleness read, and nothing is evaluated.
+- **Inherited `language-fingerprint.test.ts`** (9) and `language-triage.test.ts` (5) also pass:
+  - confirmed-fact precedence;
+  - confirmed requirements in another order;
+  - profile changes;
+  - legitimate re-observation;
+  - unassessed byte-identical fingerprints;
+  - non-language components unchanged;
+  - a REJECT never admitted.
+
+### 5.4 Consumers, capture paths, UI, browser, Mode B
+
+- **Consumer unit tests** (`tests/unit/language-consumers.test.ts`): 7.
+- **Capture paths:** PATH 18/18 (all eight paths) and `language-persistence.test.ts` 4/4.
+- **Browser** (`pnpm test:e2e --project=language-eligibility --no-deps --retries=0 --workers=1 --reporter=line --timeout=90000`): 2/2 on A and 2/2 on B, with zero retries.
+  - This environment's web server needs more than Playwright's 60-second readiness window to compile. The dev server was therefore started beforehand with the same command and environment, and `/api/health` and `/profile` were warmed. No assertion was changed.
+- **Mode B** (`language-mode-b-batch.test.ts`): 25 unique reads, 12 Evaluate, 3 Needs Review, 10 Reject, zero semantic attempts. These are unchanged from the accepted batch.
+
+### 5.5 Detector, frozen evaluator and non-language preservation
+
+- **LV2 detector:** `language-detection-lv2.test.ts` (77) passes. The detector code is unchanged (`git diff e21a711` shows no change to `language-detection*`).
+- **Frozen evaluator subjects:**
+  - A: 38/38 byte-identical to `subjects-d876351.json.gz` (two of the 38 are Adzuna listings);
+  - B: 36/36, with exactly the two approved Adzuna exclusions.
+- **Populated-profile boundary** (`evaluator-language-boundary.test.ts`): the subject, every stage input, the stage selection and the versions are unchanged.
+- **No evaluator file changed.** The runtime diff from `e21a711` touches only language files in `packages/core` and `packages/normalization`, the two language UI components and the package exports.
+
+### 5.6 Differential and normalization baselines
+
+**`pnpm normalization:differential`** over the pinned 506-record corpus (real and synthetic fixtures):
+
+| Before → after | Compared | Missing / added | Changes | Unintended |
+|---|---|---|---|---|
+| `d876351` → P8 | 506 | 0 / 0 | 1,673 INTENDED | 0 |
+| `e21a711` → P8 | 506 | 0 / 0 | 514 INTENDED | 0 |
+
+**The 514 changes against `e21a711`:**
+- 506 are the reader version `/4` → `/5`;
+- the other 8 are paths of one record.
+
+**Semantic diff** (canonical expressions, triage and every other opportunity field): exactly one record changed. The real Working Nomads posting (RS05), which requires one of fa, km, mt, my or sl at "native or fluent", now keeps both levels as K4 alternatives instead of "fluent" alone.
+- **Triage changes:** none on any record.
+- **Other-field changes:** none.
+- **Review-rate measurement on this corpus:** unchanged (0 records moved into or out of Review).
+
+**Normalization baseline** (`tests/fixtures/normalization-baseline/non-linkedin.json.gz`), re-recorded:
+- 403 of 403 entries changed in representation (reader `/5` and its additive fields);
+- 1 changed semantically: `working-nomads#3`, the same RS05 K4 change.
+- It passes on A and B.
+
+### 5.7 Full suites and static checks
+
+| Check | A | B |
+|---|---|---|
+| Unit (`pnpm test`, oracle included) | 4,069 passed, 8 skipped, 1 failed* | 4,068 passed, 8 skipped, 1 failed* |
+| Integration (`pnpm test:integration --maxWorkers=1 --hookTimeout=65000 --testTimeout=120000`) | 658/658† | 657/657 |
+| Typecheck, lint | pass | pass |
+| Prisma validate | valid | valid |
+| Build (`pnpm build`) | pass | pass |
+| Word / Archive objects vs `20f7b18` | 90 objects, identical | 90 objects, identical |
+
+\* The one unit failure is the known linked-worktree limitation of `mode-b-diagnostics.test.ts` ("names the checked-out commit without running git"). `gitHead` cannot read a linked worktree's `.git` file. It is not a product defect and is unrelated to language.
+
+† On A's first full run, the 13 tests of `browser-driver.test.ts` and `linkedin-scriptless-real-pages.test.ts` failed at Chromium launch: the container lacked the browser revision the project's Playwright pins. After linking the pinned revision path to the preinstalled Chromium (an environment change only), the two files passed 13/13. B's full run then passed without failures.
+
+The one-test difference between A and B comes from WP1's Adzuna test changes on B. No language test differs.
+
+---
+
+## 6. Approved limitations (unchanged)
+
+- No complete real bilingual posting is retained (rev 2.1 §8.4 deferral). Bilingual coverage is synthetic and derived.
+- The excluded education posting is not used.
+- Bounded foreign interpretation only: no comprehensive multilingual parsing and no translation. Unrecognized foreign content stays UNCERTAIN.
+- The `gitHead` linked-worktree limitation (above).
+
+## 7. Restrictions observed
+
+None of the following happened:
+- paid calls, live retrieval, or acceptance-database or profile access;
+- migrations, a global rules bump, backfill, renormalization or re-evaluation;
+- changes to the evaluator, the detector, or the oracle's expectations;
+- WP0–WP6 work, Word updates, an integration merge or force pushes.
+
+The 82 pre-existing changes in the original cloud checkout are untouched.
+
+## 8. Codex focused independent P8 acceptance: suggested focus
+
+1. **Held-out evidence and targeted variations** against the `/5` reader on A: contextual recognition, coordination, conditions, foreign clauses.
+2. **The confirmed masking interpretation (N12)** and the exact comparison states (N11) on independent bilingual cases.
+3. **The historical contract:** pick stored `/4` facts with complete counterparts and confirm CURRENT ↔ unchanged assessment and INPUT_CHANGED ↔ changed assessment.
+4. **The four recorded interpretations** in §4 that are not literally fixed by the design (1, 2, 5, 6).
+5. **Spot-check B:** the language code is byte-identical to A.
+
+Reproduce with the commands in §5 on each branch tip. The evidence is in the test files named above and in the committed fixtures: the oracle under `tests/support/language-oracle/` and `tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz`.

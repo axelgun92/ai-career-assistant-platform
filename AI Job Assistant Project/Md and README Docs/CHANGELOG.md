@@ -1,5 +1,14 @@
 # Changelog
 
+## December 15, 2026: language requirement reader restructuring (P2–P8; not yet accepted)
+
+- Language requirements are read with the posting's structure: headings give a default, explicit wording overrides it, and incidental references (customers, markets, products, nationalities, benefits) never become requirements.
+- Levels, written and spoken wording, conditions, "either/or" groups and "native or fluent" alternatives stay attached to the language they belong to, in English and in the seven supported foreign languages.
+- Bilingual postings are compared clause by clause. A difference in one version is held for review only where it matters, and an agreed unmet requirement still rejects.
+- Unclear wording is kept and held for review where it could change the result, instead of being dropped.
+- Triage freshness follows meaning: rewording does not re-triage a job; a meaningful change does, even when the result is the same. Jobs saved earlier are re-triaged only when their result actually changes.
+- Versions: reader `language-requirements/5`; rules unchanged. No migration. The evaluator is unchanged.
+
 ## December 9, 2026: language eligibility generalized corrections and permanent standards (not yet accepted)
 
 - Bilingual postings: a foreign version is compared language by language. Swapped levels, a native requirement against a scale level, a negation in one clause only, and a required language the other version omits are now held for review, even when you meet both versions. Genuinely equivalent versions stay compatible, and differences only between preferred, optional and not-required wording cause no review.

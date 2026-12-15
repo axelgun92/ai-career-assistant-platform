@@ -4,6 +4,17 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language requirement reader restructuring: P2–P8 ready for Codex's focused independent acceptance (December 15, 2026)
+
+- **What:** P2–P8 implemented and verified against the accepted P1 gate (design revision 3, unchanged).
+- **Where:**
+  - candidate A `claude/language-eligibility-corrections-2026-12-09`;
+  - candidate B `claude/gallant-pasteur-y1ou3i` (same language commits by `cherry-pick -x`, plus WP0/WP1);
+  - P1 baseline `p1/language-reader-verification` at `39336c5`, unchanged.
+- **Results:** oracle 751/751 on both (identical per test); legacy contract both directions; production-service transitions 17/17; evaluator subjects 38/38 (A), 36/36 (B); integration 658/658 (A), 657/657 (B); browser 2/2; differential 0 unintended.
+- **Read:** `AI Job Assistant Project/Md and README Docs/LANGUAGE_READER_RESTRUCTURING_P2_P8.md` (§5 commands and results, §4 recorded interpretations, §8 suggested acceptance focus).
+- **Not done:** no integration merge, no acceptance-database change, no WP0–WP6 work, no Word update.
+
 ## Language requirement reader restructuring: P1 verification design for Codex review (December 15, 2026)
 
 **Revision 3 (December 15, 2026, after Codex's confirmation of revision 2):** the three remaining items are corrected. C2 and C3 stay closed.

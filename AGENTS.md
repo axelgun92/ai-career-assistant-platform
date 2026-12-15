@@ -52,6 +52,8 @@ Project documentation lives in the folders below. There is no `docs/` folder; us
 | Pending spec amendments (provisional; consolidated into the PRD/TDDs after acceptance) | `AI Job Assistant Project/Md and README Docs/PENDING_SPEC_AMENDMENTS.md` |
 | Implementation ledger (current workstream recovery record) | `AI Job Assistant Project/Md and README Docs/IMPLEMENTATION_LEDGER.md` |
 | Language requirement traceability matrix | `AI Job Assistant Project/Md and README Docs/LANGUAGE_REQUIREMENT_TRACEABILITY.md` |
+| Language reader verification design (P1, accepted Dec 15, 2026; binding acceptance gate) | `AI Job Assistant Project/Md and README Docs/LANGUAGE_READER_VERIFICATION_DESIGN.md` |
+| Language reader restructuring P2–P8 implementation and verification record | `AI Job Assistant Project/Md and README Docs/LANGUAGE_READER_RESTRUCTURING_P2_P8.md` |
 | Real-world evidence sets (original evidence, manifests, provenance) | `tests/fixtures/real-evidence/` |
 | Repository README | `README.md` (repository root) |
 
@@ -274,6 +276,17 @@ After meaningful completed work, update `AI Job Assistant Project/Md and README 
 - what is next;
 - important decisions;
 - known issues or unresolved items.
+
+### Claude–Codex workflow (approved by Alex, December 15, 2026; permanent)
+
+- **Roles:** Claude is the primary architecture, implementation, comprehensive testing, documentation and repository maintenance agent. Codex performs focused independent verification at significant, high-risk milestones and the necessary local operations (for example on Alex's machine).
+- **Scope of verification:** verification assesses the approved requirements and acceptance criteria and does not introduce new ones. A finding blocks only when it is reproducible, material and in scope.
+- **Disagreements:** resolved through approved specifications, reproducible evidence and actual behaviour. Architectural preference alone does not justify replacing a compliant implementation.
+- **Repeat audits:** verified functionality is not re-audited unless a later change affects it.
+- **Blockers:** safely handled unusual inputs and approved limitations are not automatically blockers; Review on genuinely unsettled meaning is not a defect.
+- **Implementation:** correct systemic mechanisms, not examples; keep reusable industry-independent core functionality and configurable career-specific behaviour.
+- **Routine handoffs:** an authorized multi-phase implementation runs to its acceptance checkpoint without routine intermediate Codex reviews. Stop only for a genuinely material specification conflict, architectural constraint or scope decision.
+- **Closure and scope:** close a workstream once its approved acceptance criteria are met; scope expansions need Alex's explicit approval.
 
 ## Source / Retrieval Rule
 

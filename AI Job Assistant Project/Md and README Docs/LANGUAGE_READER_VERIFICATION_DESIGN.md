@@ -1,5 +1,7 @@
 # Language Requirement Reader: P1 Verification Design and Baseline
 
+> **Status (December 15, 2026):** P1 revision 3 was **accepted and closed** by Alex and ChatGPT and is the binding acceptance gate. P2–P8 are implemented and verified against this gate without any change to it; see `LANGUAGE_READER_RESTRUCTURING_P2_P8.md`. Not yet independently accepted. The status notes below describe P1 as written.
+
 **Revision 3 (December 15, 2026):** the final targeted corrections after Codex's confirmation of revision 2:
 - **Disputes masked per clause:** never per language.
 - **Exact LE-01 comparison states:** unresolved content is never EQUIVALENT.

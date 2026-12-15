@@ -160,3 +160,11 @@ This assignment's commits, on the language-only branch:
 - Runtime code: none changed.
 
 **Next action:** STOPPED after P1 revision 3. Waiting for Alex's authorization of P2–P8.
+
+**P2–P8 (December 15, 2026, after P1 acceptance and the consolidated authorization):**
+- Implemented on candidate A in four traceable commits (P5–P6 core `e1f8e31`, P2–P4 normalization `663692d`, P7 consumers `90b2c0f`, P8 tests and baseline `75ec66b`) plus records; synchronized to candidate B by `cherry-pick -x` together with the three P1 commits, without conflicts.
+- Gate results, commands and evidence: `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §5. Oracle 751/751 on both candidates, identical per test.
+- No runtime change outside the language reader, comparison, eligibility, fingerprint, confirmed facts and the two language UI components. Detector and evaluator unchanged.
+- WP0/WP1 stay only on B and unaccepted; WP2–WP6 paused.
+
+**Next action:** STOPPED after P8. Codex's focused independent P8 acceptance, then Alex's decision. No integration publication.

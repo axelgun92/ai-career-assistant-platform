@@ -1,5 +1,13 @@
 # Current Progress
 
+## Language requirement reader restructuring: P2–P8 implemented and verified (December 15, 2026; not accepted)
+
+- **Authorization:** P1 accepted and closed; P2–P8 authorized as one assignment (Option 2, fail-closed, K1–K8, L1–L5, the confirmed disputed-requirement interpretation).
+- **Implemented:** typed document structure and mention roles (P2); one constituent interpreter and the shared `/5` representation (P3); the seven bounded foreign locales into the same representation (P4); clause-level comparison with exact LE-01 states and per-clause masking (P5); the semantic fingerprint with scoped historical reassessment through a frozen, private `e21a711` module (P6); confirmed facts and the opportunity page (P7).
+- **Verified (P8):** oracle 751/751 on both candidates (accepted baseline 274/720); self-tests 53/53; legacy contract both directions (104 of 2,136 pinned assessments reassessed, 2,032 unchanged); production-service transitions 17/17; frozen evaluator subjects 38/38 (A) and 36/36 (B); Mode B unchanged; differential 0 unintended (one semantic change: RS05 level alternatives); integration 658/658 (A) and 657/657 (B); browser 2/2 on both; typecheck, lint, Prisma, builds pass.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md`.
+- **Next:** Codex's focused independent P8 acceptance, then Alex's decision. Nothing is published to integration; WP0/WP1 stay unaccepted on B; WP2–WP6 stay paused.
+
 ## Language requirement reader restructuring: P1 verification design (December 15, 2026; not implemented; not accepted)
 
 - **Approval:** Alex approved Option 2 (a deterministic layered restructuring with one shared requirement representation and a fail-closed uncertainty contract) and decisions K1–K8.
