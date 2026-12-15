@@ -6,6 +6,20 @@ Technical and semantic acceptance is approved; the evaluator is frozen. Preserve
 
 ## Language requirement reader restructuring: P1 verification design for Codex review (December 15, 2026)
 
+**Revision 2 (December 15, 2026, after Codex's independent P1 review):**
+- **Accepted findings and their corrections** (Alex and ChatGPT accepted all four):
+  - **C1:** the bilingual oracle now keeps clause identity and evaluates unresolved content within its own group.
+  - **C2:** the post-list scale follows the December 9 amendment (English unspecified, German C1).
+  - **C3:** condition identity keeps kind, negation, established scope and word order; the sorted-word key is replaced.
+  - **C4:** fingerprint inputs are reconciled. Uninterpreted mention sets stay as inputs; genuinely incidental references are not inputs.
+- The historical pin now compares whole assessments.
+- The P8 production-service transitions and the reader-level check of the seven foreign cue readers are fixed in the gate.
+- L1–L5 are resolved.
+- **Baseline at `e21a711`:** 711 checks, 275 pass.
+- No unresolved material issue.
+- **Readiness:** ready for Alex's authorization of P2–P8.
+- **Where:** branch `p1/language-reader-verification` (remote holding branch). See the design document §O for the finding → correction → evidence mapping.
+
 **Status:**
 - Alex approved Option 2 (a deterministic layered restructuring with one shared representation, fail-closed) and decisions K1–K8.
 - **P1 (verification first) is complete. P2–P8 are not started.** Nothing is implemented, accepted or published.

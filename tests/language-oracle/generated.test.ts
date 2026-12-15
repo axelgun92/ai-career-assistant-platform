@@ -12,7 +12,7 @@
 // Evidence class: independently constructed synthetic cases.
 import { describe, expect, it } from "vitest";
 import { englishCases, type Case } from "../support/language-oracle/english";
-import { eligibilityMismatches, fingerprintGroups, log, representationMismatches } from "../support/language-oracle/harness";
+import { conditionScopeMismatches, eligibilityMismatches, fingerprintGroups, log, representationMismatches } from "../support/language-oracle/harness";
 import { hasUnresolved, identityOf, normalizeSpec } from "../support/language-oracle/spec";
 import { expressionOf, fingerprint, observe, project, read } from "../support/language-oracle/sut";
 
@@ -42,10 +42,13 @@ for (const item of englishCases) {
 
     if (item.family !== "INC" && item.family !== "POL") {
       // Three separate additions, recorded separately so each mechanism is
-      // visible: text naming no language (outcome and fingerprint
-      // unchanged), a company/product sentence naming languages, and a
-      // benefits item naming a language (outcome and requirement
-      // representation unchanged; notes and mentions are approved inputs).
+      // visible: text naming no language, a company/product sentence naming
+      // languages, and a benefits item naming a language. All three are
+      // genuinely incidental in an English-only posting: outcome,
+      // representation and fingerprint stay unchanged (C4). A note or a
+      // mention is a fingerprint input only where a decision reads it: notes
+      // in a counterpart comparison, mentions of uninterpreted non-English
+      // content (fingerprint-inputs.test.ts); neither applies here.
       const base = item.realisations[0]!;
       const identity = (facts: ReturnType<typeof read>) => {
         const projected = project(expressionOf(facts));
@@ -53,8 +56,8 @@ for (const item of englishCases) {
       };
       for (const [property, addition, fingerprintInvariant] of [
         ["invariance-unnamed", unnamedAddition, true],
-        ["invariance-named-company", namedCompany, false],
-        ["invariance-named-benefits", namedBenefits, false],
+        ["invariance-named-company", namedCompany, true],
+        ["invariance-named-benefits", namedBenefits, true],
       ] as const) {
         it(property, () => {
           const mismatches: string[] = [];
@@ -101,4 +104,14 @@ describe("[contrast] different semantic identity → different fingerprint", () 
       expect(mismatches).toEqual([]);
     });
   }
+});
+
+// Condition scope identity (C3): one stored scope per specified condition,
+// across every conditional case and realisation.
+describe("[CND/condition-scope-identity] conditions keep target, kind, negation and relationship", () => {
+  it("one-to-one between specified conditions and stored scopes", () => {
+    const mismatches = conditionScopeMismatches(englishCases.filter((item) => item.family === "CND" || item.id === "POL.german-one-of-markets"));
+    log({ suite: "generated", family: "CND", construct: "condition-scope-identity", id: "CND", property: "condition-identity", mismatches });
+    expect(mismatches).toEqual([]);
+  });
 });

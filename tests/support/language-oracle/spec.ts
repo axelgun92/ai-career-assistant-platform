@@ -27,12 +27,30 @@ export type Level =
   | { kind: "CEFR"; level: "B1" | "B2" | "B2+" | "C1" | "C2" }
   | { kind: "TERM"; term: "fluent" | "conversational" | "business" | "excellent" | "near-native" | "basic" };
 
+// The semantic identity of a condition (K2; C3 correction, December 15):
+// kind, negation, whether its scope is established, and the scope itself.
+// An established scope is a canonical target ("region:dach"); an
+// unestablished one keeps the condition's own clause, normalized but in its
+// original word order, so a reversed relationship ("A follows B" vs "B
+// follows A") is a different condition and nothing is invented. The oracle
+// states meaning; it never derives identity from sorted words.
 export interface Condition {
-  // Canonical scope key of the condition: what the requirement's
-  // applicability depends on (K2: semantic identity of the condition, not its
-  // wording). E.g. "assignment:region:dach".
   target: string;
+  kind?: "ASSIGNMENT" | "DUTY_SCOPE" | "OTHER";
+  negated?: boolean;
+  established?: boolean;
 }
+export const condition = (target: string, options: { kind?: Condition["kind"]; negated?: boolean } = {}): Condition => ({ target, kind: options.kind ?? "ASSIGNMENT", negated: options.negated ?? false, established: true });
+export function unestablishedCondition(clause: string, options: { kind?: Condition["kind"]; negated?: boolean } = {}): Condition {
+  const normalized = clause
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^(if|when|should|whenever)\s+/, "");
+  return { target: normalized, kind: options.kind ?? "OTHER", negated: options.negated ?? false, established: false };
+}
+export const conditionKey = (value: Condition) => `${value.kind ?? "ASSIGNMENT"}:${value.negated ? "not:" : ""}${value.established === false ? "unestablished:" : ""}${value.target}`;
 
 export type SpecNode =
   | { t: "lang"; lang: string; strength: Strength; levels: Level[]; modality: Modality; condition: Condition | null }
@@ -95,16 +113,21 @@ export function normalizeSpec(node: SpecNode): SpecNode {
   return { t: node.t, children: unique };
 }
 
-export function identityOf(node: SpecNode | null): string {
+// `abstractConditions` renders a condition by its kind, negation and whether
+// its scope is established, without the scope itself: representation checks
+// use it so no key format is imposed on the implementation; scope identity is
+// checked separately as a one-to-one correspondence (harness.ts).
+export function identityOf(node: SpecNode | null, options: { abstractConditions?: boolean } = {}): string {
   if (!node) return "NONE_STATED";
   if (node.t === "lang") {
     const levels = [...new Set(node.levels.map(levelKey))].sort().join("|");
-    return `L(${node.lang},${node.strength},${levels},${node.modality},${node.condition ? node.condition.target : "-"})`;
+    const scope = !node.condition ? "-" : options.abstractConditions ? `C(${node.condition.kind ?? "ASSIGNMENT"},${node.condition.negated ? "not" : "pos"},${node.condition.established === false ? "unestablished" : "established"})` : conditionKey(node.condition);
+    return `L(${node.lang},${node.strength},${levels},${node.modality},${scope})`;
   }
   if (node.t === "unresolved") {
-    return `U(${node.readings ? node.readings.map(identityOf).sort().join(";") : "?"})`;
+    return `U(${node.readings ? node.readings.map((reading) => identityOf(reading, options)).sort().join(";") : "?"})`;
   }
-  const children = node.children.map(identityOf);
+  const children = node.children.map((child) => identityOf(child, options));
   // Identity is only meaningful on normalized specs; sort here so callers
   // that forget to normalize still compare unordered members correctly.
   return `${node.t.toUpperCase()}[${children.sort().join(",")}]`;

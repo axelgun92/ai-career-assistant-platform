@@ -5,7 +5,7 @@
 // class, never as aggregate counts (K6).
 import { appendFileSync } from "node:fs";
 import { expectedOutcome, type Expected, type ReasonClass } from "./evaluate";
-import { hasUnresolved, identityOf, normalizeSpec, type OracleProfile, type PostingSpec } from "./spec";
+import { conditionKey, hasUnresolved, identityOf, normalizeSpec, type OracleProfile, type PostingSpec, type SpecNode } from "./spec";
 import { expressionOf, fingerprint, observe, project, read } from "./sut";
 
 const reasonCode: Record<Exclude<ReasonClass, null>, string> = {
@@ -37,12 +37,16 @@ export function eligibilityMismatches(spec: PostingSpec, realisations: Array<{ i
   return mismatches;
 }
 
+// Representation: the projected expression equals the spec. Condition scopes
+// are compared abstractly here (kind, negation, established or not), so no
+// key format is imposed; scope identity is checked by
+// conditionScopeMismatches as a one-to-one correspondence.
 export function representationMismatches(spec: PostingSpec, realisations: Array<{ id: string; text: string }>): string[] {
-  const expected = identityOf(spec.root ? normalizeSpec(spec.root) : null);
+  const expected = identityOf(spec.root ? normalizeSpec(spec.root) : null, { abstractConditions: true });
   const mismatches: string[] = [];
   for (const realisation of realisations) {
     const projected = project(expressionOf(read(realisation.text)));
-    const observed = identityOf(projected ? normalizeSpec(projected) : null);
+    const observed = identityOf(projected ? normalizeSpec(projected) : null, { abstractConditions: true });
     if (observed !== expected) mismatches.push(`${realisation.id}: expected ${expected}, got ${observed}`);
   }
   return mismatches;
@@ -62,4 +66,34 @@ export function fingerprintGroups(realisations: Array<{ id: string; text: string
 export function log(check: { suite: string; family: string; construct: string; id: string; property: string; mismatches: string[] }) {
   const target = process.env.ORACLE_DETAIL;
   if (target) appendFileSync(target, `${JSON.stringify({ ...check, pass: check.mismatches.length === 0 })}\n`);
+}
+
+function conditionsOf(node: SpecNode | null): string[] {
+  if (!node) return [];
+  if (node.t === "lang") return node.condition ? [conditionKey(node.condition)] : [];
+  if (node.t === "unresolved") return (node.readings ?? []).flatMap(conditionsOf);
+  return node.children.flatMap(conditionsOf);
+}
+// Condition scope identity (K2, C3): across every realisation of a set of
+// cases, each specified condition maps to exactly one stored scope and each
+// stored scope to exactly one specified condition. Equivalent wordings must
+// share a scope; different conditions (target, kind, negation, relationship
+// direction) must not.
+export function conditionScopeMismatches(cases: Array<{ spec: PostingSpec; realisations: Array<{ id: string; text: string }> }>): string[] {
+  const forward = new Map<string, Set<string>>();
+  const backward = new Map<string, Set<string>>();
+  for (const item of cases) {
+    const expected = [...new Set(conditionsOf(item.spec.root))];
+    if (expected.length !== 1) continue;
+    for (const realisation of item.realisations) {
+      const observed = [...new Set(conditionsOf(project(expressionOf(read(realisation.text)))))];
+      const key = observed.length === 1 ? observed[0]! : `none-or-several(${observed.join("|")}) @ ${realisation.id}`;
+      forward.set(expected[0]!, new Set([...(forward.get(expected[0]!) ?? []), key]));
+      backward.set(key, new Set([...(backward.get(key) ?? []), expected[0]!]));
+    }
+  }
+  const mismatches: string[] = [];
+  for (const [spec, scopes] of forward) if (scopes.size > 1) mismatches.push(`${spec} is stored as ${scopes.size} different scopes: ${[...scopes].join(" / ")}`);
+  for (const [scope, specs] of backward) if (specs.size > 1) mismatches.push(`stored scope ${scope} conflates ${[...specs].join(" / ")}`);
+  return mismatches;
 }
