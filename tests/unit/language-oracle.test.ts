@@ -258,3 +258,33 @@ describe("oracle independence (K6)", () => {
     }
   });
 });
+
+describe("oracle P8 extension: repeated clauses and unestablished conditions (for Codex's review)", () => {
+  const b2 = lang("de", "REQUIRED", { levels: [cefr("B2")] });
+  const c1 = lang("de", "REQUIRED", { levels: [cefr("C1")] });
+  const counterpart = posting(all(any(c1, lang("fr")), any(b2, lang("es"))));
+  const orderings = [all(any(b2, lang("fr")), any(b2, lang("es"))), all(any(lang("es"), b2), any(lang("fr"), b2))];
+  it("masks only the occurrence the counterpart does not restate, in every ordering", () => {
+    for (const english of orderings) {
+      expect(compareVersions(posting(english), counterpart).disputedClauses).toHaveLength(1);
+      expect(compareVersions(posting(english), counterpart).disputedClauses[0]).toMatch(/#any\[/);
+      // French, no German, no Spanish: the undisputed Spanish group is unmet.
+      expect(expectedBilingual(posting(english), counterpart, profile("fr", has("en"), has("fr")))).toMatchObject({ status: "REJECT", state: "DIFFERS" });
+      // Spanish, no German, no French: only the disputed occurrence's group is at stake.
+      expect(expectedBilingual(posting(english), counterpart, profile("es", has("en"), has("es"))).status).toBe("REVIEW");
+    }
+  });
+  it("disputes every occurrence when which one differs is not established", () => {
+    const english = posting(all(any(b2, lang("fr")), any(b2, lang("es"))));
+    expect(compareVersions(english, posting(all(any(c1, lang("it")), any(c1, lang("pt"))))).disputedClauses.some((key) => key.endsWith("#*") || key.includes("#any"))).toBe(true);
+  });
+  it("identical or different unestablished condition scopes are unresolved, never equivalent or disputed", () => {
+    const pilot = lang("de", "REQUIRED", { condition: unestablishedCondition("if the rollout follows the pilot") });
+    const reversed = lang("de", "REQUIRED", { condition: unestablishedCondition("if the pilot follows the rollout") });
+    expect(compareVersions(posting(pilot), posting(pilot))).toMatchObject({ disputed: [], unresolved: true });
+    expect(compareVersions(posting(pilot), posting(reversed))).toMatchObject({ disputed: [], unresolved: true });
+    const dach = lang("de", "REQUIRED", { condition: condition("region:dach") });
+    expect(compareVersions(posting(dach), posting(dach))).toMatchObject({ disputed: [], unresolved: false });
+    expect(compareVersions(posting(dach), posting(lang("de", "REQUIRED", { condition: condition("country:ch") }))).disputed).toEqual(["de"]);
+  });
+});

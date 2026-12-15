@@ -218,6 +218,47 @@ function mandatoryOnly(node: SpecNode | null): SpecNode | null {
 }
 // The nearest common group operator between every pair of mandatory clauses,
 // keyed by clause identity (not by language).
+// P8 extension (identified for Codex's review; independent of production):
+// the English version can state the same clause more than once, in different
+// groups ("(German B2 or French) and (German B2 or Spanish)"). Each such
+// occurrence is identified by its nearest group: the group's operator and its
+// other mandatory members. The counterpart restates an occurrence when it
+// states the same clause in a group with the same operator and the same
+// other members. Clauses that occur once keep the revision 3 rules.
+interface ClauseOccurrence {
+  leaf: Leaf;
+  key: string;
+  group: string;
+}
+function occurrences(node: SpecNode | null): ClauseOccurrence[] {
+  const found: ClauseOccurrence[] = [];
+  const membersOf = (group: Extract<SpecNode, { t: "all" | "any" }>): SpecNode[] => group.children.flatMap((child) => (child.t === group.t ? membersOf(child) : [child]));
+  const visit = (current: SpecNode, group: string) => {
+    if (current.t === "lang") {
+      if (current.strength === "REQUIRED") found.push({ leaf: current, key: clauseKey(current), group });
+      return;
+    }
+    if (current.t === "unresolved") return;
+    const members = membersOf(current);
+    members.forEach((member, index) => {
+      const others = members
+        .filter((_, other) => other !== index)
+        .map((other) => mandatoryOnly(other))
+        .filter((other): other is SpecNode => other !== null)
+        .map((other) => identityOf(normalizeSpec(other)))
+        .sort();
+      visit(member, `${current.t}[${others.join(",")}]`);
+    });
+  };
+  if (node) visit(node, "root");
+  return found;
+}
+const repeatedKeys = (node: SpecNode | null) => {
+  const counts = new Map<string, number>();
+  for (const item of occurrences(node)) counts.set(item.key, (counts.get(item.key) ?? 0) + 1);
+  return new Set([...counts].filter(([, count]) => count > 1).map(([key]) => key));
+};
+
 function relations(node: SpecNode | null): Map<string, Op> {
   const result = new Map<string, Op>();
   const leaves: Array<{ key: string; path: Array<{ op: Op; id: number }> }> = [];
@@ -251,18 +292,33 @@ function relations(node: SpecNode | null): Map<string, Op> {
 // another clause for the same language, keeps its effect. A disputed
 // requirement therefore never rejects on its own, and an undisputed unmet
 // requirement still does.
-function mask(node: SpecNode | null, disputed: Map<string, number>): SpecNode | null {
-  if (!node) return null;
-  if (node.t === "lang") {
-    if (node.strength !== "REQUIRED") return node;
-    const key = clauseKey(node);
-    const remaining = disputed.get(key) ?? 0;
-    if (remaining <= 0) return node;
-    disputed.set(key, remaining - 1);
-    return { t: "unresolved", readings: null, why: "disputed" };
-  }
-  if (node.t === "unresolved") return node;
-  return { t: node.t, children: node.children.map((child) => mask(child, disputed)!).filter(Boolean) };
+// A repeated clause is masked by occurrence (`key#group`), or every
+// occurrence (`key#*`) when which one is disputed is not established (P8
+// extension).
+function mask(root: SpecNode | null, disputed: Map<string, number>): SpecNode | null {
+  // The same leaf object can stand in several places: its groups are taken
+  // in visiting order (both walks are depth-first, left to right).
+  const groups = new Map<Leaf, string[]>();
+  for (const item of occurrences(root)) groups.set(item.leaf, [...(groups.get(item.leaf) ?? []), item.group]);
+  const take = (id: string) => {
+    const remaining = disputed.get(id) ?? 0;
+    if (remaining <= 0) return false;
+    disputed.set(id, remaining - 1);
+    return true;
+  };
+  const visit = (node: SpecNode | null): SpecNode | null => {
+    if (!node) return null;
+    if (node.t === "lang") {
+      if (node.strength !== "REQUIRED") return node;
+      const key = clauseKey(node);
+      const group = groups.get(node)?.shift() ?? "";
+      if (disputed.has(`${key}#*`) || take(`${key}#${group}`) || take(key)) return { t: "unresolved", readings: null, why: "disputed" };
+      return node;
+    }
+    if (node.t === "unresolved") return node;
+    return { t: node.t, children: node.children.map((child) => visit(child)!).filter(Boolean) };
+  };
+  return visit(root);
 }
 const resolved = (result: Result) => result === "MET" || result === "NA";
 
@@ -287,6 +343,9 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
   const disputedClauses: string[] = [];
   let unresolvedClauses = false;
   let immaterial = false;
+  const ourOccurrences = occurrences(english.root);
+  const theirOccurrences = occurrences(theirsRoot);
+  const repeated = new Set([...repeatedKeys(english.root), ...repeatedKeys(theirsRoot)]);
   for (const code of new Set([...ours, ...theirs].map((leaf) => leaf.lang))) {
     const ourMandatory = ours.filter((leaf) => leaf.lang === code && leaf.strength === "REQUIRED");
     const theirMandatory = theirs.filter((leaf) => leaf.lang === code && leaf.strength === "REQUIRED");
@@ -299,8 +358,12 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
     const remainingOurs: Leaf[] = [];
     for (const leaf of ourMandatory) {
       const index = remainingTheirs.findIndex((other) => clauseKey(other) === clauseKey(leaf));
-      if (index >= 0) remainingTheirs.splice(index, 1);
-      else remainingOurs.push(leaf);
+      if (index >= 0) {
+        remainingTheirs.splice(index, 1);
+        // P8 extension: the same words do not establish a condition whose
+        // scope neither version establishes; the clauses stay unresolved.
+        if (leaf.condition && leaf.condition.established === false) unresolvedClauses = true;
+      } else remainingOurs.push(leaf);
     }
     // A level stated in one version only is unresolved, not a difference
     // (LE-01 amendment).
@@ -312,12 +375,46 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
         unresolvedClauses = true;
       }
     }
+    // P8 extension (the recorded interpretation Codex confirmed): two clauses
+    // that differ only in a condition scope that either version does not
+    // establish are unresolved, not a difference — the scope's meaning is
+    // open.
+    const withoutScope = (leaf: Leaf) => clauseKey({ ...leaf, condition: leaf.condition ? { target: "", kind: "OTHER", negated: false, established: true } : null });
+    for (const leaf of [...remainingOurs]) {
+      if (!leaf.condition) continue;
+      const index = remainingTheirs.findIndex((other) => other.condition && withoutScope(other) === withoutScope(leaf) && (other.condition.established === false || leaf.condition!.established === false));
+      if (index >= 0) {
+        remainingTheirs.splice(index, 1);
+        remainingOurs.splice(remainingOurs.indexOf(leaf), 1);
+        unresolvedClauses = true;
+      }
+    }
     // Unmatched clauses on either side are material differences; only the
     // English version's unmatched clauses are masked (the counterpart's own
     // extra requirement has nothing to mask in the English expression).
     if (remainingOurs.length || remainingTheirs.length) {
       disputed.add(code);
-      disputedClauses.push(...remainingOurs.map(clauseKey));
+      for (const key of new Set(remainingOurs.map(clauseKey))) {
+        const count = remainingOurs.filter((leaf) => clauseKey(leaf) === key).length;
+        if (!repeated.has(key)) {
+          for (let index = 0; index < count; index += 1) disputedClauses.push(key);
+          continue;
+        }
+        // A repeated clause: the occurrences the counterpart does not restate
+        // in the same group are the disputed ones; if that does not single
+        // out exactly the disputed number, every occurrence is disputed.
+        const theirGroups = theirOccurrences.filter((item) => item.key === key).map((item) => item.group);
+        const unrestated = ourOccurrences
+          .filter((item) => item.key === key)
+          .filter((item) => {
+            const index = theirGroups.indexOf(item.group);
+            if (index < 0) return true;
+            theirGroups.splice(index, 1);
+            return false;
+          });
+        if (unrestated.length === count) disputedClauses.push(...unrestated.map((item) => `${key}#${item.group}`));
+        else disputedClauses.push(`${key}#*`);
+      }
       continue;
     }
     if (!ourMandatory.length && !theirMandatory.length) {
@@ -326,11 +423,13 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
     }
   }
   // One-of versus all-of between the same mandatory clauses: both clauses of
-  // a pair whose relationship differs are disputed.
+  // a pair whose relationship differs are disputed. Clauses stated more than
+  // once are compared through their groups instead (P8 extension).
   const ourRelations = relations(english.root);
   for (const [pair, op] of relations(theirsRoot)) {
     const other = ourRelations.get(pair);
     if (!other || other === op) continue;
+    if (pair.split(" & ").some((key) => repeated.has(key))) continue;
     for (const key of pair.split(" & ")) {
       if (!disputedClauses.includes(key)) disputedClauses.push(key);
       const leaf = ours.find((item) => clauseKey(item) === key);
@@ -344,7 +443,15 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
     const left = mandatoryOnly(english.root);
     const right = mandatoryOnly(theirsRoot);
     if (identityOf(left ? normalizeSpec(left) : null) !== identityOf(right ? normalizeSpec(right) : null)) {
-      throw new Error(`oracle: structural difference not explained by clause or relationship comparison: ${identityOf(left)} vs ${identityOf(right)}`);
+      // P8 extension: repeated clauses grouped differently, with the same
+      // clauses: which occurrence differs is not established.
+      if (repeated.size) {
+        for (const key of repeated) {
+          disputedClauses.push(`${key}#*`);
+          const leaf = ours.find((item) => clauseKey(item) === key);
+          if (leaf) disputed.add(leaf.lang);
+        }
+      } else throw new Error(`oracle: structural difference not explained by clause or relationship comparison: ${identityOf(left)} vs ${identityOf(right)}`);
     }
   }
   return { disputed: [...disputed].sort(), disputedClauses: disputedClauses.sort(), unresolved: unresolvedClauses || openNodes.length > 0, immaterial };
