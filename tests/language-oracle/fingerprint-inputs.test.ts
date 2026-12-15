@@ -11,13 +11,17 @@
 //     legitimate input);
 //   - the base posting's own requirements are unaffected.
 // Evidence class: independently constructed synthetic cases (fr, de, es).
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { bilingual, counterparts } from "../support/bilingual-postings";
 import { expectedAcceptedNonEnglishOnly, expectedWithUninterpretedMention } from "../support/language-oracle/evaluate";
 import { document } from "../support/language-oracle/documents";
 import { log } from "../support/language-oracle/harness";
 import { accepting, has, lang, posting, profile, type PostingSpec } from "../support/language-oracle/spec";
 import { fingerprint, observe, read, requirementFingerprint } from "../support/language-oracle/sut";
+
+// The oracle suites run in the default unit suite (design §I.1); their
+// generated checks take longer than the default per-test timeout.
+vi.setConfig({ testTimeout: 120_000 });
 
 interface Portion {
   locale: string;

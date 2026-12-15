@@ -4,11 +4,15 @@
 // state. Reordered equivalent counterparts must also keep one fingerprint.
 // Evidence class: independently constructed synthetic cases (approved
 // deferral: no complete real bilingual posting is retained).
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectedBilingual } from "../support/language-oracle/evaluate";
 import { bilingualCases } from "../support/language-oracle/foreign";
 import { log } from "../support/language-oracle/harness";
 import { fingerprint, observe, read } from "../support/language-oracle/sut";
+
+// The oracle suites run in the default unit suite (design §I.1); their
+// generated checks take longer than the default per-test timeout.
+vi.setConfig({ testTimeout: 120_000 });
 
 for (const item of bilingualCases) {
   describe(`[BIL/${item.construct}] ${item.id}`, () => {

@@ -1,9 +1,8 @@
 // Language requirement reader verification gate (P1, December 15, 2026):
 // the oracle-driven generated, bilingual, real-evidence and capture-path
-// suites. Run with `pnpm test:language-oracle`. Kept out of the default unit
-// suite while the restructuring (P2–P7) is in progress: at the P1 baseline
-// it records the known defects as failures. P8 moves it into the unit suite
-// as a binding gate (LANGUAGE_READER_VERIFICATION_DESIGN.md §I).
+// suites. Run on their own with `pnpm test:language-oracle`; from P8 they
+// are also part of the default unit suite, as a binding gate
+// (LANGUAGE_READER_VERIFICATION_DESIGN.md §I.1).
 import { defineConfig } from "vitest/config";
 import base from "./vitest.config";
 

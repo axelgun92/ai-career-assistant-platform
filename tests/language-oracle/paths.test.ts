@@ -5,7 +5,7 @@
 // Mode B; manual entry and pasted posting) and must give the same language
 // facts and outcome as the manual path. The mechanics are those of
 // tests/unit/language-path-parity.test.ts (WP-L4).
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   extensionCaptureSchema,
   extensionCaptureSchemaVersion,
@@ -23,6 +23,10 @@ import { bilingualCases } from "../support/language-oracle/foreign";
 import { log } from "../support/language-oracle/harness";
 import { has, profile } from "../support/language-oracle/spec";
 import { toProductionProfile } from "../support/language-oracle/sut";
+
+// The oracle suites run in the default unit suite (design §I.1); their
+// generated checks take longer than the default per-test timeout.
+vi.setConfig({ testTimeout: 120_000 });
 
 const retrieved = createRetrievedOpportunityNormalizer();
 const manual = createManualOpportunityNormalizer();

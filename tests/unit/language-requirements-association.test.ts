@@ -184,17 +184,19 @@ describe("association is per language, in every complete counterpart language", 
     const posting = bilingual("German at B2 level is required.", french, "Allemand de niveau opérationnel obligatoire.");
     // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
     expect(pick(assess(posting, germanB2))).toMatchObject({ status: "REVIEW", codes: ["language-requirements-not-interpreted"], states: ["UNRESOLVED"] });
-    // A native speaker meets any reading: no outcome changes.
+    // A native speaker meets any reading: no outcome changes, but
+    // equivalence is still not established (LE-01 state contract, N11).
     // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
-    expect(pick(assess(posting, germanNative))).toMatchObject({ status: "COMPATIBLE", states: ["IMMATERIAL"] });
+    expect(pick(assess(posting, germanNative))).toMatchObject({ status: "COMPATIBLE", states: ["UNRESOLVED"] });
   });
 
   it("a level stated in one version only is unresolved, and reviewed only when it could change the outcome", () => {
     const posting = bilingual("German at C1 level is required.", french, "Allemand obligatoire.");
     // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
     expect(pick(assess(posting, germanC1))).toMatchObject({ status: "REVIEW", states: ["UNRESOLVED"] });
+    // Unresolved without effect stays UNRESOLVED (LE-01 state contract, N11).
     // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
-    expect(pick(assess(posting, germanNative))).toMatchObject({ status: "COMPATIBLE", states: ["IMMATERIAL"] });
+    expect(pick(assess(posting, germanNative))).toMatchObject({ status: "COMPATIBLE", states: ["UNRESOLVED"] });
   });
 
   it("a modality phrase in the counterpart binds to its language", () => {
@@ -205,13 +207,15 @@ describe("association is per language, in every complete counterpart language", 
 
   it("facts written by reader /3 (no associations) are never read as associated", () => {
     const facts = readLanguageFacts({ description: bilingual("English at B2 level and German at C1 level are required.", french, "Anglais niveau B2 et allemand niveau C1 obligatoires."), observedAt: null });
-    const requirements = facts.languageRequirements as { reader: string; uninterpreted: Array<{ statements?: Array<Record<string, unknown>> }> };
+    // A stored reader /3 fact: the counterpart's statement-wide cues, with no
+    // association of a level to a language.
+    const requirements = facts.languageRequirements as { reader: string; uninterpreted: Array<Record<string, unknown>> };
     const legacy = {
       ...requirements,
       reader: "language-requirements/3",
-      uninterpreted: requirements.uninterpreted.map((entry) => ({
+      uninterpreted: requirements.uninterpreted.map(({ expression: _expression, ...entry }) => ({
         ...entry,
-        statements: entry.statements?.map(({ associations: _a, groups: _g, between: _b, ...rest }) => rest),
+        statements: [{ languages: ["de", "en"], cefrLevels: ["B2", "C1"], strength: "REQUIRED", operator: "ALL_OF", modality: null, conditional: false }],
       })),
     };
     const result = languageEligibility({ jdLanguage: facts.jdLanguage, languageRequirements: legacy, profile: germanC1 });

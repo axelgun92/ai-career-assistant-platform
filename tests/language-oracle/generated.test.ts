@@ -10,11 +10,15 @@
 //   contrast       — specs with different semantic identities in one contrast
 //                    group have different fingerprints.
 // Evidence class: independently constructed synthetic cases.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { englishCases, type Case } from "../support/language-oracle/english";
 import { conditionScopeMismatches, eligibilityMismatches, fingerprintGroups, log, representationMismatches } from "../support/language-oracle/harness";
 import { hasUnresolved, identityOf, normalizeSpec } from "../support/language-oracle/spec";
 import { expressionOf, fingerprint, observe, project, read } from "../support/language-oracle/sut";
+
+// The oracle suites run in the default unit suite (design §I.1); their
+// generated checks take longer than the default per-test timeout.
+vi.setConfig({ testTimeout: 120_000 });
 
 const record = (item: Case, property: string, mismatches: string[]) => {
   log({ suite: "generated", family: item.family, construct: item.construct, id: item.id, property, mismatches });
