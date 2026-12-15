@@ -6,6 +6,15 @@ Technical and semantic acceptance is approved; the evaluator is frozen. Preserve
 
 ## Language requirement reader restructuring: P1 verification design for Codex review (December 15, 2026)
 
+**Revision 3 (December 15, 2026, after Codex's confirmation of revision 2):** the three remaining items are corrected. C2 and C3 stay closed.
+- **Clause-specific dispute masking:** an undisputed unmet requirement rejects beside a dispute.
+- **Comparison states:** the exact LE-01 contract; unresolved content is never EQUIVALENT or IMMATERIAL.
+- **Fingerprint inputs:** kept on every approved pathway, including the accepted-non-English one.
+- **Historical invalidation:** reconciled in both directions. A stored fact's fingerprint changes exactly when its assessment changes. This uses the retained, frozen `e21a711` evaluation; there is no blanket marker. The named CURRENT and INPUT_CHANGED controls are fixed for P8.
+- **Baseline:** 720 checks, 274 pass; oracle self-tests 53/53.
+- **New findings:** N11 (state labelling) and N12 (a rejection that relies on a disputed clause).
+- **Confirmation point:** one interpretation is recorded for confirmation (design §L). No decision is required.
+
 **Revision 2 (December 15, 2026, after Codex's independent P1 review):**
 - **Accepted findings and their corrections** (Alex and ChatGPT accepted all four):
   - **C1:** the bilingual oracle now keeps clause identity and evaluates unresolved content within its own group.

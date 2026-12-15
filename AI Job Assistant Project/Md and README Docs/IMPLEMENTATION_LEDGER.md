@@ -157,4 +157,16 @@ This assignment's commits, on the language-only branch:
 - **New production finding N10:** a complete version with two clauses for one language is compared as equivalent.
 - **Runtime code:** none changed.
 
-**Next action:** STOPPED after P1 revision 2. Waiting for Alex's authorization of P2–P8.
+**Revision 3 (December 15, 2026):** the final targeted P1 corrections after Codex's confirmation:
+- disputes masked per clause;
+- the exact LE-01 comparison states;
+- fingerprint inputs on all approved pathways, including the accepted-non-English one;
+- the historical invalidation contract in both directions, using the frozen `e21a711` evaluation (no blanket marker);
+- a per-profile pin of 534 fact sets with named controls.
+
+**Results:**
+- Baseline: 720 checks, 274 pass. Oracle self-tests 53/53.
+- New findings: N11 and N12.
+- Runtime code: none changed.
+
+**Next action:** STOPPED after P1 revision 3. Waiting for Alex's authorization of P2–P8.

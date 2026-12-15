@@ -298,4 +298,15 @@ add("BIL.same-outcome.differs-vs-unresolved", "same-outcome-different-comparison
   ...each(core, (l) => ({ sentence: l.vagueLevel("de"), counterpart: unresolved("level wording outside the bounded lexicon", [lang("de")]), suffix: "-unresolved" })),
 ], "generated", undefined, core.map((code) => [`BIL.same-outcome.differs-vs-unresolved.${code}-differs`, `BIL.same-outcome.differs-vs-unresolved.${code}-unresolved`]));
 
+// Undisputed requirements keep their effect beside a dispute (revision 3):
+// a disputed condition next to an agreed French requirement, and a disputed
+// level inside a one-of group next to an agreed English requirement.
+add("BIL.clauses.undisputed-beside-disputed-condition", "differs-clause-masking", "French is required. If you are assigned to DACH accounts, German is required.", all(lang("fr"), lang("de", "REQUIRED", { condition: condition("region:dach") })), each(core, (l) => ({ sentence: `${l.single("fr", "REQUIRED", NONE, "ANY", null)} ${l.single("de", "REQUIRED", NONE, "ANY", "assignment:country:fr")}`, counterpart: all(lang("fr"), lang("de", "REQUIRED", { condition: condition("country:fr") })) })));
+const germanLevelOrFrench: Record<string, (level: string) => string> = {
+  fr: (level) => `Allemand niveau ${level} ou français obligatoire.`,
+  de: (level) => `Deutsch auf Niveau ${level} oder Französisch ist erforderlich.`,
+  es: (level) => `Alemán nivel ${level} o francés obligatorio.`,
+};
+add("BIL.clauses.undisputed-beside-disputed-in-group", "differs-clause-masking", "English is required. German at B2 level or French is required.", all(lang("en"), any(lang("de", "REQUIRED", { levels: [cefr("B2")] }), lang("fr"))), each(core, (l) => ({ sentence: `${l.single("en", "REQUIRED", NONE, "ANY", null)} ${germanLevelOrFrench[l.code]!("C1")}`, counterpart: all(lang("en"), any(lang("de", "REQUIRED", { levels: [cefr("C1")] }), lang("fr"))) })));
+
 export const bilingualCases: readonly BilingualCase[] = cases;

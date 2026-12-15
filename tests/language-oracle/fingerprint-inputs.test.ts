@@ -12,10 +12,11 @@
 //   - the base posting's own requirements are unaffected.
 // Evidence class: independently constructed synthetic cases (fr, de, es).
 import { describe, expect, it } from "vitest";
-import { expectedWithUninterpretedMention } from "../support/language-oracle/evaluate";
+import { bilingual, counterparts } from "../support/bilingual-postings";
+import { expectedAcceptedNonEnglishOnly, expectedWithUninterpretedMention } from "../support/language-oracle/evaluate";
 import { document } from "../support/language-oracle/documents";
 import { log } from "../support/language-oracle/harness";
-import { has, lang, posting, profile, type PostingSpec } from "../support/language-oracle/spec";
+import { accepting, has, lang, posting, profile, type PostingSpec } from "../support/language-oracle/spec";
 import { fingerprint, observe, read, requirementFingerprint } from "../support/language-oracle/sut";
 
 interface Portion {
@@ -82,6 +83,52 @@ describe("[FPI/uninterpreted-mentions] decision inputs from non-English content 
         // state (a separate input); the requirement facts must not change.
         if (requirementFingerprint(a) !== requirementFingerprint(reworded)) mismatches.push("rewording with the same mentions changed the requirement fingerprint");
         log({ suite: "fingerprint-inputs", family: "FPI", construct: "uninterpreted-mentions", id: `${base.id}.${portion.locale}`, property: "fingerprint-inputs", mismatches });
+        expect(mismatches).toEqual([]);
+      });
+    }
+  }
+});
+
+// The accepted-non-English pathway (revision 3; rev 2.1 §6.2 "Accepted
+// non-English versions"): when the only accepted complete version is
+// non-English, its requirements are never interpreted and any language or
+// level mentioned gives Needs Review. The mentions are decision inputs on
+// this pathway too, for a single-language posting and for a bilingual one
+// whose English version is not accepted. Any locale, not one language.
+interface AcceptedPortion {
+  locale: string;
+  none: string;
+  mentionA: string;
+  mentionAReworded: string;
+  mentionB: string;
+}
+const acceptedPortions: AcceptedPortion[] = [
+  { locale: "fr", none: "Une expérience SaaS est un atout.", mentionA: "Allemand souhaité.", mentionAReworded: "Une connaissance de l'allemand est un atout.", mentionB: "Espagnol souhaité." },
+  { locale: "de", none: "Erfahrung mit SaaS-Lösungen ist von Vorteil.", mentionA: "Französischkenntnisse sind von Vorteil.", mentionAReworded: "Gute Französischkenntnisse sind ein Plus.", mentionB: "Spanischkenntnisse sind von Vorteil." },
+  { locale: "es", none: "Se valorará experiencia en SaaS.", mentionA: "Se valorará el francés.", mentionAReworded: "Un buen nivel de francés es muy valorado.", mentionB: "Se valorará el alemán." },
+];
+
+describe("[FPI/accepted-non-english-only] decision inputs when only the non-English version is accepted", () => {
+  for (const portion of acceptedPortions) {
+    const body = counterparts.find((item) => item.code === portion.locale)!;
+    const user = accepting([portion.locale], profile(`${portion.locale}-native`, has(portion.locale)));
+    for (const shape of ["single-language", "bilingual-english-not-accepted"] as const) {
+      it(`${portion.locale} ${shape}`, () => {
+        const text = (sentence: string) => (shape === "single-language" ? body.text(sentence) : bilingual("Experience with SaaS platforms is a plus.", body, sentence));
+        const none = read(text(portion.none));
+        const a = read(text(portion.mentionA));
+        const reworded = read(text(portion.mentionAReworded));
+        const b = read(text(portion.mentionB));
+        const mismatches: string[] = [];
+        for (const [label, facts, mentions] of [["none", none, false], ["mention", a, true], ["reworded", reworded, true], ["other mention", b, true]] as const) {
+          const expected = expectedAcceptedNonEnglishOnly(mentions).status;
+          const observed = observe(facts, user).status;
+          if (observed !== expected) mismatches.push(`${label}: expected ${expected}, got ${observed}`);
+        }
+        if (fingerprint(none, { profile: user }) === fingerprint(a, { profile: user })) mismatches.push("adding a mention (outcome changes) kept the fingerprint");
+        if (fingerprint(a, { profile: user }) === fingerprint(b, { profile: user })) mismatches.push("mentioning another language (same outcome) kept the fingerprint");
+        if (requirementFingerprint(a, user) !== requirementFingerprint(reworded, user)) mismatches.push("rewording with the same mentions changed the requirement fingerprint");
+        log({ suite: "fingerprint-inputs", family: "FPI", construct: "accepted-non-english-only", id: `${portion.locale}.${shape}`, property: "fingerprint-inputs", mismatches });
         expect(mismatches).toEqual([]);
       });
     }

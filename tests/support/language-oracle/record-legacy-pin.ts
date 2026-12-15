@@ -38,7 +38,6 @@ for (const item of bilingualCases) {
   }
 }
 
-const fixed = toProductionProfile(legacyProfiles[0]!);
 // The assessment for each profile: status, reason codes and the counterpart
 // comparison states. A comparison that changes (DIFFERS → UNRESOLVED) while
 // the status stays REVIEW is an assessment change too (C4 refinement).
@@ -46,9 +45,13 @@ const assessment = (entry: Entry, item: (typeof legacyProfiles)[number]) => {
   const result = languageEligibility({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, profile: toProductionProfile(item) });
   return { status: result.status, reasons: result.reasons.map((reason) => reason.code).sort(), counterparts: (result.counterparts ?? []).map((item) => `${item.language}:${item.state}`).sort() };
 };
+// The fingerprint is per profile (the profile is a component input), so it
+// is pinned per profile, next to that profile's assessment (revision 3).
+const fingerprintFor = (entry: Entry, item: (typeof legacyProfiles)[number]) =>
+  createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile: toProductionProfile(item) }))).digest("hex");
 const pinned = entries.map((entry) => ({
   ...entry,
-  fingerprint: createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile: fixed }))).digest("hex"),
+  fingerprints: Object.fromEntries(legacyProfiles.map((item) => [item.name, fingerprintFor(entry, item)])),
   assessments: Object.fromEntries(legacyProfiles.map((item) => [item.name, assessment(entry, item)])),
 }));
 writeFileSync(target, gzipSync(JSON.stringify({ recordedAt: "e21a7117c64eeffbb341a5811f6870417a210bc5", note: "Historical-compatibility pin (P1). Facts are stored reader /4 facts; see LANGUAGE_READER_VERIFICATION_DESIGN.md §J.", entries: pinned })));

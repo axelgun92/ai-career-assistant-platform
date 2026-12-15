@@ -5,7 +5,8 @@
 // tests/language-oracle/ (pnpm test:language-oracle).
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compareLevel, compareVersions, evaluate, expectedBilingual, expectedOutcome, expectedWithUninterpretedMention } from "../support/language-oracle/evaluate";
+import { compareLevel, compareVersions, evaluate, expectedAcceptedNonEnglishOnly, expectedBilingual, expectedOutcome, expectedWithUninterpretedMention } from "../support/language-oracle/evaluate";
+import { contractViolations } from "../support/language-oracle/legacy-contract";
 import { all, any, cefr, condition, conditionKey, has, identityOf, lang, NATIVE, NONE, normalizeSpec, posting, profile, term, unestablishedCondition, unresolved } from "../support/language-oracle/spec";
 
 const user = (level: "NATIVE" | "C2" | "C1" | "B2" | "B1") => (level === "NATIVE" ? { native: true, level: null } : { native: false, level });
@@ -117,13 +118,13 @@ describe("oracle C1: clause identity and grouped uncertainty in complete paralle
   });
   it("reordering equivalent clauses is equivalent", () => {
     const reordered = all(lang("de", "REQUIRED", { levels: [cefr("B2")], modality: "SPOKEN" }), lang("de", "REQUIRED", { levels: [cefr("C1")], modality: "WRITTEN" }));
-    expect(compareVersions(posting(writtenSpoken("C1", "B2")), posting(reordered))).toEqual({ disputed: [], unresolved: false, immaterial: false });
+    expect(compareVersions(posting(writtenSpoken("C1", "B2")), posting(reordered))).toEqual({ disputed: [], disputedClauses: [], unresolved: false, immaterial: false });
     expect(expectedBilingual(posting(writtenSpoken("C1", "B2")), posting(reordered), writerC1SpeakerB2)).toMatchObject({ status: "COMPATIBLE", state: "EQUIVALENT" });
   });
   it("a level stated in one version only is unresolved, not a difference; the native-speaker control stays compatible", () => {
     const c1 = posting(lang("de", "REQUIRED", { levels: [cefr("C1")] }));
     const unstated = posting(lang("de"));
-    expect(compareVersions(c1, unstated)).toEqual({ disputed: [], unresolved: true, immaterial: false });
+    expect(compareVersions(c1, unstated)).toEqual({ disputed: [], disputedClauses: [], unresolved: true, immaterial: false });
     expect(expectedBilingual(c1, unstated, profile("native", has("en"), has("de"))).status).toBe("COMPATIBLE");
     expect(expectedBilingual(c1, unstated, profile("de-C1", has("en"), has("de", "C1")))).toMatchObject({ status: "REVIEW", state: "UNRESOLVED" });
   });
@@ -141,6 +142,71 @@ describe("oracle C1: clause identity and grouped uncertainty in complete paralle
     const conditional = (target: string) => lang("es", "REQUIRED", { levels: [term("fluent")], condition: condition(target) });
     expect(compareVersions(posting(conditional("region:latam")), posting(conditional("region:iberia"))).disputed).toEqual(["es"]);
     expect(compareVersions(posting(lang("pt", "REQUIRED", { modality: "BOTH" })), posting(lang("pt", "REQUIRED", { modality: "WRITTEN" }))).disputed).toEqual(["pt"]);
+  });
+});
+
+describe("oracle revision 3: disputes are masked per clause, never per language", () => {
+  const ws = (written: "C1" | "B2", spoken: "C1" | "B2") => all(lang("de", "REQUIRED", { levels: [cefr(written)], modality: "WRITTEN" }), lang("de", "REQUIRED", { levels: [cefr(spoken)], modality: "SPOKEN" }));
+  it("an undisputed unmet clause still rejects beside a disputed clause for the same language", () => {
+    // Both require written C1; they disagree only on spoken B2 vs C1. Written
+    // B1 fails the agreed written requirement.
+    const user = profile("w-B1-s-C2", has("en"), has("de", "B2", { written: "B1", spoken: "C2" }));
+    expect(compareVersions(posting(ws("C1", "B2")), posting(ws("C1", "C1"))).disputedClauses).toHaveLength(1);
+    expect(expectedBilingual(posting(ws("C1", "B2")), posting(ws("C1", "C1")), user)).toMatchObject({ status: "REJECT", state: "DIFFERS" });
+  });
+  it("a disputed clause alone never rejects", () => {
+    const user = profile("w-C1-s-B1", has("en"), has("de", "B2", { written: "C1", spoken: "B1" }));
+    expect(expectedBilingual(posting(ws("C1", "B2")), posting(ws("C1", "C1")), user)).toMatchObject({ status: "REVIEW", state: "DIFFERS" });
+  });
+  it("generalizes: conditional clauses, other languages and nested groups", () => {
+    const dach = lang("de", "REQUIRED", { condition: condition("region:dach") });
+    const france = lang("de", "REQUIRED", { condition: condition("country:fr") });
+    // Undisputed French unmet beside a disputed German condition: Reject.
+    expect(expectedBilingual(posting(all(lang("fr"), dach)), posting(all(lang("fr"), france)), profile("en", has("en"))).status).toBe("REJECT");
+    // Only the disputed condition at stake: Review.
+    expect(expectedBilingual(posting(all(lang("fr"), dach)), posting(all(lang("fr"), france)), profile("fr", has("en"), has("fr"))).status).toBe("REVIEW");
+    // Spanish written/spoken in a nested group with an undisputed English requirement.
+    const nested = (spoken: "C1" | "B2") => all(lang("en"), any(all(lang("es", "REQUIRED", { levels: [cefr("C1")], modality: "WRITTEN" }), lang("es", "REQUIRED", { levels: [cefr(spoken)], modality: "SPOKEN" })), lang("pt")));
+    expect(expectedBilingual(posting(nested("B2")), posting(nested("C1")), profile("no-en", has("es"))).status).toBe("REJECT");
+    expect(expectedBilingual(posting(nested("B2")), posting(nested("C1")), profile("en+es", has("en"), has("es"))).status).toBe("REVIEW");
+    // A one-of versus all-of dispute masks exactly the two related clauses.
+    expect(compareVersions(posting(all(lang("en"), all(lang("de"), lang("fr")))), posting(all(lang("en"), any(lang("de"), lang("fr"))))).disputedClauses).toHaveLength(2);
+    expect(expectedBilingual(posting(all(lang("en"), lang("de"), lang("fr"))), posting(all(lang("en"), any(lang("de"), lang("fr")))), profile("no-en", has("de"), has("fr"))).status).toBe("REJECT");
+  });
+});
+
+describe("oracle revision 3: comparison-state fidelity (exact LE-01 contract)", () => {
+  it("unresolved content is UNRESOLVED even when the outcome is compatible; never EQUIVALENT", () => {
+    const counterpart = posting(any(lang("en"), unresolved("unnamed language")));
+    expect(expectedBilingual(posting(lang("en")), counterpart, profile("native-en", has("en")))).toMatchObject({ status: "COMPATIBLE", state: "UNRESOLVED", acceptableStates: ["UNRESOLVED"] });
+    expect(expectedBilingual(posting(lang("de", "REQUIRED", { levels: [cefr("C1")] })), posting(lang("de")), profile("native", has("en"), has("de")))).toMatchObject({ status: "COMPATIBLE", state: "UNRESOLVED", acceptableStates: ["UNRESOLVED"] });
+  });
+  it("IMMATERIAL only for differences between non-mandatory classes; EQUIVALENT only when established", () => {
+    expect(expectedBilingual(posting(lang("de", "PREFERRED")), posting(lang("de", "OPTIONAL")), alex).acceptableStates).toEqual(["IMMATERIAL"]);
+    expect(expectedBilingual(posting(lang("de")), posting(lang("de")), alex).acceptableStates).toEqual(["EQUIVALENT"]);
+  });
+});
+
+describe("oracle revision 3: accepted-non-English pathway (§6.2)", () => {
+  it("mentions give Review, none compatible", () => {
+    expect(expectedAcceptedNonEnglishOnly(true).status).toBe("REVIEW");
+    expect(expectedAcceptedNonEnglishOnly(false).status).toBe("COMPATIBLE");
+  });
+});
+
+describe("reassessment contract checker detects both directions", () => {
+  const assessment = (status: string, state: string) => ({ status, reasons: status === "REVIEW" ? ["language-requirement-versions-differ"] : [], counterparts: [`fr:${state}`] });
+  const observation = (pinned: ReturnType<typeof assessment>, now: ReturnType<typeof assessment>, pinnedHash: string, nowHash: string) => [{ profile: "p", pinnedFingerprint: pinnedHash, currentFingerprint: nowHash, pinnedAssessment: pinned, currentAssessment: now }];
+  it("a changed comparison at an unchanged outcome behind an unchanged fingerprint is a violation", () => {
+    expect(contractViolations("k", true, observation(assessment("REVIEW", "DIFFERS"), assessment("REVIEW", "UNRESOLVED"), "h1", "h1"))).toHaveLength(1);
+  });
+  it("a changed fingerprint for an unchanged assessment is a violation (blanket invalidation)", () => {
+    expect(contractViolations("k", true, observation(assessment("COMPATIBLE", "EQUIVALENT"), assessment("COMPATIBLE", "EQUIVALENT"), "h1", "h2"))).toHaveLength(1);
+  });
+  it("matching changes and matching stability are not violations; facts without a counterpart must not change at all", () => {
+    expect(contractViolations("k", true, observation(assessment("REVIEW", "DIFFERS"), assessment("REVIEW", "UNRESOLVED"), "h1", "h2"))).toEqual([]);
+    expect(contractViolations("k", true, observation(assessment("COMPATIBLE", "EQUIVALENT"), assessment("COMPATIBLE", "EQUIVALENT"), "h1", "h1"))).toEqual([]);
+    expect(contractViolations("k", false, observation(assessment("COMPATIBLE", "EQUIVALENT"), assessment("COMPATIBLE", "EQUIVALENT"), "h1", "h2"))).toHaveLength(1);
   });
 });
 

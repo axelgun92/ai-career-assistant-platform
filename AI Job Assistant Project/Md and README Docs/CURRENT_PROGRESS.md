@@ -21,6 +21,12 @@
   - **C4:** the fingerprint keeps decision-relevant mentions and drops incidental ones.
   - The historical pin compares whole assessments.
 - **Revision 2 baseline:** 275 of 711 checks pass.
+- **Revision 3 (Codex confirmation):**
+  - disputes masked per clause;
+  - the exact LE-01 comparison states;
+  - fingerprint inputs on every approved pathway;
+  - the historical invalidation contract in both directions.
+- **Revision 3 baseline:** 274 of 720 checks pass.
 - **Next:** Alex's authorization of P2–P8.
 
 ## Language eligibility: generalized corrections, real-world evidence and permanent standards (December 9, 2026; language-only branch; not accepted)
