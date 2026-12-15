@@ -69,12 +69,14 @@ describe("the assessed-language fingerprint component", () => {
     expect(jd.languages[0]).toEqual({ code: "en", coverage: "COMPLETE", alternatives: expect.any(Array) });
     const requirements = JSON.stringify(canonicalLanguageRequirementFacts(facts.languageRequirements));
     for (const volatile of ['"evidence"', '"evidenceIds"', '"evidenceId"', '"text"']) expect(requirements).not.toContain(volatile);
-    // Notes (company working language, geography) are inputs of the LE-01
-    // counterpart comparison, as {kind, language} only.
-    const noted = canonicalLanguageRequirementFacts(read(`${duties} You will support our German customers.`).languageRequirements) as { notes: string[] };
-    expect(noted.notes.map((note) => JSON.parse(note))).toEqual([{ kind: "NATIONALITY_OR_GEOGRAPHY", language: "de" }]);
-    expect(requirements).toContain('"strength":"REQUIRED"');
-    expect(requirements).toContain('"level":"B1"');
+    // Reader /5 (§J.3 revision 3): notes and interpreted mentions are read by
+    // no decision, so they are not inputs; a nationality mention changes
+    // nothing.
+    const noted = canonicalLanguageRequirementFacts(read(`${duties} You will support our German customers.`).languageRequirements);
+    expect(JSON.stringify(noted)).not.toContain("NATIONALITY_OR_GEOGRAPHY");
+    expect(canonicalLanguageRequirementFacts(read(`${duties} You will support our German customers. German at B1 level or above is required.`).languageRequirements)).toEqual(canonicalLanguageRequirementFacts(facts.languageRequirements));
+    expect(requirements).toContain('"s":"REQUIRED"');
+    expect(requirements).toContain("SCALE:CEFR:B1");
   });
 
   // LE-02 canonical ordering (December 9, independently reproduced): two

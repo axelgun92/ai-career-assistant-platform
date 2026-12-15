@@ -47,6 +47,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["tests/unit/**/*.test.{ts,tsx}"],
+    // The language requirement reader verification gate (P1 oracle suites)
+    // is part of the default unit suite from P8 (design §I.1).
+    include: ["tests/unit/**/*.test.{ts,tsx}", "tests/language-oracle/**/*.test.ts"],
   },
 });

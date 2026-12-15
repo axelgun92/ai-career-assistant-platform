@@ -49,7 +49,7 @@ describe("the reproduced failures and their controls, in every complete counterp
       const differs = assess(bilingual("German is preferred.", version, version.required(version.german)), englishOnly);
       // The counterpart is complete and its statement carries a recognized cue.
       // coverage: *.*.languageRequirements.UNINTERPRETED_SIGNATURE
-      expect(differs.facts.languageRequirements).toMatchObject({ reader: "language-requirements/4", uninterpreted: [expect.objectContaining({ language: version.code, coverage: "COMPLETE", counterpartOf: "en" })] });
+      expect(differs.facts.languageRequirements).toMatchObject({ reader: "language-requirements/5", uninterpreted: [expect.objectContaining({ language: version.code, coverage: "COMPLETE", counterpartOf: "en" })] });
       // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
       expect(differs).toMatchObject({ status: "REVIEW", codes: ["language-requirement-versions-differ"] });
       // coverage: *.*.eligibility:language.REQ_UNINTERPRETED_B
@@ -97,13 +97,20 @@ describe("strength, logic, level, modality and conditions (French counterpart)",
     expect(assess(pair("English and French are required.", "Français et anglais obligatoires."), withFrench)).toMatchObject({ status: "COMPATIBLE", codes: [] });
   });
 
-  it("nested logic the cues cannot establish: review only when the strictest reading changes the outcome", () => {
-    const description = pair("English and either German or French are required.", "Anglais, et allemand ou français, obligatoires.");
-    // The English version is met (English and French); the counterpart's
-    // strictest reading (all three) is not.
-    expect(assess(description, withFrench)).toMatchObject({ status: "REVIEW", codes: ["language-requirements-not-interpreted"] });
+  it("nested logic: the shared grammar establishes comma-separated groups; a mix it cannot order is reviewed only when a reading changes the outcome", () => {
+    // Reader /5 (K1): the counterpart is read by the same coordination grammar
+    // as English, so a comma separating the groups establishes the nesting
+    // ("English, and German or French") and the versions are equivalent.
+    // (Reader /4 bound cues without a grammar and left this unresolved.)
+    const established = pair("English and either German or French are required.", "Anglais, et allemand ou français, obligatoires.");
+    expect(assess(established, withFrench)).toMatchObject({ status: "COMPATIBLE", codes: [], counterparts: [expect.objectContaining({ state: "EQUIVALENT" })] });
+    // "or … and" without a separating comma: both groupings stay readings. A
+    // user with English and German meets the English version but not the
+    // reading that requires French: material, Needs Review.
+    const mixed = pair("English and either German or French are required.", "Anglais ou allemand et français obligatoires.");
+    expect(assess(mixed, profile([{ code: "de" }]))).toMatchObject({ status: "REVIEW", codes: ["language-requirements-not-interpreted"], counterparts: [expect.objectContaining({ state: "UNRESOLVED" })] });
     // Every reading is met.
-    expect(assess(description, profile([{ code: "de" }, { code: "fr" }]))).toMatchObject({ status: "COMPATIBLE", codes: [] });
+    expect(assess(mixed, profile([{ code: "de" }, { code: "fr" }]))).toMatchObject({ status: "COMPATIBLE", codes: [] });
   });
 
   it("different proficiency levels", () => {
@@ -129,17 +136,19 @@ describe("counterparts that cannot be interpreted, partial versions and incident
 
   it("a counterpart statement with no recognized cue needs review only when its strictest reading would change the outcome", () => {
     const description = languagesSection("Allemand courant.");
-    const facts = readLanguageFacts({ description, observedAt: null }).languageRequirements as { uninterpreted: Array<{ statements?: Array<{ strength: unknown }> }> };
-    expect(facts.uninterpreted[0]!.statements!.some((statement) => statement.strength === null)).toBe(true);
+    // The missing strength stays in place as an unresolved node (reader /5).
+    const facts = readLanguageFacts({ description, observedAt: null }).languageRequirements as { uninterpreted: Array<{ expression?: unknown }> };
+    expect(JSON.stringify(facts.uninterpreted[0]!.expression)).toContain('"reason":"AMBIGUOUS_STRENGTH"');
     expect(assess(description, englishOnly)).toMatchObject({ status: "REVIEW", codes: ["language-requirements-not-interpreted"] });
     expect(assess(description, withGerman)).toMatchObject({ status: "COMPATIBLE", codes: [] });
     // An unknown connector between two languages: not established either.
     // An unknown connector between two required languages: one-of or all-of
     // is not established, and all-of would change the outcome.
     expect(assess(pair("English or German is required.", "Anglais/allemand obligatoire."), englishOnly)).toMatchObject({ status: "REVIEW", codes: ["language-requirements-not-interpreted"] });
-    // With no English requirement, the counterpart's requirement is a
-    // discrepancy in its own right.
-    expect(assess(fr("Anglais/allemand obligatoire."), englishOnly).codes).toContain("language-requirement-versions-differ");
+    // With no English requirement, content the counterpart states only in an
+    // unresolved grouping is judged by the unresolved rule (LE-01 state
+    // contract, P1 oracle): material here, so Needs Review, never equivalent.
+    expect(assess(fr("Anglais/allemand obligatoire."), englishOnly)).toMatchObject({ status: "REVIEW", codes: ["language-requirements-not-interpreted"], counterparts: [expect.objectContaining({ state: "UNRESOLVED" })] });
   });
 
   it("partial versions are held for review whatever their cues (§6.1 row 5 / §6.2(a), unchanged)", () => {

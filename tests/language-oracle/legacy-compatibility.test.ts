@@ -13,12 +13,16 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { languageEligibility, languageFingerprintComponent } from "@ai-career/core";
 import { log } from "../support/language-oracle/harness";
 import { contractViolations, type Assessment } from "../support/language-oracle/legacy-contract";
 import { legacyProfiles } from "../support/language-oracle/legacy-profiles";
 import { toProductionProfile } from "../support/language-oracle/sut";
+
+// The oracle suites run in the default unit suite (design §I.1); their
+// generated checks take longer than the default per-test timeout.
+vi.setConfig({ testTimeout: 120_000 });
 
 interface PinEntry {
   key: string;

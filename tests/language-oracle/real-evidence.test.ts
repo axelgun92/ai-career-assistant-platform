@@ -8,11 +8,15 @@
 // stay asserted in tests/unit/language-requirements-real.test.ts.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectedOutcome } from "../support/language-oracle/evaluate";
 import { log } from "../support/language-oracle/harness";
 import { all, has, identityOf, lang, normalizeSpec, posting, profile, term } from "../support/language-oracle/spec";
 import { expressionOf, observe, project, read } from "../support/language-oracle/sut";
+
+// The oracle suites run in the default unit suite (design §I.1); their
+// generated checks take longer than the default per-test timeout.
+vi.setConfig({ testTimeout: 120_000 });
 
 const fixture = JSON.parse(readFileSync("tests/fixtures/real-evidence/language/requirements/disclosed/cc86a16b-qevlar.json", "utf8")) as { description: string; sha256: string; languageStatement: string };
 const spec = posting(all(lang("en", "REQUIRED", { levels: [term("fluent")] }), lang("fr", "PREFERRED")));
