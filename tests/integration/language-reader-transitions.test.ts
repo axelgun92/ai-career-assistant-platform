@@ -69,10 +69,10 @@ let activeBefore: { userProfileId: string } | null = null;
 let eligibilityBefore: Awaited<ReturnType<typeof eligibility.get>> = null;
 let profileId = "";
 
-const profile = (languages: Array<{ code: string; native?: boolean; level?: string }>): LanguageProfile =>
+const profile = (languages: Array<{ code: string; native?: boolean; level?: string }>, acceptedJdLanguages = ["en"]): LanguageProfile =>
   languageProfileSchema.parse({
     schemaVersion: 2,
-    acceptedJdLanguages: ["en"],
+    acceptedJdLanguages,
     languages: languages.map((entry) => ({ code: entry.code, native: entry.native ?? !entry.level, proficiency: entry.level ? { scale: "CEFR", level: entry.level, stated: null } : null })),
     rejectUnsupportedJdLanguage: true,
     rejectUnmetMandatory: true,
@@ -166,6 +166,65 @@ describe("reader /5: material changes with an unchanged outcome are INPUT_CHANGE
     // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
     expect(result).toMatchObject({ state: "INPUT_CHANGED", afterReassessment: "CURRENT" });
     expect(result.outcomeAfter).toBe(result.outcomeBefore);
+    await eligibility.save({ languageProfile: nativeEnglish });
+  });
+});
+
+// P8 corrections (after Codex's focused independent P8 verification).
+describe("P8 corrections through the production service", () => {
+  const frame = readLanguageFacts({ description: bilingual("German is required.", counterparts[0]!, "Allemand obligatoire."), observedAt: null });
+  const leaf = (language: string, level?: "B2" | "C1") => ({
+    type: "LANGUAGE", language, strength: "REQUIRED", basis: "EXPLICIT",
+    proficiency: level ? { stated: level, source: "SCALE", scale: "CEFR", level, term: null, context: null, minimum: false, axis: null, mapping: "APPROXIMATE" } : { stated: null, source: "UNSPECIFIED", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "UNSPECIFIED" },
+    modality: "ANY", condition: null, evidenceIds: [],
+  });
+  const group = (type: "ALL_OF" | "ANY_OF", ...children: unknown[]) => ({ type, children, evidenceIds: [] });
+  const withExpressions = (expression: unknown, counterpart: unknown) => ({
+    jdLanguage: frame.jdLanguage,
+    languageRequirements: { ...frame.languageRequirements, expression, uninterpreted: frame.languageRequirements.uninterpreted.map((entry) => (entry.counterpartOf ? { ...entry, expression: counterpart } : entry)) },
+  });
+
+  it("repeated clauses: equivalent orderings reach one assessment behind one fingerprint (correction 1)", async () => {
+    await eligibility.save({ languageProfile: profile([{ code: "en" }, { code: "fr", level: "C1" }]) });
+    const counterpart = group("ALL_OF", group("ANY_OF", leaf("de", "C1"), leaf("fr")), group("ANY_OF", leaf("de", "B2"), leaf("es")));
+    const frenchFirst = withExpressions(group("ALL_OF", group("ANY_OF", leaf("de", "B2"), leaf("fr")), group("ANY_OF", leaf("de", "B2"), leaf("es"))), counterpart);
+    const spanishFirst = withExpressions(group("ALL_OF", group("ANY_OF", leaf("es"), leaf("de", "B2")), group("ANY_OF", leaf("fr"), leaf("de", "B2"))), counterpart);
+    const id = await jobWithFacts("Repeated clauses.", frenchFirst);
+    await evaluation.assessTriage(id);
+    const before = await stored(id);
+    expect(before.outcome).toBe("REJECT");
+    await database.opportunity.update({ where: { id }, data: { languageRequirements: spanishFirst.languageRequirements as object } });
+    const history = await historyLength(id);
+    // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
+    expect(await staleness(id)).toBe("CURRENT");
+    expect(await historyLength(id)).toBe(history);
+    // A fresh assessment of the other ordering agrees.
+    const other = await jobWithFacts("Repeated clauses, other ordering.", spanishFirst);
+    await evaluation.assessTriage(other);
+    expect((await stored(other)).outcome).toBe("REJECT");
+    expect((await stored(other)).fingerprint).toBe(before.fingerprint);
+    await eligibility.save({ languageProfile: nativeEnglish });
+  });
+
+  it("only a French version accepted: the English version is not read, and eligibility and staleness agree (correction 6)", async () => {
+    await eligibility.save({ languageProfile: profile([{ code: "fr" }], ["fr"]) });
+    const french = counterparts[0]!;
+    // The English requirement changes; the French version, the one this
+    // profile reads, does not: CURRENT, and never rejected on the English version.
+    const unread = await transition(bilingual("Fluent German is required.", french, ""), bilingual("Fluent Spanish is required.", french, ""));
+    expect(unread).toMatchObject({ state: "CURRENT" });
+    expect(unread.outcomeBefore).not.toBe("REJECT");
+    // A mention in the French version is read: INPUT_CHANGED, then Review.
+    const read = await transition(bilingual("Fluent German is required.", french, ""), bilingual("Fluent German is required.", french, "Allemand courant souhaité."));
+    expect(read).toMatchObject({ state: "INPUT_CHANGED", afterReassessment: "CURRENT", outcomeAfter: "NEEDS_REVIEW" });
+    await eligibility.save({ languageProfile: nativeEnglish });
+  });
+
+  it("a company's working language in a counterpart stays CURRENT (correction 5)", async () => {
+    await eligibility.save({ languageProfile: profile([{ code: "en" }, { code: "de" }]) });
+    const french = counterparts[0]!;
+    const plain = bilingual("German is required.", french, "Allemand obligatoire.");
+    expect(await transition(plain, `${plain}\n\nÀ propos de l'entreprise\nLa langue de travail de notre entreprise est l'allemand.`)).toMatchObject({ state: "CURRENT" });
     await eligibility.save({ languageProfile: nativeEnglish });
   });
 });

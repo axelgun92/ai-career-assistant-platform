@@ -119,7 +119,10 @@ describe("requirement classes", () => {
     // coverage: *.*.languageRequirements.CUSTOMER_FACING_DUTY
     expect(expression("Must speak German to support assigned DACH customers.")).toBe("de:REQUIRED:DUTY:UNSPECIFIED");
     expect(expression("You will support German customers in English.")).toBe("en:REQUIRED:DUTY:UNSPECIFIED");
-    expect(expression("German is preferred when supporting DACH customers.")).toBe("de:PREFERRED:DUTY:UNSPECIFIED");
+    // P8 correction 3: a "when" clause restricts when a requirement applies,
+    // so this preference is conditional; it is a preference either way, so
+    // the approved outcome (rev 2.1 §6.4: Compatible) is unchanged.
+    expect(expression("German is preferred when supporting DACH customers.")).toBe("de:PREFERRED:DUTY:UNSPECIFIED:COND");
   });
 
   it("R3: a direct duty to a language-speaking population is required; company context, an explicit medium and conditions are respected", () => {
