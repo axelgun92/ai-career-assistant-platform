@@ -195,6 +195,14 @@ This file holds every amendment the unified implementation needs. It covers Work
 - **Customer Success PRD outcome table:** "English required; German B2 (C1 in the other version) or French", user without German or French → Needs Review (a disputed clause never rejects); an agreed unmet requirement beside a dispute → Reject.
 - **AGENTS.md:** the permanent Claude–Codex workflow (added December 15, 2026).
 
+### Language reader P8 corrections (December 15, 2026; to carry into the consolidated documents after acceptance)
+
+- **Comparison:** clause occurrences are compared with their logical context; only the disputed occurrence is masked; where correspondence is not established, every candidate occurrence stays disputed. Identical wording never establishes an unestablished condition scope (UNRESOLVED). A requirement a qualification heading establishes counts like any other.
+- **Conditions:** "when/whenever" restricts applicability (unresolved → Review when material), except emphasis, start-of-employment, relative "where" and time expressions.
+- **Company context:** a company working-language statement is a note in English and every bounded foreign locale; foreign company, benefits and legal headings give contextual defaults; an explicit requirement cue overrides company context.
+- **Accepted-non-English pathway:** the unaccepted English version is not read; non-complete English text is read through its mentions (§6.2(a)); eligibility and the fingerprint use one pathway choice.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §9.
+
 ## Workstream B — Remaining normalization (WP0–WP6)
 
 To be added as each work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; Adzuna removal; S1–S7 corrections. Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.

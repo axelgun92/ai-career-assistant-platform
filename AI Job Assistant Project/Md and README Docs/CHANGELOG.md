@@ -1,5 +1,14 @@
 # Changelog
 
+## December 15, 2026: language reader P8 corrections (not yet accepted)
+
+- A requirement repeated in different groups ("German B2 or French, and German B2 or Spanish") is compared group by group, so a difference in one group never hides a requirement the versions agree on, and the result no longer depends on the order of the wording.
+- "When …" wording ("when leading onboarding sessions") makes a requirement conditional and holds the job for review instead of rejecting it; emphasis such as "especially when" does not.
+- A foreign version's requirement listed under its qualifications heading counts as a requirement when the versions are compared.
+- A foreign version's description of the company's working language no longer holds the job for review.
+- If you accept only a non-English version of a bilingual posting, the English version's requirements no longer reject the job.
+- Identical but unclear conditions in both versions are reported as unresolved, not equivalent.
+
 ## December 15, 2026: language requirement reader restructuring (P2–P8; not yet accepted)
 
 - Language requirements are read with the posting's structure: headings give a default, explicit wording overrides it, and incidental references (customers, markets, products, nationalities, benefits) never become requirements.

@@ -1,5 +1,19 @@
 # Current Progress
 
+## Language reader: six P8 corrections after Codex's independent verification (December 15, 2026; not accepted)
+
+- **Corrected as mechanism classes:**
+  1. repeated clauses (occurrence context, tiered correspondence, per-occurrence masking);
+  2. identical unestablished conditions are UNRESOLVED;
+  3. "when" restricts applicability;
+  4. heading-established counterpart requirements count;
+  5. company working language is context in every bounded locale;
+  6. one pathway for eligibility and the fingerprint (the unaccepted English version is not read).
+- **Verified:** oracle 806/806 (751 accepted + 55 new); oracle self-tests 56/56 (3 for the documented oracle extension); production-service transitions 20/20; unit 4,127 (known `gitHead` limitation aside); integration 661/661; evaluator subjects 38/38; differential 0 unintended and no change against the previous P8 tip; browser 2/2; typecheck, lint, build.
+- **History:** 144 of 2,136 pinned assessments now reassess (was 104), every change classified; the frozen baseline is unchanged.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §9.
+- **Next:** Codex's targeted confirmation of the six mechanisms and the held-out evidence; then Alex's decision.
+
 ## Language requirement reader restructuring: P2–P8 implemented and verified (December 15, 2026; not accepted)
 
 - **Authorization:** P1 accepted and closed; P2–P8 authorized as one assignment (Option 2, fail-closed, K1–K8, L1–L5, the confirmed disputed-requirement interpretation).

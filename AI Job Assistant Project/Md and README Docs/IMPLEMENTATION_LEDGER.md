@@ -168,3 +168,10 @@ This assignment's commits, on the language-only branch:
 - WP0/WP1 stay only on B and unaccepted; WP2–WP6 paused.
 
 **Next action:** STOPPED after P8. Codex's focused independent P8 acceptance, then Alex's decision. No integration publication.
+
+**P8 corrections (December 15, 2026, after Codex's independent P8 verification):**
+- Six defects corrected as mechanism classes on candidate A (`011b682` runtime, `b46f1c8` tests) plus records; synchronized to B by `cherry-pick -x`.
+- Oracle extension for repeated clauses and unestablished conditions, identified for Codex's review (record §9.3).
+- Results and the classified history changes: record §§9.4–9.5.
+
+**Next action:** STOPPED after the P8 corrections. Codex's targeted confirmation and held-out verification, then Alex's decision. No integration publication.

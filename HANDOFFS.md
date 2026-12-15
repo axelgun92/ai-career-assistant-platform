@@ -4,6 +4,13 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language reader: six P8 corrections ready for Codex's targeted confirmation (December 15, 2026)
+
+- **What:** the six defects from Codex's independent P8 verification, corrected as mechanism classes; the accepted gate preserved (751/751) and extended by 55 checks; an oracle extension for repeated clauses and unestablished conditions, identified for review.
+- **Where:** candidate A `claude/language-eligibility-corrections-2026-12-09` (`011b682` runtime, `b46f1c8` tests, records); candidate B `claude/gallant-pasteur-y1ou3i` (same commits by `cherry-pick -x`).
+- **Read:** `AI Job Assistant Project/Md and README Docs/LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §9 (findings → root causes → corrections → results; classified history changes; oracle extension).
+- **Remaining for Codex:** confirm the six mechanisms and directly affected regressions; the held-out evidence verification (needs Alex's authorization for local-only processing).
+
 ## Language requirement reader restructuring: P2–P8 ready for Codex's focused independent acceptance (December 15, 2026)
 
 - **What:** P2–P8 implemented and verified against the accepted P1 gate (design revision 3, unchanged).
