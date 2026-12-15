@@ -461,7 +461,7 @@ export function canonicalLanguageRequirementFacts(value: unknown, profile: Langu
   const parsed = assessedLanguageRequirementsSchema.safeParse(value);
   if (!parsed.success) return null;
   if (parsed.data.reader !== currentLanguageRequirementsReader) return frozenLanguageFingerprintFacts({ jdLanguage: null, languageRequirements: value }).languageRequirements;
-  return semanticRequirementFacts(parsed.data, pathwayOf(null, parsed.data, profile));
+  return semanticRequirementFacts(parsed.data, pathwayOf(null, profile));
 }
 
 // ---------------------------------------------------------------------------
@@ -473,22 +473,24 @@ export function canonicalLanguageRequirementFacts(value: unknown, profile: Langu
 //   level sets, modality, strength, condition identity, unresolved nodes in
 //   place;
 // - on the interpreted pathway (a complete English version the profile
-//   accepts): each complete counterpart's own expression (with whether a
-//   strength came only from a section heading, which the comparison reads),
-//   and for every other uninterpreted portion its language, coverage and
-//   the languages and levels it mentions (§6.2(a));
-// - on the accepted-non-English pathway: for every uninterpreted portion,
-//   counterparts included, its language, coverage and mentions; counterpart
-//   readings are not read there and are not inputs.
-// Not inputs on any pathway: evidence, excerpts, `stated`, `basis` (except
-// the section-default marker of a counterpart), `minimum`, reasons of
-// uncertain nodes, notes, interpreted mentions and the summary — none is
-// read by a decision.
+//   accepts): each complete counterpart's own expression, and for every
+//   other uninterpreted portion its language, coverage and the languages and
+//   levels it mentions (§6.2(a));
+// - on the accepted-non-English pathway (P8 correction 6): the English
+//   expression is not read; for every uninterpreted portion, counterparts
+//   included, its language and mentions; and, when the English text is not
+//   itself a complete version, its mentions, like any other portion that is
+//   not the accepted version. Counterpart readings are not read there.
+// Not inputs on any pathway: evidence, excerpts, `stated`, `basis` (a
+// requirement a heading establishes is a requirement like any other, P8
+// correction 4), `minimum`, reasons of uncertain nodes, notes and the summary
+// — none is read by a decision.
 // ---------------------------------------------------------------------------
-type Pathway = "INTERPRETED" | "ACCEPTED_NON_ENGLISH";
-function pathwayOf(jd: AssessedJdLanguage | null, _requirements: AssessedLanguageRequirements, profile: LanguageProfile | null): Pathway {
-  if (!jd || !profile) return "INTERPRETED";
-  return acceptsCompleteEnglish(jd, profile) ? "INTERPRETED" : "ACCEPTED_NON_ENGLISH";
+type Pathway = { kind: "INTERPRETED" } | { kind: "ACCEPTED_NON_ENGLISH"; englishComplete: boolean };
+// The one pathway choice eligibility and the fingerprint both use.
+function pathwayOf(jd: AssessedJdLanguage | null, profile: LanguageProfile | null): Pathway {
+  if (!jd || !profile || acceptsCompleteEnglish(jd, profile)) return { kind: "INTERPRETED" };
+  return { kind: "ACCEPTED_NON_ENGLISH", englishComplete: jd.languages.some((language) => language.code === "en" && language.coverage === "COMPLETE") };
 }
 function acceptsCompleteEnglish(jd: AssessedJdLanguage, profile: LanguageProfile): boolean {
   return jd.languages.some((language) => language.coverage === "COMPLETE" && language.code === "en" && profile.acceptedJdLanguages.includes("en"));
@@ -525,7 +527,6 @@ function canonicalNode(node: LanguageRequirementNode, counterpart: boolean): unk
       v: levelKeys(node),
       m: node.modality,
       c: conditionIdentity(node.condition),
-      ...(counterpart && node.basis === "SECTION_DEFAULT" ? { d: true } : {}),
     };
   }
   if (node.type === "UNCERTAIN") {
@@ -559,14 +560,26 @@ function semanticRequirementFacts(requirements: AssessedLanguageRequirements, pa
   // An uninterpreted portion is read only through its mentions (any mention
   // gives Review), or, on the interpreted pathway, as a complete counterpart:
   // a portion that is neither is not an input.
+  const interpreted = pathway.kind === "INTERPRETED";
   const portions = requirements.uninterpreted
     .flatMap((entry): unknown[] => {
-      if (pathway === "INTERPRETED" && entry.counterpartOf) return [{ language: entry.language, counterpartOf: entry.counterpartOf, expression: canonicalExpression(entry.expression, true) }];
+      if (interpreted && entry.counterpartOf) return [{ language: entry.language, counterpartOf: entry.counterpartOf, expression: canonicalExpression(entry.expression, true) }];
       const mentions = mentionSet(entry.mentions);
-      return mentions.languages.length + mentions.cefrLevels.length ? [{ language: entry.language, counterpart: pathway === "INTERPRETED" ? false : !!entry.counterpartOf, mentions }] : [];
+      return mentions.languages.length + mentions.cefrLevels.length ? [{ language: entry.language, counterpart: interpreted ? false : !!entry.counterpartOf, mentions }] : [];
     })
     .sort(byJson);
-  return { reader: requirements.reader, pathway, expression: canonicalExpression(requirements.expression), portions };
+  if (interpreted) return { reader: requirements.reader, pathway: pathway.kind, expression: canonicalExpression(requirements.expression), portions };
+  // The accepted-non-English pathway never reads the English expression.
+  const english = englishPortionMentions(requirements, pathway);
+  return { reader: requirements.reader, pathway: pathway.kind, expression: null, portions: english ? [...portions, { language: "en", counterpart: false, mentions: english }].sort(byJson) : portions };
+}
+// On the accepted-non-English pathway, English text that is not a complete
+// version is content outside the accepted version like any other portion
+// (§6.2(a)): read only through the languages and levels it names.
+function englishPortionMentions(requirements: AssessedLanguageRequirements, pathway: Pathway) {
+  if (pathway.kind !== "ACCEPTED_NON_ENGLISH" || pathway.englishComplete) return null;
+  const mentions = mentionSet(requirements.interpretedMentions);
+  return mentions.languages.length + mentions.cefrLevels.length ? mentions : null;
 }
 
 export function canonicalLanguageProfile(profile: LanguageProfile | null) {
@@ -632,7 +645,7 @@ export function languageFingerprintComponent(input: {
       rules: languageEligibilityRulesVersion,
       facts: {
         jdLanguage: semanticJdLanguageFacts(input.jdLanguage),
-        languageRequirements: semanticRequirementFacts(requirements.data, pathwayOf(jd.success ? jd.data : null, requirements.data, input.profile)),
+        languageRequirements: semanticRequirementFacts(requirements.data, pathwayOf(jd.success ? jd.data : null, input.profile)),
       },
       confirmed: input.confirmed.map((fact) => ({ fieldName: fact.fieldName, value: semanticConfirmedValue(fact.value) })).sort(byJson),
       profile: canonicalLanguageProfile(input.profile),
@@ -1171,35 +1184,56 @@ function flattened(node: LanguageRequirementNode): LanguageRequirementNode {
   }
   return children.length === 1 ? children[0]! : { ...node, children };
 }
-// The nearest common group of every pair of mandatory clauses, keyed by
-// clause identity (never by language).
-function relationsOf(node: LanguageRequirementNode | null): Map<string, "ALL_OF" | "ANY_OF"> {
-  const result = new Map<string, "ALL_OF" | "ANY_OF">();
+// Every occurrence of a mandatory clause with its logical context (P8
+// correction 1). The same clause can stand in several groups ("(German B2
+// or French) and (German B2 or Spanish)"); an occurrence is identified by its
+// clause key and its context: at each enclosing group, the group's kind and
+// its other members (canonical, sorted), up to the root. The context is
+// content-addressed, so reordering equivalent clauses or groups never changes
+// it, and it says which occurrence a counterpart's clause corresponds to.
+// The path (group positions) is used only within one version, to read the
+// relationship between two of its occurrences.
+interface Occurrence {
+  leaf: RequirementLeaf;
+  key: string;
+  context: string;
+  // The nearest group only (its kind and other members) and the kinds of the
+  // groups above it: the context a counterpart can still share when a clause
+  // elsewhere differs.
+  local: string;
+  path: Array<{ type: "ALL_OF" | "ANY_OF"; id: number }>;
+}
+function occurrencesOf(node: LanguageRequirementNode | null): Occurrence[] {
   const root = mandatoryPart(node);
-  if (!root) return result;
-  const found: Array<{ key: string; path: Array<{ type: "ALL_OF" | "ANY_OF"; id: number }> }> = [];
+  if (!root) return [];
+  const found: Occurrence[] = [];
   let counter = 0;
-  const walk = (current: LanguageRequirementNode, path: Array<{ type: "ALL_OF" | "ANY_OF"; id: number }>) => {
+  const walk = (current: LanguageRequirementNode, context: string, local: string, path: Occurrence["path"]) => {
     if (current.type === "LANGUAGE") {
-      found.push({ key: clauseKey(current), path });
+      found.push({ leaf: current, key: clauseKey(current), context, local, path });
       return;
     }
     if (current.type === "UNCERTAIN") return;
     const id = counter++;
-    for (const child of current.children) walk(child, [...path, { type: current.type, id }]);
+    const members = current.children.map((child) => JSON.stringify(canonicalNode(child, false)));
+    const kinds = path.map((step) => step.type).join("<");
+    current.children.forEach((child, index) => {
+      const here = `${current.type}[${members.filter((_, other) => other !== index).sort().join(",")}]`;
+      walk(child, `${here}${context ? `<${context}` : ""}`, `${here}<${kinds}`, [...path, { type: current.type as "ALL_OF" | "ANY_OF", id }]);
+    });
   };
-  walk(flattened(root), []);
-  for (let i = 0; i < found.length; i += 1) {
-    for (let j = i + 1; j < found.length; j += 1) {
-      const a = found[i]!;
-      const b = found[j]!;
-      let k = 0;
-      while (k < a.path.length && k < b.path.length && a.path[k]!.id === b.path[k]!.id) k += 1;
-      const common = a.path[k - 1];
-      if (common && a.key !== b.key) result.set([a.key, b.key].sort().join(" & "), common.type);
-    }
-  }
-  return result;
+  walk(flattened(root), "", "", []);
+  return found;
+}
+const occurrenceId = (occurrence: { key: string; context: string }) => `${occurrence.key}@${occurrence.context}`;
+// Every occurrence of a clause (a dispute that cannot be placed on one
+// occurrence: a structure the versions state differently).
+const everyOccurrence = (key: string) => `${key}@*`;
+// The kind of the nearest group two occurrences of one version share.
+function relation(a: Occurrence, b: Occurrence): "ALL_OF" | "ANY_OF" | null {
+  let k = 0;
+  while (k < a.path.length && k < b.path.length && a.path[k]!.id === b.path[k]!.id) k += 1;
+  return a.path[k - 1]?.type ?? null;
 }
 const shapeOf = (node: LanguageRequirementNode | null) => {
   const part = mandatoryPart(node);
@@ -1210,53 +1244,89 @@ export function compareVersions(english: LanguageRequirementNode | null, counter
   const ours = establishedLeaves(english);
   const theirsRoot = establishedPart(counterpart);
   const theirs = establishedLeaves(theirsRoot);
+  const ourOccurrences = occurrencesOf(english);
+  const theirOccurrences = occurrencesOf(theirsRoot);
   const open = uncertainNodes(counterpart);
   const openLanguages = new Set(open.flatMap((node) => leaves(node).map((leaf) => leaf.language)));
   const differences: string[] = [];
-  const disputedClauses: string[] = [];
+  const disputed = new Set<Occurrence>();
+  const disputedEvery = new Set<string>();
   const disputedLanguages = new Set<string>();
   const unresolved: string[] = [];
   const immaterial: string[] = [];
+  // English occurrence → the counterpart occurrence it corresponds to.
+  const partners = new Map<Occurrence, Occurrence>();
   for (const code of [...new Set([...ours, ...theirs].map((leaf) => leaf.language))].sort()) {
     const name = languageName(code);
     // A language the counterpart states only in unresolved content is judged
     // by the unresolved rule, not disputed.
     if (!theirs.some((leaf) => leaf.language === code) && openLanguages.has(code)) continue;
-    const ourMandatory = ours.filter((leaf) => leaf.language === code && mandatoryLeaf(leaf));
-    const theirMandatory = theirs.filter((leaf) => leaf.language === code && mandatoryLeaf(leaf));
+    const ourMandatory = ourOccurrences.filter((item) => item.leaf.language === code);
+    const theirMandatory = theirOccurrences.filter((item) => item.leaf.language === code);
     const remainingTheirs = [...theirMandatory];
-    const remainingOurs: RequirementLeaf[] = [];
-    for (const leaf of ourMandatory) {
-      const index = remainingTheirs.findIndex((other) => clauseKey(other) === clauseKey(leaf));
-      if (index >= 0) remainingTheirs.splice(index, 1);
-      else remainingOurs.push(leaf);
+    const remainingOurs = [...ourMandatory];
+    const unplaced: Occurrence[] = [];
+    const correspond = (ourItem: Occurrence, theirItem: Occurrence, note: string | null) => {
+      partners.set(ourItem, theirItem);
+      remainingTheirs.splice(remainingTheirs.indexOf(theirItem), 1);
+      remainingOurs.splice(remainingOurs.indexOf(ourItem), 1);
+      // Identical wording does not establish meaning the versions leave open:
+      // an identical clause whose condition scope is not established stays
+      // unresolved, never equivalent (P8 correction 2).
+      if (note) unresolved.push(note);
+      else if (!conditionKnown(ourItem.leaf)) unresolved.push(`${name}: the condition's scope is not established`);
+    };
+    // Occurrences correspond by clause and logical context, in tiers: the
+    // whole context, then the nearest group, then the clause alone. A tier
+    // pairs occurrences only where that is unambiguous (one on each side, or
+    // occurrences that are interchangeable because they share their whole
+    // context). What no tier places is not established: which occurrence the
+    // counterpart restates, or omits, is unknown, so those English
+    // occurrences stay disputed (P8 correction 1) and the result never
+    // depends on the order of equivalent clauses.
+    const interchangeable = (items: Occurrence[]) => new Set(items.map((item) => item.context)).size === 1;
+    for (const tier of [(item: Occurrence) => occurrenceId(item), (item: Occurrence) => `${item.key}@${item.local}`, (item: Occurrence) => item.key]) {
+      for (const value of [...new Set(remainingOurs.map(tier))]) {
+        const ourItems = remainingOurs.filter((item) => tier(item) === value);
+        const theirItems = remainingTheirs.filter((item) => tier(item) === value);
+        if (!theirItems.length) continue;
+        if ((ourItems.length === 1 && theirItems.length === 1) || (interchangeable(ourItems) && interchangeable(theirItems))) {
+          for (let index = 0; index < Math.min(ourItems.length, theirItems.length); index += 1) correspond(ourItems[index]!, theirItems[index]!, null);
+        }
+      }
     }
-    const pair = (match: (a: RequirementLeaf, b: RequirementLeaf) => boolean, note: (a: RequirementLeaf, b: RequirementLeaf) => string) => {
-      for (const leaf of [...remainingOurs]) {
-        const index = remainingTheirs.findIndex((other) => match(leaf, other));
-        if (index < 0) continue;
-        unresolved.push(note(leaf, remainingTheirs[index]!));
-        remainingTheirs.splice(index, 1);
-        remainingOurs.splice(remainingOurs.indexOf(leaf), 1);
+    for (const key of [...new Set(remainingOurs.map((item) => item.key))]) {
+      const ourItems = remainingOurs.filter((item) => item.key === key);
+      const theirItems = remainingTheirs.filter((item) => item.key === key);
+      if (!theirItems.length) continue;
+      for (const other of theirItems.slice(0, ourItems.length)) remainingTheirs.splice(remainingTheirs.indexOf(other), 1);
+      for (const item of ourItems) {
+        remainingOurs.splice(remainingOurs.indexOf(item), 1);
+        unplaced.push(item);
+      }
+    }
+    const pair = (match: (a: RequirementLeaf, b: RequirementLeaf) => boolean, note: string) => {
+      for (const item of [...remainingOurs]) {
+        const other = remainingTheirs.find((candidate) => match(item.leaf, candidate.leaf));
+        if (other) correspond(item, other, note);
       }
     };
     // A level stated in one version only (LE-01 amendment).
-    pair((a, b) => clauseKeyWithoutLevel(a) === clauseKeyWithoutLevel(b) && (levelUnstated(a) || levelUnstated(b)), () => `${name}: a level is stated in one version only`);
+    pair((a, b) => clauseKeyWithoutLevel(a) === clauseKeyWithoutLevel(b) && (levelUnstated(a) || levelUnstated(b)), `${name}: a level is stated in one version only`);
     // Conditions whose scope one version does not establish.
-    pair((a, b) => !!a.condition && !!b.condition && clauseKeyWithoutScope(a) === clauseKeyWithoutScope(b) && (!conditionKnown(a) || !conditionKnown(b)), () => `${name}: the condition's scope is not established`);
-    // A strength the counterpart takes only from a heading, for a language the
-    // English version does not state.
-    for (const leaf of [...remainingTheirs]) {
-      if (leaf.basis === "SECTION_DEFAULT" && !ours.some((other) => other.language === code)) {
-        unresolved.push(`${name}: required only by the section heading`);
-        remainingTheirs.splice(remainingTheirs.indexOf(leaf), 1);
-      }
-    }
-    if (remainingOurs.length || remainingTheirs.length) {
-      const stated = (list: RequirementLeaf[]) => (list.length ? list.map(describeClause).join(", ") : "not required");
-      differences.push(`${name}: ${stated(remainingTheirs)} vs ${stated(remainingOurs)}`);
+    pair((a, b) => !!a.condition && !!b.condition && clauseKeyWithoutScope(a) === clauseKeyWithoutScope(b) && (!conditionKnown(a) || !conditionKnown(b)), `${name}: the condition's scope is not established`);
+    // A requirement established by a qualification heading is a requirement
+    // like any other (K3, L1; P8 correction 4): a counterpart requirement the
+    // English version does not state differs.
+    if (remainingOurs.length || remainingTheirs.length || unplaced.length) {
+      const stated = (list: Occurrence[]) => (list.length ? [...new Set(list.map((item) => describeClause(item.leaf)))].join(", ") : "not required");
+      differences.push(
+        unplaced.length && !remainingOurs.length && !remainingTheirs.length
+          ? `${name}: ${stated(unplaced)} stated in different groups`
+          : `${name}: ${stated(remainingTheirs)} vs ${stated([...remainingOurs, ...unplaced])}`,
+      );
       disputedLanguages.add(code);
-      disputedClauses.push(...remainingOurs.map(clauseKey));
+      for (const item of [...remainingOurs, ...unplaced]) disputed.add(item);
       continue;
     }
     if (!ourMandatory.length && !theirMandatory.length) {
@@ -1264,49 +1334,67 @@ export function compareVersions(english: LanguageRequirementNode | null, counter
       if (strengths(ours) !== strengths(theirs)) immaterial.push(`${name}: ${strengths(theirs).toLowerCase().replace(/_/g, " ")} vs ${strengths(ours).toLowerCase().replace(/_/g, " ")}`);
     }
   }
-  // One-of versus all-of between the same mandatory clauses.
-  const ourRelations = relationsOf(english);
-  const englishLeaves = new Map(ours.map((leaf) => [clauseKey(leaf), leaf]));
-  for (const [pairKey, type] of relationsOf(theirsRoot)) {
-    const other = ourRelations.get(pairKey);
-    if (!other || other === type) continue;
-    const keys = pairKey.split(" & ");
-    differences.push(`${type === "ALL_OF" ? "all of" : "one of"} vs ${other === "ALL_OF" ? "all of" : "one of"}: ${keys.map((key) => (englishLeaves.get(key) ? describeClause(englishLeaves.get(key)!) : key)).join(", ")}`);
-    for (const key of keys) {
-      if (!disputedClauses.includes(key)) disputedClauses.push(key);
-      const leaf = englishLeaves.get(key);
-      if (leaf) disputedLanguages.add(leaf.language);
+  // One-of versus all-of between corresponding occurrences: the relationship
+  // of two English occurrences against that of their counterparts.
+  const corresponded = [...partners.keys()];
+  const relationNotes = new Set<string>();
+  for (let i = 0; i < corresponded.length; i += 1) {
+    for (let j = i + 1; j < corresponded.length; j += 1) {
+      const a = corresponded[i]!;
+      const b = corresponded[j]!;
+      if (a.key === b.key) continue;
+      const ourRelation = relation(a, b);
+      const theirRelation = relation(partners.get(a)!, partners.get(b)!);
+      if (!ourRelation || !theirRelation || ourRelation === theirRelation) continue;
+      const label = (type: string) => (type === "ALL_OF" ? "all of" : "one of");
+      relationNotes.add(`${label(theirRelation)} vs ${label(ourRelation)}: ${[a, b].map((item) => describeClause(item.leaf)).sort().join(", ")}`);
+      for (const item of [a, b]) {
+        disputed.add(item);
+        disputedLanguages.add(item.leaf.language);
+      }
     }
   }
+  differences.push(...relationNotes);
   // Equal clause sets with equal pairwise relationships have equal structure;
   // anything else is a material difference (never silent).
   if (!differences.length && !unresolved.length && !open.length && shapeOf(english) !== shapeOf(theirsRoot)) {
     differences.push("the versions structure the mandatory requirements differently");
     for (const leaf of ours.filter(mandatoryLeaf)) {
-      disputedClauses.push(clauseKey(leaf));
+      disputedEvery.add(everyOccurrence(clauseKey(leaf)));
       disputedLanguages.add(leaf.language);
     }
   }
   if (open.length) unresolved.push(...[...new Set(open.map((node) => (node.reason === "UNNAMED_LANGUAGE" ? "a requirement naming no recognized language" : `${names(leaves(node).map((leaf) => leaf.language)) || "a requirement"}: not established`)))]);
   void profile;
-  const state: CounterpartComparisonState = differences.length ? "DIFFERS" : unresolved.length ? "UNRESOLVED" : immaterial.length ? "IMMATERIAL" : "EQUIVALENT";
-  return { language, state, differences, unresolved, immaterial, disputedClauses: disputedClauses.sort(), disputedLanguages: [...disputedLanguages].sort() };
+  const unresolvedNotes = [...new Set(unresolved)];
+  const state: CounterpartComparisonState = differences.length ? "DIFFERS" : unresolvedNotes.length ? "UNRESOLVED" : immaterial.length ? "IMMATERIAL" : "EQUIVALENT";
+  const disputedClauses = [...[...disputed].map(occurrenceId), ...disputedEvery].sort();
+  return { language, state, differences, unresolved: unresolvedNotes, immaterial, disputedClauses, disputedLanguages: [...disputedLanguages].sort() };
 }
 
-// The English expression with exactly the disputed clauses made uncertain,
-// each in its own place (a multiset: one entry masks one clause).
-function maskClauses(node: LanguageRequirementNode | null, disputed: Map<string, number>): LanguageRequirementNode | null {
-  if (!node) return null;
-  if (node.type === "LANGUAGE") {
-    if (!mandatoryLeaf(node)) return node;
-    const key = clauseKey(node);
-    const remaining = disputed.get(key) ?? 0;
-    if (remaining <= 0) return node;
-    disputed.set(key, remaining - 1);
-    return { type: "UNCERTAIN", reason: "CONFLICT", readings: [], evidenceIds: node.evidenceIds };
-  }
-  if (node.type === "UNCERTAIN") return node;
-  return { ...node, children: node.children.map((child) => maskClauses(child, disputed)!).filter(Boolean) };
+// The English expression with exactly the disputed occurrences made
+// uncertain, each in its own place: an occurrence is masked by its clause and
+// logical context (a multiset: one entry masks one occurrence), or every
+// occurrence of a clause whose dispute cannot be placed (P8 correction 1).
+function maskClauses(expression: LanguageRequirementNode | null, disputed: Map<string, number>): LanguageRequirementNode | null {
+  const contexts = new Map<RequirementLeaf, string[]>();
+  for (const item of occurrencesOf(expression)) contexts.set(item.leaf, [...(contexts.get(item.leaf) ?? []), occurrenceId(item)]);
+  const mask = (node: LanguageRequirementNode | null): LanguageRequirementNode | null => {
+    if (!node) return null;
+    if (node.type === "LANGUAGE") {
+      const id = contexts.get(node)?.shift();
+      if (!mandatoryLeaf(node) || !id) return node;
+      if (!disputed.has(everyOccurrence(clauseKey(node)))) {
+        const remaining = disputed.get(id) ?? 0;
+        if (remaining <= 0) return node;
+        disputed.set(id, remaining - 1);
+      }
+      return { type: "UNCERTAIN", reason: "CONFLICT", readings: [], evidenceIds: node.evidenceIds };
+    }
+    if (node.type === "UNCERTAIN") return node;
+    return { ...node, children: node.children.map((child) => mask(child)!).filter(Boolean) };
+  };
+  return mask(expression);
 }
 
 // ---------------------------------------------------------------------------
@@ -1395,11 +1483,16 @@ export function requirementEligibility(
   requirements: AssessedLanguageRequirements,
   profile: LanguageProfile,
   jdCompatible: boolean,
-  acceptedNonEnglishOnly: boolean,
+  pathway: Pathway,
 ): Pick<LanguageEligibilityResult, "requirements" | "reasons" | "counterparts"> {
   const reasons: LanguageEligibilityReason[] = [];
   let outcome: LanguageEligibilityResult["requirements"] = "COMPATIBLE";
-  const expression = requirements.expression;
+  // §6.2: when the only accepted complete version is non-English, its
+  // requirements are uninterpreted and the English version is not read at
+  // all (P8 correction 6): the decision rests on the mentions alone, exactly
+  // as the fingerprint projects it.
+  const acceptedNonEnglishOnly = pathway.kind === "ACCEPTED_NON_ENGLISH";
+  const expression = acceptedNonEnglishOnly ? null : requirements.expression;
   const evaluation = expression ? evaluateRequirementExpression(expression, profile) : null;
   const englishResolved = resolvedResult(evaluation?.result ?? "NA");
   const comparisons =
@@ -1474,11 +1567,13 @@ export function requirementEligibility(
     // (a) content that is not a counterpart, or every portion when the only
     // accepted complete version is non-English: any mention needs review;
     // counterparts: unresolved content that is material.
-    const material = requirements.uninterpreted.filter((entry) => {
+    const material: Array<{ language: string; mentions: { languages: string[]; cefrLevels: string[] }; counterpartOf: string | null }> = requirements.uninterpreted.filter((entry) => {
       const mentions = entry.mentions.languages.length + entry.mentions.cefrLevels.length > 0;
       if (acceptedNonEnglishOnly || !entry.counterpartOf) return mentions;
       return comparisons.some((item) => item.entry === entry && item.material);
     });
+    const englishMentions = englishPortionMentions(requirements, pathway);
+    if (englishMentions) material.push({ language: "en", mentions: englishMentions, counterpartOf: null });
     if (material.length) {
       const named = material.flatMap((entry) => (entry.counterpartOf && !acceptedNonEnglishOnly ? comparisons.find((item) => item.entry === entry)?.comparison.unresolved ?? [] : entry.mentions.languages.map(languageName)));
       reasons.push({
@@ -1509,11 +1604,8 @@ export function languageEligibility(input: {
   const requirementsParsed = assessedLanguageRequirementsSchema.safeParse(input.languageRequirements);
   if (!jdParsed.success && !requirementsParsed.success) return { status: "NOT_ASSESSED", jd: "NOT_ASSESSED", requirements: "NOT_ASSESSED", reasons: [] };
   const jd = jdParsed.success ? jdLanguageEligibility(jdParsed.data, input.profile) : { jd: "NOT_ASSESSED" as const, reasons: [] };
-  const acceptedNonEnglishOnly =
-    jdParsed.success &&
-    !jdParsed.data.languages.some((language) => language.coverage === "COMPLETE" && language.code === "en" && input.profile!.acceptedJdLanguages.includes("en"));
   const requirements = requirementsParsed.success
-    ? requirementEligibility(requirementsParsed.data, input.profile, jd.jd === "COMPATIBLE", acceptedNonEnglishOnly)
+    ? requirementEligibility(requirementsParsed.data, input.profile, jd.jd === "COMPATIBLE", pathwayOf(jdParsed.success ? jdParsed.data : null, input.profile))
     : { requirements: "NOT_ASSESSED" as const, reasons: [] };
   const reasons = [...jd.reasons, ...requirements.reasons];
   const status: LanguageEligibilityStatus = reasons.some((reason) => reason.disposition === "REJECT")
