@@ -97,7 +97,7 @@ Where the amendment and rev 2.1 disagree, the amendment governs.
 
 ## G. Restructured reader (`language-requirements/5`, December 15, 2026)
 
-The requirement → implementation → verification matrix for the restructured reader is design §D.2 (`LANGUAGE_READER_VERIFICATION_DESIGN.md`) together with `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §§2–5. Every construct class in §D.2 now passes (oracle 751/751). Rows A–F above remain valid; where they cite reader `/4` behaviour, the `/5` reader supersedes it for new facts, and stored `/4` facts are governed by the scoped historical contract (§5.2 of the P2–P8 record).
+The requirement → implementation → verification matrix for the restructured reader is design §D.2 (`LANGUAGE_READER_VERIFICATION_DESIGN.md`) together with `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §§2–5. Every construct class in §D.2 now passes (oracle 751/751; with the P8 corrections, 806/806, the 55 new checks in `tests/language-oracle/p8-corrections.test.ts` covering repeated-clause occurrences, unestablished conditions, "when" applicability, heading-established counterpart requirements, foreign company context and the accepted-non-English pathway; record §9). Rows A–F above remain valid; where they cite reader `/4` behaviour, the `/5` reader supersedes it for new facts, and stored `/4` facts are governed by the scoped historical contract (§5.2 of the P2–P8 record).
 
 
 ## Evidence summary

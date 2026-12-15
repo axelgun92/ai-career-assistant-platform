@@ -206,6 +206,14 @@ The cause is `resolveConflicts` (`packages/normalization/src/language-requiremen
 - **Customer Success PRD outcome table:** "English required; German B2 (C1 in the other version) or French", user without German or French → Needs Review (a disputed clause never rejects); an agreed unmet requirement beside a dispute → Reject.
 - **AGENTS.md:** the permanent Claude–Codex workflow (added December 15, 2026).
 
+### Language reader P8 corrections (December 15, 2026; to carry into the consolidated documents after acceptance)
+
+- **Comparison:** clause occurrences are compared with their logical context; only the disputed occurrence is masked; where correspondence is not established, every candidate occurrence stays disputed. Identical wording never establishes an unestablished condition scope (UNRESOLVED). A requirement a qualification heading establishes counts like any other.
+- **Conditions:** "when/whenever" restricts applicability (unresolved → Review when material), except emphasis, start-of-employment, relative "where" and time expressions.
+- **Company context:** a company working-language statement is a note in English and every bounded foreign locale; foreign company, benefits and legal headings give contextual defaults; an explicit requirement cue overrides company context.
+- **Accepted-non-English pathway:** the unaccepted English version is not read; non-complete English text is read through its mentions (§6.2(a)); eligibility and the fingerprint use one pathway choice.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §9.
+
 ## Workstream B — Remaining normalization (WP0–WP6)
 
 ### WP1 — Adzuna removal (December 8, 2026; implemented and verified on the backup branch)
