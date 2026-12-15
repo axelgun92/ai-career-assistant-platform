@@ -163,6 +163,21 @@ interface ConditionSpan {
   exclusive: boolean;
 }
 const assignmentWord = /\b(?:assign\w*|allocat\w*|placed|territor\w*|markets?|regions?|accounts?|portfolio)\b/iu;
+// English "when"/"whenever"/"where" wording that does not restrict when a
+// requirement applies.
+function notACondition(word: string, before: string, text: string): boolean {
+  // An emphasis on an unconditional requirement.
+  if (/\b(?:especially|particularly|notably|including|even|mainly|mostly|primarily|chiefly|above\s+all|for\s+example|e\.g\.)\s*,?\s*$/iu.test(before)) return true;
+  // The start of employment, not a circumstance of the work.
+  if (/^when(?:ever)?\s+(?:you\s+)?(?:join|start|begin|arrive|are\s+hired|get\s+hired|first\s+start)\b/iu.test(text)) return true;
+  // "Where" restricts a requirement only as a leading clause ("Where
+  // required, …"); after a word it is relative ("a team where", "markets
+  // where").
+  if (word === "where" && before.trim() !== "" && !/[,;:]\s*$/.test(before)) return true;
+  // A time expression ("at a time when", "the day when").
+  if (word === "when" && /\b(?:time|times|day|days|moment|period|year|years)\s*$/iu.test(before)) return true;
+  return false;
+}
 
 function normalizedClause(text: string, locale: Locale): string {
   const cleaned = text
@@ -219,9 +234,15 @@ function conditionsIn(sentence: string, locale: Locale, evidenceId: string): Con
     const leading = before.trim() === "" || /[,;:]\s*$/.test(before);
     const end = leading ? cue.end + (stops.length ? Math.min(...stops) : after.length) : cue.end + (after.search(/;/) >= 0 ? after.search(/;/) : stops.length ? Math.min(...stops.filter((stop) => stop > 0), after.length) : after.length);
     const text = sentence.slice(cue.start, end);
-    // "When"/"where" describe a scope of a duty unless they name an
-    // assignment ("when assigned to DACH accounts").
-    if (locale.english && (word === "when" || word === "where" || word === "whenever") && !assignmentWord.test(text)) continue;
+    // "When"/"whenever"/"where" introduce a condition on the requirement's
+    // applicability (P8 correction 3: "When leading onboarding sessions,
+    // German is required" applies only if the role leads them), except where
+    // the wording is not a condition: an emphasis on an unconditional
+    // requirement ("especially when presenting"), the start of employment
+    // ("when you join"), or a relative "where" after a noun ("markets where
+    // German is spoken"). An assignment named in the clause is always a
+    // condition.
+    if (locale.english && (word === "when" || word === "where" || word === "whenever") && !assignmentWord.test(text) && notACondition(word, before, text)) continue;
     make(cue.start, end, test(locale.negatedConditional, cue.text));
   }
   // "For the DACH market, German is required": a scope phrase naming a
@@ -257,6 +278,11 @@ const companyWorkingLanguage =
   /\b(?:our|the)\s+(?:company|team|organi[sz]ation|business|workplace|group|office)(?:['’]s)?\s+(?:working|official|corporate|internal|common|business)\s+language\b|\b(?:our\s+)?(?:working|official|corporate|company)\s+language\s+(?:is|at)\b|\bwe\s+are\s+an?\s+[\p{L}-]+-speaking\s+(?:company|team|organi[sz]ation|business|workplace)\b/iu;
 const roleWorkingLanguage =
   /\b(?:this|the)\s+(?:role|position|job)\b[^.]*\b(?:conducted|performed|carried\s+out|done|operates?|operating|run)\b[^.]*\bin\b|\ball\s+(?:work|communication)\s+in\s+this\s+(?:role|position)\b|\byou\s+will\s+(?:work|communicate|operate)\s+(?:entirely\s+|exclusively\s+|daily\s+|primarily\s+|mainly\s+)?in\b/iu;
+function companyLanguageStatement(sentence: string, locale: Locale): boolean {
+  if (locale.english) return companyWorkingLanguage.test(sentence) && !roleWorkingLanguage.test(sentence);
+  const rules = locale.companyLanguage;
+  return !!rules && rules.working.test(sentence) && rules.company.test(sentence) && !rules.role.test(sentence);
+}
 const populationAfter = /^(?:-|\s+)speaking\s+(?:customers?|clients?|accounts?|users|partners|markets?|regions?|stakeholders|audiences?|countries|people|teams?|colleagues|communit(?:y|ies)|patients|students|parents|callers|merchants|buyers)\b/iu;
 
 function roleOf(sentence: string, mentions: Mention[], index: number, locale: Locale): Role {
@@ -452,8 +478,10 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   const note = (mention: Mention, kind: Note["kind"], reason: string) => {
     if (mention.code) notes.push({ kind, language: mention.code, reason, evidenceId });
   };
-  // A company's working language is a note, never a requirement.
-  if (locale.english && companyWorkingLanguage.test(sentence) && !roleWorkingLanguage.test(sentence)) {
+  // A company's working language is a note, never a requirement, in every
+  // version (P8 correction 5) — unless the sentence itself states a
+  // requirement ("…, so fluent English is required"), which is read as one.
+  if (companyLanguageStatement(sentence, locale) && !strengthClasses(sentence, locale).classes.length) {
     for (const mention of mentions) note(mention, "COMPANY_WORKING_LANGUAGE", "company-level working language");
     return { node: null, notes };
   }
