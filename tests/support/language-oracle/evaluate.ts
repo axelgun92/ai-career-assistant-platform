@@ -146,6 +146,14 @@ export function expectedWithUninterpretedMention(spec: PostingSpec, profile: Ora
   return { status: "REVIEW", reason: own.status === "REVIEW" ? own.reason : "counterpart-unresolved" };
 }
 
+// §6.2, accepted non-English versions: when the only accepted complete
+// version is non-English, its requirements are never interpreted; any
+// language or level it (or any other uninterpreted portion) mentions gives
+// Needs Review, none gives no reason.
+export function expectedAcceptedNonEnglishOnly(mentions: boolean): Expected {
+  return mentions ? { status: "REVIEW", reason: "counterpart-unresolved" } : { status: "COMPATIBLE", reason: null };
+}
+
 // ---------------------------------------------------------------------------
 // Complete parallel versions (LE-01 amendment, generalized; K3). The English
 // version is interpreted; the counterpart is the bounded reading of the
@@ -156,8 +164,9 @@ export function expectedWithUninterpretedMention(spec: PostingSpec, profile: Ora
 //     condition scope or one-of versus all-of relationship; a required
 //     language the other version never states. Needs Review whatever the
 //     profile; a disputed requirement never rejects on its own.
-//   - Unresolved: Review only when a plausible reading would change the
-//     outcome.
+//   - Unresolved: equivalence not established; Review only when a plausible
+//     reading would change the outcome (the state stays UNRESOLVED either
+//     way).
 //   - Immaterial: differences only between preferred, optional, not required
 //     and not stated. Outcome as the English version.
 // ---------------------------------------------------------------------------
@@ -165,8 +174,9 @@ export function expectedWithUninterpretedMention(spec: PostingSpec, profile: Ora
 export type CounterpartState = "EQUIVALENT" | "DIFFERS" | "UNRESOLVED" | "IMMATERIAL";
 export interface ExpectedBilingual extends Expected {
   state: CounterpartState;
-  // When the state is UNRESOLVED but no plausible reading changes the
-  // outcome, production may report IMMATERIAL ("no effect on the outcome").
+  // Exactly one state under the LE-01 contract (revision 3 removed the
+  // allowance that let unresolved content pass as EQUIVALENT or IMMATERIAL
+  // when it had no effect on the outcome).
   acceptableStates: CounterpartState[];
   disputed: string[];
 }
@@ -236,16 +246,32 @@ function relations(node: SpecNode | null): Map<string, Op> {
   }
   return result;
 }
-function mask(node: SpecNode | null, disputed: Set<string>): SpecNode | null {
+// Masking is per clause (revision 3): a disputed clause becomes uncertain
+// in its own place in the English expression; every other clause, including
+// another clause for the same language, keeps its effect. A disputed
+// requirement therefore never rejects on its own, and an undisputed unmet
+// requirement still does.
+function mask(node: SpecNode | null, disputed: Map<string, number>): SpecNode | null {
   if (!node) return null;
-  if (node.t === "lang") return disputed.has(node.lang) && node.strength === "REQUIRED" ? { t: "unresolved", readings: null, why: "disputed" } : node;
+  if (node.t === "lang") {
+    if (node.strength !== "REQUIRED") return node;
+    const key = clauseKey(node);
+    const remaining = disputed.get(key) ?? 0;
+    if (remaining <= 0) return node;
+    disputed.set(key, remaining - 1);
+    return { t: "unresolved", readings: null, why: "disputed" };
+  }
   if (node.t === "unresolved") return node;
   return { t: node.t, children: node.children.map((child) => mask(child, disputed)!).filter(Boolean) };
 }
 const resolved = (result: Result) => result === "MET" || result === "NA";
 
 export interface VersionComparison {
+  // Languages with a material difference (for reporting).
   disputed: string[];
+  // The English version's disputed clauses (clause identities, one entry per
+  // clause); masking uses these, never the language alone.
+  disputedClauses: string[];
   unresolved: boolean;
   immaterial: boolean;
 }
@@ -258,6 +284,7 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
   const openNodes = unresolvedNodes(counterpart.root);
   const openLanguages = new Set(openNodes.flatMap((node) => (node.readings ?? []).flatMap((reading) => languagesOf(reading))));
   const disputed = new Set<string>();
+  const disputedClauses: string[] = [];
   let unresolvedClauses = false;
   let immaterial = false;
   for (const code of new Set([...ours, ...theirs].map((leaf) => leaf.lang))) {
@@ -285,8 +312,12 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
         unresolvedClauses = true;
       }
     }
+    // Unmatched clauses on either side are material differences; only the
+    // English version's unmatched clauses are masked (the counterpart's own
+    // extra requirement has nothing to mask in the English expression).
     if (remainingOurs.length || remainingTheirs.length) {
       disputed.add(code);
+      disputedClauses.push(...remainingOurs.map(clauseKey));
       continue;
     }
     if (!ourMandatory.length && !theirMandatory.length) {
@@ -294,27 +325,42 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
       if (strengths(ours) !== strengths(theirs)) immaterial = true;
     }
   }
-  // One-of versus all-of between the same mandatory clauses.
+  // One-of versus all-of between the same mandatory clauses: both clauses of
+  // a pair whose relationship differs are disputed.
   const ourRelations = relations(english.root);
   for (const [pair, op] of relations(theirsRoot)) {
     const other = ourRelations.get(pair);
-    if (other && other !== op) for (const leaf of [...ours, ...theirs]) if (pair.includes(clauseKey(leaf))) disputed.add(leaf.lang);
+    if (!other || other === op) continue;
+    for (const key of pair.split(" & ")) {
+      if (!disputedClauses.includes(key)) disputedClauses.push(key);
+      const leaf = ours.find((item) => clauseKey(item) === key);
+      if (leaf) disputed.add(leaf.lang);
+    }
   }
-  // Any remaining structural difference between the mandatory parts.
+  // For AND/OR trees, equal clause multisets with equal pairwise
+  // relationships have equal structure; a difference that neither explains is
+  // an oracle gap, reported loudly rather than masked.
   if (!disputed.size && !unresolvedClauses && !openNodes.length) {
     const left = mandatoryOnly(english.root);
     const right = mandatoryOnly(theirsRoot);
     if (identityOf(left ? normalizeSpec(left) : null) !== identityOf(right ? normalizeSpec(right) : null)) {
-      for (const leaf of [...ours, ...theirs]) if (leaf.strength === "REQUIRED") disputed.add(leaf.lang);
+      throw new Error(`oracle: structural difference not explained by clause or relationship comparison: ${identityOf(left)} vs ${identityOf(right)}`);
     }
   }
-  return { disputed: [...disputed].sort(), unresolved: unresolvedClauses || openNodes.length > 0, immaterial };
+  return { disputed: [...disputed].sort(), disputedClauses: disputedClauses.sort(), unresolved: unresolvedClauses || openNodes.length > 0, immaterial };
 }
 
+// The exact LE-01 comparison-state contract (revision 3): DIFFERS for a
+// material difference; UNRESOLVED whenever equivalence is not established
+// (Review only when material); IMMATERIAL only for differences between
+// preferred, optional, not required and not stated; EQUIVALENT only when
+// equivalence is established. A compatible outcome never implies EQUIVALENT.
 export function expectedBilingual(english: PostingSpec, counterpart: PostingSpec, profile: OracleProfile): ExpectedBilingual {
   const comparison = compareVersions(english, counterpart);
   if (comparison.disputed.length) {
-    const masked = evaluate(mask(english.root, new Set(comparison.disputed)), profile);
+    const counts = new Map<string, number>();
+    for (const key of comparison.disputedClauses) counts.set(key, (counts.get(key) ?? 0) + 1);
+    const masked = evaluate(mask(english.root, counts), profile);
     return {
       status: masked.result === "UNMET" ? "REJECT" : "REVIEW",
       reason: masked.result === "UNMET" ? "unmet" : "versions-differ",
@@ -331,7 +377,7 @@ export function expectedBilingual(english: PostingSpec, counterpart: PostingSpec
     // so read, is not.
     const material = resolved(evaluate(english.root, profile).result) && !resolved(evaluate(counterpart.root, profile).result);
     if (material) return { status: "REVIEW", reason: "counterpart-unresolved", state: "UNRESOLVED", acceptableStates: ["UNRESOLVED"], disputed: [] };
-    return { ...own, state: "IMMATERIAL", acceptableStates: ["IMMATERIAL", "UNRESOLVED", "EQUIVALENT"], disputed: [] };
+    return { ...own, state: "UNRESOLVED", acceptableStates: ["UNRESOLVED"], disputed: [] };
   }
   return { ...own, state: comparison.immaterial ? "IMMATERIAL" : "EQUIVALENT", acceptableStates: [comparison.immaterial ? "IMMATERIAL" : "EQUIVALENT"], disputed: [] };
 }

@@ -1,10 +1,14 @@
 # Language Requirement Reader: P1 Verification Design and Baseline
 
-**Revision 2 (December 15, 2026):**
-- Corrected after Codex's independent P1 review (four material findings, accepted by Alex and ChatGPT).
-- L1–L5 resolved.
-- Historical pin and production-service acceptance strengthened.
-- Revision 1 was commit `ba1715b`.
+**Revision 3 (December 15, 2026):** the final targeted corrections after Codex's confirmation of revision 2:
+- **Disputes masked per clause:** never per language.
+- **Exact LE-01 comparison states:** unresolved content is never EQUIVALENT.
+- **Accepted-non-English pathway:** its decision inputs are kept in the fingerprint contract.
+- **Scoped legacy invalidation:** reconciled in both directions.
+
+C2 and C3 are closed (revision 2). Earlier commits:
+- revision 1: `ba1715b`;
+- revision 2: `13046ef`.
 
 **Status:**
 - P1 (verification first) for the restructuring approved on December 15 (Option 2 with the fail-closed principle; K1–K8).
@@ -113,24 +117,38 @@ Unchanged from revision 1.
 2. **A level stated in one version only** is *unresolved*, not a difference (LE-01 amendment). This keeps the native-speaker control compatible.
 3. **Material differences (DIFFERS)** are any of:
    - a remaining mandatory clause with no counterpart (mandatory versus not, level, modality, condition scope);
-   - a different one-of versus all-of relationship between the same mandatory clauses;
-   - any remaining structural difference between the mandatory parts.
-   The disputed requirements are masked to uncertainty, so they never reject on their own. An undisputed unmet requirement still rejects.
+   - a different one-of versus all-of relationship between the same mandatory clauses.
+
+   **Masking is per clause (revision 3).** The comparison returns the English version's disputed clauses as clause identities. Masking turns exactly those clauses into uncertainty, in their own place in the expression. Every other clause keeps its effect, including another clause for the same language. So:
+   - a disputed requirement never rejects on its own;
+   - a rejection must be established without relying on any disputed clause;
+   - an undisputed unmet requirement still rejects.
+
+   The same clause identity flows from comparison through masking to recursive evaluation, with no language-level aggregation in between.
+
+   A structural difference that neither the clause nor the relationship comparison explains is reported as an oracle error. For AND/OR trees, equal clause multisets with equal pairwise relationships have equal structure, so this cannot occur silently. Revision 2 masked every language in that case instead.
 4. **Unresolved content is judged where it stands.**
    - The counterpart is evaluated with its unresolved nodes inside their own groups. An unresolved alternative in a one-of group is no longer turned into an additional simultaneous requirement.
    - Unresolved content is material only when the English version is met (or not applicable) and the counterpart, read that way, is not.
 5. **Immaterial:** differences only between preferred, optional, not required and not stated.
-6. The four states stay distinct:
-   - established equivalence (EQUIVALENT);
-   - confirmed material discrepancy (DIFFERS);
-   - unresolved comparison that changes the outcome (UNRESOLVED);
-   - immaterial differences or unresolved content without effect (IMMATERIAL; production may report UNRESOLVED or EQUIVALENT when there is no effect).
+6. **The exact LE-01 state contract (revision 3).** Each comparison has exactly one expected state, asserted independently of the outcome:
+   - **EQUIVALENT:** only when equivalence is established.
+   - **DIFFERS:** a material difference.
+   - **UNRESOLVED:** whenever equivalence is not established. This holds even when no Review results; Review follows only when the content is material.
+   - **IMMATERIAL:** only for differences between preferred, optional, not required and not stated.
+
+   Revision 2 also accepted IMMATERIAL or EQUIVALENT for unresolved content without effect, so a correct outcome could hide a wrong classification. That allowance is removed.
 
 **Independence (K6).**
 - **Import rule:** `spec.ts`, `evaluate.ts`, `documents.ts`, `english.ts`, `foreign.ts` and `legacy-profiles.ts` import no production code; a unit test enforces this.
 - **Where production is touched:** only `sut.ts` (adapter), `harness.ts` (assertions) and `record-legacy-pin.ts` (pin tooling).
 - **Production entry points used:** `readLanguageFacts` → `languageEligibility`, and `languageFingerprintComponent`, the component the triage service hashes.
-- **Self-tests:** `tests/unit/language-oracle.test.ts`, 44 tests. They check the oracle against the specification only, including Codex's four reproductions:
+- **Self-tests:** `tests/unit/language-oracle.test.ts`, 53 tests in revision 3.
+  - **Per-clause masking:** Codex's reproduction now gives REJECT (written B1 fails the agreed written C1 requirement). Spoken B1 against the disputed spoken requirement gives REVIEW. The same rule is checked with conditional clauses, Spanish in a nested group, and one-of versus all-of disputes.
+  - **State fidelity:** unresolved-but-compatible cases are UNRESOLVED.
+  - **The accepted-non-English rule.**
+  - **The reassessment-contract checker in both directions:** a changed comparison behind an unchanged fingerprint and a changed fingerprint for an unchanged assessment are both detected.
+- **Revision 2 tests (still included):** They check the oracle against the specification only, including Codex's four reproductions:
   - written C1 + spoken B2 versus written C1 + spoken C1 → DIFFERS (Review);
   - the reordered equivalent clauses → EQUIVALENT;
   - German C1 versus German with no level → UNRESOLVED (native speaker compatible; a C1 speaker Review);
@@ -157,12 +175,12 @@ Rows B1–B14 of `LANGUAGE_REQUIREMENT_TRACEABILITY.md` stay valid as existing e
 | REQ-CONTEXT / -R3 | K3; §3.3 R3; §6.4 | Explicit requirements anywhere; duties; populations | CTX 4; POL 22 | — | §6.4 | — | — | S + plan-6.4 | [CTX/*], [POL/*] | CTX 4/4; POL 20/22 |
 | REQ-INCIDENTAL | §3.3 Geography/nationality; K3; L1 | Incidental mentions never create requirements, in any section | 11 classes × placements × 3 language sets | none | COMPATIBLE | — | — | S | [INC/*] | FAIL 9/11 |
 | REQ-UNCERTAINTY | §3.3; K3 | Unnamed languages never disappear; genuinely ambiguous and/or keeps both readings | UNR; AMB | UNCERTAIN | §5.4 readings | unnamed → UNRESOLVED | — | S + plan-6.4 | [UNR/*], [AMB/*] | UNR FAIL; AMB PASS |
-| REQ-BILINGUAL | LE-01 amendment (generalized); K3; C1 | Clause-level comparison; one-of / all-of; level in one version only unresolved; unresolved judged in its group; immaterial classes | 34 cases × fr, de, es, pt | — | DIFFERS → Review, never Reject alone | 4 states | reordered counterpart: same; DIFFERS vs UNRESOLVED at the same outcome: different | S + codex-dec14 | `bilingual.test.ts` | FAIL 25/34; same-outcome contrast PASS; reorder 1/2 |
+| REQ-BILINGUAL | LE-01 amendment (generalized); K3; C1; revision 3 | Clause-level comparison; disputes masked per clause; undisputed requirements keep their effect; one-of / all-of; a level in one version only is unresolved; unresolved content judged in its group; exactly one state per comparison | 36 cases × fr, de, es, pt (incl. undisputed-beside-disputed in conditions and groups) | — | DIFFERS → Review unless an undisputed requirement is unmet; never Reject on a disputed clause | exact state | reordered counterpart: same; DIFFERS vs UNRESOLVED at the same outcome: different | S + codex-dec14 | `bilingual.test.ts` (status and exact state, each asserted) | FAIL 20/36 cases; same-outcome contrast PASS; reorder 1/2 |
 | REQ-FP-EQUIV | §3.6; LE-02; K2 | Same meaning → same fingerprint (wording, layout, order) | every unambiguous case with ≥2 realisations | — | — | — | equal | S | [*] equivalence | FAIL 17/87 |
 | REQ-FP-CONTRAST | §3.6; K2 | Different meaning → different fingerprint, even with the same outcome | 25 groups + bilingual same-outcome pair | — | — | — | different | S | [contrast] | FAIL 19/25 (all "representation collapse") |
 | REQ-FP-INVARIANT | §3.6; C4 | Genuinely incidental additions (unnamed text, product languages, benefits classes) change no representation, outcome or fingerprint in an English-only posting | 3 additions × 98 cases | unchanged | unchanged | — | equal | S | [*] invariance-* | unnamed 98/98; named-company 0/98; named-benefits 0/98 |
-| REQ-FP-INPUTS | §3.6; §6.2(a); C4 | Mentions in uninterpreted non-English content are decision inputs: adding one changes outcome and fingerprint; another language changes the fingerprint at the same outcome; rewording does not change the requirement fingerprint | 3 bases × fr, de, es portions | — | §6.2(a) | — | different / equal | S | `fingerprint-inputs.test.ts` | PASS 9/9 |
-| REQ-FP-LEGACY | K2 reassessment contract | Stored facts: no blanket invalidation; whole-assessment changes only with a fingerprint change | 528 stored `/4` fact sets (125 with complete counterparts) | — | pinned | pinned | pinned / scoped | P | `legacy-compatibility.test.ts` | PASS (by construction at baseline) |
+| REQ-FP-INPUTS | §3.6; §6.2(a) and §6.2 accepted non-English versions; C4; revision 3 | On every pathway that reads them, mentions in uninterpreted non-English content are decision inputs: adding one changes the outcome and the fingerprint; naming another language changes the fingerprint at the same outcome; rewording does not change the requirement fingerprint | partial / non-counterpart: 3 bases × fr, de, es; accepted-non-English-only: single-language and bilingual (English not accepted) × fr, de, es | — | §6.2(a); §6.2 accepted non-English | — | different / equal | S | `fingerprint-inputs.test.ts` | partial 9/9; accepted-non-English: single-language 3/3, bilingual 0/3 (rewording churn from the `/4` counterpart statements: a P6 target) |
+| REQ-FP-LEGACY | K2 reassessment contract; revision 3 | **No counterpart:** assessment and fingerprint unchanged.<br>**Complete counterpart:** the fingerprint changes exactly when the whole assessment changes (both directions).<br>Named controls: unchanged stays CURRENT; changed comparison at an unchanged outcome becomes INPUT_CHANGED | 534 stored `/4` fact sets (131 with complete counterparts), per-profile fingerprints and assessments | — | pinned | pinned | exact correspondence | P | `legacy-compatibility.test.ts` + checker self-tests | PASS at the baseline; the checker detects both violation directions (self-test) |
 | REQ-PATH | rev 2.1 §7 | Same facts and outcome on all 8 paths | 18 sampled realisations × 15 variants | — | — | — | — | S | `paths.test.ts` | PASS 18/18 |
 | REQ-REAL | AGENTS.md; K5 | Disclosed posting in full context | Qevlar | en REQUIRED fluent, fr PREFERRED | §5.3 | — | — | R | `real-evidence.test.ts` | FAIL |
 
@@ -211,13 +229,13 @@ Unchanged from revision 1, except where noted.
 | UNR | 1 | 3 | 6 |
 | AMB | 2 | 2 | 48 |
 | POL | 22 | 22 | 22 |
-| BIL (fr 37, de 37, es 37, pt 14) | 34 | 125 | 1,337 |
-| FPI (fr, de, es) | 9 | 36 | 108 |
+| BIL (fr 39, de 39, es 39, pt 14) | 36 | 131 | 1,451 |
+| FPI (fr, de, es) | 15 | 60 | 132 |
 | REAL Qevlar | 1 | 1 | 6 |
 | PATH | 18 sampled | 18 × 15 variants | — |
-| LEGACY pin | — | 528 stored fact sets | 2,112 assessments |
+| LEGACY pin | — | 534 stored fact sets | 2,136 assessments and fingerprints |
 
-Case origins: 120 generated, 20 verbatim from the December 14 Codex report, 3 from the investigation, 22 from §6.4.
+Case origins: 122 generated, 20 verbatim from the December 14 Codex report, 3 from the investigation, 22 from §6.4.
 
 ### E.3 Coverage of the disclosed December 14 diagnostics
 
@@ -260,16 +278,37 @@ Unchanged from revision 1.
 | condition identity (new, C3) | one-to-one correspondence between specified conditions and stored scopes, across all conditional cases and realisations |
 | equivalence | all realisations of one unambiguous spec → one fingerprint |
 | invariance (revised, C4) | in an English-only posting, three genuinely incidental additions (text naming no language, a product sentence naming languages, a benefits item naming a language) must leave representation, outcome **and fingerprint** unchanged. Revision 1 let the fingerprint change for the named additions; that was too permissive |
-| fingerprint inputs (new, C4) | non-English content that is not a complete counterpart: adding a language mention changes the outcome (§6.2(a)) and must change the fingerprint; mentioning another language keeps the outcome and must still change it; rewording with the same mentions must not change the requirement facts' fingerprint |
+| fingerprint inputs (C4; extended in revision 3) | on every pathway that reads mentions:<br>• non-English content that is not a complete counterpart (§6.2(a));<br>• all uninterpreted content when only a non-English complete version is accepted (§6.2, a single-language posting and a bilingual posting whose English version is not accepted).<br>Adding a mention changes the outcome and must change the fingerprint; another language keeps the outcome and must still change it; rewording with the same mentions must not change the requirement facts' fingerprint. Fingerprints are computed for the profile under test |
 | contrast | different identity in a group → different fingerprints, labelled representation or fingerprint collapse |
-| bilingual | outcome and comparison state per realisation × profile; reordered equivalent clauses → one fingerprint; a DIFFERS and an UNRESOLVED counterpart with the same outcome → different fingerprints |
+| bilingual | outcome **and** comparison state per realisation × profile, each asserted on its own: exactly one acceptable state, so a correct outcome cannot hide a wrong classification. Reordered equivalent clauses → one fingerprint. A DIFFERS and an UNRESOLVED counterpart with the same outcome → different fingerprints |
 | paths | same projection and outcome on all 8 paths |
-| legacy (revised) | §J.3: the whole assessment (status, reason codes, comparison states) for every pinned profile, not the status alone |
+| legacy (revision 3) | §J.3: per profile, the fingerprint changes exactly when the whole assessment (status, reason codes, comparison states) changes, for facts with a complete counterpart; nothing changes for facts without one. Checked by `legacy-contract.ts` in both directions |
 
 **Fingerprint and outcome are independent:** the oracle decides when eligibility changes; the fingerprint relation follows semantic identity.
 - A condition scope change, a preferred → optional change, or a DIFFERS → UNRESOLVED change at an unchanged REVIEW must each change the fingerprint without changing the outcome.
 
-## H. Baseline execution at `e21a711` (revision 2)
+## H. Baseline execution at `e21a711` (revision 3)
+
+**Result:** 720 checks, 274 pass, 446 fail. Oracle self-tests 53/53. Inherited association, bilingual and real-evidence controls are unchanged and pass.
+
+**Change from revision 2** (711 checks, 275 pass):
+
+| Class | Revision 2 | Revision 3 | Why |
+|---|---|---|---|
+| BIL comparison state, unresolved cases (`unresolved-level`, `unresolved-level-one-version` ×2, `unresolved-in-any-of`, `same-outcome`) | 5/5 | 0/5 | **Exact state contract.** Production labels unresolved content without effect IMMATERIAL; the LE-01 contract requires UNRESOLVED. The outcomes still match. N11, a P5 target |
+| BIL clause masking (2 new cases, 3 locales each) | — | 0/2 | **New:**<br>• the condition case fails on the comparison (condition scope; December 14 finding 4);<br>• the group case fails because production rejects a user lacking German and French in "English required; German B2 or French" by relying on the disputed German clause (N12) |
+| BIL written/spoken difference | fail | fail | Unchanged class (N10). For a user failing only the agreed written requirement, the oracle now expects REJECT, not REVIEW (Codex's reproduction) |
+| FPI accepted-non-English (6 new) | — | 3/6 | **New:**<br>• single-language postings pass: the `/4` fingerprint carries the mentions;<br>• bilingual postings whose English version is not accepted fail the rewording check: the `/4` fingerprint includes counterpart cue statements that this pathway never reads. A P6 target (§J.3) |
+| LEGACY | 2/2 | 3/3 | Per-profile fingerprints; contract in both directions; named-controls check. Re-recorded from the unchanged runtime: 534 fact sets, 131 with complete counterparts |
+| All other families | — | unchanged | — |
+
+**Detection of the reported design problems.** The revision 2 oracle was run against the reproductions (scratch run; no repository change):
+- written B1 / spoken C2 with only the spoken clause disputed: revision 2 expected REVIEW; revision 3 expects REJECT;
+- English OR an unresolved local language: revision 2 accepted IMMATERIAL, UNRESOLVED or EQUIVALENT; revision 3 accepts UNRESOLVED only.
+
+The legacy checker self-tests show both violation directions are caught. The accepted-non-English tests vary only the mention and hold the rest fixed.
+
+### Revision 2 baseline (superseded; kept for traceability)
 
 **Command:** `ORACLE_DETAIL=<file> pnpm test:language-oracle`
 
@@ -309,7 +348,9 @@ Unchanged from revision 1.
 | N9a | clear constructions the reader fails: "X is not a requirement", "We require X and Y", "X as your native language", "X at a conversational / business level is …", "Should you be assigned …, X will be required", "X, written and spoken, is …", "both/each at C1", the "What you'll bring" heading (L1) | defects to correct (meaning is clear) |
 | N9b | mixed and/or without grouping ("German and French or Spanish") | genuinely unsettled: Review is correct and not a defect (AMB passes) |
 | N9c | "English and German at C1 level" | revision 1 oracle defect (L3), corrected; the reader is right |
-| N10 (new) | complete versions: written C1 + spoken B2 versus written C1 + spoken C1 compared as equivalent | in-scope defect (clause identity in the production comparison; same mechanism class as Codex finding 1) |
+| N10 | complete versions: written C1 + spoken B2 versus written C1 + spoken C1 compared as equivalent | in-scope defect (clause identity in the production comparison; same mechanism class as Codex finding 1) |
+| N11 (revision 3) | unresolved counterpart content without effect labelled IMMATERIAL (and in some cases EQUIVALENT) instead of UNRESOLVED | in-scope defect against the exact LE-01 state contract; outcomes unaffected |
+| N12 (revision 3) | a rejection relies on a disputed clause: "English required; German at B2 / C1 or French" with a user lacking German and French is REJECT in production; the disputed German clause is part of the unmet one-of group | in-scope defect against "a disputed requirement never rejects on its own" as the oracle applies it (§L) |
 
 **Not counted as defects:** a Review that reflects genuinely unsettled meaning.
 
@@ -319,7 +360,7 @@ Unchanged from revision 1.
 
 1. **Oracle suite:** `pnpm test:language-oracle` has zero failing checks in every class, reported per class. At P8 it moves into the default unit suite.
 2. **Oracle self-test:** passes unchanged. Any oracle change needs Codex's review, recorded in HANDOFFS.
-3. **Defects to correct:** every in-scope December 14 defect, N1–N8, N9a and N10 pass in their classes. N9b stays Review. The excluded education posting is not a case.
+3. **Defects to correct:** every in-scope December 14 defect, N1–N8, N9a and N10–N12 pass in their classes. N9b stays Review. The excluded education posting is not a case.
 4. **Real evidence:** Qevlar passes in full context; RS01–RS12 and RN01–RN08 still pass.
 5. **No false certainty:** no realisation the oracle marks ambiguous or unresolved reaches a confident outcome a reading contradicts.
 6. **Review rate:** reported as a measurement, not a target.
@@ -339,7 +380,12 @@ Unchanged from revision 1.
     - a counterpart DIFFERS → UNRESOLVED with REVIEW unchanged;
     - an uninterpreted mention of one language → another;
     - written C1 → spoken C1 with the same outcome;
-  - **scoped legacy invalidation:** a stored `/4` fact with a complete counterpart is INPUT_CHANGED exactly when its comparison changes; stored `/4` facts without one stay CURRENT;
+  - **scoped legacy invalidation, exact in both directions:**
+    - a stored `/4` fact with a complete counterpart is INPUT_CHANGED exactly when its assessment (status, reason codes or comparison state) changes, and CURRENT otherwise;
+    - stored `/4` facts without one stay CURRENT.
+    - **Named controls:**
+      - stays CURRENT (equivalent comparisons that must not change): `BIL.equivalent.required.fr`, `BIL.equivalent.fluent.de`;
+      - becomes INPUT_CHANGED with an unchanged outcome (IMMATERIAL becomes UNRESOLVED, N11): `BIL.unresolved.vague-level.fr` for a native German speaker, `BIL.unresolved.alternative-in-group.fr` for a native English speaker;
   - **no writes** during the staleness read;
   - **confirmed facts:** precedence preserved; authorized user corrections and legitimate re-observation re-triage as today;
   - **unassessed opportunities:** byte-identical fingerprints;
@@ -388,67 +434,97 @@ Unchanged from revision 1.
 - **Readers:** reader `language-requirements/5` joins the reader enum; `/2`–`/4` stay valid.
 - **Confirmed facts:** the confirmed-fact expression schema accepts the additive fields; existing confirmations stay valid.
 
-### J.3 Fingerprint contract reconciled (C4) and reassessment behaviour
+### J.3 Fingerprint contract and reassessment behaviour (revision 3)
 
-**Rule (the existing distinction):**
-- Information a decision reads, or its semantic replacement, is a fingerprint input.
-- Display-only and genuinely incidental information is not.
+**Invariant (the existing contract):**
+- Information that materially affects eligibility, comparison or assessment semantics affects the fingerprint, directly or through its canonical semantic equivalent.
+- Display-only and genuinely incidental information does not.
 - A meaningful semantic change changes the fingerprint even when the outcome does not.
 
-**For `/5` facts, the requirement part of the fingerprint is:**
-- the canonical shared representation of the interpreted requirements: unordered members, content-addressed groups, level sets, modality, strength, condition identity as in §J.2, unresolved dimensions in place;
-- for every **complete counterpart:** its canonical representation, and the notes `{kind, language}` (the comparison reads them to tell a market or company mention from a requirement);
-- for every **uninterpreted non-English portion that is not a complete counterpart:** its language, coverage and the set of languages and levels it mentions. §6.2(a) reads exactly these, so adding, removing or changing a mention changes the fingerprint (REQ-FP-INPUTS). This answers Codex finding 4: the input revision 1 proposed to drop is kept, as its semantic effect.
+**Approved pathways and the inputs each reads.** The fingerprint is computed per profile; the profile is a component input.
 
-**Not inputs:**
-- evidence, excerpts, `stated`, `basis`;
-- interpreted mentions (no decision reads them);
-- notes in postings without a complete counterpart (no decision reads them there).
+| Pathway (rev 2.1) | Decision inputs | Where they are in the `/5` fingerprint |
+|---|---|---|
+| §6.1 posting language | detector facts (state, counting languages and coverage, alternatives, material scripts, structured posting language and disagreement) | unchanged detector projection (outside the reader) |
+| §6.2 interpreted requirements (an accepted complete English version) | the interpreted expression | canonical shared representation: unordered members, content-addressed groups, level sets, modality, strength, condition identity (§J.2), unresolved dimensions in place |
+| LE-01 complete counterparts (same pathway) | each counterpart's reading; notes `{kind, language}` (a market or company mention versus a requirement) | each counterpart's canonical representation; notes |
+| §6.2(a) uninterpreted non-English content that is not a complete counterpart | its mentions (any mention gives Review) | per portion: language, coverage and the set of languages and levels it mentions |
+| §6.2 accepted non-English versions (only a non-English complete version is accepted for this profile) | the mentions of every uninterpreted portion, complete counterparts included; nothing is interpreted | per portion: language, coverage and mention set. The counterpart representations and notes are not read on this pathway and are not inputs |
+| confirmed facts; profile | as today | unchanged components |
 
-So genuinely incidental named references in an English-only posting cause no reassessment (REQ-FP-INVARIANT).
+**Choosing the pathway.** It is a pure function of the detector facts and the profile's accepted languages (both already inputs): does the profile accept a complete English version of the posting? So the projection is deterministic, and it includes exactly what the applicable pathway reads.
 
-**Stored `/2`–`/4` facts:**
-- **Fingerprint:** keep the exact current projection, byte for byte. Re-normalization never happens on its own. A stored fact becomes `/5` only on legitimate re-observation (X1(a)), which may re-triage.
-- **Scoped semantic-input change instead of a global bump:**
-  - Only stored facts with a complete counterpart change evaluation semantics (the comparison, P5). For those, and only those, the language component gains a comparison-version marker, so they become stale through the existing staleness check and refresh through the existing profile-save, worker and detail-page paths.
-  - Every other stored fact, every unassessed opportunity and every non-language component keeps byte-identical fingerprints and assessments.
-- **Enforcement (strengthened):** `legacy-compatibility.test.ts` replays 528 pinned `/4` fact sets: 403 baseline outputs and 125 complete-counterpart postings. They were recorded from the unchanged `e21a711` runtime with whole assessments (status, reason codes, comparison states) for four profiles.
-  - **Without a counterpart:** fingerprint and whole assessment identical.
-  - **With a counterpart:** any assessment change, including DIFFERS → UNRESOLVED at an unchanged REVIEW, only together with a fingerprint change.
-- **Production service:** P8 proves the actual stored transitions (§I.2).
+**Not inputs on any pathway:** evidence, excerpts, `stated`, `basis`, interpreted mentions; notes in postings without a complete counterpart.
 
-**Hypothesis checked by the pin at P5:** stored facts without a counterpart need no evaluation change. That holds if the only evaluator changes are level alternatives (absent from `/4`) and the counterpart comparison.
+**Stored `/2`–`/4` facts (revision 3 reconciles §I.2 with this section):**
+- **No blanket marker:**
+  - the fingerprint of a stored fact keeps its exact current projection, byte for byte;
+  - *unless* its assessment under the restructured evaluation differs from its assessment under the evaluation it was stored with.
+- **How the difference is detected:**
+  - The `e21a711` evaluation of stored `/4` facts is retained, read-only and frozen, for this purpose only.
+  - When computing the fingerprint of a stored fact, both assessments are computed for the profile: status, reason codes, comparison states.
+  - Equal: the component is byte-identical, so the job stays CURRENT.
+  - Different: the component additionally carries the canonical new assessment, so the job becomes INPUT_CHANGED. That includes a comparison change at an unchanged outcome, such as IMMATERIAL becoming UNRESOLVED.
+  - After re-triage the stored fingerprint includes that addition, and the next staleness check is CURRENT again.
+- **What it rules out:** no global bump, migration, backfill, re-normalization, write during staleness reads, or re-evaluation.
+- **Expected effect:**
+  - stored facts without a complete counterpart never differ (the pin enforces it);
+  - unassessed opportunities have no language component;
+  - non-language components are untouched.
+- **Cost:** keeping the frozen `e21a711` comparison and requirement eligibility (about 400 lines) as a private, read-only module. No stored data changes.
+- **Enforcement:** `legacy-compatibility.test.ts` with `legacy-contract.ts`, per profile, both directions, on 534 pinned `/4` fact sets, plus named controls (§I.2). P8 proves the stored transitions through the production service.
+
+**Fact sets re-observed after deployment:** they become `/5` (X1(a)) and are fingerprinted from the `/5` projection. That is a legitimate re-triage.
 
 ## K. Files, commits and commands
 
-**Revision 2 changes** (test infrastructure, evidence, records; no runtime code):
-- **Oracle:** `tests/support/language-oracle/spec.ts` (condition identity, abstract representation); `evaluate.ts` (C1 comparison; §6.2(a) helper).
-- **Catalogues:** `english.ts` (C2 controls, C3 conditions); `foreign.ts` (spoken modality; 9 new complete-version cases).
-- **Harness and tooling:** `sut.ts` (condition projection, requirement-facts fingerprint); `harness.ts` (abstract representation, condition-scope identity); `record-legacy-pin.ts`.
+**Revision 3 changes** (test infrastructure, evidence, records; no runtime code):
+- **Oracle:**
+  - `tests/support/language-oracle/evaluate.ts`: per-clause dispute masking, exact state contract, the accepted-non-English rule;
+  - `spec.ts`: accepted posting languages on profiles.
+- **Catalogue:** `foreign.ts`, two clause-masking cases.
+- **Adapter:** `sut.ts`, per-profile fingerprints.
+- **New:** `legacy-contract.ts`, the two-way reassessment contract checker. It is pure; no production imports.
+- **Pin tooling:** `record-legacy-pin.ts`, per-profile fingerprints.
 - **Tests:**
-  - `tests/language-oracle/generated.test.ts`: corrected invariance; condition identity;
-  - `tests/language-oracle/bilingual.test.ts`: same-outcome contrast;
-  - `tests/language-oracle/fingerprint-inputs.test.ts`: new;
-  - `tests/language-oracle/legacy-compatibility.test.ts`: whole assessments;
-  - `tests/unit/language-oracle.test.ts`: 44 tests.
-- **Fixture:** `tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz`, re-recorded from the unchanged runtime.
+  - `tests/language-oracle/fingerprint-inputs.test.ts`: the accepted-non-English pathway;
+  - `tests/language-oracle/legacy-compatibility.test.ts`: two-way contract and named controls;
+  - `tests/unit/language-oracle.test.ts`: 53 tests.
+- **Fixture:** `tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz`, re-recorded from the unchanged runtime (534 fact sets).
 - **Records:** this document, `IMPLEMENTATION_LEDGER.md`, `HANDOFFS.md`, `CURRENT_PROGRESS.md`.
+
+**Revision 2 changes:**
+- the C1–C4 oracle and catalogue corrections;
+- condition identity;
+- the fingerprint-input suite;
+- the whole-assessment pin.
 
 **Commands:**
 
 ```
-pnpm test:language-oracle                                   # gate; revision 2 baseline: 711 checks, 275 pass
-pnpm exec vitest run tests/unit/language-oracle.test.ts     # oracle self-test: 44/44
+pnpm test:language-oracle                                   # gate; revision 3 baseline: 720 checks, 274 pass
+pnpm exec vitest run tests/unit/language-oracle.test.ts     # oracle self-test: 53/53
 ORACLE_DETAIL=/path/outside/repo/detail.jsonl pnpm test:language-oracle
 ```
 
 ## L. Unresolved material issues
 
-None. L1–L5 are resolved (§B). The four material findings are corrected (§O). No product-policy decision is pending.
+None requiring a decision.
+
+**One interpretation is stated so it can be confirmed.** The oracle applies "a disputed requirement never rejects on its own" as: *a rejection must be established without relying on any disputed clause; disputed clauses are uncertain wherever they occur.*
+- **Example:** in "English required; German at B2 (C1 in the other version) or French", a user lacking both German and French is Review, because the unmet one-of group depends on the disputed German clause.
+- **Production today:** rejects here (N12).
+- **Undisputed unmet requirements still reject:** for example the agreed written German requirement in Codex's reproduction.
+- **If Alex prefers otherwise:** for example, letting a disputed clause count as unmet when every version's reading of it is unmet. Only the oracle's masking rule changes, under Codex review.
 
 ## M. P1 readiness
 
-Revision 2 corrects every material finding in Codex's P1 review and applies the gate refinements. The P1 verification design is ready for Alex's authorization of P2–P8. Codex's focused independent acceptance follows P8, using its held-out evidence; there are no routine handoffs between P2 and P8.
+Revision 3 completes the three remaining items from Codex's confirmation of revision 2:
+- clause-specific masking;
+- comparison-state fidelity;
+- fingerprint completeness across all approved pathways, with the historical invalidation contract reconciled in both directions.
+
+Revision 2 had already corrected every material finding in Codex's first P1 review and applied the gate refinements. The P1 verification design is ready for Alex's authorization of P2–P8. Codex's focused independent acceptance follows P8, using its held-out evidence; there are no routine handoffs between P2 and P8.
 
 ## N. Approved Claude–Codex workflow (Alex, December 15, 2026)
 
@@ -473,7 +549,32 @@ Unchanged from revision 1.
 
 Proposed for `AGENTS.md` at the authorized documentation update.
 
+## P. Completeness check of the three revision 3 mechanisms
+
+| Mechanism | Specification | Oracle representation | Logic | Projection | Expected outcome | Assertions | Planned acceptance |
+|---|---|---|---|---|---|---|---|
+| Dispute masking | LE-01: a disputed requirement never rejects on its own; undisputed requirements keep their effect | clause identity (language, level set, modality, condition) | `compareVersions` returns disputed clause identities; relationship disputes add exactly the two related clauses; the structural fallback raises instead of masking | none: the same `clauseKey` is used from comparison through masking | `expectedBilingual` masks per clause, then the §5.4 recursion | self-tests: same language, conditions, nested groups, one-of / all-of; generated: two new cases × 3 locales | P8 bilingual suite; `language-bilingual.test.ts` |
+| State fidelity | LE-01 four states | one expected state per comparison | DIFFERS > UNRESOLVED > IMMATERIAL > EQUIVALENT precedence; UNRESOLVED regardless of materiality | — | exactly one acceptable state | `bilingual.test.ts` asserts status and state separately | P5/P8 bilingual suite; legacy controls (IMMATERIAL becomes UNRESOLVED gives INPUT_CHANGED) |
+| Fingerprint inputs | §3.6; §6.1, §6.2, §6.2(a), §6.2 accepted non-English; LE-01 | pathway table (§J.3) | the pathway is a function of detector facts and accepted languages | per-pathway projection; no counterpart reading or notes on the accepted-non-English pathway | `expectedWithUninterpretedMention`, `expectedAcceptedNonEnglishOnly` | FPI: partial and accepted-non-English pathways, single-language and bilingual, fr / de / es | P6 fingerprint unit tests; P8 production-service transitions |
+| Historical invalidation | K2 scoped contract | per-profile pinned assessment and fingerprint | `legacy-contract.ts`, both directions | stored facts byte-identical unless their assessment differs | — | legacy pin test; checker self-tests; named controls | P8 production service: CURRENT and INPUT_CHANGED controls, no writes on reads |
+
+**Inconsistencies found and resolved during the check:**
+1. The structural fallback could still mask by language. It now raises.
+2. Two harness assertions used fingerprints computed for a fixed English profile. Fingerprints are now computed for the profile under test where the pathway depends on it.
+3. The pin stored one fingerprint for four profiles. It now stores one per profile.
+
 ## O. Codex finding → correction → evidence
+
+**Revision 3 (Codex's confirmation of revision 2):**
+
+| Remaining finding | Correction | Assertion | Result at `e21a711` |
+|---|---|---|---|
+| C1: disputes masked by language hide an undisputed unmet requirement | per-clause disputed identities and masking (§D.1 item 3) | self-test: written B1 / spoken C2 → REJECT; spoken-only failure → REVIEW; conditional, nested Spanish and one-of / all-of variants. Generated: `BIL.clauses.undisputed-beside-disputed-*` | oracle 53/53; production: the group case rejects by relying on a disputed clause (N12); the condition case fails on condition scope (finding 4) |
+| C1: EQUIVALENT accepted for unresolved content | exact single-state contract (§D.1 item 6) | `bilingual.test.ts` state assertion with one acceptable state; self-tests | 5 unresolved cases now fail on state (N11); outcomes still match |
+| C4: accepted-non-English pathway mentions | pathway table and projection (§J.3) | FPI `accepted-non-english-only`: absent vs present, another language at the same outcome, rewording; single-language and bilingual | single-language 3/3; bilingual 0/3 (P6 target: `/4` counterpart statements churn) |
+| Historical: blanket marker contradicts CURRENT for unchanged assessments | assessment-difference rule with the frozen `e21a711` evaluation (§J.3); per-profile pin; two-way checker; named controls | `legacy-compatibility.test.ts`; checker self-tests | 3/3; the checker catches both directions |
+
+**Revision 2 (Codex's first P1 review):**
 
 | Codex finding | Correction | Evidence |
 |---|---|---|

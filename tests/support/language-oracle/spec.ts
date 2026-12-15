@@ -151,9 +151,10 @@ export function hasUnresolved(node: SpecNode | null): boolean {
 
 // ---------------------------------------------------------------------------
 // Profiles (the oracle's own model; sut.ts converts it to the production
-// LanguageProfile). acceptedJdLanguages is always ["en"] in this suite: the
+// LanguageProfile). Accepted posting languages default to ["en"]; the
 // accepted posting language and professional proficiency are separate
-// (approved; the Qevlar case keeps them apart).
+// (approved; the Qevlar case keeps them apart). The accepted-non-English
+// pathway sets them explicitly (`accepting`).
 // ---------------------------------------------------------------------------
 
 export type UserLevel = "NATIVE" | "C2" | "C1" | "B2" | "B1";
@@ -166,9 +167,12 @@ export interface ProfileLanguage {
 export interface OracleProfile {
   name: string;
   languages: ProfileLanguage[];
+  // Accepted posting languages; English when absent.
+  accepted?: string[];
 }
 
 export const profile = (name: string, ...languages: ProfileLanguage[]): OracleProfile => ({ name, languages });
+export const accepting = (accepted: string[], base: OracleProfile): OracleProfile => ({ ...base, name: `${base.name}@${accepted.join("+")}`, accepted });
 export const has = (code: string, level: UserLevel = "NATIVE", extra: { written?: Exclude<UserLevel, "NATIVE">; spoken?: Exclude<UserLevel, "NATIVE"> } = {}): ProfileLanguage => ({ code, level, ...extra });
 
 // The discriminating profile matrix for a set of languages (P1.2): users who

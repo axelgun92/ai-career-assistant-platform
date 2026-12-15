@@ -28,7 +28,7 @@ export type Facts = ReturnType<typeof readLanguageFacts>;
 export function toProductionProfile(oracle: OracleProfile): LanguageProfile {
   return languageProfileSchema.parse({
     schemaVersion: 2,
-    acceptedJdLanguages: ["en"],
+    acceptedJdLanguages: oracle.accepted ?? ["en"],
     languages: oracle.languages.map((entry) => ({
       code: entry.code,
       native: entry.level === "NATIVE",
@@ -64,9 +64,11 @@ export function observe(facts: Facts, profile: OracleProfile): Observed {
 // The fingerprint inputs: the exact component the production triage service
 // hashes (pre-evaluator-triage-service.ts), for a fixed profile and no
 // confirmed facts.
+// The fingerprint is per profile (the profile is a component input); the
+// default is a native-English profile accepting English postings.
 const fixedProfile = toProductionProfile({ name: "fingerprint", languages: [{ code: "en", level: "NATIVE" }] });
-export function fingerprint(facts: Facts, options: { withoutNotes?: boolean } = {}): string {
-  const component = languageFingerprintComponent({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, confirmed: [], profile: fixedProfile });
+export function fingerprint(facts: Facts, options: { withoutNotes?: boolean; profile?: OracleProfile } = {}): string {
+  const component = languageFingerprintComponent({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, confirmed: [], profile: options.profile ? toProductionProfile(options.profile) : fixedProfile });
   if (options.withoutNotes && component.facts.languageRequirements) {
     const { notes: _notes, ...rest } = component.facts.languageRequirements as Record<string, unknown>;
     return JSON.stringify({ ...component, facts: { ...component.facts, languageRequirements: rest } });
@@ -76,8 +78,8 @@ export function fingerprint(facts: Facts, options: { withoutNotes?: boolean } = 
 
 // The requirement-facts part of the fingerprint component alone (the
 // posting-language detector facts are a separate input, outside the reader).
-export function requirementFingerprint(facts: Facts): string {
-  const component = languageFingerprintComponent({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, confirmed: [], profile: fixedProfile });
+export function requirementFingerprint(facts: Facts, profile?: OracleProfile): string {
+  const component = languageFingerprintComponent({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, confirmed: [], profile: profile ? toProductionProfile(profile) : fixedProfile });
   return JSON.stringify(component.facts.languageRequirements);
 }
 

@@ -1,60 +1,76 @@
-// Historical compatibility and the reassessment contract (K2; design §J;
-// strengthened December 15 after independent review: the pin compares the
-// whole assessment — status, reason codes and counterpart comparison states
-// for every pinned profile — not the status alone).
-// Stored language facts written by earlier readers are never re-read from
-// the description; they are evaluated and fingerprinted as stored. Under
-// the restructuring:
-//   - stored facts without a complete counterpart keep their exact
-//     fingerprint and outcome (no blanket invalidation, no unexplained
-//     change);
-//   - stored facts with a complete counterpart (the only class whose
-//     comparison semantics change, P5) may change outcome only together with
-//     their fingerprint, so the existing staleness mechanism refreshes them
-//     (scoped invalidation; no silent change behind a CURRENT assessment).
-// The pin was recorded at e21a711 by record-legacy-pin.ts.
+// Historical compatibility and the reassessment contract (K2; design §J.3;
+// revision 3). Stored language facts written by earlier readers are never
+// re-read from the description; they are evaluated and fingerprinted as
+// stored. The pin (recorded from the unchanged e21a711 runtime) holds, per
+// fact set and profile, the whole assessment (status, reason codes,
+// comparison states) and the fingerprint. The contract is checked in both
+// directions by legacy-contract.ts:
+//   - without a complete counterpart: assessment and fingerprint unchanged;
+//   - with a complete counterpart: the fingerprint changes exactly when the
+//     assessment changes — an unchanged assessment stays CURRENT, a changed
+//     comparison is INPUT_CHANGED even when the outcome is unchanged.
+// Named controls make the two directions explicit for P5–P8.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { languageEligibility, languageFingerprintComponent } from "@ai-career/core";
 import { log } from "../support/language-oracle/harness";
+import { contractViolations, type Assessment } from "../support/language-oracle/legacy-contract";
 import { legacyProfiles } from "../support/language-oracle/legacy-profiles";
 import { toProductionProfile } from "../support/language-oracle/sut";
 
-const pin = JSON.parse(gunzipSync(readFileSync("tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz")).toString("utf8")) as {
-  entries: Array<{ key: string; jdLanguage: unknown; languageRequirements: { uninterpreted?: Array<{ counterpartOf: string | null }> }; fingerprint: string; assessments: Record<string, { status: string; reasons: string[]; counterparts: string[] }> }>;
+interface PinEntry {
+  key: string;
+  jdLanguage: unknown;
+  languageRequirements: { uninterpreted?: Array<{ counterpartOf: string | null }> };
+  fingerprints: Record<string, string>;
+  assessments: Record<string, Assessment>;
+}
+const pin = JSON.parse(gunzipSync(readFileSync("tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz")).toString("utf8")) as { entries: PinEntry[] };
+const hasCounterpart = (entry: PinEntry) => (entry.languageRequirements.uninterpreted ?? []).some((part) => part.counterpartOf);
+const current = (entry: PinEntry, item: (typeof legacyProfiles)[number]) => {
+  const profile = toProductionProfile(item);
+  const result = languageEligibility({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, profile });
+  return {
+    fingerprint: createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile }))).digest("hex"),
+    assessment: { status: result.status, reasons: result.reasons.map((reason) => reason.code).sort(), counterparts: (result.counterparts ?? []).map((value) => `${value.language}:${value.state}`).sort() },
+  };
 };
-const fixed = toProductionProfile(legacyProfiles[0]!);
-const assessment = (entry: (typeof pin.entries)[number], item: (typeof legacyProfiles)[number]) => {
-  const result = languageEligibility({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, profile: toProductionProfile(item) });
-  return JSON.stringify({ status: result.status, reasons: result.reasons.map((reason) => reason.code).sort(), counterparts: (result.counterparts ?? []).map((value) => `${value.language}:${value.state}`).sort() });
-};
+const observations = (entry: PinEntry) =>
+  legacyProfiles.map((item) => {
+    const now = current(entry, item);
+    return { profile: item.name, pinnedFingerprint: entry.fingerprints[item.name]!, currentFingerprint: now.fingerprint, pinnedAssessment: entry.assessments[item.name]!, currentAssessment: now.assessment };
+  });
+
+// Named controls for P5–P8 (design §J.3, §I.2):
+//   - unchanged: an equivalent complete counterpart whose comparison must not
+//     change — it must stay CURRENT;
+//   - expected to change: stored facts whose comparison state is corrected
+//     by the restructuring with the outcome unchanged (unresolved content
+//     recorded today as IMMATERIAL or EQUIVALENT becomes UNRESOLVED; N11) —
+//     they must become INPUT_CHANGED.
+const unchangedControls = ["bilingual:BIL.equivalent.required.fr", "bilingual:BIL.equivalent.fluent.de"];
+const changingControls = ["bilingual:BIL.unresolved.vague-level.fr", "bilingual:BIL.unresolved.alternative-in-group.fr"];
 
 describe("[LEGACY/reassessment-contract] stored reader /4 facts", () => {
   it("facts without a complete counterpart keep their fingerprint and their whole assessment", () => {
-    const mismatches: string[] = [];
-    for (const entry of pin.entries.filter((item) => !(item.languageRequirements.uninterpreted ?? []).some((part) => part.counterpartOf))) {
-      const hash = createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile: fixed }))).digest("hex");
-      if (hash !== entry.fingerprint) mismatches.push(`${entry.key}: fingerprint changed`);
-      for (const item of legacyProfiles) {
-        const now = assessment(entry, item);
-        const then = JSON.stringify(entry.assessments[item.name]);
-        if (now !== then) mismatches.push(`${entry.key} [${item.name}]: ${then} → ${now}`);
-      }
-    }
+    const mismatches = pin.entries.filter((entry) => !hasCounterpart(entry)).flatMap((entry) => contractViolations(entry.key, false, observations(entry)));
     log({ suite: "legacy", family: "LEGACY", construct: "no-counterpart", id: "pin", property: "stable", mismatches });
     expect(mismatches).toEqual([]);
   });
 
-  it("facts with a complete counterpart change their assessment (status, reasons or comparison state) only together with their fingerprint", () => {
-    const mismatches: string[] = [];
-    for (const entry of pin.entries.filter((item) => (item.languageRequirements.uninterpreted ?? []).some((part) => part.counterpartOf))) {
-      const hash = createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile: fixed }))).digest("hex");
-      const changed = legacyProfiles.filter((item) => assessment(entry, item) !== JSON.stringify(entry.assessments[item.name]));
-      if (changed.length && hash === entry.fingerprint) mismatches.push(`${entry.key}: assessment changed for ${changed.map((item) => item.name).join(", ")} behind an unchanged fingerprint`);
-    }
+  it("facts with a complete counterpart change their fingerprint exactly when their assessment changes (both directions)", () => {
+    const mismatches = pin.entries.filter(hasCounterpart).flatMap((entry) => contractViolations(entry.key, true, observations(entry)));
     log({ suite: "legacy", family: "LEGACY", construct: "counterpart", id: "pin", property: "scoped", mismatches });
     expect(mismatches).toEqual([]);
+  });
+
+  it("the named controls exist in the pin with complete counterparts", () => {
+    for (const key of [...unchangedControls, ...changingControls]) {
+      const entry = pin.entries.find((item) => item.key === key);
+      expect(entry, key).toBeDefined();
+      expect(hasCounterpart(entry!), key).toBe(true);
+    }
   });
 });
