@@ -197,6 +197,15 @@ The cause is `resolveConflicts` (`packages/normalization/src/language-requiremen
 
 **Customer Success PRD outcome table:** add a row "Bilingual JD whose versions differ only in preferred vs optional wording → as the English version (no review)".
 
+### Language requirement reader restructuring P2–P8 (December 15, 2026; to carry into the consolidated documents after acceptance)
+
+- **Core Platform TDD §51:** the requirement reader is layered — typed document structure and mention roles; one constituent interpreter shared by English and the seven bounded foreign locales; the `language-requirements/5` representation (level alternatives, condition scope with kind, negation and established target or ordered clause, UNKNOWN_LANGUAGE and UNRESOLVED leaves, per-counterpart expressions). `/2`–`/4` stay readable.
+- **Comparison and eligibility:** clause identity; exact LE-01 states (EQUIVALENT, DIFFERS, UNRESOLVED, IMMATERIAL; unresolved content is never EQUIVALENT or IMMATERIAL); a rejection is established without any disputed clause (Alex, December 15).
+- **Fingerprint:** a semantic projection per approved pathway (interpreted, accepted non-English only, uninterpreted portions); display-only and incidental information excluded; stored `/2`–`/4` facts keep their exact fingerprint unless their assessment changes (frozen `e21a711` evaluation, private and read-only); no global rules bump, migration, backfill or write on staleness reads.
+- **Recorded interpretations** (within approved requirements): `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §4.
+- **Customer Success PRD outcome table:** "English required; German B2 (C1 in the other version) or French", user without German or French → Needs Review (a disputed clause never rejects); an agreed unmet requirement beside a dispute → Reject.
+- **AGENTS.md:** the permanent Claude–Codex workflow (added December 15, 2026).
+
 ## Workstream B — Remaining normalization (WP0–WP6)
 
 ### WP1 — Adzuna removal (December 8, 2026; implemented and verified on the backup branch)
