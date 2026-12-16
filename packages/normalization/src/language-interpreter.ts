@@ -8,9 +8,9 @@
 // Mechanisms (LANGUAGE_READER_VERIFICATION_DESIGN.md; architecture
 // investigation R1–R8):
 // - mention roles (R2): a language name is a skill the candidate uses, the
-//   medium of a duty, a speaker population served, or an incidental
-//   modifier (a market, customers, a team, a law, a product, a benefit, a
-//   word's origin); only the first three can be requirements;
+//   medium of a duty, or an incidental modifier (a market, customers, a
+//   speaker population served, a team, a law, a product, a benefit, a
+//   word's origin); only the first two can be requirements;
 // - conditions: a conditional clause is set apart before anything else is
 //   read, only so that a language naming the circumstance is not read as a
 //   requirement; a condition never decides eligibility (policy of December
@@ -42,7 +42,7 @@ import { type LevelPattern, type Locale, type Mention, type SectionType } from "
 type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
 type Node = LanguageRequirementNode;
 type Note = AssessedLanguageRequirements["notes"][number];
-type Role = "SKILL" | "MEDIUM" | "POPULATION" | "INCIDENTAL";
+type Role = "SKILL" | "MEDIUM" | "INCIDENTAL";
 
 export interface SentenceContext {
   locale: Locale & { bounded: boolean };
@@ -169,9 +169,8 @@ interface ConditionSpan {
   start: number;
   end: number;
   condition: Condition;
-  // False for an assignment the sentence itself names as possible ("you may
-  // be assigned German-speaking customers"): the population it names is the
-  // requirement, not a circumstance set apart.
+  // False when the clause holds the requirement itself ("a role where fluent
+  // German is essential"): nothing in it is set apart.
   exclusive: boolean;
 }
 
@@ -183,16 +182,10 @@ const listGap = (gap: string, locale: Locale) => {
 
 function conditionsIn(sentence: string, locale: Locale, evidenceId: string, mentions: Mention[]): ConditionSpan[] {
   const found: ConditionSpan[] = [];
-  const make = (start: number, end: number, exclusive: boolean) => {
+  const make = (start: number, end: number) => {
     const text = sentence.slice(start, end).replace(/^[\s,;]+|[\s,;.]+$/g, "");
-    found.push({ start, end, condition: { text: text.slice(0, 200), kind: "OTHER", sourceApplicability: "UNDETERMINED", evidenceId }, exclusive });
+    found.push({ start, end, condition: { text: text.slice(0, 200), kind: "OTHER", sourceApplicability: "UNDETERMINED", evidenceId }, exclusive: true });
   };
-  // "You may (occasionally) be assigned X": X is the requirement.
-  const assigned = /\bmay\s+(?:occasionally\s+|sometimes\s+|also\s+)?be\s+assigned\b/iu.exec(sentence);
-  if (locale.english && assigned) {
-    const stop = sentence.indexOf(";", assigned.index);
-    make(assigned.index, stop >= 0 ? stop : sentence.length, false);
-  }
   for (const cue of spans(locale.conditional, sentence)) {
     if (found.some((span) => cue.start >= span.start && cue.start < span.end)) continue;
     const before = sentence.slice(0, cue.start);
@@ -220,7 +213,7 @@ function conditionsIn(sentence: string, locale: Locale, evidenceId: string, ment
         if (rest === "" || (locale.english && rest.split(/\s+/).every((word) => headOk.has(word)))) continue;
       }
     }
-    make(cue.start, end, true);
+    make(cue.start, end);
   }
   return found.sort((a, b) => a.start - b.start);
 }
@@ -269,7 +262,11 @@ function roleOf(sentence: string, mentions: Mention[], index: number, locale: Lo
   while (first > 0 && /^[\s,]*(?:(?:and|or|and\/or|&)\s+)?$/iu.test(sentence.slice(mentions[first - 1]!.end, mentions[first]!.start))) first -= 1;
   const after = sentence.slice(mentions[last]!.end);
   const before = sentence.slice(0, mentions[first]!.start);
-  if (populationAfter.test(after)) return "POPULATION";
+  // A language-speaking population ("German-speaking customers") describes
+  // the people served, never a language requirement, mandatory or preferred
+  // (product owner, December 16, 2026): only a stated requirement or
+  // preference decides eligibility.
+  if (populationAfter.test(after)) return "INCIDENTAL";
   // A nationality adjective coordinated with another adjective that is not a
   // language ("a Dutch or Belgian company").
   const coordinated = /^\s*(?:and|or|&|\/)\s+(\p{Lu}[\p{L}-]*)/u.exec(after);
@@ -471,20 +468,9 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   let members: Member[] = mentions.map((mention, index) => ({ mention, role: roleOf(sentence, mentions, index, locale), attached: "", ownStrength: null }));
   for (const member of members) {
     if (member.role === "INCIDENTAL") note(member.mention, "NATIONALITY_OR_GEOGRAPHY", `"${member.mention.text}" names a market, customers, an organization, a product or a benefit, not a language the candidate uses`);
-    if ((member.role === "POPULATION" || member.role === "MEDIUM") && companySubject.test(subject) && !roleWorkingLanguage.test(sentence)) {
+    if (member.role === "MEDIUM" && companySubject.test(subject) && !roleWorkingLanguage.test(sentence)) {
       member.role = "INCIDENTAL";
       note(member.mention, "NATIONALITY_OR_GEOGRAPHY", "company context: a language-speaking population is not a candidate requirement");
-    }
-  }
-  // A population served is a requirement only with a duty of this role
-  // (approved R3), not past experience with it; an explicit medium ("… in
-  // English") wins over it.
-  const hasMedium = members.some((member) => member.role === "MEDIUM");
-  const experienceFrame = /^(?:[\p{L}-]+\s+){0,3}?(?:experience|background|familiarity|track\s+record|exposure)\b/iu.test(subject);
-  for (const member of members) {
-    if (member.role === "POPULATION" && (hasMedium || experienceFrame || (!dutyVerb.test(sentence) && !conditions.length))) {
-      member.role = "INCIDENTAL";
-      note(member.mention, "NATIONALITY_OR_GEOGRAPHY", "a language-speaking population, not a stated duty in that language");
     }
   }
   // The medium of a duty in a language the sentence already requires as a
@@ -768,11 +754,11 @@ function buildClause(
       ? "LABELLED_LIST"
       : member.role === "MEDIUM" && kind.roleWorking
         ? "ROLE_WORKING_LANGUAGE"
-        : member.role === "MEDIUM" || member.role === "POPULATION" || kind.duty
+        : member.role === "MEDIUM" || kind.duty
           ? "DUTY"
           : "EXPLICIT";
     if (memberStrength === null) {
-      if (member.role === "MEDIUM" || member.role === "POPULATION") memberStrength = "REQUIRED";
+      if (member.role === "MEDIUM") memberStrength = "REQUIRED";
       else if (sectionDefault) {
         memberStrength = sectionDefault;
         if (!labelled && !locale.english) basis = "SECTION_DEFAULT";
