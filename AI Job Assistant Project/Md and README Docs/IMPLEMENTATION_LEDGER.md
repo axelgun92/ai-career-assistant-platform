@@ -184,4 +184,11 @@ This assignment's commits, on the language-only branch:
 - Oracle extension for repeated clauses and unestablished conditions, identified for Codex's review (record §9.3).
 - Results and the classified history changes: record §§9.4–9.5.
 
-**Next action:** STOPPED after the P8 corrections. Codex's targeted confirmation and held-out verification, then Alex's decision. No integration publication.
+**Next action (superseded December 16):** STOPPED after the P8 corrections. Codex's targeted confirmation and held-out verification, then Alex's decision. No integration publication.
+
+**Professional language eligibility policy revision (December 15–16, 2026):**
+- The approved policy (conditional mandatory requirements reject) implemented on candidate A (`498093e` runtime, `c10aeb8` gate and tests) plus records; synchronized to B by `cherry-pick -x`.
+- P8 corrections 2 and 3 superseded; the conditional-applicability rules of the language plan superseded (kept, marked).
+- Results and classified history: record §10.
+
+**Next action:** STOPPED after the policy revision. Product-owner code inspection, then targeted Codex verification, then Alex's decision. No integration publication.

@@ -214,6 +214,14 @@ The cause is `resolveConflicts` (`packages/normalization/src/language-requiremen
 - **Accepted-non-English pathway:** the unaccepted English version is not read; non-complete English text is read through its mentions (§6.2(a)); eligibility and the fingerprint use one pathway choice.
 - **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §9.
 
+### Professional language eligibility policy (approved December 15, 2026; implemented December 16; to carry into the consolidated documents after acceptance)
+
+- **Core AI Framework PRD and Customer Success PRD:** the language filter compares the applicant's language abilities with the employer's professional language requirements. An established mandatory requirement the applicant cannot meet rejects, whatever activity, assignment, territory, department, circumstance or frequency it is attached to. No Needs Review for unresolved future applicability.
+- **Supersedes:** the language plan rev 2.1 §5.4 rule "conditional, applicability UNDETERMINED → Needs Review"; the §6.4 outcome rows "German required for one of several optional market assignments, unresolved → Needs Review" and "Occasionally assigned German-speaking customers → Needs Review" (both now Reject without German); the reason `language-requirement-condition-unresolved` for new assessments; P8 corrections 2 and 3 (above).
+- **Customer Success PRD outcome table:** "Must speak German to support assigned DACH customers" → Reject (unchanged); "German is required when assigned to the DACH market" → Reject; "German preferred when supporting DACH customers" → Compatible (unchanged).
+- **Core Platform TDD §51:** a condition is kept as text for display; it is not part of clause identity (bilingual comparison) or the semantic fingerprint; a user-confirmed NEVER is the only condition that makes a requirement not applicable. "Equivalent to" and "no lower than" are minimum expressions.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §10.
+
 ## Workstream B — Remaining normalization (WP0–WP6)
 
 ### WP1 — Adzuna removal (December 8, 2026; implemented and verified on the backup branch)

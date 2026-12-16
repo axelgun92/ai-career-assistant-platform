@@ -1,5 +1,14 @@
 # Changelog
 
+## December 16, 2026: professional language eligibility policy (not yet accepted)
+
+- A mandatory language requirement you do not meet now rejects the job even when the posting attaches it to an assignment, market, activity or circumstance ("German is required when assigned to the DACH market"). These jobs are no longer held for review.
+- A preferred language under a condition is still only a preference.
+- Bilingual postings are no longer held for review when the versions differ only in the circumstance they mention.
+- "Equivalent to B2" is read as a minimum level, and "There is no German requirement" as no requirement.
+- The opportunity page shows a requirement's condition in the posting's own words.
+- Supersedes two December 15 entries below: "When …" wording no longer holds a job for review, and conditions are no longer compared between versions.
+
 ## December 15, 2026: language reader P8 corrections (not yet accepted)
 
 - A requirement repeated in different groups ("German B2 or French, and German B2 or Spanish") is compared group by group, so a difference in one group never hides a requirement the versions agree on, and the result no longer depends on the order of the wording.

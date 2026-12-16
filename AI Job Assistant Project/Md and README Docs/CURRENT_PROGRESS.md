@@ -1,5 +1,15 @@
 # Current Progress
 
+## Language eligibility: professional language policy of December 15, 2026 implemented (December 16, 2026; not accepted)
+
+- **Policy:** an established mandatory language requirement the applicant cannot meet rejects, whatever circumstance it is attached to ("German is required when assigned to the DACH market" → Reject without German). Conditions no longer decide eligibility, bilingual comparison or fingerprints. Preferred, optional, negation, incidental references, proficiency, CEFR, modality and AND/OR are unchanged.
+- **Simplified:** the assignment, region and country target vocabulary and the conditional-applicability branch are removed (runtime +81 / −214 lines). Two vocabulary gaps are corrected: "equivalent to B2" and "no German requirement".
+- **Verified on A:** oracle 860/860 (53 new policy checks); self-tests 55/55; production-service transitions 22/22; unit 4,180 (known `gitHead` limitation aside); integration 663/663 (evaluator subjects unchanged; Mode B 12/2/11); differential 0 unintended and no change against the P8-corrections tip; typecheck, lint, build; browser.
+- **History:** 141 of 2,136 pinned assessments reassess, every change in the condition fact-set families and classified as a policy change. No migration, backfill or rules-version bump.
+- **Superseded:** P8 corrections 2 and 3 and the conditional rows of the language plan §6.4 (kept in the records, marked superseded).
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §10.
+- **Next:** product-owner inspection of the production code, then targeted Codex verification; then Alex's decision. Open product-owner choice: a "C1+" threshold (Needs Review until decided).
+
 ## Language reader: six P8 corrections after Codex's independent verification (December 15, 2026; not accepted)
 
 - **Corrected as mechanism classes:**
