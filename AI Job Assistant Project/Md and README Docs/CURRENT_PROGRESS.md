@@ -1,5 +1,13 @@
 # Current Progress
 
+## Language eligibility: product-owner decisions of December 16, 2026 (not accepted)
+
+- **C1+** means C1 or higher. **No circumstance exemption:** a confirmed or stored NEVER no longer exempts a mandatory requirement or changes the fingerprint; stored facts are not modified.
+- **Conditional clauses:** three reproduced defects corrected in the one mechanism. A required language after a conditional clause without a comma is no longer discarded. An ability clause ("If you are fluent in French, that's a bonus") is read per statement. A conditional clause with no strength no longer creates a requirement.
+- **Verified on A:** oracle 878/878 (18 new); unit 4,198; integration 663/663; differential 0 unintended, no change against the policy revision; typecheck, lint, build; browser.
+- **Open question for the product owner:** "You will support German-speaking customers; French is required" reads German as required (approved rule R3; no condition involved).
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §11. **Next:** targeted Codex verification.
+
 ## Language eligibility: professional language policy of December 15, 2026 implemented (December 16, 2026; not accepted)
 
 - **Policy:** an established mandatory language requirement the applicant cannot meet rejects, whatever circumstance it is attached to ("German is required when assigned to the DACH market" → Reject without German). Conditions no longer decide eligibility, bilingual comparison or fingerprints. Preferred, optional, negation, incidental references, proficiency, CEFR, modality and AND/OR are unchanged.

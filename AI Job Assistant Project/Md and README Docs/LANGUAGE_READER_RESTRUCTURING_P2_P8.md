@@ -487,12 +487,57 @@ The oracle stays independent of production. It changed only where the policy cha
 ### 10.6 Historical compatibility
 No migration, backfill, renormalization, reevaluation or rules-version change. Stored `/5` facts are read by the same code; a stored `scope` is accepted and ignored. Pin replay (534 fact sets × 4 profiles): 141 of 2,136 assessments differ from the frozen baseline (was 144), in 44 counterpart fact sets; none without a complete counterpart; the two-way legacy contract passes. Against the P8-corrections state, every difference is in the twelve condition fact-set families (`BIL.equivalent.condition`, `BIL.differs.condition-scope`, `BIL.differs.condition-presence`, `BIL.clauses.undisputed-beside-disputed-condition`, each fr, de and es): the comparison is EQUIVALENT, users without German move Review → Reject, and users with German move Review → Compatible for condition presence. These are policy changes, classified separately from defects.
 
-**Product-owner decisions (not blocking):**
-1. "C1+" threshold (§10.3).
-2. A user-confirmed NEVER is kept as the one condition exception: it is an existing confirmed-fact capability, not a circumstance inference.
-3. Recorded interpretation: a conditional clause that holds every named language ("a role where fluent German is essential") is read as the requirement.
+**Product-owner decisions (resolved December 16, 2026; §11):**
+1. "C1+" means C1 or higher.
+2. The confirmed NEVER exemption is removed.
+3. "A role where fluent German is essential" establishes a mandatory German requirement (confirmed).
 
 ### 10.7 Evidence
 - Gate: `tests/language-oracle/policy-2026-12-15.test.ts`; P8 gate §§2–3; production service in `tests/integration/language-reader-transitions.test.ts`.
 - Commands: as in §5, plus `pnpm exec vitest run --config vitest.language-oracle.config.ts tests/language-oracle/policy-2026-12-15.test.ts`.
 - Held-out evidence and the excluded posting: not accessed.
+
+---
+
+## 11. Product-owner decisions of December 16, 2026
+
+**Authorization:** Alex's review of the §10 completion report. Targeted corrections only; the §10 policy, the P8 corrections it does not supersede, the detector and the frozen evaluator are unchanged.
+
+**Commits on candidate A:** `ef3338d` (runtime), `d79bf86` (gate and superseded expectations), then records. On B: the same three by `cherry-pick -x`.
+
+### 11.1 Decisions and changes
+
+| Decision | Mechanism | Change |
+|---|---|---|
+| C1+ means C1 or higher | `proficiencyOf` (`language-interpreter.ts`) | A plus the CEFR scale does not define is read as that level with `minimum: true`; same-scale comparison already treats a required level as a minimum, so C1 and C2 meet it and B2 does not. A2+, B1+ and B2+ keep their own positions. Stored pre-`/5` facts are read as before (`storedLevelProficiency` unchanged) |
+| No circumstance exemption | `evaluateRequirementExpression`, `mandatoryLeaf`, `canonicalNode` (`packages/core/src/language.ts`) | A REQUIRED leaf is evaluated as stated whatever its `sourceApplicability`; NEVER is no longer a fingerprint input or a comparison exception. The schema still accepts NEVER and ALWAYS, so stored facts and confirmations stay valid and are not modified |
+| Mandatory requirement recognition confirmed | `interpretSentence` | Unchanged outcome; the condition text is no longer the fragment "where fluent" (§11.2) |
+
+**Confirmation workflow (inspected, unchanged):** a wrongly read requirement is corrected by confirming the requirements themselves: the row editor (language, required or preferred, level, modality), "no requirements", or the expression as read. No UI sets applicability; a conditional leaf is offered "as read" with an edit link, and its condition only labels it. Historical confirmations holding NEVER stay stored as they are and are evaluated as stated.
+
+### 11.2 Conditional-clause verification (assignment item 4)
+
+Realistic sentences with languages inside and outside conditional clauses reproduced three defects in the one mechanism. Each is corrected there:
+
+| # | Example | Before | Root cause | After |
+|---|---|---|---|---|
+| D1 | "English is required; when supporting DACH clients German is also required." | German discarded; English-only applicant Compatible | A clause without a comma runs on to the next strength cue and swallowed the language heading that cue | The clause ends before the language list that heads the cue (`conditionsIn`, using the existing `roleOf`). Reject |
+| D3 | "If you are fluent in French, that's a bonus; German is required." | French set apart; its "bonus" attached to German; unclear → Review | The "every language inside the condition" rule looked at the whole sentence, not the statement | The rule applies per statement (up to a semicolon or a contrast such as "but"). French preferred, German required → Reject |
+| D4 | "If you speak German, you will support our DACH clients." | German required → Reject | The same rule turned a clause with no strength cue into a requirement (a duty verb then supplied REQUIRED) | The rule applies only when the statement states a strength. No requirement → Compatible |
+
+A shortened clause holding only requirement wording ("where fluent") records no condition. Unchanged and confirmed: "When supporting French-speaking clients, German is required" (French is the circumstance), "If you speak Italian, that is a plus" (preferred), "a role where fluent German is essential" (required).
+
+**Observed outside this mechanism (not changed; product-owner question):** "You will support German-speaking customers; French is required." reads German and French as required. Under approved rule R3, a population served with a duty verb is a requirement; no conditional clause is involved. The same wording with "When supporting …," reads French only.
+
+### 11.3 Results (candidate A, `d79bf86`)
+
+| Check | Result |
+|---|---|
+| Oracle gate | 878/878 (18 new; 9 of them fail on the previous runtime) |
+| Unit suite | 4,198 passed, 8 skipped, 1 failed (known `gitHead` limitation) |
+| Integration | 663/663 |
+| Differential | vs `d876351`: 1,673 INTENDED, 0 unintended; vs `e21a711`: 514 INTENDED, 0 unintended; vs §10: 0 changes |
+| Browser | `language-eligibility` and `pre-evaluator-triage` 4/4 |
+| Typecheck, lint, build | pass |
+
+Superseded expectations (annotated): "C1+" is no longer unmapped (`variations.test.ts`); a confirmed NEVER no longer gives NA (`language-eligibility.test.ts`).

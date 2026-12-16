@@ -181,4 +181,6 @@ This assignment's commits, on the language-only branch:
 - P8 corrections 2 and 3 superseded; the conditional-applicability rules of the language plan superseded (kept, marked).
 - Results and classified history: record §10.
 
-**Next action:** STOPPED after the policy revision. Product-owner code inspection, then targeted Codex verification, then Alex's decision. No integration publication.
+**Product-owner decisions of December 16, 2026:** C1+, NEVER exemption removed, three conditional-clause defects corrected (A `ef3338d`, `d79bf86`, records; B by `cherry-pick -x`). Record §11.
+
+**Next action:** STOPPED after the December 16 decisions. Targeted Codex verification, then Alex's decision. No integration publication.
