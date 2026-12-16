@@ -429,7 +429,9 @@ add({ id: "CND.de.unconditional", family: "CND", construct: "conditional-contras
 // statements (K3; R3 role-duty and working-language rules).
 add({ id: "CTX.intro-explicit", family: "CTX", construct: "explicit-outside-qualifications", requirements: ["REQ-CONTEXT"], spec: posting(lang("de", "REQUIRED", { levels: [term("fluent")] })), realisations: [{ id: "CTX.intro", text: document({ intro: ["Fluent German is required for this role."] }) }, { id: "CTX.process", text: document({ process: ["Please note that fluent German is required for this role."] }) }, { id: "CTX.company", text: document({ company: ["We are a fast-growing team in Berlin. Fluent German is required for this position."] }) }] });
 add({ id: "CTX.duty-medium", family: "CTX", construct: "duty-in-language", requirements: ["REQ-CONTEXT", "REQ-R3"], spec: posting(lang("de")), realisations: [{ id: "CTX.duty1", text: document({ duties: ["Run onboarding sessions and quarterly business reviews in German"] }) }, { id: "CTX.duty2", text: document({ intro: ["You will work with your customers exclusively in German."] }) }] });
-add({ id: "CTX.speaker-population", family: "CTX", construct: "duty-speaker-population", requirements: ["REQ-CONTEXT", "REQ-R3"], spec: posting(lang("de")), realisations: [{ id: "CTX.pop1", text: document({ duties: ["Support our German-speaking customers through onboarding and renewals"] }) }, { id: "CTX.pop2", text: document({ intro: ["You will support our German-speaking customers."] }) }] });
+// Product owner, December 16, 2026 (supersedes R3): a language-speaking
+// population served never establishes a requirement.
+add({ id: "CTX.speaker-population", family: "CTX", construct: "duty-speaker-population", requirements: ["REQ-CONTEXT", "REQ-R3"], spec: posting(), realisations: [{ id: "CTX.pop1", text: document({ duties: ["Support our German-speaking customers through onboarding and renewals"] }) }, { id: "CTX.pop2", text: document({ intro: ["You will support our German-speaking customers."] }) }] });
 add({ id: "CTX.population-in-english", family: "CTX", construct: "duty-explicit-medium", requirements: ["REQ-CONTEXT", "REQ-R3"], spec: posting(lang("en")), realisations: [{ id: "CTX.medium1", text: document({ intro: ["You will support German-speaking customers in English."] }) }] });
 
 // INC — incidental language references that must never create a
@@ -495,11 +497,13 @@ const policy: Array<[string, SpecNode | null, DocumentSlots]> = [
   ["customers-throughout-germany", null, { intro: ["You will support customers throughout Germany."] }],
   ["work-conducted-in-german", lang("de"), { intro: ["All work in this position is conducted in German."] }],
   ["working-language-hq", null, { company: ["Our working language is English. Our headquarters are in Germany."] }],
-  ["german-speaking-customers", lang("de"), { intro: ["You will support our German-speaking customers."] }],
-  ["french-speaking-clients", lang("fr"), { intro: ["You will manage relationships with French-speaking clients."] }],
+  // Product owner, December 16, 2026 (supersedes R3): a language-speaking
+  // population served never establishes a requirement.
+  ["german-speaking-customers", null, { intro: ["You will support our German-speaking customers."] }],
+  ["french-speaking-clients", null, { intro: ["You will manage relationships with French-speaking clients."] }],
   ["serves-german-speaking-markets", null, { company: ["Our company serves German-speaking markets."] }],
   ["german-speaking-in-english", lang("en"), { intro: ["You will support German-speaking customers in English."] }],
-  ["occasionally-assigned", lang("de", "REQUIRED", { condition: condition("population:de-speaking") }), { intro: ["You may occasionally be assigned German-speaking customers."] }],
+  ["occasionally-assigned", null, { intro: ["You may occasionally be assigned German-speaking customers."] }],
 ];
 for (const [id, node, slots] of policy) {
   add({ id: `POL.${id}`, family: "POL", construct: "outcome-table-6.4", requirements: ["REQ-POLICY-6.4"], spec: node ? posting(node) : posting(), realisations: [{ id: `POL.${id}`, text: document(slots) }], profiles: alex, checkRepresentation: false, origin: "plan-6.4" });

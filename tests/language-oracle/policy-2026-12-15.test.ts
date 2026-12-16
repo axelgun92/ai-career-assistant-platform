@@ -219,6 +219,19 @@ describe("[POLICY/2026-12-16] C1+, no condition exemption, and conditional claus
     ["When working with Italian partners, fluent German and English are required.", posting(all(lang("de", "REQUIRED", { levels: [term("fluent")] }), lang("en", "REQUIRED", { levels: [term("fluent")] })))],
     ["Fluent English is required and German is required when you support Swiss clients who speak Italian.", posting(all(lang("en", "REQUIRED", { levels: [term("fluent")] }), lang("de")))],
     ["German is a must; when supporting Nordic accounts, Swedish is preferred.", posting(all(lang("de"), lang("sv", "PREFERRED")))],
+    // A language-speaking population served never establishes a requirement,
+    // as a duty or in a condition (product owner, December 16, 2026; supersedes
+    // R3). Only stated requirements and preferences decide eligibility.
+    ["You will support our German-speaking customers.", posting()],
+    ["You will manage a portfolio of French-speaking accounts across EMEA.", posting()],
+    ["You may occasionally be assigned German-speaking customers.", posting()],
+    ["If assigned to German-speaking clients, you will run onboarding sessions.", posting()],
+    ["You will support German-speaking customers; French is required.", posting(lang("fr"))],
+    ["While supporting German-speaking customers, French is required.", posting(lang("fr"))],
+    ["Supporting German-speaking customers, French is required.", posting(lang("fr"))],
+    ["When supporting German-speaking customers, French is required.", posting(lang("fr"))],
+    ["Fluent German is required to support our German-speaking customers.", posting(lang("de", "REQUIRED", { levels: [term("fluent")] }))],
+    ["German is preferred for our German-speaking customers.", posting(lang("de", "PREFERRED"))],
   ];
   it.each(mixed)("%s", (sentence, spec) => {
     const projected = project(expressionOf(read(englishPosting(sentence))));

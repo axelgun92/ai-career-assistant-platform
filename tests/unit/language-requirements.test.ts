@@ -125,12 +125,16 @@ describe("requirement classes", () => {
     expect(expression("German is preferred when supporting DACH customers.")).toBe("de:PREFERRED:DUTY:UNSPECIFIED:COND");
   });
 
-  it("R3: a direct duty to a language-speaking population is required; company context, an explicit medium and conditions are respected", () => {
+  // Product owner, December 16, 2026 (supersedes R3, which made a duty to a
+  // language-speaking population a mandatory requirement): a population
+  // served never establishes a requirement, as a duty or in a condition.
+  it("a language-speaking population served is not a requirement; an explicit medium still is", () => {
     // coverage: *.*.languageRequirements.SPEAKER_POPULATION_DUTY
-    expect(expression("Support our German-speaking customers.")).toBe("de:REQUIRED:DUTY:UNSPECIFIED");
+    expect([expression("Support our German-speaking customers."), notes("Support our German-speaking customers.")]).toEqual(["none", ["NATIONALITY_OR_GEOGRAPHY:de"]]);
     expect([expression("Our company serves German-speaking markets."), notes("Our company serves German-speaking markets.")]).toEqual(["none", ["NATIONALITY_OR_GEOGRAPHY:de"]]);
     expect(expression("Support German-speaking customers in English.")).toBe("en:REQUIRED:DUTY:UNSPECIFIED");
-    expect(expression("You may occasionally be assigned German-speaking customers.")).toBe("de:REQUIRED:DUTY:UNSPECIFIED:COND");
+    expect(expression("You may occasionally be assigned German-speaking customers.")).toBe("none");
+    expect(expression("You will support German-speaking customers; French is required.")).toBe("fr:REQUIRED:DUTY:UNSPECIFIED");
   });
 
   it("a conditional requirement keeps its condition's wording for display", () => {
