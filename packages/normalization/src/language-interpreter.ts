@@ -82,11 +82,13 @@ function proficiencyOf(pattern: LevelPattern, matched: string, minimum: boolean)
     case "NATIVE":
       return { stated: matched, source: "NATIVE_CATEGORY", scale: null, level: null, term: null, context: null, minimum: false, axis: null, mapping: "CATEGORY" };
     case "CEFR": {
-      const level = matched.toUpperCase().replace(/^PRE-?A1$/, "PRE_A1");
-      // A scale value outside the scale ("C1+") is never compared as if it
-      // were a level: it is stated but unmapped (fail-closed).
+      const value = matched.toUpperCase().replace(/^PRE-?A1$/, "PRE_A1");
+      // A plus the scale does not define ("C1+") means that level or higher:
+      // C1 and C2 meet "C1+" (product owner, December 16, 2026). The plus
+      // levels the scale defines (A2+, B1+, B2+) keep their own position.
+      const level = proficiencyAxis.CEFR[value] ? value : value.replace(/\+$/, "");
       if (!proficiencyAxis.CEFR[level]) return { ...unspecified(), stated: matched, source: "EMPLOYER_TERM", term: matched, mapping: "UNMAPPED" };
-      return { stated: matched, source: "SCALE", scale: "CEFR", level, term: null, context: null, minimum, axis: proficiencyAxis.CEFR[level] ?? null, mapping: "APPROXIMATE" };
+      return { stated: matched, source: "SCALE", scale: "CEFR", level, term: null, context: null, minimum: minimum || level !== value, axis: proficiencyAxis.CEFR[level] ?? null, mapping: "APPROXIMATE" };
     }
     case "ILR": {
       const level = /([0-5]\+?)\s*$/.exec(matched)?.[1] ?? "0";
@@ -173,7 +175,13 @@ interface ConditionSpan {
   exclusive: boolean;
 }
 
-function conditionsIn(sentence: string, locale: Locale, evidenceId: string): ConditionSpan[] {
+// Two members of one list: only a comma or a connector between them.
+const listGap = (gap: string, locale: Locale) => {
+  const words = gap.replace(/[\s,]+/g, " ").trim();
+  return words === "" || (words.split(" ").length <= 2 && (test(locale.and, ` ${words} `) || test(locale.or, ` ${words} `)));
+};
+
+function conditionsIn(sentence: string, locale: Locale, evidenceId: string, mentions: Mention[]): ConditionSpan[] {
   const found: ConditionSpan[] = [];
   const make = (start: number, end: number, exclusive: boolean) => {
     const text = sentence.slice(start, end).replace(/^[\s,;]+|[\s,;.]+$/g, "");
@@ -195,7 +203,23 @@ function conditionsIn(sentence: string, locale: Locale, evidenceId: string): Con
     // A condition placed first runs to its comma; one placed after the
     // requirement runs to the end of the sentence (or a semicolon).
     const leading = before.trim() === "" || /[,;:]\s*$/.test(before);
-    const end = leading ? cue.end + (stops.length ? Math.min(...stops) : after.length) : cue.end + (after.search(/;/) >= 0 ? after.search(/;/) : stops.length ? Math.min(...stops.filter((stop) => stop > 0), after.length) : after.length);
+    let end = leading ? cue.end + (stops.length ? Math.min(...stops) : after.length) : cue.end + (after.search(/;/) >= 0 ? after.search(/;/) : stops.length ? Math.min(...stops.filter((stop) => stop > 0), after.length) : after.length);
+    // A clause that runs on to a strength cue without a comma ("when
+    // supporting DACH clients German is also required") ends before the
+    // language list that heads the cue: that language is the requirement,
+    // not the circumstance.
+    if (end < sentence.length && !/[;,]/.test(sentence[end]!)) {
+      const inside = mentions.filter((mention) => mention.start >= cue.end && mention.end <= end);
+      let first = inside.length - 1;
+      if (first >= 0 && roleOf(sentence, mentions, mentions.indexOf(inside[first]!), locale) === "SKILL") {
+        while (first > 0 && listGap(sentence.slice(inside[first - 1]!.end, inside[first]!.start), locale)) first -= 1;
+        end = inside[first]!.start;
+        // Nothing but requirement wording is left ("a role where fluent
+        // German is essential"): no circumstance is stated.
+        const rest = sentence.slice(cue.end, end).trim().toLowerCase();
+        if (rest === "" || (locale.english && rest.split(/\s+/).every((word) => headOk.has(word)))) continue;
+      }
+    }
     make(cue.start, end, true);
   }
   return found.sort((a, b) => a.start - b.start);
@@ -415,12 +439,22 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   const notes: Note[] = [];
   const allMentions = locale.mentions(sentence);
   if (!allMentions.length) return { node: null, notes };
-  const conditions = conditionsIn(sentence, locale, evidenceId);
+  const conditions = conditionsIn(sentence, locale, evidenceId, allMentions);
   const inCondition = (mention: Mention) => conditions.some((span) => span.exclusive && mention.start >= span.start && mention.end <= span.end);
-  // A conditional clause that holds every language the sentence names holds
-  // the requirement itself ("a role where fluent German is essential"): it
-  // sets nothing apart.
-  if (allMentions.every(inCondition)) for (const span of conditions) span.exclusive = false;
+  // A conditional clause that holds every language of its own statement
+  // (up to a semicolon or a contrast such as "but"), in a statement that
+  // states a strength, holds the requirement itself: "a role where fluent
+  // German is essential"; "If you are fluent in French, that's a bonus;
+  // German is required". Without a strength ("If you speak German, you will
+  // support our DACH clients") it states no requirement.
+  const bounds = [0, ...spans(locale.contrast, sentence).flatMap((item) => [item.start, item.end]), sentence.length];
+  for (const span of conditions) {
+    const index = bounds.findIndex((bound, position) => position % 2 === 0 && span.start >= bound && span.start < bounds[position + 1]!);
+    if (index < 0) continue;
+    const [start, end] = [bounds[index]!, bounds[index + 1]!];
+    const own = allMentions.filter((mention) => mention.start >= start && mention.end <= end);
+    if (own.every(inCondition) && strengthClasses(sentence.slice(start, end), locale).classes.length) span.exclusive = false;
+  }
   const mentions = allMentions.filter((mention) => !inCondition(mention));
   if (!mentions.length) return { node: null, notes };
   const note = (mention: Mention, kind: Note["kind"], reason: string) => {
