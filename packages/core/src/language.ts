@@ -208,10 +208,11 @@ export type Proficiency = z.infer<typeof proficiencySchema>;
 // market"). Since the policy of December 15, 2026 it never decides
 // eligibility: the requirement is compared with the applicant's abilities as
 // stated. It is kept for display. `scope` (a canonical target, written by the
-// reader between December 15 and the policy revision) is still accepted so
-// facts and confirmations holding it stay valid; nothing reads it. A
-// user-confirmed `sourceApplicability: "NEVER"` makes the requirement not
-// applicable.
+// reader between December 15 and the policy revision) and a confirmed
+// `sourceApplicability` of "ALWAYS" or "NEVER" are still accepted so stored
+// facts and confirmations stay valid; no decision reads them (product owner,
+// December 16, 2026). A wrongly read requirement is corrected by confirming
+// the requirements themselves.
 export const conditionScopeSchema = z
   .object({
     target: z.string().min(1).max(200),
@@ -509,9 +510,6 @@ export function levelKey(proficiency: Proficiency): string {
   }
 }
 const levelKeys = (leaf: RequirementLeaf) => [...new Set([leaf.proficiency, ...(leaf.proficiencyAlternatives ?? [])].map(levelKey))].sort();
-// The only part of a condition a decision reads: a user-confirmed fact that
-// the requirement never applies.
-const neverApplies = (condition: Condition | null) => condition?.sourceApplicability === "NEVER";
 
 function canonicalNode(node: LanguageRequirementNode, counterpart: boolean): unknown {
   if (node.type === "LANGUAGE") {
@@ -520,7 +518,6 @@ function canonicalNode(node: LanguageRequirementNode, counterpart: boolean): unk
       s: node.strength,
       v: levelKeys(node),
       m: node.modality,
-      ...(neverApplies(node.condition) ? { c: "NEVER" } : {}),
     };
   }
   if (node.type === "UNCERTAIN") {
@@ -889,11 +886,11 @@ export function evaluateRequirementExpression(node: LanguageRequirementNode, pro
   const walk = (current: LanguageRequirementNode): ExpressionEvaluation => {
     if (current.type === "LANGUAGE") {
       // Only a mandatory requirement can affect eligibility. A condition
-      // attached to it ("when assigned to the DACH market") does not: the
-      // filter compares the applicant's abilities with the requirement as
-      // stated (policy of December 15, 2026). The one exception is a
-      // user-confirmed fact that the requirement never applies.
-      if (current.strength !== "REQUIRED" || current.condition?.sourceApplicability === "NEVER") return { result: "NA", unmetLanguages: [], uncertainLanguages: [] };
+      // attached to it ("when assigned to the DACH market") does not, in any
+      // form: the filter compares the applicant's abilities with the
+      // requirement as stated (policy of December 15, 2026; product owner,
+      // December 16, 2026).
+      if (current.strength !== "REQUIRED") return { result: "NA", unmetLanguages: [], uncertainLanguages: [] };
       // Level alternatives (K4): met when any is met, unmet only when every
       // alternative is clearly unmet.
       const entry = entryFor(current.language);
@@ -1059,7 +1056,7 @@ function leaves(node: LanguageRequirementNode | null): Array<Extract<LanguageReq
 type RequirementLeaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
 // A leaf that requires its language (an explicit "never applies" condition
 // makes it not applicable, §5.4).
-const mandatoryLeaf = (leaf: RequirementLeaf) => leaf.strength === "REQUIRED" && leaf.condition?.sourceApplicability !== "NEVER";
+const mandatoryLeaf = (leaf: RequirementLeaf) => leaf.strength === "REQUIRED";
 
 // ---------------------------------------------------------------------------
 // Complete parallel versions (LE-01 amendment, generalized; K1 option 2,
