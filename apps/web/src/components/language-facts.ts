@@ -72,26 +72,10 @@ function levelText(node: Extract<LanguageRequirementNode, { type: "LANGUAGE" }>)
   return levels.length ? [...new Set(levels)].join(" or ") : null;
 }
 
-// A condition by its scope (reader /5): the canonical target when the posting
-// establishes it, else the posting's own wording.
-const regionNames: Record<string, string> = { dach: "DACH", benelux: "Benelux", latam: "LATAM", emea: "EMEA", apac: "APAC", nordics: "the Nordics", cee: "Central and Eastern Europe", mena: "MENA", "north-america": "North America", iberia: "Iberia" };
-const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
-const scopeLabel = (target: string) =>
-  target
-    .split("|")
-    .map((part) => {
-      const [kind, value = ""] = part.split(":");
-      if (kind === "population") return `${languageName(value.replace(/-speaking$/, ""))}-speaking customers`;
-      if (kind === "region") return regionNames[value] ?? value;
-      if (kind === "country") return countryNames.of(value.toUpperCase()) ?? value.toUpperCase();
-      return value;
-    })
-    .join(" or ");
-function conditionText(condition: NonNullable<Extract<LanguageRequirementNode, { type: "LANGUAGE" }>["condition"]>): string {
-  const scope = condition.scope;
-  if (scope?.established) return `, only ${scope.negated ? "unless" : "if"} assigned to ${scopeLabel(scope.target)}`;
-  return `, only ${condition.text.replace(/^(only\s+)/i, "")}`;
-}
+// A condition stated with a requirement, in the posting's own words. It is
+// shown for context only: it does not change whether the requirement applies
+// (policy of December 15, 2026).
+const conditionText = (condition: NonNullable<Extract<LanguageRequirementNode, { type: "LANGUAGE" }>["condition"]>) => (condition.text ? `, ${condition.text}` : "");
 
 function renderNode(node: LanguageRequirementNode, evidence: Map<string, string>, nested: boolean): string {
   if (node.type === "ALL_OF" || node.type === "ANY_OF") {
@@ -104,7 +88,7 @@ function renderNode(node: LanguageRequirementNode, evidence: Map<string, string>
   }
   if (node.type !== "LANGUAGE") return "";
   const details = [strengthText[node.strength], levelText(node), modalityText[node.modality]].filter(Boolean);
-  const condition = node.condition && node.condition.sourceApplicability !== "ALWAYS" ? conditionText(node.condition) : "";
+  const condition = node.condition && node.condition.sourceApplicability === "UNDETERMINED" ? conditionText(node.condition) : "";
   return `${languageName(node.language)} (${details.join(", ")}${condition})`;
 }
 

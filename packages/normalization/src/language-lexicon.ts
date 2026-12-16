@@ -49,7 +49,6 @@ export interface Locale {
   written: RegExp;
   spoken: RegExp;
   conditional: RegExp;
-  negatedConditional: RegExp;
   levels: LevelPattern[];
   minimum: RegExp;
   // Words that carry no requirement meaning in a member's own wording
@@ -73,19 +72,6 @@ export interface Locale {
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]").replace(/ /g, "\\s+");
 export const wordsPattern = (words: string[], flags = "giu") => new RegExp(`(?<![\\p{L}\\d])(?:${[...words].sort((a, b) => b.length - a.length).map(escape).join("|")})(?![\\p{L}\\d])`, flags);
 const never = /(?!)/gu;
-
-export const regionTargets: Array<[RegExp, string]> = [
-  [/(?<![\p{L}])DACH(?![\p{L}])/u, "region:dach"],
-  [/(?<![\p{L}])(?:Benelux|BENELUX)(?![\p{L}])/u, "region:benelux"],
-  [/(?<![\p{L}])(?:LATAM|LatAm|Latin America)(?![\p{L}])/u, "region:latam"],
-  [/(?<![\p{L}])EMEA(?![\p{L}])/u, "region:emea"],
-  [/(?<![\p{L}])APAC(?![\p{L}])/u, "region:apac"],
-  [/(?<![\p{L}])(?:Nordics?|Nordic region)(?![\p{L}])/u, "region:nordics"],
-  [/(?<![\p{L}])(?:CEE|Central and Eastern Europe)(?![\p{L}])/u, "region:cee"],
-  [/(?<![\p{L}])MENA(?![\p{L}])/u, "region:mena"],
-  [/(?<![\p{L}])(?:North America|NAMER|NORAM)(?![\p{L}])/u, "region:north-america"],
-  [/(?<![\p{L}])(?:Iberia|Iberian)(?![\p{L}])/u, "region:iberia"],
-];
 
 const country = (pattern: string, code: string): [RegExp, string] => [new RegExp(`(?<![\\p{L}])(?:${pattern})(?![\\p{L}])`, "iu"), `country:${code}`];
 
@@ -158,25 +144,6 @@ const englishHeadings: Array<[RegExp, SectionType]> = [
   [/^(?:additional|other|further|more|general|important)\s+(?:information|info|details|notes?)$|^good to know$|^miscellaneous$|^notes?$|^location$|^logistics$/iu, "UNKNOWN"],
 ];
 
-const englishCountries: Array<[RegExp, string]> = [
-  country("Switzerland|Swiss", "ch"),
-  country("Germany|German", "de"),
-  country("Austria|Austrian", "at"),
-  country("France|French", "fr"),
-  country("Spain|Spanish", "es"),
-  country("Italy|Italian", "it"),
-  country("the Netherlands|Netherlands|Dutch", "nl"),
-  country("Belgium|Belgian", "be"),
-  country("Poland|Polish", "pl"),
-  country("Portugal|Portuguese", "pt"),
-  country("the United Kingdom|United Kingdom|UK|British", "gb"),
-  country("the United States|United States|US|USA|American", "us"),
-  country("Canada|Canadian", "ca"),
-  country("Brazil|Brazilian", "br"),
-  country("Mexico|Mexican", "mx"),
-  country("Japan|Japanese", "jp"),
-];
-
 export const english: Locale = {
   code: "en",
   english: true,
@@ -204,13 +171,14 @@ export const english: Locale = {
   // no modality.
   spoken: /(?<![\p{L}-])(?:spoken|verbal|oral|speaking(?!\s+(?:with|to)\b))\b/iu,
   conditional: /\b(?:if|when|whenever|where|should\s+you|in\s+case|provided\s+that|depending\s+on|unless)\b/iu,
-  negatedConditional: /\bunless\b/iu,
   levels: englishLevels,
-  minimum: /\b(?:or\s+above|or\s+higher|or\s+better|at\s+least|(?:at\s+a\s+)?minimum(?:\s+of)?|min\.)\b/iu,
+  minimum: /\b(?:or\s+above|or\s+higher|or\s+better|at\s+least|(?:at\s+a\s+)?minimum(?:\s+of)?|min\.|equivalent\s+to|no\s+lower\s+than|not\s+lower\s+than)\b/iu,
   neutral: never,
   labelledList: /^languages?\s*:/iu,
   modifiedNouns: /(?!)/u,
-  countries: englishCountries,
+  // English names are matched whole ("German", never "Germany"); no country
+  // list is needed.
+  countries: [],
   headings: englishHeadings,
   companyLanguage: null,
 };
@@ -219,7 +187,7 @@ export const english: Locale = {
 // Bounded foreign locales (fr, de, es, nl, pl, it, pt): the approved LE-01
 // cue lexicons, with inflected forms, in the same shape.
 // ---------------------------------------------------------------------------
-const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; notRequired?: string[]; strongAnd?: string[]; either?: string[]; both?: string[]; copula: string[]; neutral: string[]; conditional?: string[]; negatedConditional?: string[]; unnamed: RegExp; labelled: string[]; countries: Array<[string, string]>; contrast: string[]; written?: string[]; spoken?: string[]; bothModality?: string[]; duties: RegExp; sections: { company: string[]; benefits: string[]; legal: string[] }; companyLanguage: { working: RegExp; company: RegExp; role: RegExp } }> = {
+const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; notRequired?: string[]; strongAnd?: string[]; either?: string[]; both?: string[]; copula: string[]; neutral: string[]; conditional?: string[]; unnamed: RegExp; labelled: string[]; countries: Array<[string, string]>; contrast: string[]; written?: string[]; spoken?: string[]; bothModality?: string[]; duties: RegExp; sections: { company: string[]; benefits: string[]; legal: string[] }; companyLanguage: { working: RegExp; company: RegExp; role: RegExp } }> = {
   fr: {
     copula: ["est", "sont", "sera", "seront", "serait", "seraient", "être"],
     neutral: ["comme", "le", "la", "les", "l", "un", "une", "de", "du", "des", "d", "en", "langue", "langues", "maîtrise", "connaissance", "connaissances", "pratique", "compétences", "linguistiques", "niveau", "minimum", "au", "moins", "et", "ou", "également", "aussi", "requis", "est", "sont", "à", "l'oral", "l'écrit", "comme"],
@@ -278,7 +246,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
     countries: [["Francia", "fr"], ["Alemania", "de"], ["Suiza", "ch"], ["Austria", "at"], ["España", "es"], ["Italia", "it"], ["Bélgica", "be"], ["Países Bajos", "nl"], ["Polonia", "pl"], ["Portugal", "pt"]],
     contrast: ["pero", "mientras que", "aunque"],
     conditional: ["si", "cuando", "según", "en caso de", "dependiendo de", "en función de"],
-    negatedConditional: ["salvo que", "a menos que"],
     either: [],
     duties: /^(?:responsabilidades|funciones|tus tareas)/iu,
     sections: {
@@ -303,7 +270,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
     countries: [["França", "fr"], ["Alemanha", "de"], ["Suíça", "ch"], ["Áustria", "at"], ["Espanha", "es"], ["Itália", "it"], ["Bélgica", "be"], ["Holanda", "nl"], ["Países Baixos", "nl"], ["Polônia", "pl"], ["Polónia", "pl"], ["Portugal", "pt"], ["Brasil", "br"]],
     contrast: ["mas", "enquanto", "embora"],
     conditional: ["se", "quando", "caso", "conforme", "dependendo de", "de acordo com"],
-    negatedConditional: ["a menos que", "salvo se"],
     duties: /^(?:responsabilidades|atribuições)/iu,
     sections: {
       company: ["sobre nós", "quem somos", "nossa empresa", "a empresa", "sobre a empresa", "nossa cultura", "nossos valores"],
@@ -460,7 +426,6 @@ function foreignLocale(code: string): Locale {
     written: wordsPattern([...base.written, ...(extra.written ?? [])], "iu"),
     spoken: wordsPattern([...base.spoken, ...(extra.spoken ?? [])], "iu"),
     conditional: wordsPattern(extra.conditional ?? base.conditional, "iu"),
-    negatedConditional: extra.negatedConditional?.length ? wordsPattern(extra.negatedConditional, "iu") : /(?!)/u,
     levels,
     minimum: /(?<![\p{L}])(?:minimum|mindestens|mínimo|minimaal|co najmniej|au moins)(?![\p{L}])/iu,
     neutral: wordsPattern(extra.neutral, "iu"),

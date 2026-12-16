@@ -3,7 +3,7 @@
 // the fail-closed principle). One implementation for the English version and
 // for every complete counterpart a bounded foreign lexicon covers: each
 // sentence becomes the shared representation (LanguageRequirementNode with
-// level alternatives, condition scope and unresolved dimensions).
+// level alternatives and unresolved dimensions).
 //
 // Mechanisms (LANGUAGE_READER_VERIFICATION_DESIGN.md; architecture
 // investigation R1–R8):
@@ -11,9 +11,10 @@
 //   medium of a duty, a speaker population served, or an incidental
 //   modifier (a market, customers, a team, a law, a product, a benefit, a
 //   word's origin); only the first three can be requirements;
-// - conditions (R4): a conditional clause is set apart before anything else
-//   is read; its scope is a canonical target when the bounded target lexicon
-//   establishes one, otherwise its own clause in order (never invented);
+// - conditions: a conditional clause is set apart before anything else is
+//   read, only so that a language naming the circumstance is not read as a
+//   requirement; a condition never decides eligibility (policy of December
+//   15, 2026);
 // - constituents (R1): parentheticals and set-off members are constituents
 //   with their own cues; clauses with their own predicates are separate
 //   statements; one scope rule for every cue — a cue applies to its own
@@ -36,7 +37,7 @@ import {
   type Proficiency,
   type RequirementStrength,
 } from "@ai-career/core";
-import { regionTargets, type LevelPattern, type Locale, type Mention, type SectionType } from "./language-lexicon";
+import { type LevelPattern, type Locale, type Mention, type SectionType } from "./language-lexicon";
 
 type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
 type Node = LanguageRequirementNode;
@@ -153,78 +154,40 @@ function modalityIn(window: string, locale: Locale): Leaf["modality"] | null {
 }
 
 // --- conditions -----------------------------------------------------------------
+// The eligibility filter compares the applicant's language abilities with the
+// employer's professional language requirements (policy of December 15,
+// 2026). A condition attached to a requirement ("German is required when
+// assigned to the DACH market") never decides eligibility: the requirement is
+// evaluated as stated. Conditional wording is still read for one purpose: to
+// tell the language a sentence requires from a language that only names the
+// circumstance ("When supporting French-speaking clients, German is
+// required": French is the circumstance, German the requirement). The
+// condition's text is kept for display.
 interface ConditionSpan {
   start: number;
   end: number;
   condition: Condition;
   // False for an assignment the sentence itself names as possible ("you may
   // be assigned German-speaking customers"): the population it names is the
-  // requirement the condition scopes, not a target set apart.
+  // requirement, not a circumstance set apart.
   exclusive: boolean;
-}
-const assignmentWord = /\b(?:assign\w*|allocat\w*|placed|territor\w*|markets?|regions?|accounts?|portfolio)\b/iu;
-// English "when"/"whenever"/"where" wording that does not restrict when a
-// requirement applies.
-function notACondition(word: string, before: string, text: string): boolean {
-  // An emphasis on an unconditional requirement.
-  if (/\b(?:especially|particularly|notably|including|even|mainly|mostly|primarily|chiefly|above\s+all|for\s+example|e\.g\.)\s*,?\s*$/iu.test(before)) return true;
-  // The start of employment, not a circumstance of the work.
-  if (/^when(?:ever)?\s+(?:you\s+)?(?:join|start|begin|arrive|are\s+hired|get\s+hired|first\s+start)\b/iu.test(text)) return true;
-  // "Where" restricts a requirement only as a leading clause ("Where
-  // required, …"); after a word it is relative ("a team where", "markets
-  // where").
-  if (word === "where" && before.trim() !== "" && !/[,;:]\s*$/.test(before)) return true;
-  // A time expression ("at a time when", "the day when").
-  if (word === "when" && /\b(?:time|times|day|days|moment|period|year|years)\s*$/iu.test(before)) return true;
-  return false;
-}
-
-function normalizedClause(text: string, locale: Locale): string {
-  const cleaned = text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const lead = find(locale.conditional, cleaned);
-  return lead && lead.index === 0 ? cleaned.slice(lead[0].length).trim() : cleaned;
-}
-
-function targetsIn(text: string, locale: Locale): string[] {
-  const targets = new Set<string>();
-  for (const [pattern, target] of regionTargets) if (test(pattern, text)) targets.add(target);
-  for (const match of text.matchAll(/([\p{L}]+)-speaking\b/gu)) {
-    const mentions = locale.mentions(match[1]!);
-    if (mentions[0]?.code) targets.add(`population:${mentions[0].code}-speaking`);
-  }
-  if (!targets.size) for (const [pattern, target] of locale.countries) if (test(pattern, text.replace(/[\p{L}]+-speaking/gu, " "))) targets.add(target);
-  return [...targets].sort();
 }
 
 function conditionsIn(sentence: string, locale: Locale, evidenceId: string): ConditionSpan[] {
   const found: ConditionSpan[] = [];
-  const make = (start: number, end: number, negated: boolean) => {
+  const make = (start: number, end: number, exclusive: boolean) => {
     const text = sentence.slice(start, end).replace(/^[\s,;]+|[\s,;.]+$/g, "");
-    const targets = targetsIn(text, locale);
-    const established = targets.length > 0;
-    const scope = established
-      ? { target: targets.join("|"), kind: "ASSIGNMENT" as const, negated, established: true }
-      : { target: normalizedClause(text, locale) || "?", kind: "OTHER" as const, negated, established: false };
-    found.push({ start, end, condition: { text: text.slice(0, 200), kind: scope.kind, sourceApplicability: "UNDETERMINED", evidenceId, scope }, exclusive });
+    found.push({ start, end, condition: { text: text.slice(0, 200), kind: "OTHER", sourceApplicability: "UNDETERMINED", evidenceId }, exclusive });
   };
-  let exclusive = true;
-  // "You may (occasionally) be assigned X": the assignment is the condition.
+  // "You may (occasionally) be assigned X": X is the requirement.
   const assigned = /\bmay\s+(?:occasionally\s+|sometimes\s+|also\s+)?be\s+assigned\b/iu.exec(sentence);
   if (locale.english && assigned) {
     const stop = sentence.indexOf(";", assigned.index);
-    exclusive = false;
     make(assigned.index, stop >= 0 ? stop : sentence.length, false);
-    exclusive = true;
   }
   for (const cue of spans(locale.conditional, sentence)) {
     if (found.some((span) => cue.start >= span.start && cue.start < span.end)) continue;
     const before = sentence.slice(0, cue.start);
-    // English "when"/"where" are conditions only with an assignment or a scope.
-    const word = cue.text.toLowerCase();
     // The clause runs to the next comma or semicolon, or to the next strength
     // cue (a condition in the middle of a statement), or to the end.
     const after = sentence.slice(cue.end);
@@ -233,31 +196,11 @@ function conditionsIn(sentence: string, locale: Locale, evidenceId: string): Con
     // requirement runs to the end of the sentence (or a semicolon).
     const leading = before.trim() === "" || /[,;:]\s*$/.test(before);
     const end = leading ? cue.end + (stops.length ? Math.min(...stops) : after.length) : cue.end + (after.search(/;/) >= 0 ? after.search(/;/) : stops.length ? Math.min(...stops.filter((stop) => stop > 0), after.length) : after.length);
-    const text = sentence.slice(cue.start, end);
-    // "When"/"whenever"/"where" introduce a condition on the requirement's
-    // applicability (P8 correction 3: "When leading onboarding sessions,
-    // German is required" applies only if the role leads them), except where
-    // the wording is not a condition: an emphasis on an unconditional
-    // requirement ("especially when presenting"), the start of employment
-    // ("when you join"), or a relative "where" after a noun ("markets where
-    // German is spoken"). An assignment named in the clause is always a
-    // condition.
-    if (locale.english && (word === "when" || word === "where" || word === "whenever") && !assignmentWord.test(text) && notACondition(word, before, text)) continue;
-    make(cue.start, end, test(locale.negatedConditional, cue.text));
-  }
-  // "For the DACH market, German is required": a scope phrase naming a
-  // target from the bounded lexicon.
-  if (locale.english) {
-    for (const match of sentence.matchAll(/(?:^|[;:]\s*|,\s*)(for\s+(?:the\s+|our\s+)?([\p{L}][\p{L}-]*(?:\s+[\p{L}][\p{L}-]*)?)\s+(?:markets?|regions?|accounts?|customers?|clients?|territor(?:y|ies)))\s*,/giu)) {
-      const start = (match.index ?? 0) + match[0].indexOf(match[1]!);
-      const end = start + match[1]!.length;
-      if (found.some((span) => start < span.end && end > span.start)) continue;
-      if (!targetsIn(match[1]!, locale).length) continue;
-      make(start, end, false);
-    }
+    make(cue.start, end, true);
   }
   return found.sort((a, b) => a.start - b.start);
 }
+
 
 // --- mention roles (English; P2) --------------------------------------------------
 const headOk = new Set(
@@ -265,6 +208,7 @@ const headOk = new Set(
     "is are was were would will must should shall may can could be being at as to in on for with and or nor but both each plus also too either alternatively " +
     "together along alongside preferred required essential mandatory optional desirable beneficial necessary needed skills skill proficiency proficient fluency knowledge level levels " +
     "speaker speakers abilities ability communication native fluent written spoken verbal oral writing speaking reading working business a an nice ideally preferably highly strongly not would " +
+    "equivalent requirement requirements " +
     "language languages is."
   ).split(/\s+/),
 );
@@ -376,7 +320,7 @@ function maskPhraseConnectors(text: string, locale: Locale): string {
 function strengthClasses(text: string, locale: Locale): { classes: RequirementStrength[]; hedged: boolean } {
   let rest = text;
   const classes: RequirementStrength[] = [];
-  for (const match of [...spans(locale.notRequired, rest), ...(locale.english ? spans(/\bno\s+(?:[\p{L}-]+\s+){0,3}(?:required|necessary|needed)\b/giu, rest) : [])]) {
+  for (const match of [...spans(locale.notRequired, rest), ...(locale.english ? spans(/\bno\s+(?:[\p{L}-]+\s+){0,3}(?:required|necessary|needed|requirements?)\b/giu, rest) : [])]) {
     classes.push("NOT_REQUIRED");
     rest = blank(rest, match.start, match.end);
   }
@@ -473,6 +417,10 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   if (!allMentions.length) return { node: null, notes };
   const conditions = conditionsIn(sentence, locale, evidenceId);
   const inCondition = (mention: Mention) => conditions.some((span) => span.exclusive && mention.start >= span.start && mention.end <= span.end);
+  // A conditional clause that holds every language the sentence names holds
+  // the requirement itself ("a role where fluent German is essential"): it
+  // sets nothing apart.
+  if (allMentions.every(inCondition)) for (const span of conditions) span.exclusive = false;
   const mentions = allMentions.filter((mention) => !inCondition(mention));
   if (!mentions.length) return { node: null, notes };
   const note = (mention: Mention, kind: Note["kind"], reason: string) => {
@@ -651,7 +599,7 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
 function withoutUnstatedDuplicates(statements: Node[]): Node[] {
   const flat = statements.flatMap((node) => (node.type === "ALL_OF" ? node.children : [node]));
   const leaves = flat.filter((node): node is Leaf => node.type === "LANGUAGE");
-  const key = (leaf: Leaf) => `${leaf.language}|${leaf.strength}|${leaf.modality}|${JSON.stringify(leaf.condition?.scope ?? null)}`;
+  const key = (leaf: Leaf) => `${leaf.language}|${leaf.strength}|${leaf.modality}|${leaf.condition?.text ?? "-"}`;
   const subsumed = new Set(leaves.filter((leaf) => leaf.proficiency.source === "UNSPECIFIED" && !leaf.proficiencyAlternatives && leaves.some((other) => other !== leaf && key(other) === key(leaf) && other.proficiency.source !== "UNSPECIFIED")));
   if (!subsumed.size) return statements;
   return statements.flatMap((node): Node[] => {
