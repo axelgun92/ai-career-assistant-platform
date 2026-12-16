@@ -1,5 +1,13 @@
 # Changelog
 
+## December 16, 2026: language decisions (not yet accepted)
+
+- "C1+" is read as C1 or higher: C1 and C2 meet it.
+- A requirement can no longer be marked as never applying; correct a wrongly read requirement by confirming the requirements themselves.
+- "English is required; when supporting DACH clients German is also required" now keeps the German requirement.
+- "If you are fluent in French, that's a bonus; German is required" now reads French as a preference and German as required, instead of holding the job for review.
+- "If you speak German, you will support our DACH clients" no longer creates a German requirement.
+
 ## December 16, 2026: professional language eligibility policy (not yet accepted)
 
 - A mandatory language requirement you do not meet now rejects the job even when the posting attaches it to an assignment, market, activity or circumstance ("German is required when assigned to the DACH market"). These jobs are no longer held for review.

@@ -4,6 +4,12 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: December 16 product-owner decisions ready for targeted Codex verification (December 16, 2026)
+
+- **What:** C1+ as C1 or higher; the NEVER exemption removed; three conditional-clause defects corrected (record §11.2).
+- **Where:** candidate A (`ef3338d` runtime, `d79bf86` tests, records); candidate B (same commits by `cherry-pick -x`).
+- **For Codex (targeted):** the two runtime files in `ef3338d`; the `[POLICY/2026-12-16]` group in `tests/language-oracle/policy-2026-12-15.test.ts`; together with the §10 policy revision below.
+
 ## Language eligibility policy revision ready for product-owner inspection and targeted Codex verification (December 16, 2026)
 
 - **What:** the approved professional language eligibility policy of December 15, 2026 (conditional mandatory requirements reject; conditions never decide eligibility, comparison or fingerprints) and the simplification it allows.
