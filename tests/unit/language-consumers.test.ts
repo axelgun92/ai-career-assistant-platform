@@ -23,11 +23,12 @@ const expressionOf = (requirement: string) => readLanguageFacts({ description: e
 const profile = languageProfileSchema.parse({ schemaVersion: 2, acceptedJdLanguages: ["en"], languages: [{ code: "en", native: true, proficiency: null }], rejectUnsupportedJdLanguage: true, rejectUnmetMandatory: true });
 
 describe("opportunity page rendering", () => {
-  it("shows level alternatives and condition scope", () => {
+  it("shows level alternatives and a condition in the posting's own words", () => {
     expect(formatRequirementExpression(expressionOf("Native or near-native German is required."))).toBe("German (required, native or near-native)");
-    expect(formatRequirementExpression(expressionOf("If you are assigned to DACH accounts, German is required."))).toBe("German (required, only if assigned to DACH)");
-    expect(formatRequirementExpression(expressionOf("Fluency in French is required unless the role is based in the UK."))).toBe("French (required, fluent, only unless assigned to United Kingdom)");
-    expect(formatRequirementExpression(expressionOf("If the rollout follows the pilot, German is required."))).toBe("German (required, only If the rollout follows the pilot)");
+    // Policy of December 15, 2026: a condition is shown for context, never as
+    // an exemption ("only if …").
+    expect(formatRequirementExpression(expressionOf("If you are assigned to DACH accounts, German is required."))).toBe("German (required, If you are assigned to DACH accounts)");
+    expect(formatRequirementExpression(expressionOf("Fluency in French is required unless the role is based in the UK."))).toBe("French (required, fluent, unless the role is based in the UK)");
   });
 
   it("names unresolved content", () => {

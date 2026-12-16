@@ -4,7 +4,7 @@
 // - CURRENT for equivalent wording, reordered equivalent clauses and
 //   genuinely incidental evidence;
 // - INPUT_CHANGED for material semantic changes with an unchanged outcome
-//   (condition scope, preferred → optional, a counterpart DIFFERS →
+//   (preferred → optional, a counterpart DIFFERS →
 //   UNRESOLVED, an uninterpreted mention of one language → another, written
 //   → spoken);
 // - scoped legacy invalidation for stored reader /4 facts, exact in both
@@ -146,6 +146,10 @@ describe("reader /5: equivalent and incidental changes stay CURRENT", () => {
     ["text naming no language", english("German is a plus."), `${english("German is a plus.")}\n\nAbout us\nWe have offices in Berlin, Paris and Madrid.`],
     ["product languages", english("German is a plus."), `${english("German is a plus.")}\n\nAbout us\nOur platform is available in Spanish, Italian and Portuguese.`],
     ["benefits classes", english("German is a plus."), `${english("German is a plus.")}\n\nPerks\n- Free Dutch language classes`],
+    // Policy of December 15, 2026: the circumstance is not an input (formerly
+    // INPUT_CHANGED).
+    ["the circumstance of a requirement DACH → Swiss", english("If you are assigned to DACH accounts, German is required."), english("If you are assigned to Swiss accounts, German is required.")],
+    ["a circumstance added to a requirement", english("German is required."), english("German is required when leading onboarding sessions.")],
   ])("%s", async (_name, before, after) => {
     // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
     expect(await transition(before, after)).toMatchObject({ state: "CURRENT" });
@@ -155,7 +159,6 @@ describe("reader /5: equivalent and incidental changes stay CURRENT", () => {
 describe("reader /5: material changes with an unchanged outcome are INPUT_CHANGED", () => {
   const frenchPortion = (sentence: string) => `${english("English is required.")}\n\nÀ propos de l'équipe\nNotre équipe de succès client accompagne les entreprises de taille intermédiaire dans toute l'Europe. Vous travaillerez avec les équipes commerciales et produit sur les plans de compte. ${sentence}`;
   it.each([
-    ["condition scope DACH → Swiss", [{ code: "en" }, { code: "de", level: "B2" }], english("If you are assigned to DACH accounts, German is required."), english("If you are assigned to Swiss accounts, German is required.")],
     ["preferred → optional", [{ code: "en" }], english("German is a plus."), english("German is optional.")],
     ["counterpart DIFFERS → UNRESOLVED at an unchanged REVIEW", [{ code: "en" }, { code: "de", level: "C1" }], bilingual("German at C1 level is required.", counterparts[0]!, "Allemand niveau B2 obligatoire."), bilingual("German at C1 level is required.", counterparts[0]!, "Allemand correct obligatoire.")],
     ["an uninterpreted mention of one language → another", [{ code: "en" }], frenchPortion("La maîtrise de l'allemand est un atout."), frenchPortion("La maîtrise de l'espagnol est un atout.")],
@@ -218,6 +221,22 @@ describe("P8 corrections through the production service", () => {
     const read = await transition(bilingual("Fluent German is required.", french, ""), bilingual("Fluent German is required.", french, "Allemand courant souhaité."));
     expect(read).toMatchObject({ state: "INPUT_CHANGED", afterReassessment: "CURRENT", outcomeAfter: "NEEDS_REVIEW" });
     await eligibility.save({ languageProfile: nativeEnglish });
+  });
+
+  it("a conditional mandatory requirement the applicant cannot meet is rejected before evaluation (policy of December 15, 2026)", async () => {
+    for (const sentence of ["If assigned to the DACH region, fluent German is required.", "German is required when leading onboarding sessions.", "German is required for occasional calls with partners."]) {
+      const id = await job(english(sentence));
+      await evaluation.assessTriage(id);
+      const triaged = await stored(id);
+      expect(triaged.outcome, sentence).toBe("REJECT");
+      expect(JSON.stringify(triaged), sentence).toContain("language-requirement-unmet");
+      // The applicant with German passes the same requirement.
+      await eligibility.save({ languageProfile: profile([{ code: "en" }, { code: "de" }]) });
+      await evaluation.assessTriage(id);
+      expect((await stored(id)).outcome, sentence).not.toBe("REJECT");
+      await eligibility.save({ languageProfile: nativeEnglish });
+    }
+    expect(await database.evaluation.count({ where: { opportunityId: { in: cleanup.opportunityIds } } })).toBe(0);
   });
 
   it("a company's working language in a counterpart stays CURRENT (correction 5)", async () => {

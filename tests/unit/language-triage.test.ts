@@ -62,7 +62,9 @@ describe("language reasons in triage, both switch states", () => {
     ["German preferred", `${BASE}\nGerman is preferred.`, "EVALUATE", "EVALUATE"],
     ["English or German required", `${BASE}\nEnglish or German is required.`, "EVALUATE", "EVALUATE"],
     ["Ambiguous mandatory requirement", `${BASE}\nKnowledge of German may be required.`, "NEEDS_REVIEW", "NEEDS_REVIEW"],
-    ["Unresolved conditional assignment", `${BASE}\nIf assigned to the DACH region, fluent German is required.`, "NEEDS_REVIEW", "NEEDS_REVIEW"],
+    // Policy of December 15, 2026: a conditional requirement is evaluated as
+    // stated (reject, or review with the reject switch off).
+    ["Conditional requirement, unmet", `${BASE}\nIf assigned to the DACH region, fluent German is required.`, "REJECT", "NEEDS_REVIEW"],
   ];
   it.each(cases)("%s", (_name, text, on, off) => {
     expect(triage(text, alex).outcome).toBe(on);

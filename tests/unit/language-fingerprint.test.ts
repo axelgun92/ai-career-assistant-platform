@@ -122,7 +122,8 @@ describe("the assessed-language fingerprint component", () => {
     // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
     expect(component(`${duties} English and either German or French are required.`, profile("B2"))).not.toEqual(component(`${duties} English, German and French are required.`, profile("B2")));
     // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
-    expect(component(`${duties} German is required.`, profile("B2"))).not.toEqual(component(`${duties} If assigned to DACH accounts, German is required.`, profile("B2")));
+    // Policy of December 15, 2026: a condition attached to a mandatory requirement never decides eligibility, so it is not an input: the same requirement, the same fingerprint.
+    expect(component(`${duties} German is required.`, profile("B2"))).toEqual(component(`${duties} If assigned to DACH accounts, German is required.`, profile("B2")));
     // coverage: *.*.eligibility:language.FINGERPRINT_ASSESSED_INPUTS
     expect(component(`${duties} Fluent German is required.`, profile("B2"))).not.toEqual(component(`${duties} Conversational German is required.`, profile("B2")));
   });

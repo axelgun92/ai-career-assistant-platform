@@ -6,7 +6,7 @@ import { identityOf, languagesOf, normalizeSpec, type Level, type Modality, type
 export type Comparison = "MET" | "UNMET" | "UNCERTAIN";
 export type Result = Comparison | "NA";
 export type Status = "COMPATIBLE" | "REVIEW" | "REJECT";
-export type ReasonClass = "unmet" | "ambiguous" | "condition-unresolved" | "versions-differ" | "counterpart-unresolved" | null;
+export type ReasonClass = "unmet" | "ambiguous" | "versions-differ" | "counterpart-unresolved" | null;
 
 // ---------------------------------------------------------------------------
 // §5.3 comparison, as an explicit table derived by hand from the approved
@@ -81,45 +81,39 @@ function allOf(results: Comparison[]): Comparison {
 
 export interface Evaluation {
   result: Result;
-  conditionOnly: boolean;
 }
 
-// §5.4 recursive evaluation.
+// §5.4 recursive evaluation, with the policy of December 15, 2026: a
+// condition stated with a mandatory requirement ("when assigned to the DACH
+// market") does not change it — the applicant's abilities are compared with
+// the requirement as stated.
 export function evaluate(node: SpecNode | null, profile: OracleProfile): Evaluation {
-  if (!node) return { result: "NA", conditionOnly: false };
+  if (!node) return { result: "NA" };
   const entry = (code: string) => profile.languages.find((item) => item.code === code) ?? null;
   if (node.t === "lang") {
-    if (node.strength !== "REQUIRED") return { result: "NA", conditionOnly: false };
-    const compared = anyOf(node.levels.map((level) => compareModality(level, node.modality, entry(node.lang))));
-    if (node.condition) {
-      // Every condition in this suite has UNDETERMINED applicability (no user
-      // circumstance is modelled): MET stays MET, otherwise UNCERTAIN.
-      return compared === "MET" ? { result: "MET", conditionOnly: false } : { result: "UNCERTAIN", conditionOnly: true };
-    }
-    return { result: compared, conditionOnly: false };
+    if (node.strength !== "REQUIRED") return { result: "NA" };
+    return { result: anyOf(node.levels.map((level) => compareModality(level, node.modality, entry(node.lang)))) };
   }
   if (node.t === "unresolved") {
-    if (!node.readings || !node.readings.length) return { result: "UNCERTAIN", conditionOnly: false };
+    if (!node.readings || !node.readings.length) return { result: "UNCERTAIN" };
     const readings = node.readings.map((reading) => evaluate(reading, profile));
     const folded = new Set(readings.map((reading) => (reading.result === "NA" ? "MET" : reading.result)));
     if (folded.size === 1) {
       const only = [...folded][0]!;
-      if (only !== "UNCERTAIN") return { result: readings.every((reading) => reading.result === "NA") ? "NA" : only, conditionOnly: false };
+      if (only !== "UNCERTAIN") return { result: readings.every((reading) => reading.result === "NA") ? "NA" : only };
     }
-    return { result: "UNCERTAIN", conditionOnly: false };
+    return { result: "UNCERTAIN" };
   }
   const children = node.children.map((child) => evaluate(child, profile)).filter((child) => child.result !== "NA");
-  if (!children.length) return { result: "NA", conditionOnly: false };
-  const uncertain = children.filter((child) => child.result === "UNCERTAIN");
-  const conditionOnly = uncertain.length > 0 && uncertain.every((child) => child.conditionOnly);
+  if (!children.length) return { result: "NA" };
   if (node.t === "any") {
-    if (children.some((child) => child.result === "MET")) return { result: "MET", conditionOnly: false };
-    if (children.every((child) => child.result === "UNMET")) return { result: "UNMET", conditionOnly: false };
-    return { result: "UNCERTAIN", conditionOnly };
+    if (children.some((child) => child.result === "MET")) return { result: "MET" };
+    if (children.every((child) => child.result === "UNMET")) return { result: "UNMET" };
+    return { result: "UNCERTAIN" };
   }
-  if (children.some((child) => child.result === "UNMET")) return { result: "UNMET", conditionOnly: false };
-  if (uncertain.length) return { result: "UNCERTAIN", conditionOnly };
-  return { result: "MET", conditionOnly: false };
+  if (children.some((child) => child.result === "UNMET")) return { result: "UNMET" };
+  if (children.some((child) => child.result === "UNCERTAIN")) return { result: "UNCERTAIN" };
+  return { result: "MET" };
 }
 
 export interface Expected {
@@ -132,7 +126,7 @@ export interface Expected {
 export function expectedOutcome(spec: PostingSpec, profile: OracleProfile): Expected {
   const evaluation = evaluate(spec.root, profile);
   if (evaluation.result === "UNMET") return { status: "REJECT", reason: "unmet" };
-  if (evaluation.result === "UNCERTAIN") return { status: "REVIEW", reason: evaluation.conditionOnly ? "condition-unresolved" : "ambiguous" };
+  if (evaluation.result === "UNCERTAIN") return { status: "REVIEW", reason: "ambiguous" };
   return { status: "COMPATIBLE", reason: null };
 }
 
@@ -358,31 +352,13 @@ export function compareVersions(english: PostingSpec, counterpart: PostingSpec):
     const remainingOurs: Leaf[] = [];
     for (const leaf of ourMandatory) {
       const index = remainingTheirs.findIndex((other) => clauseKey(other) === clauseKey(leaf));
-      if (index >= 0) {
-        remainingTheirs.splice(index, 1);
-        // P8 extension: the same words do not establish a condition whose
-        // scope neither version establishes; the clauses stay unresolved.
-        if (leaf.condition && leaf.condition.established === false) unresolvedClauses = true;
-      } else remainingOurs.push(leaf);
+      if (index >= 0) remainingTheirs.splice(index, 1);
+      else remainingOurs.push(leaf);
     }
     // A level stated in one version only is unresolved, not a difference
     // (LE-01 amendment).
     for (const leaf of [...remainingOurs]) {
       const index = remainingTheirs.findIndex((other) => clauseKeyWithoutLevel(other) === clauseKeyWithoutLevel(leaf) && (levelUnstated(other) || levelUnstated(leaf)));
-      if (index >= 0) {
-        remainingTheirs.splice(index, 1);
-        remainingOurs.splice(remainingOurs.indexOf(leaf), 1);
-        unresolvedClauses = true;
-      }
-    }
-    // P8 extension (the recorded interpretation Codex confirmed): two clauses
-    // that differ only in a condition scope that either version does not
-    // establish are unresolved, not a difference — the scope's meaning is
-    // open.
-    const withoutScope = (leaf: Leaf) => clauseKey({ ...leaf, condition: leaf.condition ? { target: "", kind: "OTHER", negated: false, established: true } : null });
-    for (const leaf of [...remainingOurs]) {
-      if (!leaf.condition) continue;
-      const index = remainingTheirs.findIndex((other) => other.condition && withoutScope(other) === withoutScope(leaf) && (other.condition.established === false || leaf.condition!.established === false));
       if (index >= 0) {
         remainingTheirs.splice(index, 1);
         remainingOurs.splice(remainingOurs.indexOf(leaf), 1);

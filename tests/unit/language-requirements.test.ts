@@ -133,10 +133,11 @@ describe("requirement classes", () => {
     expect(expression("You may occasionally be assigned German-speaking customers.")).toBe("de:REQUIRED:DUTY:UNSPECIFIED:COND");
   });
 
-  it("conditional assignment keeps the condition, undetermined", () => {
+  it("a conditional requirement keeps its condition's wording for display", () => {
     const result = read("If assigned to the DACH region, fluent German is required.");
+    // Policy of December 15, 2026: a condition attached to a mandatory requirement never decides eligibility; the wording is kept, no scope is interpreted.
     // coverage: *.*.languageRequirements.CONDITIONAL_ASSIGNMENT
-    expect(result.expression).toMatchObject({ children: [{ language: "de", strength: "REQUIRED", condition: { kind: "ASSIGNMENT", sourceApplicability: "UNDETERMINED" } }] });
+    expect(result.expression).toMatchObject({ children: [{ language: "de", strength: "REQUIRED", condition: { text: "If assigned to the DACH region", sourceApplicability: "UNDETERMINED" } }] });
   });
 
   it("geography, nationality, markets and headquarters never become requirements", () => {

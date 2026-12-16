@@ -132,7 +132,8 @@ describe("recursive evaluation (§5.4)", () => {
     expect(result(all())).toBe("NA");
     expect(result(leaf("de", "REQUIRED", unspecified, "NEVER"))).toBe("NA");
     expect(result(leaf("de", "REQUIRED", unspecified, "ALWAYS"))).toBe("UNMET");
-    expect(evaluateRequirementExpression(leaf("de", "REQUIRED", unspecified, "UNDETERMINED"), alex)).toMatchObject({ result: "UNCERTAIN", conditionOnly: true });
+    // Policy of December 15, 2026: a condition attached to a mandatory requirement never decides eligibility: an undetermined condition leaves the requirement as stated.
+    expect(evaluateRequirementExpression(leaf("de", "REQUIRED", unspecified, "UNDETERMINED"), alex)).toMatchObject({ result: "UNMET", unmetLanguages: ["de"] });
     expect(result(leaf("en", "REQUIRED", native, "UNDETERMINED"))).toBe("MET");
   });
 });
@@ -230,12 +231,13 @@ describe("requirement eligibility (§6.2)", () => {
   const english = jd("CONFIDENT", [["en", "COMPLETE"]]);
   const requirements = (expression: LanguageRequirementNode | null, extra: Partial<AssessedLanguageRequirements> = {}): AssessedLanguageRequirements => ({ ...none, summary: expression ? "STATED" : "NONE_STATED", expression, ...extra });
 
-  it("root UNMET rejects (or reviews with the switch off); UNCERTAIN and unresolved conditions review", () => {
+  it("root UNMET rejects (or reviews with the switch off), conditional or not; UNCERTAIN reviews", () => {
     // coverage: *.*.eligibility:language.REQ_ROOT
     expect(outcome(english, alex, requirements(leaf("de", "REQUIRED")))).toBe("REJECT language-requirement-unmet:REJECT");
     expect(outcome(english, switchesOff, requirements(leaf("de", "REQUIRED")))).toBe("REVIEW language-requirement-unmet:NEEDS_REVIEW");
     expect(outcome(english, alex, requirements(all(leaf("en", "REQUIRED"), uncertain())))).toBe("REVIEW language-requirement-ambiguous:NEEDS_REVIEW");
-    expect(outcome(english, alex, requirements(leaf("de", "REQUIRED", unspecified, "UNDETERMINED")))).toBe("REVIEW language-requirement-condition-unresolved:NEEDS_REVIEW");
+    // Policy of December 15, 2026: a condition attached to a mandatory requirement never decides eligibility.
+    expect(outcome(english, alex, requirements(leaf("de", "REQUIRED", unspecified, "UNDETERMINED")))).toBe("REJECT language-requirement-unmet:REJECT");
     expect(outcome(english, alex, requirements(leaf("de", "PREFERRED")))).toBe("COMPATIBLE");
   });
 
@@ -286,7 +288,9 @@ At least three years of experience in B2B SaaS customer success.`;
     ["Ambiguous mandatory requirement (hedged)", withLine("Knowledge of German may be required."), "REVIEW"],
     ["English JD with foreign boilerplate", `${BASE}\n\n${constructed.de_eeo}`, "COMPATIBLE"],
     ["Must speak German to support assigned DACH customers", withLine("Must speak German to support assigned DACH customers."), "REJECT"],
-    ["German for one of several optional market assignments", withLine("If assigned to the DACH region, fluent German is required."), "REVIEW"],
+    // Superseded rev 2.1 rows (policy of December 15, 2026): an unmet
+    // mandatory requirement rejects whatever circumstance it names.
+    ["German for one of several optional market assignments", withLine("If assigned to the DACH region, fluent German is required."), "REJECT"],
     ["German preferred when supporting DACH customers", withLine("German is preferred when supporting DACH customers."), "COMPATIBLE"],
     ["Supporting German customers in English", withLine("You will support German customers in English."), "COMPATIBLE"],
     ["Supporting customers throughout Germany", withLine("You will support customers throughout Germany."), "COMPATIBLE"],
@@ -294,7 +298,7 @@ At least three years of experience in B2B SaaS customer success.`;
     ["Company working language and headquarters", withLine("Our working language is English. Our headquarters are in Germany."), "COMPATIBLE"],
     ["Support our German-speaking customers (R3)", withLine("Support our German-speaking customers."), "REJECT"],
     ["Company serves German-speaking markets", withLine("Our company serves German-speaking markets."), "COMPATIBLE"],
-    ["Occasionally assigned German-speaking customers", withLine("You may occasionally be assigned German-speaking customers."), "REVIEW"],
+    ["Occasionally assigned German-speaking customers", withLine("You may occasionally be assigned German-speaking customers."), "REJECT"],
   ];
   for (const [name, text, expected] of cases) {
     it(name, () => {

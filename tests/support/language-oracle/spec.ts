@@ -113,16 +113,16 @@ export function normalizeSpec(node: SpecNode): SpecNode {
   return { t: node.t, children: unique };
 }
 
-// `abstractConditions` renders a condition by its kind, negation and whether
-// its scope is established, without the scope itself: representation checks
-// use it so no key format is imposed on the implementation; scope identity is
-// checked separately as a one-to-one correspondence (harness.ts).
+// A condition stated with a requirement is not part of its identity (policy
+// of December 15, 2026): what the applicant must be able to do is the same
+// whatever circumstance the posting attaches to it. The last slot is kept so
+// identities keep their shape. (`abstractConditions` is accepted for the
+// callers that pass it; it no longer changes anything.)
 export function identityOf(node: SpecNode | null, options: { abstractConditions?: boolean } = {}): string {
   if (!node) return "NONE_STATED";
   if (node.t === "lang") {
     const levels = [...new Set(node.levels.map(levelKey))].sort().join("|");
-    const scope = !node.condition ? "-" : options.abstractConditions ? `C(${node.condition.kind ?? "ASSIGNMENT"},${node.condition.negated ? "not" : "pos"},${node.condition.established === false ? "unestablished" : "established"})` : conditionKey(node.condition);
-    return `L(${node.lang},${node.strength},${levels},${node.modality},${scope})`;
+    return `L(${node.lang},${node.strength},${levels},${node.modality},-)`;
   }
   if (node.t === "unresolved") {
     return `U(${node.readings ? node.readings.map((reading) => identityOf(reading, options)).sort().join(";") : "?"})`;
