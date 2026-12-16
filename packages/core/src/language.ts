@@ -204,14 +204,14 @@ export const proficiencySchema = z
   .strict();
 export type Proficiency = z.infer<typeof proficiencySchema>;
 
-// The semantic identity of a condition (reader /5; K2, C3): its kind,
-// negation, whether its scope is established, and the scope itself. An
-// established scope is a canonical target ("region:dach", "country:ch",
-// "population:de-speaking"); an unestablished one is the condition's own
-// clause, normalized for case and punctuation but in its original word order,
-// so a reversed relationship stays a different condition and nothing is
-// invented. Facts written before /5 hold no scope and are never read as if
-// they did.
+// A condition stated with a requirement ("when assigned to the DACH
+// market"). Since the policy of December 15, 2026 it never decides
+// eligibility: the requirement is compared with the applicant's abilities as
+// stated. It is kept for display. `scope` (a canonical target, written by the
+// reader between December 15 and the policy revision) is still accepted so
+// facts and confirmations holding it stay valid; nothing reads it. A
+// user-confirmed `sourceApplicability: "NEVER"` makes the requirement not
+// applicable.
 export const conditionScopeSchema = z
   .object({
     target: z.string().min(1).max(200),
@@ -354,8 +354,8 @@ export type CounterpartStatement = z.infer<typeof counterpartStatementSchema>;
 // `/5` (December 2026, the restructured reader; K1, K2): one shared
 // representation for the English version and every complete counterpart —
 // typed document structure, role-based recognition, uniform cue attachment,
-// coordination with nested groups, level alternatives, condition scope and
-// unresolved dimensions in place. A counterpart carries its own `expression`
+// coordination with nested groups, level alternatives and unresolved
+// dimensions in place. A counterpart carries its own `expression`
 // instead of statements.
 export const languageRequirementsReaders = ["language-requirements/2", "language-requirements/3", "language-requirements/4", "language-requirements/5"] as const;
 export const currentLanguageRequirementsReader = "language-requirements/5" as const;
@@ -470,7 +470,7 @@ export function canonicalLanguageRequirementFacts(value: unknown, profile: Langu
 // reads, as a canonical semantic value:
 // - the interpreted expression: unordered members, groups flattened and
 //   content-addressed (a group is its sorted members, never a position),
-//   level sets, modality, strength, condition identity, unresolved nodes in
+//   level sets, modality, strength, unresolved nodes in
 //   place;
 // - on the interpreted pathway (a complete English version the profile
 //   accepts): each complete counterpart's own expression, and for every
@@ -509,15 +509,9 @@ export function levelKey(proficiency: Proficiency): string {
   }
 }
 const levelKeys = (leaf: RequirementLeaf) => [...new Set([leaf.proficiency, ...(leaf.proficiencyAlternatives ?? [])].map(levelKey))].sort();
-// A condition's identity. Facts without a scope (written before /5, or a
-// confirmation) are an unestablished condition whose scope is unknown.
-export function conditionIdentity(condition: Condition | null): string | null {
-  if (!condition || condition.sourceApplicability === "ALWAYS") return null;
-  if (condition.sourceApplicability === "NEVER") return "NEVER";
-  const scope = condition.scope;
-  if (!scope) return `${condition.kind}:pos:unestablished:?`;
-  return `${scope.kind}:${scope.negated ? "not" : "pos"}:${scope.established ? "established" : "unestablished"}:${scope.target}`;
-}
+// The only part of a condition a decision reads: a user-confirmed fact that
+// the requirement never applies.
+const neverApplies = (condition: Condition | null) => condition?.sourceApplicability === "NEVER";
 
 function canonicalNode(node: LanguageRequirementNode, counterpart: boolean): unknown {
   if (node.type === "LANGUAGE") {
@@ -526,7 +520,7 @@ function canonicalNode(node: LanguageRequirementNode, counterpart: boolean): unk
       s: node.strength,
       v: levelKeys(node),
       m: node.modality,
-      c: conditionIdentity(node.condition),
+      ...(neverApplies(node.condition) ? { c: "NEVER" } : {}),
     };
   }
   if (node.type === "UNCERTAIN") {
@@ -886,8 +880,6 @@ export function compareWithModality(
 export type ExpressionResult = "MET" | "UNMET" | "UNCERTAIN" | "NA";
 export interface ExpressionEvaluation {
   result: ExpressionResult;
-  // True when every UNCERTAIN contribution came only from unresolved conditions.
-  conditionOnly: boolean;
   unmetLanguages: string[];
   uncertainLanguages: string[];
 }
@@ -896,22 +888,19 @@ export function evaluateRequirementExpression(node: LanguageRequirementNode, pro
   const entryFor = (code: string) => profile.languages.find((entry) => entry.code === code) ?? null;
   const walk = (current: LanguageRequirementNode): ExpressionEvaluation => {
     if (current.type === "LANGUAGE") {
-      if (current.strength !== "REQUIRED") return { result: "NA", conditionOnly: false, unmetLanguages: [], uncertainLanguages: [] };
-      if (current.condition?.sourceApplicability === "NEVER") return { result: "NA", conditionOnly: false, unmetLanguages: [], uncertainLanguages: [] };
+      // Only a mandatory requirement can affect eligibility. A condition
+      // attached to it ("when assigned to the DACH market") does not: the
+      // filter compares the applicant's abilities with the requirement as
+      // stated (policy of December 15, 2026). The one exception is a
+      // user-confirmed fact that the requirement never applies.
+      if (current.strength !== "REQUIRED" || current.condition?.sourceApplicability === "NEVER") return { result: "NA", unmetLanguages: [], uncertainLanguages: [] };
       // Level alternatives (K4): met when any is met, unmet only when every
       // alternative is clearly unmet.
       const entry = entryFor(current.language);
       const each = [current.proficiency, ...(current.proficiencyAlternatives ?? [])].map((proficiency) => compareWithModality(proficiency, current.modality, entry));
       const compared: ComparisonResult = each.includes("MET") ? "MET" : each.every((result) => result === "UNMET") ? "UNMET" : "UNCERTAIN";
-      if (current.condition?.sourceApplicability === "UNDETERMINED") {
-        // No user circumstance is modelled yet: applicability is UNRESOLVED.
-        return compared === "MET"
-          ? { result: "MET", conditionOnly: false, unmetLanguages: [], uncertainLanguages: [] }
-          : { result: "UNCERTAIN", conditionOnly: true, unmetLanguages: [], uncertainLanguages: [current.language] };
-      }
       return {
         result: compared,
-        conditionOnly: false,
         unmetLanguages: compared === "UNMET" ? [current.language] : [],
         uncertainLanguages: compared === "UNCERTAIN" ? [current.language] : [],
       };
@@ -919,7 +908,7 @@ export function evaluateRequirementExpression(node: LanguageRequirementNode, pro
     if (current.type === "UNCERTAIN") {
       // An unresolved requirement whose own strength is stated as not
       // mandatory never affects eligibility.
-      if (current.strength && current.strength !== "REQUIRED") return { result: "NA", conditionOnly: false, unmetLanguages: [], uncertainLanguages: [] };
+      if (current.strength && current.strength !== "REQUIRED") return { result: "NA", unmetLanguages: [], uncertainLanguages: [] };
       const readings = current.readings.map(walk);
       const results = new Set(readings.map((reading) => (reading.result === "NA" ? "MET" : reading.result)));
       if (readings.length && results.size === 1) {
@@ -927,20 +916,18 @@ export function evaluateRequirementExpression(node: LanguageRequirementNode, pro
         if (only !== "UNCERTAIN") {
           return {
             result: readings.every((reading) => reading.result === "NA") ? "NA" : only,
-            conditionOnly: false,
             unmetLanguages: only === "UNMET" ? readings.flatMap((reading) => reading.unmetLanguages) : [],
             uncertainLanguages: [],
           };
         }
       }
-      return { result: "UNCERTAIN", conditionOnly: false, unmetLanguages: [], uncertainLanguages: readings.flatMap((reading) => reading.uncertainLanguages) };
+      return { result: "UNCERTAIN", unmetLanguages: [], uncertainLanguages: readings.flatMap((reading) => reading.uncertainLanguages) };
     }
     const children = current.children.map(walk).filter((child) => child.result !== "NA");
-    if (!children.length) return { result: "NA", conditionOnly: false, unmetLanguages: [], uncertainLanguages: [] };
+    if (!children.length) return { result: "NA", unmetLanguages: [], uncertainLanguages: [] };
     const uncertain = children.filter((child) => child.result === "UNCERTAIN");
     const merge = (result: ExpressionResult): ExpressionEvaluation => ({
       result,
-      conditionOnly: result === "UNCERTAIN" && uncertain.every((child) => child.conditionOnly),
       unmetLanguages: result === "UNMET" ? children.flatMap((child) => child.unmetLanguages) : [],
       uncertainLanguages: result === "UNCERTAIN" ? uncertain.flatMap((child) => child.uncertainLanguages) : [],
     });
@@ -1079,19 +1066,19 @@ const mandatoryLeaf = (leaf: RequirementLeaf) => leaf.strength === "REQUIRED" &&
 // K3). The interpreted English version and each complete counterpart are
 // the same representation, so they are compared clause by clause: every
 // established requirement is a clause with its own language, strength,
-// level set, modality and condition identity, and several clauses for one
-// language stay separate. Each comparison ends in exactly one state:
+// level set and modality, and several clauses for one language stay
+// separate. A condition attached to a requirement is not part of the clause
+// (policy of December 15, 2026). Each comparison ends in exactly one state:
 // - EQUIVALENT: equivalence is established;
 // - DIFFERS (material): a mandatory clause one version states and the other
-//   does not (mandatory versus not, a different level set, modality or
-//   condition scope), or a different one-of versus all-of relationship
+//   does not (mandatory versus not, a different level set or modality), or a
+//   different one-of versus all-of relationship
 //   between the same mandatory clauses. Needs Review whatever the profile;
 //   the English version's disputed clauses become uncertain in their own
 //   place, so a disputed requirement never rejects on its own while every
 //   undisputed requirement keeps its effect;
 // - UNRESOLVED: equivalence is not established (content the bounded reader
-//   could not establish, a level stated in one version only, a condition
-//   whose scope is not established, a strength taken only from a heading).
+//   could not establish, a level stated in one version only).
 //   Needs Review only when it is material: the English version is met and
 //   the counterpart, with its unresolved content in place, is not;
 // - IMMATERIAL: differences only between preferred, optional, not required
@@ -1138,17 +1125,15 @@ function comparisonLevel(proficiency: Proficiency): string {
 }
 const comparisonLevels = (leaf: RequirementLeaf) => [...new Set([leaf.proficiency, ...(leaf.proficiencyAlternatives ?? [])].map(comparisonLevel))].sort();
 const levelUnstated = (leaf: RequirementLeaf) => comparisonLevels(leaf).every((level) => level === "NONE");
-const conditionKnown = (leaf: RequirementLeaf) => {
-  const identity = conditionIdentity(leaf.condition);
-  return identity === null || /:established:/.test(identity);
-};
-const clauseKey = (leaf: RequirementLeaf) => `${leaf.language}|${comparisonLevels(leaf).join("+")}|${leaf.modality}|${conditionIdentity(leaf.condition) ?? "-"}`;
-const clauseKeyWithoutLevel = (leaf: RequirementLeaf) => `${leaf.language}|*|${leaf.modality}|${conditionIdentity(leaf.condition) ?? "-"}`;
-const clauseKeyWithoutScope = (leaf: RequirementLeaf) => `${leaf.language}|${comparisonLevels(leaf).join("+")}|${leaf.modality}|${leaf.condition ? "conditional" : "-"}`;
+// A clause is what the applicant must be able to do: the language, the level
+// set and the modality. A condition attached to it is not part of it (policy
+// of December 15, 2026): two versions requiring the same German for different
+// activities state the same requirement.
+const clauseKey = (leaf: RequirementLeaf) => `${leaf.language}|${comparisonLevels(leaf).join("+")}|${leaf.modality}`;
+const clauseKeyWithoutLevel = (leaf: RequirementLeaf) => `${leaf.language}|*|${leaf.modality}`;
 const describeClause = (leaf: RequirementLeaf) => {
   const levels = comparisonLevels(leaf).filter((level) => level !== "NONE").map((level) => level.replace(/^(CEFR|TERM|ILR|ILR_NAMED|ACTFL):/, "").toLowerCase());
-  const scope = leaf.condition?.scope?.established ? ` if ${leaf.condition.scope.target.replace(/^[a-z]+:/, "")}` : leaf.condition ? " under a condition" : "";
-  return `${languageName(leaf.language)}${levels.length ? ` ${levels.join(" or ")}` : ""}${leaf.modality === "ANY" ? "" : ` ${leaf.modality.toLowerCase()}`}${scope}`;
+  return `${languageName(leaf.language)}${levels.length ? ` ${levels.join(" or ")}` : ""}${leaf.modality === "ANY" ? "" : ` ${leaf.modality.toLowerCase()}`}`;
 };
 
 function establishedLeaves(node: LanguageRequirementNode | null): RequirementLeaf[] {
@@ -1270,11 +1255,7 @@ export function compareVersions(english: LanguageRequirementNode | null, counter
       partners.set(ourItem, theirItem);
       remainingTheirs.splice(remainingTheirs.indexOf(theirItem), 1);
       remainingOurs.splice(remainingOurs.indexOf(ourItem), 1);
-      // Identical wording does not establish meaning the versions leave open:
-      // an identical clause whose condition scope is not established stays
-      // unresolved, never equivalent (P8 correction 2).
       if (note) unresolved.push(note);
-      else if (!conditionKnown(ourItem.leaf)) unresolved.push(`${name}: the condition's scope is not established`);
     };
     // Occurrences correspond by clause and logical context, in tiers: the
     // whole context, then the nearest group, then the clause alone. A tier
@@ -1313,8 +1294,6 @@ export function compareVersions(english: LanguageRequirementNode | null, counter
     };
     // A level stated in one version only (LE-01 amendment).
     pair((a, b) => clauseKeyWithoutLevel(a) === clauseKeyWithoutLevel(b) && (levelUnstated(a) || levelUnstated(b)), `${name}: a level is stated in one version only`);
-    // Conditions whose scope one version does not establish.
-    pair((a, b) => !!a.condition && !!b.condition && clauseKeyWithoutScope(a) === clauseKeyWithoutScope(b) && (!conditionKnown(a) || !conditionKnown(b)), `${name}: the condition's scope is not established`);
     // A requirement established by a qualification heading is a requirement
     // like any other (K3, L1; P8 correction 4): a counterpart requirement the
     // English version does not state differs.
@@ -1537,21 +1516,12 @@ export function requirementEligibility(
     });
     outcome = "REVIEW";
   } else if (evaluation?.result === "UNCERTAIN") {
-    reasons.push(
-      evaluation.conditionOnly
-        ? {
-            code: "language-requirement-condition-unresolved",
-            fields: ["languageRequirements"],
-            disposition: "NEEDS_REVIEW",
-            message: `A language requirement (${names(evaluation.uncertainLanguages)}) applies only under a condition that could not be resolved.`,
-          }
-        : {
-            code: "language-requirement-ambiguous",
-            fields: ["languageRequirements"],
-            disposition: "NEEDS_REVIEW",
-            message: `A language requirement${evaluation.uncertainLanguages.length ? ` (${names(evaluation.uncertainLanguages)})` : ""} could not be compared reliably with your profile.`,
-          },
-    );
+    reasons.push({
+      code: "language-requirement-ambiguous",
+      fields: ["languageRequirements"],
+      disposition: "NEEDS_REVIEW",
+      message: `A language requirement${evaluation.uncertainLanguages.length ? ` (${names(evaluation.uncertainLanguages)})` : ""} could not be compared reliably with your profile.`,
+    });
     outcome = "REVIEW";
   }
   for (const item of differing) {
