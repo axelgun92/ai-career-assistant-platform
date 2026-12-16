@@ -144,3 +144,87 @@ describe("[POLICY/vocabulary] the approved vocabulary categories, through the sh
     expect(identityOf(projected ? normalizeSpec(projected) : null)).toBe(identityOf(normalizeSpec(lang("de", strength, { levels: [cefr("C1")] }))));
   });
 });
+
+// Product-owner decisions of December 16, 2026.
+describe("[POLICY/2026-12-16] C1+, no condition exemption, and conditional clauses beside requirements", () => {
+  const withC2 = [...profiles, profile("english+german-C2", has("en"), has("de", "C2"))];
+  const outcomes = (text: string, spec: PostingSpec) =>
+    withC2.flatMap((oracleProfile) => {
+      const expected = expectedOutcome(spec, oracleProfile).status;
+      const actual = assess(text, oracleProfile).status;
+      return actual === expected ? [] : [`[${oracleProfile.name}] expected ${expected}, got ${actual}`];
+    });
+
+  it("C1+ means C1 or higher: C1, C2 and native meet it; B2 does not", () => {
+    const spec = posting(lang("de", "REQUIRED", { levels: [cefr("C1")] }));
+    const mismatches: string[] = [];
+    for (const sentence of ["German C1+ is required.", "German at C1+ level is required when supporting DACH accounts.", "Minimum C1+ German is required."]) {
+      const projected = project(expressionOf(read(englishPosting(sentence))));
+      if (identityOf(projected ? normalizeSpec(projected) : null) !== identityOf(normalizeSpec(spec.root!))) mismatches.push(`${sentence}: representation`);
+      mismatches.push(...outcomes(englishPosting(sentence), spec).map((item) => `${sentence} ${item}`));
+    }
+    const byProfile = Object.fromEntries(withC2.map((oracleProfile) => [oracleProfile.name, assess(englishPosting("German C1+ is required."), oracleProfile).status]));
+    log({ suite: "policy", family: "POLICY", construct: "cefr-plus", id: "C1+", property: "outcome", mismatches });
+    expect(mismatches).toEqual([]);
+    expect(byProfile).toMatchObject({ "english+german-C1": "COMPATIBLE", "english+german-C2": "COMPATIBLE", "english+german-native": "COMPATIBLE", "english+german-B2": "REJECT", "english-only": "REJECT" });
+  });
+
+  it("no condition exempts a mandatory requirement: a stored or confirmed NEVER changes neither the outcome nor the fingerprint", () => {
+    const facts = read(englishPosting("German is required when assigned to DACH accounts."));
+    const plain = read(englishPosting("German is required."));
+    const withApplicability = (applicability: "NEVER" | "ALWAYS") => {
+      const copy = structuredClone(facts);
+      const visit = (node: { type: string; condition?: { sourceApplicability: string } | null; children?: unknown[] }) => {
+        if (node.type === "LANGUAGE" && node.condition) node.condition.sourceApplicability = applicability;
+        for (const child of (node.children ?? []) as Array<typeof node>) visit(child);
+      };
+      visit(expressionOf(copy) as never);
+      return copy;
+    };
+    const mismatches: string[] = [];
+    for (const oracleProfile of profiles) {
+      const productionProfile = toProductionProfile(oracleProfile);
+      const evaluate = (input: typeof facts) => ({
+        status: languageEligibility({ jdLanguage: input.jdLanguage, languageRequirements: input.languageRequirements, profile: productionProfile }).status,
+        fingerprint: JSON.stringify(languageFingerprintComponent({ jdLanguage: input.jdLanguage, languageRequirements: input.languageRequirements, confirmed: [], profile: productionProfile })),
+      });
+      const expected = evaluate(plain);
+      for (const variant of [facts, withApplicability("NEVER"), withApplicability("ALWAYS")]) {
+        const actual = evaluate(variant);
+        if (actual.status !== expected.status) mismatches.push(`[${oracleProfile.name}] status ${actual.status}, expected ${expected.status}`);
+        if (actual.fingerprint !== evaluate(facts).fingerprint) mismatches.push(`[${oracleProfile.name}] applicability changes the fingerprint`);
+      }
+    }
+    log({ suite: "policy", family: "POLICY", construct: "no-condition-exemption", id: "NEVER", property: "outcome-and-fingerprint", mismatches });
+    expect(mismatches).toEqual([]);
+  });
+
+  // Realistic wording with languages inside and outside conditional clauses.
+  // The condition separates a circumstance language from the required one;
+  // it never discards or creates a requirement.
+  const mixed: Array<[string, PostingSpec]> = [
+    ["This is a role where fluent German is essential.", posting(lang("de", "REQUIRED", { levels: [term("fluent")] }))],
+    ["English is required, and when supporting DACH clients German is required too.", posting(all(lang("en"), lang("de")))],
+    ["English is required; when supporting DACH clients German is also required.", posting(all(lang("en"), lang("de")))],
+    ["English is required; when supporting DACH clients German and French are also required.", posting(all(lang("en"), lang("de"), lang("fr")))],
+    ["English is mandatory and, when covering DACH accounts, German is also required.", posting(all(lang("en"), lang("de")))],
+    ["If you speak Italian, that is a plus, but German is required when covering Switzerland.", posting(all(lang("it", "PREFERRED"), lang("de")))],
+    ["If you are fluent in French, that's a bonus; German is required.", posting(all(lang("fr", "PREFERRED", { levels: [term("fluent")] }), lang("de")))],
+    ["If you speak Italian, that is a plus.", posting(lang("it", "PREFERRED"))],
+    ["If you speak German, you will support our DACH clients.", posting()],
+    ["If you speak German, you will support our DACH clients; English is required.", posting(lang("en"))],
+    ["When supporting French-speaking clients, German is required.", posting(lang("de"))],
+    ["When German is spoken by clients French is required.", posting(lang("fr"))],
+    ["When working with German partners English fluency is required.", posting(lang("en", "REQUIRED", { levels: [term("fluent")] }))],
+    ["When working with Italian partners, fluent German and English are required.", posting(all(lang("de", "REQUIRED", { levels: [term("fluent")] }), lang("en", "REQUIRED", { levels: [term("fluent")] })))],
+    ["Fluent English is required and German is required when you support Swiss clients who speak Italian.", posting(all(lang("en", "REQUIRED", { levels: [term("fluent")] }), lang("de")))],
+    ["German is a must; when supporting Nordic accounts, Swedish is preferred.", posting(all(lang("de"), lang("sv", "PREFERRED")))],
+  ];
+  it.each(mixed)("%s", (sentence, spec) => {
+    const projected = project(expressionOf(read(englishPosting(sentence))));
+    const mismatches = identityOf(projected ? normalizeSpec(projected) : null) === identityOf(spec.root ? normalizeSpec(spec.root) : null) ? [] : [`representation: got ${identityOf(projected ? normalizeSpec(projected) : null)}`];
+    mismatches.push(...outcomes(englishPosting(sentence), spec));
+    log({ suite: "policy", family: "POLICY", construct: "mixed-conditions", id: sentence, property: "representation-and-outcome", mismatches });
+    expect(mismatches).toEqual([]);
+  });
+});

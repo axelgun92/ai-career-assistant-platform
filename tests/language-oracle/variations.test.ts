@@ -65,11 +65,13 @@ describe("[VAR/natural-variations] wording outside the P1 catalogue", () => {
     expect(mismatches).toEqual([]);
   });
 
-  it("a scale value outside the scale is stated but never compared as a level (fail-closed)", () => {
+  // Superseded by the product owner's decision of December 16, 2026: "C1+"
+  // means C1 or higher (it was stated but unmapped before).
+  it("a plus the CEFR scale does not define means that level or higher", () => {
     const facts = read(englishPosting("German (C1+) is required."));
     const leaf = expressionOf(facts) as { type: string; children?: Array<{ proficiency: { mapping: string; stated: string } }>; proficiency?: { mapping: string; stated: string } };
     const proficiency = (leaf.children?.[0] ?? leaf).proficiency!;
-    expect(proficiency).toMatchObject({ mapping: "UNMAPPED", stated: "C1+" });
+    expect(proficiency).toMatchObject({ scale: "CEFR", level: "C1", minimum: true, stated: "C1+" });
   });
 });
 

@@ -130,7 +130,8 @@ describe("recursive evaluation (§5.4)", () => {
     expect(result(any(leaf("de", "PREFERRED"), leaf("fr", "REQUIRED")))).toBe("UNMET");
     expect(result(any(leaf("de", "PREFERRED")))).toBe("NA");
     expect(result(all())).toBe("NA");
-    expect(result(leaf("de", "REQUIRED", unspecified, "NEVER"))).toBe("NA");
+    // Product owner, December 16, 2026: no condition exempts a mandatory requirement, a confirmed "NEVER" included (was NA).
+    expect(result(leaf("de", "REQUIRED", unspecified, "NEVER"))).toBe("UNMET");
     expect(result(leaf("de", "REQUIRED", unspecified, "ALWAYS"))).toBe("UNMET");
     // Policy of December 15, 2026: a condition attached to a mandatory requirement never decides eligibility: an undetermined condition leaves the requirement as stated.
     expect(evaluateRequirementExpression(leaf("de", "REQUIRED", unspecified, "UNDETERMINED"), alex)).toMatchObject({ result: "UNMET", unmetLanguages: ["de"] });
