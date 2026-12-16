@@ -297,9 +297,10 @@ At least three years of experience in B2B SaaS customer success.`;
     ["Supporting customers throughout Germany", withLine("You will support customers throughout Germany."), "COMPATIBLE"],
     ["Role working language German", withLine("All work in this position is conducted in German."), "REJECT"],
     ["Company working language and headquarters", withLine("Our working language is English. Our headquarters are in Germany."), "COMPATIBLE"],
-    ["Support our German-speaking customers (R3)", withLine("Support our German-speaking customers."), "REJECT"],
+    // Product owner, December 16, 2026 (supersedes R3): a language-speaking population served is not a requirement (was REJECT).
+    ["Support our German-speaking customers", withLine("Support our German-speaking customers."), "COMPATIBLE"],
     ["Company serves German-speaking markets", withLine("Our company serves German-speaking markets."), "COMPATIBLE"],
-    ["Occasionally assigned German-speaking customers", withLine("You may occasionally be assigned German-speaking customers."), "REJECT"],
+    ["Occasionally assigned German-speaking customers", withLine("You may occasionally be assigned German-speaking customers."), "COMPATIBLE"],
   ];
   for (const [name, text, expected] of cases) {
     it(name, () => {
