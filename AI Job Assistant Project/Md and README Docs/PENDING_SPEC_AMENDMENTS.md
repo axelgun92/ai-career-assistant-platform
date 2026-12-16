@@ -211,6 +211,7 @@ This file holds every amendment the unified implementation needs. It covers Work
 - **Core Platform TDD §51:** a condition is kept as text for display; it is not part of clause identity (bilingual comparison) or the semantic fingerprint; a user-confirmed NEVER is the only condition that makes a requirement not applicable. "Equivalent to" and "no lower than" are minimum expressions.
 - **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §10.
 - **Product-owner decisions of December 16, 2026:** "C1+" means C1 or higher (C1 and C2 meet it); no condition exempts a mandatory requirement, a confirmed NEVER included (the stored value stays valid and is ignored; corrections are made by confirming the requirements); "a role where fluent German is essential" establishes a mandatory German requirement. Record §11.
+- **Population served (product owner, December 16, 2026; supersedes R3):** a reference to customers or any population that speaks a language never establishes a mandatory or preferred requirement, as a duty or in a condition; only stated requirements and preferences decide eligibility. Customer Success PRD outcome table: "Occasionally assigned German-speaking customers" → Compatible; "Support our German-speaking customers" → Compatible. Record §12.
 
 ## Workstream B — Remaining normalization (WP0–WP6)
 

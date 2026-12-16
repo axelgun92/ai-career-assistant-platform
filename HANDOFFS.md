@@ -4,6 +4,12 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: population-served decision ready for targeted Codex verification (December 16, 2026)
+
+- **What:** a language-speaking population served is never a requirement (supersedes R3). Record §12.
+- **Where:** candidate A (`ff5ca5f` runtime, `28ebcda` tests, records); candidate B (same commits by `cherry-pick -x`).
+- **For Codex (targeted):** `ff5ca5f` (`language-interpreter.ts` only) and the population cases in the `[POLICY/2026-12-16]` group.
+
 ## Language eligibility: December 16 product-owner decisions ready for targeted Codex verification (December 16, 2026)
 
 - **What:** C1+ as C1 or higher; the NEVER exemption removed; three conditional-clause defects corrected (record §11.2).

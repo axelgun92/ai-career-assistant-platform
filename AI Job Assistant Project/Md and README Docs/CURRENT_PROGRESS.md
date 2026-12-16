@@ -1,5 +1,12 @@
 # Current Progress
 
+## Language eligibility: a language-speaking population is never a requirement (December 16, 2026; not accepted)
+
+- **Decision (product owner, final):** "German-speaking customers" and similar references never establish a mandatory or preferred requirement, as a duty or in a condition. Supersedes rule R3.
+- **Change:** the population role and the rule that made it required are removed (`language-interpreter.ts`); conditional recognition and the medium of a duty are unchanged.
+- **Verified on A:** oracle 888/888 (10 new); unit 4,208; integration 663/663; differential 0 unintended, no change against §11; typecheck, lint, build.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §12. **Next:** targeted Codex verification.
+
 ## Language eligibility: product-owner decisions of December 16, 2026 (not accepted)
 
 - **C1+** means C1 or higher. **No circumstance exemption:** a confirmed or stored NEVER no longer exempts a mandatory requirement or changes the fingerprint; stored facts are not modified.

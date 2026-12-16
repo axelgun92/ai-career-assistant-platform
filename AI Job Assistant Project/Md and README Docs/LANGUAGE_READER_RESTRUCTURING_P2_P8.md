@@ -527,7 +527,7 @@ Realistic sentences with languages inside and outside conditional clauses reprod
 
 A shortened clause holding only requirement wording ("where fluent") records no condition. Unchanged and confirmed: "When supporting French-speaking clients, German is required" (French is the circumstance), "If you speak Italian, that is a plus" (preferred), "a role where fluent German is essential" (required).
 
-**Observed outside this mechanism (not changed; product-owner question):** "You will support German-speaking customers; French is required." reads German and French as required. Under approved rule R3, a population served with a duty verb is a requirement; no conditional clause is involved. The same wording with "When supporting …," reads French only.
+**Observed outside this mechanism:** "You will support German-speaking customers; French is required." read German and French as required (approved rule R3). **Resolved by the product owner the same day (§12):** a population served is never a requirement.
 
 ### 11.3 Results (candidate A, `d79bf86`)
 
@@ -541,3 +541,34 @@ A shortened clause holding only requirement wording ("where fluent") records no 
 | Typecheck, lint, build | pass |
 
 Superseded expectations (annotated): "C1+" is no longer unmapped (`variations.test.ts`); a confirmed NEVER no longer gives NA (`language-eligibility.test.ts`).
+
+---
+
+## 12. Product-owner decision: a language-speaking population is never a requirement (December 16, 2026)
+
+**Decision (final):** references to non-English-speaking customers (or any population that speaks a language) never establish a mandatory or preferred language requirement, whether written as a standalone duty or inside a conditional clause. The filter reads the whole description for stated requirements and preferences; customer populations, markets, territories and responsibilities do not decide eligibility. **Supersedes approved rule R3** ("a direct duty to a language-speaking population is required").
+
+**Commits on candidate A:** `ff5ca5f` (runtime), `28ebcda` (gate and superseded expectations), then records. On B: the same three by `cherry-pick -x`.
+
+### 12.1 Changes (`packages/normalization/src/language-interpreter.ts`)
+
+| Symbol | Before | After |
+|---|---|---|
+| `roleOf` | "<language>-speaking customers/clients/accounts/…" → role `POPULATION` | → `INCIDENTAL` (a note, never a requirement) |
+| `interpretSentence` | `POPULATION` stayed a requirement when the sentence had a duty verb or a condition, unless an explicit medium or an experience frame was present | Removed with the role |
+| `buildClause` | `POPULATION` with no strength cue → REQUIRED, basis DUTY | Removed |
+| `conditionsIn` | "You may (occasionally) be assigned X" was a non-exclusive condition so that X became the requirement | Removed (it existed only for the population rule) |
+
+Unchanged: the medium of a duty ("support customers in German"), conditional recognition (§10, §11), mention roles otherwise, and every other approved policy.
+
+### 12.2 Results (candidate A, `28ebcda`)
+
+| Check | Result |
+|---|---|
+| Oracle gate | 888/888 (10 new; 7 fail on the previous runtime) |
+| Unit suite | 4,208 passed, 8 skipped, 1 failed (known `gitHead` limitation) |
+| Integration | 663/663 (Mode B batch unchanged) |
+| Differential | vs `d876351`: 1,673 INTENDED, 0 unintended; vs `e21a711`: 514 INTENDED, 0 unintended; vs §11: 0 changes |
+| Typecheck, lint, build | pass |
+
+**Superseded expectations (policy change only):** the oracle catalogue rows `CTX.speaker-population`, `POL.german-speaking-customers`, `POL.french-speaking-clients` and `POL.occasionally-assigned` now expect no requirement; the R3 unit test is rewritten; two outcome-table rows move REJECT → COMPATIBLE (`language-eligibility.test.ts`). The §6.4 row "Occasionally assigned German-speaking customers" (Reject under §10) is now Compatible.
