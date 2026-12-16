@@ -2314,7 +2314,7 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "SPEAKER_POPULATION_DUTY",
-      "expected": "R3: direct duty to a language-speaking population → REQUIRED; company context not; explicit medium overrides; conditional stays conditional",
+      "expected": "R3: direct duty to a language-speaking population → REQUIRED; company context not; explicit medium overrides; a condition never decides eligibility (policy of December 15, 2026)",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
@@ -2342,7 +2342,7 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "CONDITIONAL_ASSIGNMENT",
-      "expected": "conditional assignment → leaf condition UNDETERMINED",
+      "expected": "conditional wording → the requirement as stated, its condition kept as wording for display (UNDETERMINED); a condition never decides eligibility (policy of December 15, 2026)",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
@@ -2819,7 +2819,7 @@
       "path": "*",
       "field": "eligibility:language",
       "class": "REQ_UNINTERPRETED_B",
-      "expected": "§6.2(b) as amended by LE-01 (Alex, December 9, 2026; generalized the same day): a complete counterpart is compared language by language using the cues bound to each language (reader /4 associations). Material difference (mandatory vs not; level, modality, condition or one-of vs all-of on a mandatory requirement; a required language the counterpart never names) → Review (language-requirement-versions-differ) even when the profile meets both versions, and a disputed requirement never rejects; unresolved (unrecognized level wording, a level in one version only, /3 facts without associations, no strength cue) → Review only when the strictest reading would change the outcome; differences between non-mandatory classes → recorded as immaterial; matching cues per language → equivalent",
+      "expected": "§6.2(b) as amended by LE-01 (Alex, December 9, 2026; generalized the same day): a complete counterpart is compared language by language using the cues bound to each language (reader /4 associations). Material difference (mandatory vs not; level, modality or one-of vs all-of on a mandatory requirement; a required language the counterpart never names; since December 15, 2026 a condition is not part of a requirement) → Review (language-requirement-versions-differ) even when the profile meets both versions, and a disputed requirement never rejects; unresolved (unrecognized level wording, a level in one version only, /3 facts without associations, no strength cue) → Review only when the strictest reading would change the outcome; differences between non-mandatory classes → recorded as immaterial; matching cues per language → equivalent",
       "impl": "packages/core/src/language.ts languageEligibility; domains/customer-success triage",
       "evidence": [
         {
@@ -2877,7 +2877,7 @@
       "path": "*",
       "field": "eligibility:language",
       "class": "RECURSIVE_EVALUATION",
-      "expected": "§5.4 recursive ALL_OF / ANY_OF / UNCERTAIN readings / conditions",
+      "expected": "§5.4 recursive ALL_OF / ANY_OF / UNCERTAIN readings; a condition never decides eligibility except a user-confirmed NEVER (policy of December 15, 2026)",
       "impl": "packages/core/src/language.ts languageEligibility; domains/customer-success triage",
       "evidence": [
         {

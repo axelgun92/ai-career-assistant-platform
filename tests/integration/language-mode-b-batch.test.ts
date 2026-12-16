@@ -77,7 +77,9 @@ const batch: Array<{ name: string; html: () => Promise<string> | string; expecte
   { name: "german-preferred", html: () => english("German is preferred."), expected: { outcome: "EVALUATE", language: [] } },
   { name: "dutch-plus", html: () => english("Dutch is a plus."), expected: { outcome: "EVALUATE", language: [] } },
   { name: "english-or-german", html: () => english("English or German is required."), expected: { outcome: "EVALUATE", language: [] } },
-  { name: "dach-conditional", html: () => english("If assigned to the DACH region, fluent German is required."), expected: { outcome: "NEEDS_REVIEW", language: ["language-requirement-condition-unresolved"] } },
+  // Policy of December 15, 2026: a conditional mandatory requirement is
+  // evaluated as stated (formerly Needs Review, condition unresolved).
+  { name: "dach-conditional", html: () => english("If assigned to the DACH region, fluent German is required."), expected: { outcome: "REJECT", language: ["language-requirement-unmet"] } },
   { name: "hedged", html: () => english("Knowledge of German may be required."), expected: { outcome: "NEEDS_REVIEW", language: ["language-requirement-ambiguous"] } },
   ...Array.from({ length: 7 }, (_, index) => ({ name: `english-${index + 1}`, html: () => english(`Reference ${index + 1}.`), expected: { outcome: "EVALUATE" as const, language: [] } })),
 ];
@@ -212,7 +214,9 @@ describe("a 25-item mixed-language Mode B batch", () => {
         expect(admissions, entry.name).toBe(1);
       }
     }
-    expect(counts).toEqual({ EVALUATE: 12, NEEDS_REVIEW: 3, REJECT: 10 });
+    // 12 / 2 / 11 since the policy of December 15, 2026 (the conditional item
+    // rejects); 12 / 3 / 10 before.
+    expect(counts).toEqual({ EVALUATE: 12, NEEDS_REVIEW: 2, REJECT: 11 });
     // No provider: no semantic operation was attempted for any job.
     const ids = items.map((item) => item.opportunityId!);
     expect(await database.semanticOperationAttempt.count({ where: { evaluation: { opportunityId: { in: ids } } } })).toBe(0);

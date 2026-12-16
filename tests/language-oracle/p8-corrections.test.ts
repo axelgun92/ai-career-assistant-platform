@@ -147,71 +147,70 @@ describe("[P8/repeated-clauses] a clause stated in several groups", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 2. Identical wording does not establish an unestablished condition.
+// 2. Conditions in bilingual comparison. P8 correction 2 (identical
+// unestablished conditions are UNRESOLVED) is superseded by the policy of
+// December 15, 2026: a condition is not part of a requirement, so versions
+// stating the same requirement under any circumstances are equivalent.
 // ---------------------------------------------------------------------------
-describe("[P8/unestablished-conditions] exact matching never establishes open meaning", () => {
+describe("[P8/conditions] a condition never makes versions differ or unresolved (policy of December 15, 2026)", () => {
   const pilot = unestablishedCondition("if the rollout follows the pilot");
   const reversed = unestablishedCondition("if the pilot follows the rollout");
-  const cases: Array<[string, Condition, Condition, "EQUIVALENT" | "UNRESOLVED" | "DIFFERS"]> = [
-    ["identical unestablished", pilot, pilot, "UNRESOLVED"],
-    ["reversed unestablished", pilot, reversed, "UNRESOLVED"],
-    ["identical established", condition("region:dach"), condition("region:dach"), "EQUIVALENT"],
-    ["different established", condition("region:dach"), condition("country:ch"), "DIFFERS"],
-    ["established, negated in one", condition("region:dach"), condition("region:dach", { negated: true }), "DIFFERS"],
-    ["identical unestablished, negated", unestablishedCondition("if the rollout follows the pilot", { negated: true }), unestablishedCondition("if the rollout follows the pilot", { negated: true }), "UNRESOLVED"],
+  const cases: Array<[string, Condition | null, Condition | null]> = [
+    ["identical unestablished", pilot, pilot],
+    ["reversed unestablished", pilot, reversed],
+    ["identical established", condition("region:dach"), condition("region:dach")],
+    ["different established", condition("region:dach"), condition("country:ch")],
+    ["negated in one", condition("region:dach"), condition("region:dach", { negated: true })],
+    ["conditional vs unconditional", condition("region:dach"), null],
   ];
-  it.each(cases)("%s → %s (production and oracle)", (_name, ours, theirs, state) => {
+  it.each(cases)("%s → EQUIVALENT (production and oracle)", (_name, ours, theirs) => {
     const english = lang("de", "REQUIRED", { condition: ours });
     const counterpart = lang("de", "REQUIRED", { condition: theirs });
-    expect(compareVersions(toProduction(english), toProduction(counterpart), "fr").state).toBe(state);
+    expect(compareVersions(toProduction(english), toProduction(counterpart), "fr").state).toBe("EQUIVALENT");
     const oracle = oracleCompare(posting(english), posting(counterpart));
-    expect(oracle.disputed.length ? "DIFFERS" : oracle.unresolved ? "UNRESOLVED" : "EQUIVALENT").toBe(state);
+    expect([oracle.disputed, oracle.unresolved]).toEqual([[], false]);
   });
   it.each([profile("with-german", has("en"), has("de")), profile("without-german", has("en"))])("eligibility follows the oracle [%#]", (oracleProfile) => {
     const english = posting(lang("de", "REQUIRED", { condition: pilot }));
-    const expected = expectedBilingual(english, english, oracleProfile);
-    const actual = assess(constructed(english.root!, english.root!), oracleProfile);
-    record("unestablished.identical", oracleProfile, actual);
+    const counterpart = posting(lang("de", "REQUIRED", { condition: reversed }));
+    const expected = expectedBilingual(english, counterpart, oracleProfile);
+    const actual = assess(constructed(english.root!, counterpart.root!), oracleProfile);
+    record("conditions.reversed", oracleProfile, actual);
     expect([actual.status, actual.states.join()]).toEqual([expected.status, expected.state]);
   });
 });
 
 // ---------------------------------------------------------------------------
-// 3. "When" restricts applicability (a conditional requirement), except for
-// wording that is not a condition.
+// 3. Conditional wording. P8 correction 3 ("when" makes a requirement
+// conditional, so unresolved applicability gives Review) is superseded by the
+// policy of December 15, 2026: a mandatory requirement is compared with the
+// applicant's abilities as stated, whatever circumstance it names.
 // ---------------------------------------------------------------------------
-describe("[P8/when-conditions] conditional applicability beyond assignment words", () => {
+describe("[P8/conditional-wording] a mandatory requirement is evaluated as stated (policy of December 15, 2026)", () => {
   const withGerman = profile("with-german", has("en"), has("de"));
   const without = profile("english-only", has("en"));
-  const conditional: string[] = [
+  const sentences: string[] = [
     "When leading onboarding sessions, German proficiency is required.",
     "German proficiency is required when leading onboarding sessions.",
     "Whenever you present to executives, fluent German is required.",
     "German is required when you are running workshops.",
     "When assigned to DACH accounts, German is required.",
     "Should you be assigned to DACH accounts, German will be required.",
-  ];
-  const unconditional: string[] = [
     "Fluent German is required, especially when presenting to executives.",
     "When you join, fluent German is required.",
     "You must speak German to support assigned DACH customers.",
     "German is required at a time when our DACH business is growing.",
+    "German is required if the rollout follows the pilot.",
+    "Fluency in German is required unless the role is based in Austria.",
   ];
   const leavesOf = (node: LanguageRequirementNode | null): Leaf[] => (!node ? [] : node.type === "LANGUAGE" ? [node] : node.type === "UNCERTAIN" ? node.readings.flatMap(leavesOf) : node.children.flatMap(leavesOf));
-  const conditionOfRoot = (sentence: string) => {
-    const found = leavesOf(read(englishPosting(sentence)).languageRequirements.expression).filter((leaf) => leaf.language === "de");
-    expect(found, sentence).toHaveLength(1);
-    return found[0]!.condition;
-  };
-  it.each(conditional)("conditional: %s", (sentence) => {
-    expect(conditionOfRoot(sentence)?.sourceApplicability).toBe("UNDETERMINED");
-    expect(assess(read(englishPosting(sentence)), without).status).toBe("REVIEW");
-    expect(assess(read(englishPosting(sentence)), without).codes).toContain("language-requirement-condition-unresolved");
-    expect(assess(read(englishPosting(sentence)), withGerman).status).toBe("COMPATIBLE");
-  });
-  it.each(unconditional)("not a condition: %s", (sentence) => {
-    expect(conditionOfRoot(sentence)).toBeNull();
-    expect(assess(read(englishPosting(sentence)), without).status).toBe("REJECT");
+  it.each(sentences)("%s", (sentence) => {
+    const facts = read(englishPosting(sentence));
+    const german = leavesOf(facts.languageRequirements.expression).filter((leaf) => leaf.language === "de");
+    expect(german.map((leaf) => leaf.strength), sentence).toEqual(["REQUIRED"]);
+    expect(assess(facts, without).status).toBe("REJECT");
+    expect(assess(facts, without).codes).toEqual(["language-requirement-unmet"]);
+    expect(assess(facts, withGerman).status).toBe("COMPATIBLE");
   });
   it("a conditional preference stays a preference (rev 2.1 §6.4: Compatible)", () => {
     const spec = posting(lang("de", "PREFERRED", { condition: unestablishedCondition("when supporting DACH customers") }));
@@ -224,9 +223,9 @@ describe("[P8/when-conditions] conditional applicability beyond assignment words
     ["es", "Cuando dirijas sesiones de formación, el alemán es obligatorio."],
     ["pt", "Quando conduzir sessões de formação, o alemão é obrigatório."],
     ["it", "Quando conduci sessioni di formazione, il tedesco è obbligatorio."],
-  ])("bounded foreign reader [%s]: %s", (code, sentence) => {
+  ])("bounded foreign reader [%s]: %s → German required", (code, sentence) => {
     const node = interpretSentence(sentence, { locale: localeFor(code), section: "UNKNOWN", evidenceId: "x" }).node;
-    expect(node?.type === "LANGUAGE" ? node.condition?.sourceApplicability : null).toBe("UNDETERMINED");
+    expect(node?.type === "LANGUAGE" ? [node.language, node.strength] : null).toEqual(["de", "REQUIRED"]);
   });
 });
 

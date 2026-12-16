@@ -4,11 +4,11 @@
 // stored. The pin (recorded from the unchanged e21a711 runtime) holds, per
 // fact set and profile, the whole assessment (status, reason codes,
 // comparison states) and the fingerprint. The contract is checked in both
-// directions by legacy-contract.ts:
-//   - without a complete counterpart: assessment and fingerprint unchanged;
-//   - with a complete counterpart: the fingerprint changes exactly when the
-//     assessment changes — an unchanged assessment stays CURRENT, a changed
-//     comparison is INPUT_CHANGED even when the outcome is unchanged.
+// directions by legacy-contract.ts, for every fact set: the fingerprint
+// changes exactly when the assessment changes — an unchanged assessment stays
+// CURRENT, a changed assessment (a comparison state, or since December 15,
+// 2026 a conditional requirement now evaluated as stated) is INPUT_CHANGED
+// even when the outcome is unchanged.
 // Named controls make the two directions explicit for P5–P8.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -58,9 +58,9 @@ const unchangedControls = ["bilingual:BIL.equivalent.required.fr", "bilingual:BI
 const changingControls = ["bilingual:BIL.unresolved.vague-level.fr", "bilingual:BIL.unresolved.alternative-in-group.fr"];
 
 describe("[LEGACY/reassessment-contract] stored reader /4 facts", () => {
-  it("facts without a complete counterpart keep their fingerprint and their whole assessment", () => {
+  it("facts without a complete counterpart: the fingerprint changes exactly when the assessment changes (both directions)", () => {
     const mismatches = pin.entries.filter((entry) => !hasCounterpart(entry)).flatMap((entry) => contractViolations(entry.key, false, observations(entry)));
-    log({ suite: "legacy", family: "LEGACY", construct: "no-counterpart", id: "pin", property: "stable", mismatches });
+    log({ suite: "legacy", family: "LEGACY", construct: "no-counterpart", id: "pin", property: "scoped", mismatches });
     expect(mismatches).toEqual([]);
   });
 

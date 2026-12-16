@@ -123,9 +123,10 @@ describe("strength, logic, level, modality and conditions (French counterpart)",
     expect(assess(pair("Written German is required.", "Allemand écrit obligatoire."), withGerman)).toMatchObject({ status: "COMPATIBLE", codes: [] });
   });
 
-  it("conditional vs unconditional, both ways", () => {
-    expect(assess(pair("German is required.", "Allemand obligatoire si vous êtes affecté aux comptes DACH."), withGerman).codes).toContain("language-requirement-versions-differ");
-    expect(assess(pair("German is required if you are assigned to DACH accounts.", "Allemand obligatoire."), withGerman).codes).toContain("language-requirement-versions-differ");
+  it("conditional vs unconditional, both ways: the same requirement", () => {
+    // Policy of December 15, 2026: a condition attached to a mandatory requirement never decides eligibility: both versions require German, so they do not differ.
+    expect(assess(pair("German is required.", "Allemand obligatoire si vous êtes affecté aux comptes DACH."), withGerman).codes).not.toContain("language-requirement-versions-differ");
+    expect(assess(pair("German is required if you are assigned to DACH accounts.", "Allemand obligatoire."), withGerman).codes).not.toContain("language-requirement-versions-differ");
   });
 });
 

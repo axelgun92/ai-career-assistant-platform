@@ -48,7 +48,9 @@ const postings: Record<string, { text: string; status: string }> = {
   frenchReal: { text: readFileSync("tests/fixtures/real-evidence/language/wttj-fr-93cde265.txt", "utf8"), status: "REJECT" },
   germanRequired: { text: `${BASE}\nFluent German required.`, status: "REJECT" },
   englishOrGerman: { text: `${BASE}\nEnglish or German is required.`, status: "COMPATIBLE" },
-  conditional: { text: `${BASE}\nIf assigned to the DACH region, fluent German is required.`, status: "REVIEW" },
+  // Policy of December 15, 2026: the conditional requirement rejects an
+  // applicant without German, on every path.
+  conditional: { text: `${BASE}\nIf assigned to the DACH region, fluent German is required.`, status: "REJECT" },
   bilingual: { text: `${constructed.en_short_real}\n\n${constructed.fr_short_translation}`, status: "COMPATIBLE" },
 };
 

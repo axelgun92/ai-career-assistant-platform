@@ -12,7 +12,7 @@
 // Evidence class: independently constructed synthetic cases.
 import { describe, expect, it, vi } from "vitest";
 import { englishCases, type Case } from "../support/language-oracle/english";
-import { conditionScopeMismatches, eligibilityMismatches, fingerprintGroups, log, representationMismatches } from "../support/language-oracle/harness";
+import { eligibilityMismatches, fingerprintGroups, log, representationMismatches } from "../support/language-oracle/harness";
 import { hasUnresolved, identityOf, normalizeSpec } from "../support/language-oracle/spec";
 import { expressionOf, fingerprint, observe, project, read } from "../support/language-oracle/sut";
 
@@ -110,12 +110,6 @@ describe("[contrast] different semantic identity → different fingerprint", () 
   }
 });
 
-// Condition scope identity (C3): one stored scope per specified condition,
-// across every conditional case and realisation.
-describe("[CND/condition-scope-identity] conditions keep target, kind, negation and relationship", () => {
-  it("one-to-one between specified conditions and stored scopes", () => {
-    const mismatches = conditionScopeMismatches(englishCases.filter((item) => item.family === "CND" || item.id === "POL.german-one-of-markets"));
-    log({ suite: "generated", family: "CND", construct: "condition-scope-identity", id: "CND", property: "condition-identity", mismatches });
-    expect(mismatches).toEqual([]);
-  });
-});
+// Condition scope identity (C3) was a property of the conditional-
+// applicability policy; superseded by the policy of December 15, 2026
+// (a condition never decides eligibility and is not part of identity).
