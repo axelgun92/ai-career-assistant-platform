@@ -288,6 +288,19 @@ After meaningful completed work, update `AI Job Assistant Project/Md and README 
 - **Routine handoffs:** an authorized multi-phase implementation runs to its acceptance checkpoint without routine intermediate Codex reviews. Stop only for a genuinely material specification conflict, architectural constraint or scope decision.
 - **Closure and scope:** close a workstream once its approved acceptance criteria are met; scope expansions need Alex's explicit approval.
 
+**Additions (approved by Alex, December 15, 2026; permanent):**
+- **Roles:**
+  - **Claude** is the primary implementation and testing agent.
+  - **Codex** performs targeted independent verification and the necessary local operations.
+  - **ChatGPT** coordinates scope, reviews proposed decisions and explains code to Alex.
+  - **Alex (product owner)** has final authority over product policy, scope and acceptance.
+- **Code evidence:**
+  - Defects are reported with the actual production code excerpts that cause them.
+  - Important corrections include before-and-after production code excerpts: file path, function or symbol, and an explanation.
+  - Test counts never replace inspection of the production mechanism.
+- **Decisions:** a significant product-policy or architecture decision that is not already approved needs Alex's approval. Routine implementation decisions within approved scope do not.
+- **Avoid:** repeated audits of verified functionality; speculative blockers; unnecessary complexity (layers, data structures, abstractions or exceptions no approved requirement needs); and fitting the implementation to test examples. The simpler implementation is preferred when it preserves correct behaviour.
+
 ## Source / Retrieval Rule
 
 Retrieval (feature 11) follows these rules:

@@ -4,7 +4,14 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
-## Language reader: six P8 corrections ready for Codex's targeted confirmation (December 15, 2026)
+## Language eligibility policy revision ready for product-owner inspection and targeted Codex verification (December 16, 2026)
+
+- **What:** the approved professional language eligibility policy of December 15, 2026 (conditional mandatory requirements reject; conditions never decide eligibility, comparison or fingerprints) and the simplification it allows.
+- **Where:** candidate A `claude/language-eligibility-corrections-2026-12-09` (`498093e` runtime, `c10aeb8` gate and tests, records); candidate B `claude/gallant-pasteur-y1ou3i` (same commits by `cherry-pick -x`).
+- **Read:** `AI Job Assistant Project/Md and README Docs/LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §10 (mechanism changes, unchanged mechanisms, vocabulary, test classification, results, classified history).
+- **For Codex (targeted):** the four runtime files in `498093e`; `tests/language-oracle/policy-2026-12-15.test.ts`; the superseded expectations in `c10aeb8`; the held-out evidence still needs Alex's authorization for local-only processing. The earlier P8 confirmation task is not resumed.
+
+## Language reader: six P8 corrections ready for Codex's targeted confirmation (December 15, 2026; corrections 2 and 3 superseded on December 16)
 
 - **What:** the six defects from Codex's independent P8 verification, corrected as mechanism classes; the accepted gate preserved (751/751) and extended by 55 checks; an oracle extension for repeated clauses and unestablished conditions, identified for review.
 - **Where:** candidate A `claude/language-eligibility-corrections-2026-12-09` (`011b682` runtime, `b46f1c8` tests, records); candidate B `claude/gallant-pasteur-y1ou3i` (same commits by `cherry-pick -x`).

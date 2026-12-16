@@ -8,7 +8,8 @@
 - The confirmed disputed-requirement interpretation (design §L): a rejection must be established without any disputed clause.
 
 **Status:**
-- **Implemented and verified by Claude.** Codex's focused independent P8 verification found six material defects; they are corrected (§9, December 15, 2026, "Targeted P8 Semantic Corrections and Acceptance Completion"). Awaiting Codex's targeted confirmation, the held-out evidence verification and Alex's approval.
+- **Implemented and verified by Claude.** Codex's focused independent P8 verification found six material defects; they are corrected (§9, December 15, 2026, "Targeted P8 Semantic Corrections and Acceptance Completion").
+- **Policy revision (§10, December 15–16, 2026):** the approved professional language eligibility policy replaces the conditional-applicability rules. An established mandatory requirement the applicant cannot meet rejects, whatever circumstance it is attached to. The earlier conditional decisions are kept below and marked superseded. Awaiting product-owner code inspection, targeted Codex verification and Alex's approval. The earlier Codex confirmation task is not resumed.
 - **Not accepted, not published.** Integration is untouched. WP0–WP6 are not advanced.
 
 **Binding gate:** [`LANGUAGE_READER_VERIFICATION_DESIGN.md`](LANGUAGE_READER_VERIFICATION_DESIGN.md), revision 3 §I. Its expectations are unchanged. The P8 corrections add 55 gate checks and a documented oracle extension for repeated clauses and unestablished conditions (§9.3), identified for Codex's review.
@@ -170,12 +171,12 @@
 
 ## 4. Interpretations recorded (within approved requirements; no new policy)
 
-1. **Conditions:** two unestablished condition scopes compare as UNRESOLVED, never as equal, even with identical wording in both versions. The condition's meaning is not established (C3: never invent certainty).
+1. ~~**Conditions:** two unestablished condition scopes compare as UNRESOLVED, never as equal, even with identical wording in both versions. The condition's meaning is not established (C3: never invent certainty).~~ **Superseded by the December 15 policy (§10):** a condition is not part of a requirement's identity; it never creates a bilingual discrepancy.
 2. **Detector-INCIDENTAL languages** are excluded from the `/5` posting-language fingerprint projection. No eligibility pathway reads them. This keeps equivalent postings CURRENT.
 3. **Counterpart notes** are no longer fingerprint inputs. Their decision effect is carried by the counterpart expressions.
 4. **Foreign comma-grammar nesting:** an established foreign grouping ("A, B ou C") is read with the same grammar as English. A mixed foreign grouping stays UNCERTAIN.
 5. ~~**Counterpart section-default leaf** for a language the English version does not state → UNRESOLVED, not DIFFERS.~~ **Superseded by P8 correction 4 (§9):** a requirement a qualification heading establishes counts like any other, so the versions DIFFER.
-6. ~~**"when …" conditions** require an assignment word.~~ **Superseded by P8 correction 3 (§9):** "when/whenever" restricts when a requirement applies, except for emphasis, start-of-employment, relative "where" and time expressions.
+6. ~~**"when …" conditions** require an assignment word.~~ ~~**Superseded by P8 correction 3 (§9):** "when/whenever" restricts when a requirement applies, except for emphasis, start-of-employment, relative "where" and time expressions.~~ **Superseded by the December 15 policy (§10):** circumstance wording no longer changes eligibility; the requirement is evaluated as stated.
 7. **Experience frames** ("experience with X customers") are not duties.
 8. **Unknown CEFR values** ("C1+", "B2-") are unmapped, so the level is unresolved.
 9. **Two inherited unit expectations were superseded** because the accepted oracle requires otherwise. These are not weakened assertions:
@@ -359,8 +360,8 @@ Reproduce with the commands in §5 on each branch tip. The evidence is in the te
 | # | Finding (Codex) | Reproduced before | Root cause | Correction (mechanism) | After |
 |---|---|---|---|---|---|
 | 1 | Repeated clauses: `(German B2 or French) and (German B2 or Spanish)`, counterpart raises German only in the French group; French-only user | Reject in one ordering, Review in the other, identical fingerprints | Clauses were identified by their key alone: exact matching cancelled an arbitrary occurrence; relations were keyed by clause pair (the last occurrence won); masking took the first occurrence in tree order | Every mandatory occurrence carries a content-addressed logical context (at each enclosing group: its kind and other members). Occurrences correspond in tiers (whole context, nearest group, clause), pairing only when unambiguous; otherwise every candidate occurrence stays disputed. Relationships are compared between corresponding occurrences. Masking is per occurrence (`compareVersions`, `maskClauses`, `packages/core/src/language.ts`) | Reject in every ordering, one fingerprint |
-| 2 | Identical unestablished condition in both versions | EQUIVALENT | Exact matching cancelled identical clauses before the unresolved-scope rule ran | A corresponding clause whose condition scope is not established adds the unresolved note, whatever the wording | UNRESOLVED; established identical stays EQUIVALENT; Review only when material |
-| 3 | "When leading onboarding sessions, German proficiency is required" (and trailing form) | Unconditional, Reject | "When" was a condition only with an assignment word | "When/whenever" (and leading "where") restricts applicability; not a condition after an emphasis ("especially when"), for the start of employment ("when you join"), as a relative "where" or in a time expression ("at a time when"). Italian "quando" added to the bounded lexicon (`language-interpreter.ts`, `language-lexicon.ts`) | Conditional, unresolved applicability, Review; "if" form unchanged |
+| 2 (**superseded, §10**) | Identical unestablished condition in both versions | EQUIVALENT | Exact matching cancelled identical clauses before the unresolved-scope rule ran | A corresponding clause whose condition scope is not established adds the unresolved note, whatever the wording | UNRESOLVED; established identical stays EQUIVALENT; Review only when material. **Under the December 15 policy, EQUIVALENT again: conditions are not compared** |
+| 3 (**superseded, §10**) | "When leading onboarding sessions, German proficiency is required" (and trailing form) | Unconditional, Reject | "When" was a condition only with an assignment word | "When/whenever" (and leading "where") restricts applicability; not a condition after an emphasis ("especially when"), for the start of employment ("when you join"), as a relative "where" or in a time expression ("at a time when"). Italian "quando" added to the bounded lexicon (`language-interpreter.ts`, `language-lexicon.ts`) | Conditional, unresolved applicability, Review; "if" form unchanged. **Under the December 15 policy, German required → Reject for an applicant without German** |
 | 4 | French "Profil recherché" bullet "Allemand niveau B2", English silent; user meets both | UNRESOLVED, Compatible | A comparison exception discounted strength taken from a heading | Exception removed: a requirement a qualification heading establishes is a requirement (K3, L1). The section-default marker is no longer a fingerprint input (no decision reads it) | DIFFERS, Review; preferred headings and incidental mentions under the heading unchanged |
 | 5 | Company-level French statement under an About-the-company heading | UNRESOLVED, Review, changed fingerprint | Bounded foreign locales had no company, benefits or legal headings and no company working-language rule | Foreign company, benefits and legal headings (contextual defaults only, never exclusions); a shared company working-language rule for the seven locales (working-language wording, company subject, no role subject, no explicit requirement cue). An explicit requirement cue keeps the sentence a requirement in every language | EQUIVALENT, Compatible, unchanged requirement facts |
 | 6 | Complete English/French posting, French-only profile, English mandatory clause | Reject on the English version (also in the frozen `e21a711` control) | Eligibility evaluated the English expression before the pathway choice | One pathway function (`pathwayOf`) for eligibility and the fingerprint. On the accepted-non-English pathway the English expression is not read; English text that is not itself a complete version is read through its mentions, like any portion outside the accepted version (§6.2(a)) | Compatible; Review on a French mention; the English expression is not a fingerprint input there |
@@ -379,7 +380,7 @@ The frozen `e21a711` module was not changed (correction 6 is inherited; frozen h
 
 `tests/support/language-oracle/evaluate.ts`. Independent of production; derived from the approved masking rule ("mask only the disputed occurrence, in its original group") and the recorded interpretation Codex confirmed (two unestablished scopes compare as unresolved):
 - **Repeated clauses:** an occurrence is identified by its nearest group (operator and other mandatory members). The counterpart restates it when it states the same clause in a group with the same operator and members. Unrestated occurrences are the disputed ones; if that does not single out the disputed number, every occurrence is disputed (`key#*`). Relationships are compared only between clauses stated once; a remaining structural difference among repeated clauses disputes every occurrence.
-- **Conditions:** an exact match whose scope is unestablished is unresolved; two clauses differing only in a scope either version does not establish are unresolved, not a difference.
+- ~~**Conditions:** an exact match whose scope is unestablished is unresolved; two clauses differing only in a scope either version does not establish are unresolved, not a difference.~~ **Superseded by the December 15 policy (§10):** the oracle no longer reads conditions.
 - **Self-tests:** 3 new (56 in all).
 - **Effect on existing checks:** none. All 751 accepted checks pass unchanged.
 
@@ -414,7 +415,7 @@ The frozen `e21a711` module was not changed (correction 6 is inherited; frozen h
 ### 9.6 Recorded interpretations (within approved requirements)
 
 1. On the accepted-non-English pathway, English text that is not a complete version is read only through the languages and levels it names (§6.2(a)); a complete English version the profile does not accept is not read at all (Codex's expected behaviour).
-2. Non-conditions for "when": emphasis adverbs, the start of employment, relative "where", time expressions. Everything else restricts applicability.
+2. ~~Non-conditions for "when": emphasis adverbs, the start of employment, relative "where", time expressions. Everything else restricts applicability.~~ **Superseded by the December 15 policy (§10).**
 3. A company working-language sentence with an explicit requirement cue is read as a requirement (English and foreign alike).
 
 ### 9.7 Evidence
@@ -423,3 +424,75 @@ The frozen `e21a711` module was not changed (correction 6 is inherited; frozen h
 - Commands: as in §5, plus `pnpm exec vitest run tests/language-oracle/p8-corrections.test.ts`.
 - Held-out evidence: not accessed. Its verification remains for Codex, with local-only processing authorized separately.
 
+---
+
+## 10. Professional language eligibility policy revision (December 15, 2026; implemented December 16)
+
+**Authorization:** "Targeted Language Eligibility Policy Revision and Implementation Simplification" (Alex and ChatGPT). It is a targeted revision: the architecture, P1 design, K1–K8, L1–L5, the proficiency policy, the dispute-masking policy, the detector and the frozen evaluator are unchanged.
+
+**Approved policy:**
+- The filter compares the applicant's language abilities with the employer's professional language requirements. It is a deterministic hard-requirement filter before the semantic evaluator.
+- An established mandatory requirement the applicant cannot meet → **Reject**, whatever activity, assignment, territory, department, circumstance or frequency it is attached to. No proof that the applicant would meet the circumstance is required, and no Needs Review for unresolved future applicability.
+- Example: "German is required when assigned to the DACH market." → Reject for an applicant without German.
+- Kept unchanged: mandatory versus preferred, optional, negation, incidental references, proficiency, CEFR, written and spoken, and AND/OR.
+- A condition difference alone never creates a bilingual discrepancy, and conditions are not fingerprint inputs.
+
+**Commits on candidate A:** `498093e` (runtime), `c10aeb8` (gate, oracle, superseded expectations), then records. On B: the same three by `cherry-pick -x`.
+
+### 10.1 Mechanism changes
+
+| Mechanism | File and symbol | Before | After |
+|---|---|---|---|
+| Condition recognition | `packages/normalization/src/language-interpreter.ts`: `conditionsIn`; removed `assignmentWord`, `notACondition`, `normalizedClause`, `targetsIn` and the "for the X market," scope phrase | A conditional clause carried a scope: a canonical target (region, country, speaker population) when a bounded target lexicon recognised one, else its normalized wording. "When" was a condition only outside an exclusion list | The clause is set apart only so a language naming the circumstance ("When supporting French-speaking clients, German is required") is not read as the requirement. It carries its text and nothing else. A conditional clause holding every language the sentence names holds the requirement itself ("a role where fluent German is essential") |
+| Target vocabulary | `packages/normalization/src/language-lexicon.ts`: removed `regionTargets`, `englishCountries`, `negatedConditional` | Ten regions, sixteen English country names, "unless" and its Spanish and Portuguese counterparts | Removed. Foreign country lists stay: they keep country names from being read as languages |
+| Evaluation | `packages/core/src/language.ts`: `evaluateRequirementExpression` | A REQUIRED leaf with an UNDETERMINED condition was UNCERTAIN unless met (`conditionOnly`) | A REQUIRED leaf is compared as stated. Only a user-confirmed `sourceApplicability: "NEVER"` makes it not applicable |
+| Reasons | `requirementEligibility` | `language-requirement-condition-unresolved` for condition-only uncertainty | Only `language-requirement-ambiguous` for genuine uncertainty. The reason code stays in the type for the frozen legacy module and stored triage |
+| Bilingual comparison | `clauseKey`, `clauseKeyWithoutLevel`, `describeClause`, `compareVersions`; removed `conditionKnown`, `clauseKeyWithoutScope`, the P8-correction-2 note and the condition-scope pair rule | A clause was language, level set, modality and condition identity; scopes one version did not establish were UNRESOLVED | A clause is language, level set and modality. Strength, proficiency, negation, modality and AND/OR differences still DIFFER |
+| Fingerprint | `canonicalNode`; removed `conditionIdentity` | Leaf carried `c: conditionIdentity(...)` | Leaf carries `c: "NEVER"` only for a user-confirmed NEVER |
+| Display | `apps/web/src/components/language-facts.ts`: `conditionText`; removed `regionNames`, `countryNames`, `scopeLabel` | "only if assigned to DACH" | The posting's own words: "German (required, If you are assigned to DACH accounts)" |
+| Vocabulary gaps | `english.minimum`; the "no X required" pattern; `headOk` | "equivalent to B2" and "There is no German requirement" were not read | Minimum expressions add "equivalent to", "no/not lower than"; "no X requirement(s)" is a negation |
+
+Net runtime change: +81 / −214 lines across four files.
+
+### 10.2 Unchanged mechanisms
+Mention roles; the incidental-reference rules (markets, customers, company working language); strength cues and qualification headings; proficiency, CEFR and the cross-scale table; modality; AND/OR grammar and nesting; repeated-clause occurrences and per-occurrence masking (P8 correction 1); the heading-established requirement (correction 4); the foreign company context (correction 5); `pathwayOf` (correction 6); the detector; confirmed-fact precedence; the frozen `e21a711` module.
+
+### 10.3 Vocabulary assessment (§6 of the assignment)
+Every approved category was probed through `readLanguageRequirements` (`tests/language-oracle/policy-2026-12-15.test.ts`, 38 cases and 7 headings). Two gaps were found and corrected (§10.1). One limitation remains: "C1+" is recognised as a level but has no position on the CEFR axis (only A2+, B1+ and B2+ are defined), so a "C1+" requirement is unresolved and goes to Needs Review (fail-closed). Mapping it would define a new threshold, which the assignment reserves to the product owner (§10.6). No assignment, region, territory or workplace vocabulary was added.
+
+### 10.4 Test classification
+
+| Class | Tests |
+|---|---|
+| New assertion | `policy-2026-12-15.test.ts` (53): circumstance invariance (8 requirement forms × 6 circumstances × 7 profiles; status equals the oracle; one fingerprint per profile), vocabulary categories, headings. `language-reader-transitions.test.ts`: "a circumstance added to a requirement" stays CURRENT; "a conditional mandatory requirement the applicant cannot meet is rejected before evaluation" (3 sentences; no evaluation attempt) |
+| Superseded (policy change; each annotated) | P8 gate §2 (now 6 condition pairs EQUIVALENT plus 2 eligibility checks) and §3 (12 conditional sentences: German REQUIRED, Reject without German, Compatible with it; 6 foreign sentences); the CND condition-scope-identity group; condition scope DACH → Swiss moves from INPUT_CHANGED to CURRENT; Mode B batch 12/3/10 → 12/2/11; and inherited unit expectations in `language-requirements`, `-bilingual`, `-consumers`, `-eligibility` (§6.4 rows "German for one of several optional market assignments" and "Occasionally assigned German-speaking customers" → Reject), `-fingerprint`, `-path-parity`, `-triage`, and the oracle self-tests |
+| Unchanged | Every other assertion, including preferred-when-conditional (Compatible), incidental mentions, AND/OR, negation, proficiency and the real-evidence cases |
+
+The oracle stays independent of production. It changed only where the policy changed: evaluation, clause identity and the repeated-clause extension no longer read conditions.
+
+### 10.5 Results (candidate A, `c10aeb8`)
+
+| Check | Result |
+|---|---|
+| Oracle gate (`pnpm test:language-oracle`) | 860/860 (generated 640, P8 corrections 57, policy 53, bilingual 39, variations 31, paths 18, fingerprint inputs 15, real evidence 4, legacy 3) |
+| Oracle self-tests | 55/55 |
+| Production-service transitions | 22/22 |
+| Unit suite | 4,180 passed, 8 skipped, 1 failed (the known `gitHead` linked-worktree limitation) |
+| Integration suite | 663/663 (evaluator subjects byte-identical, evaluator language boundary, Mode B 25 reads / 12 evaluate / 2 review / 11 reject / 0 semantic attempts) |
+| Differential | vs `d876351`: 1,673 INTENDED, 0 unintended; vs `e21a711`: 514 INTENDED, 0 unintended; vs the P8-corrections tip: 0 changes (no corpus record holds a conditional language requirement) |
+| Normalization baseline, coverage matrix | pass (`SOURCE_COVERAGE.md` regenerated without change; four cell expectations restated) |
+| Browser | 61/61 E2E tests outside the extension-loading projects pass, including `language-eligibility` 2/2, the dashboard, triage, opportunity management and acceptance. The three projects that load the unpacked extension (`extension`, `page-capture`, `continuous-capture`) cannot start it in this container's Chromium (the service worker never starts; `chrome-extension://` pages abort), so 3 fail at that first step and their 17 serial follow-ons do not run. The extension, its specs and the Playwright configuration are unchanged by this revision (`git diff 2e877e8 c10aeb8 -- apps/extension tests/e2e playwright.config.ts` is empty). Environmental limitation, not a regression |
+| Typecheck, lint, build | pass |
+
+### 10.6 Historical compatibility
+No migration, backfill, renormalization, reevaluation or rules-version change. Stored `/5` facts are read by the same code; a stored `scope` is accepted and ignored. Pin replay (534 fact sets × 4 profiles): 141 of 2,136 assessments differ from the frozen baseline (was 144), in 44 counterpart fact sets; none without a complete counterpart; the two-way legacy contract passes. Against the P8-corrections state, every difference is in the twelve condition fact-set families (`BIL.equivalent.condition`, `BIL.differs.condition-scope`, `BIL.differs.condition-presence`, `BIL.clauses.undisputed-beside-disputed-condition`, each fr, de and es): the comparison is EQUIVALENT, users without German move Review → Reject, and users with German move Review → Compatible for condition presence. These are policy changes, classified separately from defects.
+
+**Product-owner decisions (not blocking):**
+1. "C1+" threshold (§10.3).
+2. A user-confirmed NEVER is kept as the one condition exception: it is an existing confirmed-fact capability, not a circumstance inference.
+3. Recorded interpretation: a conditional clause that holds every named language ("a role where fluent German is essential") is read as the requirement.
+
+### 10.7 Evidence
+- Gate: `tests/language-oracle/policy-2026-12-15.test.ts`; P8 gate §§2–3; production service in `tests/integration/language-reader-transitions.test.ts`.
+- Commands: as in §5, plus `pnpm exec vitest run --config vitest.language-oracle.config.ts tests/language-oracle/policy-2026-12-15.test.ts`.
+- Held-out evidence and the excluded posting: not accessed.
