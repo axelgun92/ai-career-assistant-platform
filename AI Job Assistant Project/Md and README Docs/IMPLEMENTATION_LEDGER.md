@@ -193,4 +193,6 @@ This assignment's commits, on the language-only branch:
 
 **Product-owner decisions of December 16, 2026:** C1+, NEVER exemption removed, three conditional-clause defects corrected (A `ef3338d`, `d79bf86`, records; B by `cherry-pick -x`). Record §11.
 
+**Population served (December 16, 2026):** R3 superseded; a language-speaking population is never a requirement (A `ff5ca5f`, `28ebcda`, records; B by `cherry-pick -x`). Record §12.
+
 **Next action:** STOPPED after the December 16 decisions. Targeted Codex verification, then Alex's decision. No integration publication.

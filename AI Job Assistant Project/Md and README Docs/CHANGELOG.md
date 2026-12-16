@@ -1,5 +1,9 @@
 # Changelog
 
+## December 16, 2026: customer populations are not language requirements (not yet accepted)
+
+- Mentions of customers who speak a language ("You will support our German-speaking customers", "You may occasionally be assigned German-speaking customers") no longer create a language requirement. Only requirements and preferences the posting states decide language eligibility.
+
 ## December 16, 2026: language decisions (not yet accepted)
 
 - "C1+" is read as C1 or higher: C1 and C2 meet it.
