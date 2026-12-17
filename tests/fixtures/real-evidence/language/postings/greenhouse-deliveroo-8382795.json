@@ -1,0 +1,219 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "deliveroo",
+ "employer": "Deliveroo ",
+ "title": "Account Manager - Stage (6 mois)",
+ "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8382795",
+ "sourceJobId": "8382795",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/deliveroo/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Complete French posting stating 'Langues - français courant et anglais professionnel.' Approved: not interpreted in an accepted non-English posting, so Review.",
+ "languageWording": [
+  "- Langues - français courant et anglais professionnel."
+ ],
+ "expected": {
+  "postingLanguage": "fr",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "uninterpreted": [
+   "fr",
+   "en"
+  ],
+  "outcomes": {
+   "en": "REJECT",
+   "en+fr": "REVIEW"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8382795",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 3618131,
+  "location": {
+   "name": "Paris, France"
+  },
+  "metadata": [
+   {
+    "id": 875125,
+    "name": "Availability Date",
+    "value": "2026-11-17",
+    "value_type": "date"
+   },
+   {
+    "id": 875200,
+    "name": "Earliest Hire Date",
+    "value": "2026-11-17",
+    "value_type": "date"
+   },
+   {
+    "id": 170345,
+    "name": "Business Line",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 170346,
+    "name": "Market",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 172948,
+    "name": "Entity",
+    "value": "Deliveroo France SAS",
+    "value_type": "single_select"
+   },
+   {
+    "id": 174556,
+    "name": "Job Family",
+    "value": "Workforce Planning",
+    "value_type": "single_select"
+   },
+   {
+    "id": 1495483,
+    "name": "Engineering Discipline",
+    "value": null,
+    "value_type": "multi_select"
+   },
+   {
+    "id": 172717,
+    "name": "Job Location",
+    "value": "Paris - Main Office",
+    "value_type": "single_select"
+   },
+   {
+    "id": 875215,
+    "name": "Time Type",
+    "value": "Full time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 923113,
+    "name": "Hiring Manager with Job Title",
+    "value": "Grocery Accounts & Retail (Benedicte de Raffin) - Head of Key Account Supermarket & Convenience",
+    "value_type": "single_select"
+   },
+   {
+    "id": 172248,
+    "name": "Careers Page Sorting: Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 32781020,
+    "name": "US1 - Base Salary Band Midpoint",
+    "value": {
+     "unit": "USD",
+     "amount": "24.7"
+    },
+    "value_type": "currency"
+   },
+   {
+    "id": 32794284,
+    "name": "US4 - Base Salary Band Minimum",
+    "value": {
+     "unit": "USD",
+     "amount": "16.8"
+    },
+    "value_type": "currency"
+   },
+   {
+    "id": 32794304,
+    "name": "US1 - Equity Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32796921,
+    "name": "USA: Pay Transparency Range",
+    "value": {
+     "unit": "USD",
+     "max_value": "24.7",
+     "min_value": "16.8"
+    },
+    "value_type": "currency_range"
+   },
+   {
+    "id": 33181307,
+    "name": "Canada: Pay Transparency Range",
+    "value": {
+     "unit": "CAD",
+     "max_value": "0.0",
+     "min_value": "0.0"
+    },
+    "value_type": "currency_range"
+   },
+   {
+    "id": 40636812,
+    "name": "Umbrella Corp:",
+    "value": "Deliveroo",
+    "value_type": "single_select"
+   },
+   {
+    "id": 40689956,
+    "name": "Wolt: Careers Site Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 50331873,
+    "name": "Business Title",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 54550527,
+    "name": "Fountain HVH",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 54550663,
+    "name": "Fountain Opening ID",
+    "value": null,
+    "value_type": "short_text"
+   }
+  ],
+  "id": 8382795,
+  "updated_at": "2026-12-16T08:19:28-05:00",
+  "requisition_id": "2026.10276",
+  "title": "Account Manager - Stage (6 mois)",
+  "company_name": "Deliveroo ",
+  "first_published": "2026-12-09T04:26:53-05:00",
+  "language": "fr",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Our Global Structure&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Pourquoi Deliveroo ?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Lorsque l&#39;on vous dit Deliveroo, vous imaginez sans doute d&#39;abord les bons petits plats livrés chez vous en moins d&#39;une demi-heure. Plutôt sympa non ? Mais c&#39;est en coulisses que l&#39;histoire est la plus intéressante. Elle est synonyme de forte croissance et d&#39;immenses opportunités dans les années à venir. Nous opérons désormais dans 10 marchés à travers le monde et travaillons avec plus de 176 000 restaurants partenaires et commerces de tous genres en France. Nous collaborons avec des milliers de livreurs et de livreuses partenaires pour le plus grand bonheur de nos millions de personnes clientes.&lt;/p&gt;\n&lt;p&gt;Nous gérons l&#39;une des marketplaces tripartites les plus complexes du monde et nous le faisons en temps réel. Des millions de personnes clientes et des milliers de restaurants, de commerces en tous genres, de livreurs et de livreuses comptent sur nous pour être mis en relation en quelques secondes. Nos algorithmes sur lesquels repose cette marketplace sont l&#39;ingrédient secret qui nous permet de livrer nos commandes en un temps record.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Description de poste :&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;En tant que &lt;strong&gt;stagiaire&lt;/strong&gt;&lt;strong&gt;&amp;nbsp;Account Manager&lt;/strong&gt;, vous serez partie prenante du succès de nos partenaires supermarchés et commerces de bouche, en veillant à offrir une expérience unique et magique à nos utilisateurs, tout en construisant une base solide et durable pour notre application. Vous serez ainsi en support des missions suivantes :&lt;/p&gt;\n&lt;p&gt;En tant que &lt;strong&gt;stagiaire&lt;/strong&gt;&lt;strong&gt; Account Manager,&lt;/strong&gt; vous aiderez les Account Managers auxquels vous serez rattaché à développer leur portefeuille d’enseignes. Vos principales missions consisteront à :&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Assurer le suivi opérationnel et commercial des magasins de votre portefeuille.&lt;/li&gt;\n&lt;li&gt;Animer le portefeuille de magasins partenaires.&lt;/li&gt;\n&lt;li&gt;Analyser quotidiennement les performances opérationnelles des magasins.&lt;/li&gt;\n&lt;li&gt;Appeler quotidiennement les partenaires sous-performants pour les accompagner dans leur excellence opérationnelle.&lt;/li&gt;\n&lt;li&gt;Assurer la bonne adoption des produits Deliveroo (application de réception des commandes, outils marketing, portail partenaire, etc.)&lt;/li&gt;\n&lt;li&gt;Paramétrer et mettre en place les campagnes marketing.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Profil recherché :&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Esprit commercial -&lt;/strong&gt; vous savez anticiper des discussions commerciales et influencer des décisions prises par l’Account Manager avec le siège social. Idéalement, vous bénéficiez d’une première expérience commerciale.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Proactif(-ive) - &lt;/strong&gt;dans vos relations avec les interlocuteurs. Vous adorez être sur le terrain et vous êtes impliqué(e) dans tous les aspects opérationnels de votre rôle et dans votre périmètre.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Client-centric&lt;/strong&gt; - être obsédé par nos clients. Vous utilisez des données quantitatives et qualitatives pour construire un service opérationnel excellent pour nos clients.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Adaptabilité - &lt;/strong&gt;vous êtes enthousiaste, flexible et adaptable, capable de surmonter les obstacles grâce à la facilitation, la créativité et l&#39;ingéniosité. Vous savez quand il est temps de passer un appel et d’appliquer quotidiennement la règle des 80/20.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Esprit d&#39;équipe -&lt;/strong&gt; vous savez collaborer et tirer le meilleur parti des personnes qui vous entourent. Vous êtes capable de travailler efficacement à tous les niveaux de Deliveroo et de réussir avec et par les autres.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Optimiste et dynamique&lt;/strong&gt; - vous apportez de la fraîcheur, de l&#39;énergie et de la passion dans l&#39;équipe. Vous contribuez à créer un environnement de travail unique, propice aux nouvelles idées et agréable pour les autres personnes impliquées.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Langues - &lt;/strong&gt;français courant et anglais professionnel.&lt;/li&gt;\n&lt;li&gt;Date de début: janvier 2027&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Nous offrons un environnement de travail dynamique et stimulant, où vous aurez l&#39;opportunité de développer vos compétences et de contribuer activement à notre mission de devenir la référence en matière de bien manger. Rejoignez notre équipe exceptionnelle dès maintenant et faites partie de cette aventure passionnante !&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;La vie chez Deliveroo :&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Notre équipe est en forte croissance, notre impact est très important, et nous cherchons à répondre aux questions les plus stimulantes du moment. Nous progressons rapidement, nous explorons toujours de nouvelles idées et nous sommes très transparents quant aux décisions que nous prenons et à ce qui motive nos choix.&lt;/p&gt;\n&lt;p&gt;Il y a tellement de questions que nous souhaitons résoudre, et encore plus que nous n&#39;avons pas encore rencontrées. Comment les données et la technologie peuvent-elles aider les restaurants à développer leur activité à mesure que les habitudes des consommateurs évoluent ? Comment pouvons-nous prédire ce qu&#39;une personne souhaitera pour dîner avant même que l&#39;idée ne lui vienne à l&#39;esprit ? Chez Deliveroo, ces questions ne sont que quelques-unes des défis ambitieux auxquels nous nous efforçons de répondre – et aucun projet ne peut devenir le vôtre. Aucune solution n&#39;appartient à une équipe en particulier, ce qui vous ouvre d&#39;extraordinaires possibilités en matière de développement et d&#39;impact personnel.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;À compétences égales, ce poste est ouvert aux travailleurs et travailleuses en situation de handicap ou assimilés au sens de l’article L. 5212-13 du Code du travail. Deliveroo s’engage en faveur de la diversité, l’égalité professionnelle, l’emploi des personnes en situation de handicap.&lt;/em&gt;&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;Diversity, Equity and Inclusion&lt;/strong&gt;&lt;br&gt;&lt;br&gt;At Deliveroo, we know that a great workplace reflects the world around us and that true diversity and inclusion make us stronger, more creative, and better at what we do. We’re committed to fostering an environment where everyone can do their best work and feel they belong.&lt;/p&gt;\n&lt;p&gt;We believe in equality of opportunity and welcome candidates from all backgrounds regardless of age, gender, ethnicity, disability, sexual orientation, gender identity, socio-economic background, religion, or belief.&lt;/p&gt;\n&lt;p&gt;If you have a disability or long-term health condition and need support to apply for one of our roles, or require any reasonable adjustments during the recruitment process, you’ll have the opportunity to let us know once you’ve submitted your application. We’ll share details on how to request support so we can ensure you have a fair and equitable experience.&lt;/p&gt;\n&lt;p&gt;If you’re excited about making a real impact in a fast-moving marketplace and growing your career alongside ambitious, supportive teams, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Deliveroo will process your personal information in accordance with our&amp;nbsp;&lt;span&gt;&lt;a href=&quot;https://careers.deliveroo.co.uk/privacy-policy/&quot; target=&quot;_blank&quot;&gt;Candidate Privacy Policy&lt;/a&gt;&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;&lt;br&gt;Beware of recruitment scams: DASH Brands will never ask you to pay money or share sensitive financial information during hiring — learn more about DASH Brands&#39; legitimate recruiting process at&lt;/em&gt; &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _2rkolb4i _ect4ttxp _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;http://careersatdoordash.com/recruitment-scam-awareness&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;careersatdoordash.com/recruitment-scam-awareness&lt;/em&gt;&lt;/a&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 351705,
+    "name": "New Verticals France",
+    "child_ids": [],
+    "parent_id": 390466
+   }
+  ],
+  "offices": [
+   {
+    "id": 373862,
+    "name": "Paris, France",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 408218
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

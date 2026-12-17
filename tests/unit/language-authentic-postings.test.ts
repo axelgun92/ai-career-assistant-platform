@@ -1,0 +1,214 @@
+// Language eligibility acceptance on authentic job postings (approved
+// December 17, 2026: positive qualification recognition and the authentic
+// testing corpus). Every posting is a complete public posting from a real
+// employer, kept as the unchanged API job object
+// (tests/fixtures/real-evidence/language/postings), read through the
+// production adapter, the shared normalizer and the eligibility function.
+// The expected languages and outcomes were authored from the employer's
+// wording and the approved policy, not from the implementation.
+//
+// Profiles: "en" is English only (Alex's configuration); "en+xx" holds
+// English and xx natively and accepts postings in either. A profile whose
+// extra language the posting only prefers or mentions incidentally must get
+// the English-only outcome; every profile whose extra language the posting
+// requires, leaves ambiguous or is written in has an authored outcome.
+//
+// Known deviations are recorded in the fixture itself (kind, observed value,
+// explanation) and reported; the test asserts the recorded observed value, so
+// a deviation that changes, or disappears, fails until the fixture is
+// updated.
+import { describe, expect, it } from "vitest";
+import { isAssessedLanguageRequirements, type AssessedLanguageRequirements, type LanguageRequirementNode } from "@ai-career/core";
+import {
+  applicant,
+  authenticPostings,
+  normalizedFacts,
+  postingById,
+  outcomeFor,
+  profilesFor,
+  statedLanguages,
+  type AuthenticPosting,
+} from "../support/authentic-postings";
+
+const sorted = (list: string[]) => [...new Set(list)].sort();
+const deviation = (posting: AuthenticPosting, kind: "representation" | "outcome", profile?: string) =>
+  posting.deviations.find((item) => item.kind === kind && (profile === undefined || item.profile === profile));
+
+describe("authentic corpus provenance", () => {
+  it("holds only verified authentic postings with their source evidence", () => {
+    expect(authenticPostings.length).toBeGreaterThanOrEqual(57);
+    const ids = new Set<string>();
+    for (const posting of authenticPostings) {
+      expect(posting.provenance, posting.file).toBe("verified-authentic");
+      expect(posting.employer && posting.title && posting.sourceUrl && posting.apiUrl && posting.captured, posting.file).toBeTruthy();
+      expect(String(posting.raw.id), posting.file).toBe(posting.sourceJobId);
+      expect(ids.has(posting.sourceJobId), posting.file).toBe(false);
+      ids.add(posting.sourceJobId);
+    }
+  });
+});
+
+describe.each(authenticPostings.map((posting) => [`${posting.employer} ${posting.sourceJobId} ${posting.title}`, posting] as const))("%s", (_, posting) => {
+  it("is read through its production adapter with the posting language and stated qualifications", async () => {
+    const facts = await normalizedFacts(posting);
+    // The recorded wording is verbatim from the description the adapter delivers.
+    for (const sentence of posting.languageWording) expect(facts.raw.description).toContain(sentence);
+    const jd = facts.jdLanguage as { status: string; languages: Array<{ code: string; coverage: string }> };
+    const complete = sorted(jd.languages.filter((language) => language.coverage === "COMPLETE").map((language) => language.code));
+    expect(complete, "complete posting versions").toEqual(sorted(posting.expected.postingLanguage.split("+")));
+
+    expect(isAssessedLanguageRequirements(facts.languageRequirements)).toBe(true);
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    const observed = statedLanguages(requirements.expression as LanguageRequirementNode | null);
+    const expected = { required: sorted(posting.expected.required), ambiguous: sorted(posting.expected.ambiguous), preferred: sorted(posting.expected.preferred) };
+    // A language both required and preferred in different statements counts as required.
+    expected.preferred = expected.preferred.filter((code) => !expected.required.includes(code) && !expected.ambiguous.includes(code));
+    const recorded = deviation(posting, "representation");
+    if (recorded) {
+      expect({ ...observed, ...(recorded.observed as object) }, recorded.explanation).toEqual(observed);
+      expect(observed, "a recorded representation deviation must still differ").not.toEqual(expected);
+    } else {
+      expect(observed).toEqual(expected);
+    }
+    // Incidental mentions (markets, customers, laws, benefits, duties) never
+    // become qualifications.
+    const named = [...observed.required, ...observed.ambiguous, ...observed.preferred];
+    for (const code of posting.expected.incidental) {
+      if (!posting.expected.required.includes(code) && !posting.expected.preferred.includes(code) && !posting.expected.ambiguous.includes(code)) {
+        expect(named, `incidental ${code}`).not.toContain(code);
+      }
+    }
+    if (posting.expected.uninterpreted) {
+      const mentioned = sorted(requirements.uninterpreted.filter((part) => !part.counterpartOf).flatMap((part) => part.mentions.languages));
+      expect(mentioned, "languages named in uninterpreted non-English statements").toEqual(sorted(posting.expected.uninterpreted));
+    }
+  });
+
+  it.each(profilesFor(posting))("eligibility for the %s profile", async (name) => {
+    const facts = await normalizedFacts(posting);
+    const extra = name.split("+")[1];
+    let expected = posting.expected.outcomes[name];
+    if (!expected) {
+      const decisive = [...posting.expected.required, ...posting.expected.ambiguous, ...posting.expected.postingLanguage.split("+"), ...(posting.expected.uninterpreted ?? [])];
+      expect(decisive, `an outcome for ${name} must be authored`).not.toContain(extra);
+      expected = posting.expected.outcomes.en!;
+    }
+    const recorded = deviation(posting, "outcome", name);
+    const observed = outcomeFor(facts, applicant(name));
+    if (recorded) {
+      expect(observed.status, recorded.explanation).toBe(recorded.observed);
+      expect(observed.status, "a recorded outcome deviation must still differ").not.toBe(expected);
+    } else {
+      // coverage: *.*.eligibility:language.OUTCOMES_6_4
+      expect(observed.status, observed.reasons.join(", ")).toBe(expected);
+    }
+  });
+});
+
+// Requirement classes, each on the authentic posting that states it.
+describe("requirement classes on authentic postings", () => {
+  type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
+  const read = async (id: string) => (await normalizedFacts(postingById(id))).languageRequirements as AssessedLanguageRequirements;
+  const leaves = (node: LanguageRequirementNode | null): Leaf[] =>
+    !node ? [] : node.type === "LANGUAGE" ? [node] : node.type === "UNCERTAIN" ? node.readings.flatMap(leaves) : node.children.flatMap(leaves);
+  const leaf = async (id: string, language: string, which = 0) => leaves((await read(id)).expression as LanguageRequirementNode | null).filter((item) => item.language === language)[which]!;
+  const evidenceOf = (requirements: AssessedLanguageRequirements, item: Leaf) => item.evidenceIds.map((evidenceId) => requirements.evidence.find((entry) => entry.id === evidenceId)!);
+
+  it("levels on a scale: CEFR (trivago 8937853002) and ILR names (N26 8161390)", async () => {
+    // coverage: *.*.languageRequirements.MINIMUM_LEVEL_SCALES
+    expect((await leaf("8937853002", "de")).proficiency).toMatchObject({ source: "SCALE", scale: "CEFR", level: "C1" });
+    // coverage: *.*.languageRequirements.MINIMUM_LEVEL_SCALES
+    expect(leaves((await read("8161390")).expression as LanguageRequirementNode).some((item) => item.language === "de" && item.proficiency.scale === "ILR_NAMED")).toBe(true);
+  });
+
+  it("native as a category (Deliveroo 8206175: 'Native Dutch speaker is essential')", async () => {
+    const dutch = leaves((await read("8206175")).expression as LanguageRequirementNode).filter((item) => item.language === "nl");
+    // coverage: *.*.languageRequirements.NATIVE_CATEGORY
+    expect(dutch.some((item) => item.strength === "REQUIRED" && item.proficiency.source === "NATIVE_CATEGORY")).toBe(true);
+  });
+
+  it("employer terms keep their wording (N26 8200510: 'Fluent in written and spoken German and English')", async () => {
+    // coverage: *.*.languageRequirements.EMPLOYER_TERMS
+    expect((await leaf("8200510", "de")).proficiency).toMatchObject({ source: "EMPLOYER_TERM", term: "fluent" });
+  });
+
+  it("preferences and an explicitly unnecessary language (HelloFresh 8102697; Contentsquare 2d05dbb1)", async () => {
+    // coverage: *.*.languageRequirements.PREFERRED_OPTIONAL
+    expect((await leaf("8102697", "de")).strength).toBe("PREFERRED");
+    // coverage: *.*.languageRequirements.NOT_REQUIRED
+    expect(leaves((await read("2d05dbb1")).expression as LanguageRequirementNode).some((item) => item.language === "en" && item.strength === "NOT_REQUIRED")).toBe(true);
+  });
+
+  it("simultaneous and nested requirements are kept without flattening (N26 8200510)", async () => {
+    const root = (await read("8200510")).expression as LanguageRequirementNode;
+    // coverage: *.*.languageRequirements.ALL_OF
+    expect(root.type).toBe("ALL_OF");
+    const groups = root.type === "ALL_OF" ? root.children.map((child) => (child.type === "ALL_OF" || child.type === "ANY_OF" ? `${child.type}(${leaves(child).map((item) => `${item.language}:${item.strength}`).join(",")})` : child.type)) : [];
+    // coverage: *.*.languageRequirements.NESTED_L1
+    expect(groups).toEqual(["ALL_OF(de:REQUIRED,en:REQUIRED)", "ANY_OF(fr:PREFERRED,es:PREFERRED,it:PREFERRED)"]);
+  });
+
+  it("the role's working language is required (Contentsquare 2d05dbb1: 'You will work in Japanese.')", async () => {
+    // coverage: *.*.languageRequirements.ROLE_WORKING_LANGUAGE
+    expect(leaves((await read("2d05dbb1")).expression as LanguageRequirementNode).some((item) => item.language === "ja" && item.strength === "REQUIRED" && item.basis === "ROLE_WORKING_LANGUAGE")).toBe(true);
+  });
+
+  it("a language that is only the medium of a duty, or a speaking population, is no qualification (GitLab 8971670002, 8970783002)", async () => {
+    const latam = await read("8971670002");
+    const texts = leaves(latam.expression as LanguageRequirementNode).flatMap((item) => evidenceOf(latam, item).map((entry) => entry.text));
+    // coverage: *.*.languageRequirements.CUSTOMER_FACING_DUTY
+    expect(texts.some((text) => text.startsWith("Engage executives"))).toBe(false);
+    const managers = await read("8970783002");
+    const managerTexts = leaves(managers.expression as LanguageRequirementNode).flatMap((item) => evidenceOf(managers, item).map((entry) => entry.text));
+    // coverage: *.*.languageRequirements.SPEAKER_POPULATION_DUTY
+    expect(managerTexts.some((text) => /speaking (?:South America|markets)/u.test(text))).toBe(false);
+  });
+
+  it("a qualification stated for some assignments is kept as stated (GitLab 8971670002: 'Portuguese required for Brazil-focused roles')", async () => {
+    const latam = await read("8971670002");
+    const portuguese = leaves(latam.expression as LanguageRequirementNode).filter((item) => item.language === "pt" && evidenceOf(latam, item).some((entry) => entry.text.includes("Brazil-focused")));
+    // coverage: *.*.languageRequirements.CONDITIONAL_ASSIGNMENT
+    expect(portuguese.map((item) => item.strength)).toEqual(["REQUIRED"]);
+  });
+
+  it("markets, clients and benefits name no qualification (GitLab 8860219002, HelloFresh 8442091 and 8334134)", async () => {
+    for (const id of ["8860219002", "8442091", "8334134"]) {
+      // coverage: *.*.languageRequirements.GEOGRAPHY_NATIONALITY
+      expect((await read(id)).expression, id).toBeNull();
+    }
+  });
+
+  it("wording the reader cannot settle stays an unresolved node (GitLab 8961873002: 'English and Spanish/French dependent on location')", async () => {
+    const root = (await read("8961873002")).expression as LanguageRequirementNode;
+    const uncertain = (node: LanguageRequirementNode): string[] => (node.type === "UNCERTAIN" ? [node.reason] : node.type === "LANGUAGE" ? [] : node.children.flatMap(uncertain));
+    // coverage: *.*.languageRequirements.AMBIGUOUS_UNPARSED
+    expect(uncertain(root)).toContain("UNPARSED");
+  });
+
+  it("a requirement in a closing section is still read (Deliveroo 8445313: 'Fluent English; additional languages are a plus')", async () => {
+    const requirements = await read("8445313");
+    const english = (await leaf("8445313", "en"));
+    // coverage: *.*.languageRequirements.BOILERPLATE_REQUIREMENT
+    expect([english.strength, evidenceOf(requirements, english)[0]!.section]).toEqual(["REQUIRED", "BOILERPLATE"]);
+  });
+});
+
+describe("authentic corpus coverage", () => {
+  it("reports unique postings separately from executed checks", () => {
+    const profiles = authenticPostings.reduce((sum, posting) => sum + profilesFor(posting).length, 0);
+    const summary = {
+      postings: authenticPostings.length,
+      employers: new Set(authenticPostings.map((posting) => posting.employer)).size,
+      platforms: [...new Set(authenticPostings.map((posting) => posting.platform))].sort(),
+      nonEnglish: authenticPostings.filter((posting) => !posting.expected.postingLanguage.split("+").includes("en")).length,
+      bilingual: authenticPostings.filter((posting) => posting.expected.postingLanguage.includes("+")).length,
+      withQualifications: authenticPostings.filter((posting) => posting.expected.required.length + posting.expected.preferred.length + posting.expected.ambiguous.length > 0).length,
+      profileChecks: profiles,
+      deviations: authenticPostings.flatMap((posting) => posting.deviations.map((item) => `${posting.sourceJobId} ${item.kind}${item.profile ? ` ${item.profile}` : ""}`)),
+    };
+    console.log(JSON.stringify(summary));
+    expect(summary.platforms).toEqual(["ashby", "greenhouse", "lever"]);
+    expect(summary.bilingual).toBeGreaterThanOrEqual(2);
+    expect(summary.nonEnglish).toBeGreaterThanOrEqual(6);
+  });
+});

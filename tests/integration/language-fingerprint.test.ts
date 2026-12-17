@@ -7,6 +7,16 @@
 // assessed stay byte-identical, the non-language components behave as
 // before, incidental description edits cause no churn, nothing is written by
 // a staleness check, and nothing is evaluated. No provider, no evaluator call.
+//
+// Every description is an authentic posting (approved December 17, 2026;
+// tests/fixtures/real-evidence/language/postings): N26's German
+// working-proficiency requirement, trivago's "Fluency in German (C1) and
+// English" (as stored facts only: the posting describes a people-manager
+// role, which triage rejects on its own), a GitLab
+// listing observed on October 16 and again on December 17, 2026 (a salary
+// block added, no language change), a Deliveroo posting with no language
+// qualification and a complete French and English Hopper posting. Only the
+// applicant profile and confirmed facts vary.
 import { createHash, randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createRetrievalIngestionService, languageProfileSchema, type LanguageProfile } from "@ai-career/core";
@@ -21,6 +31,7 @@ import {
 } from "@ai-career/database";
 import { createRetrievedOpportunityNormalizer, readLanguageFacts } from "@ai-career/normalization";
 import { collectFixture } from "../support/adapter-fixture-harness";
+import { collectPosting, postingById } from "../support/authentic-postings";
 import { createBudgetService } from "../../apps/web/src/server/budget-service";
 import { createConfirmedFactHandlers } from "../../apps/web/src/server/confirmed-fact-service";
 import { createEvaluationService } from "../../apps/web/src/server/evaluation-service";
@@ -57,7 +68,7 @@ let eligibilityBefore: Awaited<ReturnType<typeof eligibility.get>> = null;
 let profileId = "";
 
 const profile = (overrides: Partial<LanguageProfile> & { german?: string | null } = {}): LanguageProfile => {
-  const { german = "B2", ...rest } = overrides;
+  const { german = "C1", ...rest } = overrides;
   return languageProfileSchema.parse({
     schemaVersion: 2,
     acceptedJdLanguages: ["en"],
@@ -97,8 +108,17 @@ afterAll(async () => {
   await database.$disconnect();
 });
 
-const duties = "Own onboarding, adoption and renewals for a portfolio of mid-market SaaS customers and run quarterly business reviews with their executives.";
-const germanB1 = `${duties} German at B1 level or above is required.`;
+const text = async (id: string) => (await collectPosting(postingById(id))).description;
+let trivago = ""; // German C1 and English required
+let n26 = ""; // German professional working proficiency and English required
+let deliveroo = ""; // no language qualification
+let hopper = ""; // complete French and English versions, no language qualification
+beforeAll(async () => {
+  [trivago, n26, deliveroo, hopper] = await Promise.all(["8937853002", "8161390", "8463517", "8b3a31e4"].map(text));
+});
+// The October 16 and December 17 observations of GitLab 8877426002.
+const gitlabOctober = async () => (await collectFixture("greenhouse")).find((listing) => listing.externalId === "8877426002")!;
+const gitlabDecember = () => collectPosting(postingById("8877426002"));
 
 async function job(description: string, assessed = true) {
   const company = await database.company.create({ data: { name: `Lfpco ${token} ${randomUUID().slice(0, 4)}` } });
@@ -125,22 +145,23 @@ const reassessAll = () => reassessStaleTriage({ assess: (opportunityId) => evalu
 const historyLength = async (id: string) => (await triageRepository.history(id)).length;
 
 describe("assessed-language fingerprint (LE-02)", () => {
-  it("makes a same-outcome German proficiency change (B2 → C1) stale on an assessed English posting, real and constructed", async () => {
+  it("makes a same-outcome German proficiency change (C1 → C2) stale on assessed English postings", async () => {
     await eligibility.save({ languageProfile: profile() });
-    // A real English Greenhouse posting stored by the production ingestion
-    // (assessed facts) and a constructed one with a German B1 requirement.
-    const [listing] = await collectFixture("greenhouse");
-    const ingested = await ingestion.ingest({ ...listing!, externalId: `${listing!.externalId}-${token}`, company: `${listing!.company} ${token}` });
+    // An English Greenhouse posting stored by the production ingestion
+    // (assessed facts, no language qualification) and N26's posting requiring
+    // professional working proficiency in German.
+    const listing = await gitlabOctober();
+    const ingested = await ingestion.ingest({ ...listing, externalId: `${listing.externalId}-${token}`, company: `${listing.company} ${token}` });
     cleanup.opportunityIds.push(ingested.opportunityId);
-    const constructed = await job(germanB1);
+    const constructed = await job(n26);
     const outcomes = new Map<string, string>();
     for (const id of [ingested.opportunityId, constructed]) {
       await evaluation.assessTriage(id);
       outcomes.set(id, (await stored(id)).outcome);
       expect(await staleness(id)).toBe("CURRENT");
     }
-    expect(outcomes.get(constructed)).toBe("EVALUATE");
-    await eligibility.save({ languageProfile: profile({ german: "C1" }) });
+    expect(outcomes.get(constructed), JSON.stringify((await stored(constructed)).reasons)).toBe("EVALUATE");
+    await eligibility.save({ languageProfile: profile({ german: "C2" }) });
     const before = new Map<string, Awaited<ReturnType<typeof stored>>>();
     for (const id of [ingested.opportunityId, constructed]) {
       before.set(id, await stored(id));
@@ -160,27 +181,29 @@ describe("assessed-language fingerprint (LE-02)", () => {
 
   it("makes same-outcome changes to the assessed requirement facts stale", async () => {
     await eligibility.save({ languageProfile: profile() });
-    const id = await job(germanB1);
+    const id = await job(n26);
     await evaluation.assessTriage(id);
-    await setFacts(id, `${duties} German at A2 level or above is required.`);
+    // trivago's German C1 requirement, also met at C1: the same outcome,
+    // other facts (only the stored language facts change).
+    await setFacts(id, trivago);
     expect(await staleness(id)).toBe("INPUT_CHANGED");
     await reassessAll();
     expect((await stored(id)).outcome).toBe("EVALUATE");
-    // The posting language facts too: a second, incidental French sentence
-    // adds no counting language, so nothing changes; a complete parallel
-    // French version does (same outcome: English stays complete).
-    await setFacts(id, `${duties} German at A2 level or above is required. Merci.`);
-    expect(await staleness(id)).toBe("CURRENT");
-    await setFacts(
-      id,
-      `${duties} German at A2 level or above is required.\n\nVous pilotez l'onboarding, l'adoption et les renouvellements d'un portefeuille de clients SaaS et animez les revues trimestrielles avec leurs dirigeants. L'allemand de niveau A2 ou supérieur est requis.`,
-    );
+    // The posting language facts too: a posting with no language
+    // qualification, then one with complete French and English versions and
+    // no qualification either (the same outcome: English stays complete).
+    await setFacts(id, deliveroo);
+    await reassessAll();
+    expect((await stored(id)).outcome).toBe("EVALUATE");
+    await setFacts(id, hopper);
     expect(await staleness(id)).toBe("INPUT_CHANGED");
+    await reassessAll();
+    expect((await stored(id)).outcome).toBe("EVALUATE");
   });
 
   it("makes same-outcome changes to confirmed language facts stale, and keeps the confirmations", async () => {
     await eligibility.save({ languageProfile: profile() });
-    const id = await job(germanB1);
+    const id = await job(n26);
     await evaluation.assessTriage(id);
     const confirm = (level: string) =>
       facts.save(
@@ -188,16 +211,16 @@ describe("assessed-language fingerprint (LE-02)", () => {
         id,
       );
     const first = (await stored(id)).inputFingerprint;
-    await confirm("B1"); // the same requirement as the captured facts
+    await confirm("C1"); // the same German level as the captured facts
     const second = await stored(id);
     expect(second.outcome).toBe("EVALUATE");
     expect(second.inputFingerprint).not.toBe(first);
-    await confirm("B2"); // still met with German B2
+    await confirm("B2"); // still met with German C1
     const third = await stored(id);
     expect(third.outcome).toBe("EVALUATE");
     expect(third.inputFingerprint).not.toBe(second.inputFingerprint);
     // A later profile change re-triages without touching the confirmation.
-    await eligibility.save({ languageProfile: profile({ german: "C1" }) });
+    await eligibility.save({ languageProfile: profile({ german: "C2" }) });
     await reassessAll();
     expect(await database.userConfirmedFact.findUniqueOrThrow({ where: { opportunityId_fieldName: { opportunityId: id, fieldName: "languageRequirements" } } })).toMatchObject({
       revokedAt: null,
@@ -208,9 +231,9 @@ describe("assessed-language fingerprint (LE-02)", () => {
 
   it("keeps the same fingerprint for confirmed requirements stated in another order (LE-02 canonical ordering)", async () => {
     await eligibility.save({ languageProfile: profile() });
-    const id = await job(germanB1);
+    const id = await job(n26);
     await evaluation.assessTriage(id);
-    const german = { language: "de", strength: "REQUIRED", native: false, proficiency: { scale: "CEFR", level: "B1" }, modality: "ANY" };
+    const german = { language: "de", strength: "REQUIRED", native: false, proficiency: { scale: "CEFR", level: "C1" }, modality: "ANY" };
     const english = { language: "en", strength: "REQUIRED", native: true, proficiency: null, modality: "ANY" };
     const confirm = (requirements: unknown[]) =>
       facts.save(new Request("http://test", { method: "POST", body: JSON.stringify({ fieldName: "languageRequirements", value: { none: false, requirements } }) }), id);
@@ -243,7 +266,7 @@ describe("assessed-language fingerprint (LE-02)", () => {
 
   it("makes every same-outcome profile change stale: accepted languages, professional languages, switches", async () => {
     await eligibility.save({ languageProfile: profile() });
-    const id = await job(germanB1);
+    const id = await job(n26);
     await evaluation.assessTriage(id);
     const variants: LanguageProfile[] = [
       profile({ acceptedJdLanguages: ["en", "fr"] }),
@@ -262,7 +285,7 @@ describe("assessed-language fingerprint (LE-02)", () => {
 
   it("re-triages outcome-changing inputs, and keeps the fingerprint for the same canonical inputs", async () => {
     await eligibility.save({ languageProfile: profile() });
-    const id = await job(germanB1);
+    const id = await job(n26);
     await evaluation.assessTriage(id);
     const before = (await stored(id)).inputFingerprint;
     // The same profile in another order: the same canonical input.
@@ -279,31 +302,30 @@ describe("assessed-language fingerprint (LE-02)", () => {
   });
 
   it("does not churn on incidental description edits", async () => {
+    // The same GitLab listing as observed on October 16 and December 17: the
+    // employer added a salary block; the language facts mean the same.
     await eligibility.save({ languageProfile: profile() });
-    const id = await job(germanB1);
+    const october = (await gitlabOctober()).description!;
+    const december = (await gitlabDecember()).description;
+    expect(december).not.toBe(october);
+    const id = await job(october);
     await evaluation.assessTriage(id);
     const before = (await stored(id)).inputFingerprint;
-    for (const edited of [
-      `${duties} You will also lead onboarding webinars for new accounts. German at B1 level or above is required.`,
-      `German at B1 level or above is required. ${duties}`,
-      `${germanB1}\n\nWe offer flexible hours and a learning budget.`,
-    ]) {
-      await setFacts(id, edited);
-      expect(await staleness(id), edited).toBe("CURRENT");
-    }
+    await setFacts(id, december);
+    expect(await staleness(id)).toBe("CURRENT");
     await reassessAll();
     expect((await stored(id)).inputFingerprint).toBe(before);
   });
 
   it("keeps unassessed jobs byte-identical and non-language components unchanged; staleness checks write nothing; nothing is evaluated", async () => {
     await eligibility.save({ languageProfile: profile() });
-    const unassessed = await job(germanB1, false);
-    const assessed = await job(germanB1);
+    const unassessed = await job(trivago, false);
+    const assessed = await job(n26);
     for (const id of [unassessed, assessed]) await evaluation.assessTriage(id);
     const fingerprint = (await stored(unassessed)).inputFingerprint;
     const histories = [await historyLength(unassessed), await historyLength(assessed)];
     const rows = await database.opportunity.findMany({ where: { id: { in: [unassessed, assessed] } }, orderBy: { id: "asc" } });
-    for (const variant of [profile({ german: "C1" }), profile({ acceptedJdLanguages: ["en", "de"] }), null]) {
+    for (const variant of [profile({ german: "C2" }), profile({ acceptedJdLanguages: ["en", "de"] }), null]) {
       await eligibility.save({ languageProfile: variant });
       expect(await staleness(unassessed)).toBe("CURRENT");
       await staleness(assessed);
@@ -325,19 +347,29 @@ describe("assessed-language fingerprint (LE-02)", () => {
     expect(await database.evaluationTask.count({ where: { evaluation: { opportunityId: { in: cleanup.opportunityIds } } } })).toBe(0);
   });
 
-  it("re-triages a legitimate re-observation that changes the language facts", async () => {
+  it("re-triages a legitimate re-observation, and its language component changes only when the language facts do", async () => {
+    // The authentic re-observation: GitLab 8877426002 retrieved on October 16
+    // and again on December 17 (a salary block added). No authentic listing
+    // re-observed with changed language wording is available; a change to
+    // stored language facts is covered above.
     await eligibility.save({ languageProfile: profile() });
-    const [listing] = await collectFixture("greenhouse");
-    const base = { ...listing!, externalId: `${listing!.externalId}-${token}-reobs`, company: `${listing!.company} ${token} R` };
-    const first = await ingestion.ingest({ ...base, retrieval: { ...base.retrieval!, contentHash: createHash("sha256").update(`${token}-reobs-1`).digest("hex") } });
+    const october = await gitlabOctober();
+    const december = await gitlabDecember();
+    const identity = { externalId: `${october.externalId}-${token}-reobs`, company: `${october.company} ${token} R` };
+    const first = await ingestion.ingest({ ...october, ...identity });
     cleanup.opportunityIds.push(first.opportunityId);
     await evaluation.assessTriage(first.opportunityId);
+    const before = await database.opportunity.findUniqueOrThrow({ where: { id: first.opportunityId }, select: { languageRequirements: true, jdLanguage: true } });
     expect(await staleness(first.opportunityId)).toBe("CURRENT");
-    // The same listing observed again with a German requirement added.
-    // (A new content hash, as the adapter computes for changed content.)
-    const second = await ingestion.ingest({ ...base, description: `${base.description}\n\nGerman at B1 level or above is required.`, retrieval: { ...base.retrieval!, contentHash: createHash("sha256").update(`${token}-reobs-2`).digest("hex") } });
+    const second = await ingestion.ingest({ ...december, ...identity, sourceUrl: october.sourceUrl });
     expect(second.opportunityId).toBe(first.opportunityId);
-    expect(await staleness(first.opportunityId)).toBe("INPUT_CHANGED");
+    const after = await database.opportunity.findUniqueOrThrow({ where: { id: first.opportunityId }, select: { languageRequirements: true, jdLanguage: true } });
+    // The language facts state the same (no qualification, English complete).
+    expect((after.languageRequirements as { summary: string }).summary).toBe((before.languageRequirements as { summary: string }).summary);
+    expect((after.jdLanguage as { languages: Array<{ code: string; coverage: string }> }).languages.map(({ code, coverage }) => `${code}:${coverage}`))
+      .toEqual((before.jdLanguage as { languages: Array<{ code: string; coverage: string }> }).languages.map(({ code, coverage }) => `${code}:${coverage}`));
+    // The re-observation is re-triaged when any assessed input changed (here
+    // the stated salary), and is current again afterwards.
     await reassessAll();
     expect(await staleness(first.opportunityId)).toBe("CURRENT");
   });

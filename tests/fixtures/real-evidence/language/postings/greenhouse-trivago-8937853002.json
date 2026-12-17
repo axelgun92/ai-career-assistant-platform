@@ -1,0 +1,213 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "trivago",
+ "employer": "trivago",
+ "title": "Talent & Business Relations Lead",
+ "sourceUrl": "https://careers.trivago.com/apply/8937853002.?gh_jid=8937853002",
+ "sourceJobId": "8937853002",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/trivago/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Fluency in German (C1) and English (our company language).' German labour law is incidental.",
+ "languageWording": [
+  "- Proven experience as an HR Business Partner (at least 5 years), with strong knowledge of German labour law and a constructive approach to data protection: you are a sparring partner for critical cases and a builder of frameworks that bring a structured approach to recurring topics.",
+  "- Fluency in German (C1) and English (our company language).",
+  "You can count on the visa support from our talent support team, a relocation package, interest-free newcomer loan, free language classes, regular team and company-wide events to build experiences together."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "de",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.trivago.com/apply/8937853002.?gh_jid=8937853002",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 6581513002,
+  "location": {
+   "name": "Düsseldorf"
+  },
+  "metadata": [
+   {
+    "id": 20470910002,
+    "name": "Job Family Group",
+    "value": "People",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4938509002,
+    "name": "Job Profile",
+    "value": "Talent & Business Relations Lead II",
+    "value_type": "single_select"
+   },
+   {
+    "id": 28189797002,
+    "name": "Career Level",
+    "value": "JP-3878",
+    "value_type": "short_text"
+   },
+   {
+    "id": 4938500002,
+    "name": "Job Family",
+    "value": "HR Operations",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4938400002,
+    "name": "Time Type - DO NOT CHANGE",
+    "value": "Full-time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4938402002,
+    "name": "Experience level required",
+    "value": "Senior",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4938403002,
+    "name": "Job Language",
+    "value": [
+     "German"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 4938510002,
+    "name": "Team Size",
+    "value": "9.0",
+    "value_type": "number"
+   },
+   {
+    "id": 109790462002,
+    "name": "Post to StSt",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 109790522002,
+    "name": "Product",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 109790523002,
+    "name": "Language",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 109790564002,
+    "name": "Company Name",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 109790565002,
+    "name": "Recruiter",
+    "value": {
+     "name": null,
+     "email": null,
+     "user_id": null,
+     "employee_id": null
+    },
+    "value_type": "user"
+   },
+   {
+    "id": 109790566002,
+    "name": "Salary",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 109790567002,
+    "name": "Salary Period",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 109910884002,
+    "name": "Product",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 109912446002,
+    "name": "Salary",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 109912447002,
+    "name": "Salary Period",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 126528298002,
+    "name": "work_type",
+    "value": "Hybrid",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8937853002,
+  "updated_at": "2026-12-17T05:44:25-05:00",
+  "requisition_id": "R0004218",
+  "title": "Talent & Business Relations Lead",
+  "company_name": "trivago",
+  "first_published": "2026-11-13T05:31:04-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p data-local-id=&quot;973c5503d96e&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot; data-pm-slice=&quot;1 1 []&quot;&gt;When travelers are searching for a hotel, we want the obvious choice to be trivago! By comparing prices from major booking sites, we’re making it easy for people to find hotels they want at a price they’ll love. In the lively city of Düsseldorf, we seize opportunities to learn everyday, innovate, and make an enduring mark on the travel industry. A career at trivago is a journey designed for people who crave continuous development and want to thrive in a high-performing team. Here you will find those who aren’t afraid of change but rather embrace it, turning every challenge into a pathway for growth. Join trivago, work with a great team, and grow with us!&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Join us in making a difference&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;Ready to lead HR business partnering at the next level?&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p data-local-id=&quot;613fa864c43f&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot; data-pm-slice=&quot;1 1 []&quot;&gt;As the lead of Talent &amp;amp; Business Relations, you connect Talents &amp;amp; Culture (TC) with the business, turning people strategy into action and business needs into practical HR solutions. This is a senior seat with real influence on organizational performance and strategic direction: you drive our Organizational Development Goals with your team, in close collaboration with the TC Co-Leads and your lead colleagues from across TC.&lt;/p&gt;\n&lt;p data-local-id=&quot;130bda221205&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;In this role, you lead two teams with five direct reports: four HR Business Partners and the Talent Support Lead. The Talent Support Lead in turn leads a team of three, responsible for talent administration and payroll preparation. Together, both teams keep our core HR operations running smoothly in a fast-paced environment. As a public company, we hold compliance in all our people processes to the highest standard, and you make sure we meet it with pragmatic solutions. You also support the integration of trivago Innovation Center (trIC&lt;span id=&quot;ab9a9ab5-a042-4c93-aa8c-e2cbbf8e58ad&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;ab9a9ab5-a042-4c93-aa8c-e2cbbf8e58ad&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;), our &lt;/span&gt;&lt;span id=&quot;99f69ce8-118a-484c-93a0-98974d6cd4d0&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;99f69ce8-118a-484c-93a0-98974d6cd4d0&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;&lt;span id=&quot;ab9a9ab5-a042-4c93-aa8c-e2cbbf8e58ad&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;ab9a9ab5-a042-4c93-aa8c-e2cbbf8e58ad&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;newly acquired &lt;/span&gt;&lt;/span&gt;&lt;span id=&quot;ab9a9ab5-a042-4c93-aa8c-e2cbbf8e58ad&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;ab9a9ab5-a042-4c93-aa8c-e2cbbf8e58ad&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;subsidiary, &lt;/span&gt;as it grows with us.&lt;/p&gt;\n&lt;p data-local-id=&quot;60f341dc50f2&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;As a lead at trivago, you are an exemplary role model for our Leadership Principles and foster a Caring Performance Culture. You are eager to rethink how your team works with AI at the center.&lt;/p&gt;\n&lt;p data-local-id=&quot;3ff410aae531&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Sound like a challenge for you? Apply today!&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;How you’ll make an impact:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li data-local-id=&quot;d6010cd7be13&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Lead a team of four HR Business Partners, setting the standard for consultative HR partnering, and empower them to act with confidence in their responsibilities. Guide the Talent Support Lead in leading their team.&lt;/li&gt;\n&lt;li data-local-id=&quot;efd2d87ba6f2&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Keep your team focused despite a steady stream of topics coming in: separate urgent from important, steer from a strategic view, and set ambitious yet achievable goals through OKRs.&lt;/li&gt;\n&lt;li data-local-id=&quot;55383dc770f1&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Be the go-to partner for your team on complex or sensitive cases, joining key conversations with business leaders where it matters.&lt;/li&gt;\n&lt;li data-local-id=&quot;bb548de6e4bc&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Connect the dots by turning your team’s insights from regular check-ins with the Leadership Team, department &lt;span id=&quot;140d8da0-edd9-48fc-9f04-59058a820613&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;140d8da0-edd9-48fc-9f04-59058a820613&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;leads, &lt;/span&gt;and the Talent Ambassador Group into clear priorities for TC.&lt;/li&gt;\n&lt;li data-local-id=&quot;f465ef2c56c8&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;In close collaboration with the TC Co-Leads and your peers from the diverse &lt;span id=&quot;06ceaa80-a70c-45d9-ae24-4848fc741647&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;06ceaa80-a70c-45d9-ae24-4848fc741647&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;TC Centers of Excellence like Talent Development and Performance &amp;amp; Recognition&lt;/span&gt;, you build synergies and work hand in hand on a unified approach to executing our strategy, in line with our OKR and planning rhythm.&lt;/li&gt;\n&lt;li data-local-id=&quot;442d3a1ae779&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Take a strategic look for efficiency: identify low-hanging fruit and free your team from operational work by driving automation (with TC Data &amp;amp; Tech) and effective AI use that supports consulting and business relations.&lt;/li&gt;\n&lt;li data-local-id=&quot;fb664afd79ba&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Work closely with our Legal team to shape people practices and frameworks that are compliant, practical, and trusted.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;What you&#39;ll need to thrive:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li data-local-id=&quot;c2169f899aa8&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;&lt;span id=&quot;d781e60f-20f9-46f3-b8f1-01475ff1ca51&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;d781e60f-20f9-46f3-b8f1-01475ff1ca51&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;Proven experience as an HR Business Partner&lt;span id=&quot;aace3fec-a73e-45c5-9459-223bbb247e7c&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;aace3fec-a73e-45c5-9459-223bbb247e7c&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt; (at least 5 years&lt;/span&gt;)&lt;/span&gt;, with strong knowledge of &lt;span id=&quot;528bd1ab-4739-4b6c-92fc-ac4884d9b989&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;528bd1ab-4739-4b6c-92fc-ac4884d9b989&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;German labour law&lt;/span&gt; and a &lt;span id=&quot;b8c459e8-5883-47dc-aa96-05d6e230cae5&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;b8c459e8-5883-47dc-aa96-05d6e230cae5&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;constructive&lt;/span&gt; approach to data protection: you are a sparring partner for critical cases and a builder of frameworks that bring a structured approach to recurring topics.&lt;/li&gt;\n&lt;li data-local-id=&quot;aae174ab4d60&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Solid experience as a team lead&lt;span id=&quot;07f29876-d9fa-40cd-845b-aa52bfcfd731&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;07f29876-d9fa-40cd-845b-aa52bfcfd731&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt; (at least 3 years)&lt;/span&gt;, with a track record of helping others grow while delivering results. You adapt your leadership style situationally, create transparency and focus through good structures and clear communication, stay flexible and resilient when priorities shift, and build a team atmosphere of trust and openness.&lt;/li&gt;\n&lt;li data-local-id=&quot;3f44ad04d6da&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Strategic and analytical thinking, and the credibility to advise and, when needed, challenge senior leaders. You can see the big picture as well as zoom in to get hands-on.&lt;/li&gt;\n&lt;li data-local-id=&quot;6446332248c4&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;A learning and performance mindset: you set ambitious goals, approach challenges with curiosity, seek out feedback, and follow through with diligence, even when things are ambiguous.&lt;/li&gt;\n&lt;li data-local-id=&quot;2ab2e6cfced5&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;You lead by example with AI: you try better ways of working with it yourself, share what you learn, and empower your team to do the same.&lt;/li&gt;\n&lt;li data-local-id=&quot;5f99b1a8e85b&quot; data-prosemirror-content-type=&quot;node&quot; data-prosemirror-node-name=&quot;paragraph&quot; data-prosemirror-node-block=&quot;true&quot;&gt;Fluency in German &lt;span id=&quot;022f5514-8c47-4a98-96d0-adcd9e9fc288&quot; data-mark-type=&quot;annotation&quot; data-mark-annotation-type=&quot;inlineComment&quot; data-id=&quot;022f5514-8c47-4a98-96d0-adcd9e9fc288&quot; data-prosemirror-content-type=&quot;mark&quot; data-prosemirror-mark-name=&quot;annotation&quot;&gt;(C1)&lt;/span&gt; and English (our company language).&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;What you can look forward to:&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;As you grow, so do we.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;This is why at trivago, we prioritize your development, offer personalized coaching through Nilo, and provide workshops, educational meetups, conferences, free online learning courses, and access to a fully-equipped campus library.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Moving to join us?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;No problem. You can count on the visa support from our talent support team, a relocation package, interest-free newcomer loan, free language classes, regular team and company-wide events to build experiences together.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Life happens.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We offer self-determined vacation (with a minimum of 25 vacation days), flexible working hours, up to 2 work from home days weekly. Additionally you can work remotely from a different location, within Germany or selected countries abroad for up to 20 days per year. You also get free access to the Heycare platform for personalized nanny assistance, and an on-campus kids room.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Enjoy your office days.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Use your daily canteen budget to share lunch with colleagues in our canteen, help yourself to complimentary snacks and drinks in our kitchens,&amp;nbsp;&lt;strong&gt;choose from a variety of fitness options with our on-site gym, sports classes, and Urban Sports Club membership&lt;/strong&gt;, and enjoy the comfort of ergonomic desks and focused work areas.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;em&gt;Thank you for considering a career at trivago! Our commitment to fostering an inclusive and enriching environment for all talents is at the heart of what we do. We understand that embarking on a new job opportunity is a blend of excitement and curiosity. Should any questions arise before you apply, feel free to reach out to us at &lt;/em&gt;&lt;strong&gt;&lt;em&gt;&lt;a href=&quot;mailto:joinus@trivago.com&quot;&gt;joinus@trivago.com&lt;/a&gt;&lt;/em&gt;&lt;/strong&gt;&lt;em&gt;. Join us in our mission to make a positive impact on global travel, w&lt;/em&gt;&lt;em&gt;e look forward to your application!&lt;/em&gt;&lt;/p&gt;\n&lt;p style=&quot;display: none;&quot;&gt;#LI-Hybrid&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4051995002,
+    "name": "Talents & Culture (Anna Drüing, Tanja Hofmann)",
+    "child_ids": [
+     4099663002,
+     4054350002,
+     4040466002,
+     4040534002,
+     4040469002,
+     4112226002,
+     4040499002,
+     4040535002,
+     4040506002,
+     4040529002,
+     4040533002
+    ],
+    "parent_id": 4082217002
+   }
+  ],
+  "offices": [
+   {
+    "id": 4021451002,
+    "name": "trivago (Düsseldorf)",
+    "location": "Düsseldorf, Nordrhein-Westfalen, Germany",
+    "child_ids": [],
+    "parent_id": 4021449002
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": false,
+  "ai_opt_out_request_url": "http://app2.greenhouse.io/ai_opt_out_request/job_post/8937853002/ai_opt_out"
+ }
+}

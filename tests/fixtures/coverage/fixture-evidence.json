@@ -50,5 +50,9 @@
   "tests/unit/language-eligibility.test.ts": {
     "evidence": "synthetic",
     "note": "Inline synthetic facts, expressions and postings (rule tests)."
+  },
+  "tests/fixtures/real-evidence/language/postings": {
+    "evidence": "real",
+    "note": "Authentic public job postings from real employers (Greenhouse, Lever and Ashby board APIs, retrieved December 17, 2026), each the unchanged API job object with its source URL, job ID, capture date and independently authored expectations."
   }
 }

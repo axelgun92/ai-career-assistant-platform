@@ -22,6 +22,7 @@ import {
 } from "@ai-career/database";
 import { createRetrievedOpportunityNormalizer, readLanguageFacts } from "@ai-career/normalization";
 import { collectFixture } from "../support/adapter-fixture-harness";
+import { collectPosting, postingById } from "../support/authentic-postings";
 import { createBudgetService } from "../../apps/web/src/server/budget-service";
 import { createConfirmedFactHandlers } from "../../apps/web/src/server/confirmed-fact-service";
 import { createEvaluationService } from "../../apps/web/src/server/evaluation-service";
@@ -91,9 +92,18 @@ afterAll(async () => {
   await database.$disconnect();
 });
 
-const englishText = "Own onboarding, adoption and renewals for a portfolio of mid-market SaaS customers and run quarterly business reviews with their executives.";
-const frenchText =
-  "Vous accompagnez nos clients PME dans l'adoption de notre plateforme SaaS, pilotez les renouvellements et animez les revues d'activité trimestrielles. Au moins trois ans d'expérience en customer success.";
+// Authentic postings (approved December 17, 2026): GitLab's Customer Success
+// Architect listing as retrieved on October 16 and again on December 17 (a
+// salary block added), Deliveroo's complete French posting, and Hopper's
+// complete French and English posting.
+let englishText = "";
+let englishReobserved = "";
+let frenchText = "";
+let bilingualText = "";
+beforeAll(async () => {
+  englishText = (await collectFixture("greenhouse")).find((listing) => listing.externalId === "8877426002")!.description!;
+  [englishReobserved, frenchText, bilingualText] = await Promise.all(["8877426002", "8330909", "8b3a31e4"].map(async (id) => (await collectPosting(postingById(id))).description));
+});
 
 // An otherwise evaluated job; `assessed` stores the language facts the
 // production readers produce for its description, else they stay {}.
@@ -135,7 +145,7 @@ const staleness = (id: string, version: number) => triageService.gate.staleness!
 describe("fingerprint neutrality for jobs never assessed for language", () => {
   it("keeps every fingerprint and writes nothing when the language profile is saved, changed or cleared, or at worker start", async () => {
     await eligibility.save({ languageProfile: null });
-    const ids = [await job(`${englishText} ${frenchText}`, false), ...(await realJobs({ unassessed: true }))];
+    const ids = [await job(bilingualText, false), ...(await realJobs({ unassessed: true }))];
     for (const id of ids) await evaluation.assessTriage(id);
     const first = new Map(await Promise.all(ids.map(async (id) => [id, (await stored(id)).inputFingerprint] as const)));
     const histories = async () => Promise.all(ids.map(async (id) => (await triageRepository.history(id)).length));
@@ -182,7 +192,8 @@ describe("language-assessed jobs", () => {
     const id = await job(englishText, true);
     await evaluation.assessTriage(id);
     const before = await stored(id);
-    const edited = readLanguageFacts({ description: `${englishText} You will also lead onboarding webinars for new accounts.`, observedAt: null });
+    // The same listing re-observed with a salary block added.
+    const edited = readLanguageFacts({ description: englishReobserved, observedAt: null });
     await database.opportunity.update({ where: { id }, data: { jdLanguage: edited.jdLanguage as object, languageRequirements: edited.languageRequirements as object } });
     expect(await staleness(id, 1)).toBe("CURRENT");
     expect((await stored(id)).inputFingerprint).toBe(before.inputFingerprint);

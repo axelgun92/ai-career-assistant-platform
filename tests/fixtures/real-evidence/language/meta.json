@@ -37,5 +37,6 @@
       "captureMethod": "EXT_B (Mode B batch)",
       "origin": "Retained acceptance evidence (Codex bundle 2026-12-07, source record a84a569f); description only; emails, links and phone numbers removed."
     }
-  ]
+  ],
+  "postings": "postings/: the authentic acceptance corpus (December 17, 2026). 63 complete public postings from real employers, retrieved through the Greenhouse, Lever and Ashby board APIs. Each file holds the unchanged API job object, its source URL, job ID, API URL and capture date, the verbatim language wording, independently authored expectations and any recorded deviation. Provenance: verified-authentic. The derived Instrumentl reconstruction and uncertain-provenance samples are not counted as verified coverage."
 }

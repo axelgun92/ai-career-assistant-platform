@@ -2017,8 +2017,7 @@
         }
       ],
       "tests": [
-        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.SECTION_CONTEXT",
-        "tests/unit/language-requirements-association.test.ts::*.*.languageRequirements.SECTION_CONTEXT"
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.SECTION_CONTEXT"
       ],
       "status": "RT",
       "limitation": null,
@@ -2032,25 +2031,28 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "MINIMUM_LEVEL_SCALES",
-      "expected": "CEFR / ILR / ILR named / ACTFL levels parsed with original level",
+      "expected": "CEFR and ILR named levels on authentic postings (trivago 8937853002, N26 8161390); the original level preserved",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-trivago-8937853002.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-n26-8161390.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.MINIMUM_LEVEL_SCALES"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.MINIMUM_LEVEL_SCALES"
       ],
-      "status": "DEFER",
-      "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "CEFR / ILR / ACTFL levels in postings: level parsing validated on synthetic text only."
-      },
+      "status": "RT",
+      "limitation": "ACTFL and numeric ILR levels: no authentic posting among the 1,846 retrieved states one.",
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2060,25 +2062,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "NATIVE_CATEGORY",
-      "expected": "native / mother tongue → NATIVE category; bilingual → ILR 5; near-native → [4.5,5]",
+      "expected": "native / mother tongue → NATIVE category (authentic: Deliveroo 8206175)",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-deliveroo-8206175.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.NATIVE_CATEGORY"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.NATIVE_CATEGORY"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "CEFR / ILR / ACTFL levels in postings: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2098,15 +2099,18 @@
         {
           "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
           "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-n26-8200510.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.EMPLOYER_TERMS",
         "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.EMPLOYER_TERMS",
-        "tests/unit/language-requirements-association.test.ts::*.*.languageRequirements.EMPLOYER_TERMS"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.EMPLOYER_TERMS"
       ],
       "status": "RT",
-      "limitation": "Upgraded from DEFER on December 9, 2026 (real samples, §8.4): natural employer terms (fluent, excellent, professional fluency, working proficiency, native or fluent) asserted on real statements RS01–RS09. Earlier approved deferral: CEFR / ILR / ACTFL levels in postings: synthetic only.",
+      "limitation": null,
       "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
@@ -2127,14 +2131,18 @@
         {
           "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
           "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-hellofresh-8102697.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL",
-        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL"
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL",
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.PREFERRED_OPTIONAL"
       ],
       "status": "RT",
-      "limitation": "Upgraded from DEFER on December 9, 2026 (real samples, §8.4): a preference under \"Bonus points\" asserted on real statement RS09; optional remains synthetic only. Earlier approved deferral: Validated on synthetic evidence only.",
+      "limitation": null,
       "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
@@ -2145,25 +2153,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "NOT_REQUIRED",
-      "expected": "explicitly unnecessary → NOT_REQUIRED",
+      "expected": "explicitly unnecessary → NOT_REQUIRED (authentic: Contentsquare 2d05dbb1, \"English is not essential\")",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/lever-contentsquare-2d05dbb1.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.NOT_REQUIRED"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.NOT_REQUIRED"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Explicitly not required: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2183,14 +2190,18 @@
         {
           "path": "tests/fixtures/real-evidence/language/requirements/statements.json",
           "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-n26-8200510.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.ALL_OF",
-        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.ALL_OF"
+        "tests/unit/language-requirements-real.test.ts::*.*.languageRequirements.ALL_OF",
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.ALL_OF"
       ],
       "status": "RT",
-      "limitation": "Upgraded from DEFER on December 9, 2026 (real samples, §8.4): simultaneous requirements asserted on real statements RS06, RS07, RS08. Earlier approved deferral: Validated on synthetic evidence only.",
+      "limitation": null,
       "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
@@ -2201,26 +2212,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "NESTED_L1",
-      "expected": "the Amendment L1 example parses to the exact nested tree",
+      "expected": "nested groups kept without flattening (authentic: N26 8200510, German and English required with French, Spanish or Italian a plus); the invented Amendment L1 sentence was retired",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-n26-8200510.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.NESTED_L1",
-        "tests/unit/language-requirements-association.test.ts::*.*.languageRequirements.NESTED_L1"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.NESTED_L1"
       ],
-      "status": "DEFER",
-      "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
-      },
+      "status": "RT",
+      "limitation": "No authentic posting states the Amendment L1 example itself.",
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2230,7 +2239,7 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "COMPANY_WORKING_LANGUAGE",
-      "expected": "company working language → note, never a leaf",
+      "expected": "removed December 17, 2026 (positive recognition, approved): a company working-language statement is not a qualification statement and adds no leaf or note; a language stated as a qualification is read as one",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
@@ -2238,17 +2247,10 @@
           "kind": "synthetic"
         }
       ],
-      "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.COMPANY_WORKING_LANGUAGE"
-      ],
-      "status": "DEFER",
+      "tests": [],
+      "status": "NA",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Company and role working language: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2258,25 +2260,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "ROLE_WORKING_LANGUAGE",
-      "expected": "role working language → REQUIRED leaf",
+      "expected": "role working language → REQUIRED leaf (authentic: Contentsquare 2d05dbb1, \"You will work in Japanese.\")",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/lever-contentsquare-2d05dbb1.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.ROLE_WORKING_LANGUAGE"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.ROLE_WORKING_LANGUAGE"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Company and role working language: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2286,25 +2287,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "CUSTOMER_FACING_DUTY",
-      "expected": "language as medium of a duty → REQUIRED (basis DUTY)",
+      "expected": "a language that is only the medium of a duty is not a qualification (D2, approved December 17, 2026; authentic: GitLab 8971670002, \"Engage executives and budget owners in Spanish, Portuguese and English\")",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-gitlab-8971670002.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.CUSTOMER_FACING_DUTY"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.CUSTOMER_FACING_DUTY"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Customer-facing duty: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2314,25 +2314,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "SPEAKER_POPULATION_DUTY",
-      "expected": "R3: direct duty to a language-speaking population → REQUIRED; company context not; explicit medium overrides; a condition never decides eligibility (policy of December 15, 2026)",
+      "expected": "a language-speaking population served is not a qualification (December 16, 2026; authentic: GitLab 8970783002, \"Spanish-speaking South America\")",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-gitlab-8970783002.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.SPEAKER_POPULATION_DUTY"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.SPEAKER_POPULATION_DUTY"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Speaker-population references: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2342,25 +2341,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "CONDITIONAL_ASSIGNMENT",
-      "expected": "conditional wording → the requirement as stated, its condition kept as wording for display (UNDETERMINED); a condition never decides eligibility (policy of December 15, 2026)",
+      "expected": "a qualification stated for some assignments is kept as stated (December 15, 2026; authentic: GitLab 8971670002, \"Portuguese required for Brazil-focused roles\")",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-gitlab-8971670002.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.CONDITIONAL_ASSIGNMENT"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.CONDITIONAL_ASSIGNMENT"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Conditional assignment: synthetic only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2370,25 +2368,32 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "GEOGRAPHY_NATIONALITY",
-      "expected": "country / nationality / market / headquarters references → note, never a leaf",
+      "expected": "country, market, client and benefit references never become requirements (authentic: GitLab 8860219002, HelloFresh 8442091 and 8334134)",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-gitlab-8860219002.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-hellofresh-8442091.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-hellofresh-8334134.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.GEOGRAPHY_NATIONALITY"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.GEOGRAPHY_NATIONALITY"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2398,25 +2403,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "AMBIGUOUS_UNPARSED",
-      "expected": "unparsed requirement-like wording → UNCERTAIN root child",
+      "expected": "unsettled requirement wording → UNCERTAIN node (authentic: GitLab 8961873002)",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-gitlab-8961873002.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.AMBIGUOUS_UNPARSED"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.AMBIGUOUS_UNPARSED"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2435,7 +2439,7 @@
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.CONFLICT"
+        "tests/unit/language-eligibility.test.ts::*.*.languageRequirements.CONFLICT"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2443,7 +2447,7 @@
         "state": "DEFER",
         "approver": "Alex",
         "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
+        "limitation": "No authentic posting among the 1,846 retrieved on December 17, 2026 states one language as both required and preferred; the reader step has no authentic test. The eligibility treatment of a conflicting reading is asserted without job-description text."
       },
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
@@ -2454,25 +2458,24 @@
       "path": "*",
       "field": "languageRequirements",
       "class": "BOILERPLATE_REQUIREMENT",
-      "expected": "requirements inside boilerplate sections are still extracted",
+      "expected": "requirements inside closing sections are still extracted (authentic: Deliveroo 8445313)",
       "impl": "packages/normalization/src/language-requirements.ts",
       "evidence": [
         {
           "path": "tests/unit/language-requirements.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-deliveroo-8445313.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.BOILERPLATE_REQUIREMENT"
+        "tests/unit/language-authentic-postings.test.ts::*.*.languageRequirements.BOILERPLATE_REQUIREMENT"
       ],
-      "status": "DEFER",
+      "status": "RT",
       "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Validated on synthetic evidence only."
-      },
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },
@@ -2491,8 +2494,7 @@
         }
       ],
       "tests": [
-        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.UNINTERPRETED_SIGNATURE",
-        "tests/unit/language-bilingual.test.ts::*.*.languageRequirements.UNINTERPRETED_SIGNATURE"
+        "tests/unit/language-requirements.test.ts::*.*.languageRequirements.UNINTERPRETED_SIGNATURE"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2828,9 +2830,7 @@
         }
       ],
       "tests": [
-        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B",
-        "tests/unit/language-bilingual.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B",
-        "tests/unit/language-requirements-association.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B"
+        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.REQ_UNINTERPRETED_B"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2886,8 +2886,7 @@
         }
       ],
       "tests": [
-        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.RECURSIVE_EVALUATION",
-        "tests/unit/language-requirements-association.test.ts::*.*.eligibility:language.RECURSIVE_EVALUATION"
+        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.RECURSIVE_EVALUATION"
       ],
       "status": "DEFER",
       "limitation": null,
@@ -2906,25 +2905,40 @@
       "path": "*",
       "field": "eligibility:language",
       "class": "OUTCOMES_6_4",
-      "expected": "every §6.4 case at triage level and end to end",
+      "expected": "eligibility outcomes for applicant profiles on authentic postings (approved December 17, 2026), at the eligibility function and through the production adapters",
       "impl": "packages/core/src/language.ts languageEligibility; domains/customer-success triage",
       "evidence": [
         {
           "path": "tests/unit/language-eligibility.test.ts",
           "kind": "synthetic"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-n26-8200510.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-adyen-8241913.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-deliveroo-8330909.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/greenhouse-contentful-8197219.json",
+          "kind": "real"
+        },
+        {
+          "path": "tests/fixtures/real-evidence/language/postings/ashby-hopper-17199b64.json",
+          "kind": "real"
         }
       ],
       "tests": [
-        "tests/unit/language-eligibility.test.ts::*.*.eligibility:language.OUTCOMES_6_4"
+        "tests/unit/language-authentic-postings.test.ts::*.*.eligibility:language.OUTCOMES_6_4"
       ],
-      "status": "DEFER",
-      "limitation": null,
-      "deferral": {
-        "state": "DEFER",
-        "approver": "Alex",
-        "date": "2026-12-07",
-        "limitation": "Eligibility rule validated on synthetic facts and constructed postings (the French-only case uses a real posting); real-world outcomes are collected during normal use."
-      },
+      "status": "RT",
+      "limitation": "Outcome rows with no authentic posting (for example a company working language, a hedged \"may be required\") are no longer asserted.",
+      "deferral": null,
       "scope": "INTERIM_WORKSTREAM",
       "pending": false
     },

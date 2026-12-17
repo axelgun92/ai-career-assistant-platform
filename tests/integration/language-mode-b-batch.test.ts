@@ -1,8 +1,8 @@
 // The 25-item mixed-language Mode B batch (Amendment L7; Language
 // Eligibility Plan §8.1; WP-L4), on the isolated test database: one
-// results-page capture of 25 jobs (real French and Russian postings, an
-// unsupported script, an unrecognized language, a bilingual posting, foreign
-// boilerplate, requirement cases, plain English) read by the production
+// results-page capture of 25 authentic jobs (French, Russian, German, Dutch
+// and Portuguese postings, a complete French and English bilingual posting,
+// stated requirements and preferences, incidental mentions) read by the production
 // acquisition through a fixture browser, handed to the real evaluation
 // request and triage routing. Every job is processed in one pass with one page
 // read each; incompatible jobs are rejected and dismissed automatically with
@@ -32,6 +32,7 @@ import { createPreEvaluatorTriageService } from "../../apps/web/src/server/pre-e
 import { createTriageRouting } from "../../apps/web/src/server/triage-routing";
 import { createCleanup, createProfile, database, semanticConfig } from "../support/budget-integration";
 import { collectFixture } from "../support/adapter-fixture-harness";
+import { collectPosting, postingById } from "../support/authentic-postings";
 import { testSiteJobPage } from "../support/page-capture-pages";
 
 const clock = { now: new Date("2026-12-08T09:00:00.000Z") };
@@ -51,37 +52,34 @@ const ingestion = createRetrievalIngestionService({ repository: new PrismaManual
 const eligibility = new PrismaUserEligibilityRepository();
 
 // ---------------------------------------------------------------- postings
-const english = (extra = "") =>
-  `<p>About the role</p><p>You will own onboarding, adoption and renewals for a portfolio of mid-market SaaS customers and run quarterly business reviews. This is a fully remote role. Applicants must reside in the United States.</p><p>Requirements</p><p>At least three years of experience in B2B SaaS customer success.${extra ? ` ${extra}` : ""}</p>`;
+// Authentic postings only (approved December 17, 2026): the five retained
+// French Welcome to the Jungle descriptions, the Russian posting in the
+// Workable verification response, and 19 complete public postings from the
+// authentic corpus (tests/fixtures/real-evidence/language/postings), each as
+// its employer's API delivered it. On a page capture there is no structured
+// posting language, so the complete Dutch posting HelloFresh tags "en" in
+// Greenhouse is judged by its text alone.
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => `<p>${part.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("");
 const real = (name: string) => paragraphs(readFileSync(`tests/fixtures/real-evidence/language/${name}`, "utf8"));
-const constructed = JSON.parse(readFileSync("tests/fixtures/synthetic/language/constructed.json", "utf8")) as Record<string, string>;
-const unsupported = JSON.parse(readFileSync("tests/fixtures/synthetic/language/unsupported.json", "utf8")) as Record<string, string>;
-type Expected = { outcome: "EVALUATE" | "NEEDS_REVIEW" | "REJECT"; language: string[] };
-const batch: Array<{ name: string; html: () => Promise<string> | string; expected: Expected }> = [
+const authentic = async (id: string) => paragraphs((await collectPosting(postingById(id))).description);
+type Language = "REJECT" | "NEEDS_REVIEW" | "COMPATIBLE";
+const unsupported = { language: "REJECT" as const, codes: ["language-jd-unsupported"] };
+const unmet = { language: "REJECT" as const, codes: ["language-requirement-unmet"] };
+const compatible = { language: "COMPATIBLE" as const, codes: [] };
+const batch: Array<{ name: string; html: () => Promise<string> | string; expected: { language: Language; codes: string[] } }> = [
   ...["wttj-fr-1c491864.txt", "wttj-fr-84d432df.txt", "wttj-fr-8793a9f3.txt", "wttj-fr-93cde265.txt", "wttj-fr-a84a569f.txt"].map((file, index) => ({
-    name: `french-${index + 1}`, html: () => real(file), expected: { outcome: "REJECT" as const, language: ["language-jd-unsupported"] },
+    name: `french-${index + 1}`, html: () => real(file), expected: unsupported,
   })),
   {
     name: "russian",
     html: async () => (await collectFixture("workable")).find((listing) => /[а-я]{5}/i.test(listing.description ?? ""))!.description!,
-    expected: { outcome: "REJECT", language: ["language-jd-unsupported"] },
+    expected: unsupported,
   },
-  { name: "marathi", html: () => paragraphs(unsupported.mar!), expected: { outcome: "REJECT", language: ["language-jd-unsupported"] } },
-  { name: "basque", html: () => paragraphs(unsupported.eus!), expected: { outcome: "NEEDS_REVIEW", language: ["language-jd-unrecognized"] } },
-  { name: "bilingual", html: () => paragraphs(`${constructed.en_short_real}\n\n${constructed.fr_short_translation}`), expected: { outcome: "EVALUATE", language: [] } },
-  { name: "boilerplate", html: () => `${english()}${paragraphs(constructed.de_eeo!)}`, expected: { outcome: "EVALUATE", language: [] } },
-  { name: "german-required", html: () => english("Fluent German required."), expected: { outcome: "REJECT", language: ["language-requirement-unmet"] } },
-  { name: "english-and-german", html: () => english("English and German are required."), expected: { outcome: "REJECT", language: ["language-requirement-unmet"] } },
-  { name: "dach-duty", html: () => english("Must speak German to support assigned DACH customers."), expected: { outcome: "REJECT", language: ["language-requirement-unmet"] } },
-  { name: "german-preferred", html: () => english("German is preferred."), expected: { outcome: "EVALUATE", language: [] } },
-  { name: "dutch-plus", html: () => english("Dutch is a plus."), expected: { outcome: "EVALUATE", language: [] } },
-  { name: "english-or-german", html: () => english("English or German is required."), expected: { outcome: "EVALUATE", language: [] } },
-  // Policy of December 15, 2026: a conditional mandatory requirement is
-  // evaluated as stated (formerly Needs Review, condition unresolved).
-  { name: "dach-conditional", html: () => english("If assigned to the DACH region, fluent German is required."), expected: { outcome: "REJECT", language: ["language-requirement-unmet"] } },
-  { name: "hedged", html: () => english("Knowledge of German may be required."), expected: { outcome: "NEEDS_REVIEW", language: ["language-requirement-ambiguous"] } },
-  ...Array.from({ length: 7 }, (_, index) => ({ name: `english-${index + 1}`, html: () => english(`Reference ${index + 1}.`), expected: { outcome: "EVALUATE" as const, language: [] } })),
+  ...["8383166", "8401648", "8330909", "9601b397", "8428914"].map((id) => ({ name: `posting-${id}`, html: () => authentic(id), expected: unsupported })),
+  ...["8200510", "8242571", "8301092", "8971670002", "8284254", "8937803002"].map((id) => ({ name: `required-${id}`, html: () => authentic(id), expected: unmet })),
+  // The role is introduced as German-speaking with no stated strength; German is listed under "Nice To Have".
+  { name: "ambiguous-8197219", html: () => authentic("8197219"), expected: { language: "NEEDS_REVIEW", codes: ["language-requirement-ambiguous"] } },
+  ...["8241913", "8463517", "8463791", "8333099", "8185165", "8b3a31e4", "8860219002"].map((id) => ({ name: `compatible-${id}`, html: () => authentic(id), expected: compatible })),
 ];
 
 // ---------------------------------------------------------------- wiring
@@ -187,18 +185,29 @@ describe("a 25-item mixed-language Mode B batch", () => {
     expect(navigations).toHaveLength(25);
     expect(new Set(navigations).size).toBe(25);
 
+    // Language reasons are asserted exactly. The authentic postings also carry
+    // their own non-language facts (residency, arrangement, employment), so a
+    // job the language check passes may still be held for review by another
+    // reason; admission must follow the triage outcome either way.
     const counts = { EVALUATE: 0, NEEDS_REVIEW: 0, REJECT: 0 };
+    const languageRejects = batch.filter((entry) => entry.expected.language === "REJECT").length;
     for (const entry of batch) {
       const item = items.find((row) => row.sourceUrl === jobUrl(entry.name))!;
       const opportunityId = item.opportunityId!;
       const triage = await database.preEvaluatorTriage.findUniqueOrThrow({ where: { opportunityId } });
-      const codes = (triage.reasons as Array<{ code: string }>).map((reason) => reason.code);
-      expect(triage.outcome, entry.name).toBe(entry.expected.outcome);
-      expect(codes.filter((code) => code.startsWith("language-")), entry.name).toEqual(entry.expected.language);
-      counts[entry.expected.outcome] += 1;
+      const reasons = triage.reasons as Array<{ code: string; disposition?: string }>;
+      const codes = reasons.map((reason) => reason.code);
+      expect(codes.filter((code) => code.startsWith("language-")), entry.name).toEqual(entry.expected.codes);
+      if (entry.expected.language === "REJECT") expect(triage.outcome, entry.name).toBe("REJECT");
+      else if (triage.outcome === "REJECT") {
+        // Only a non-language reason may reject a language-compatible job.
+        expect(reasons.filter((reason) => reason.disposition === "REJECT").map((reason) => reason.code).filter((code) => code.startsWith("language-")), entry.name).toEqual([]);
+      }
+      if (entry.expected.language === "NEEDS_REVIEW") expect(triage.outcome, entry.name).not.toBe("EVALUATE");
+      counts[triage.outcome as keyof typeof counts] += 1;
       const opportunity = await database.opportunity.findUniqueOrThrow({ where: { id: opportunityId }, select: { status: true } });
       const admissions = await database.evaluationAdmission.count({ where: { opportunityId } });
-      if (entry.expected.outcome === "REJECT") {
+      if (triage.outcome === "REJECT") {
         // Rejected with no click: never admitted, moved to Dismissed, kept.
         expect(item.handoffOutcome, entry.name).toBe("REJECT");
         // coverage: *.*.eligibility:language.REJECT_NOT_ADMITTED
@@ -206,7 +215,7 @@ describe("a 25-item mixed-language Mode B batch", () => {
         // coverage: *.*.eligibility:language.REJECT_RETAINED
         expect(opportunity.status, entry.name).toBe("REJECTED_BY_USER");
         expect(await routing.automaticDismissal(opportunityId), entry.name).toMatchObject({ reason: "TRIAGE_REJECT" });
-      } else if (entry.expected.outcome === "NEEDS_REVIEW") {
+      } else if (triage.outcome === "NEEDS_REVIEW") {
         expect(admissions, entry.name).toBe(0);
         expect(opportunity.status, entry.name).not.toBe("REJECTED_BY_USER");
       } else {
@@ -214,9 +223,14 @@ describe("a 25-item mixed-language Mode B batch", () => {
         expect(admissions, entry.name).toBe(1);
       }
     }
-    // 12 / 2 / 11 since the policy of December 15, 2026 (the conditional item
-    // rejects); 12 / 3 / 10 before.
-    expect(counts).toEqual({ EVALUATE: 12, NEEDS_REVIEW: 2, REJECT: 11 });
+    // 17 language rejections: 11 postings in a language the profile does not
+    // accept and 6 unmet mandatory requirements.
+    expect(languageRejects).toBe(17);
+    expect(counts.REJECT).toBeGreaterThanOrEqual(languageRejects);
+    // The admission path is exercised: compatible jobs with no other open
+    // reason are queued (5 of the 7 at this revision; 2 are rejected by
+    // non-language facts in their own text).
+    expect(counts.EVALUATE).toBeGreaterThan(0);
     // No provider: no semantic operation was attempted for any job.
     const ids = items.map((item) => item.opportunityId!);
     expect(await database.semanticOperationAttempt.count({ where: { evaluation: { opportunityId: { in: ids } } } })).toBe(0);

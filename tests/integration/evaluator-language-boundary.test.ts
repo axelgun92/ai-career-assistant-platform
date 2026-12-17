@@ -4,19 +4,20 @@
 // the production evaluation executor and the seven-stage Customer Success
 // evaluator with deterministic fixture operations (no provider, no paid
 // call): once with no language data at all, once with assessed language facts
-// (including a German requirement), a populated language profile and a
+// (an authentic posting's German requirement), a populated language profile and a
 // confirmed language fact. The evaluator subject, every stage operation's
 // input, the executed stages and the recorded evaluation, domain, rule and
 // prompt versions must be byte-identical: language data never reaches the
 // evaluator (Language Eligibility Plan §10).
 import { randomUUID } from "node:crypto";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createCustomerSuccessDomainData, createCustomerSuccessEvaluator } from "@ai-career/customer-success";
 import { createManualOpportunityService, languageProfileSchema } from "@ai-career/core";
 import { getDatabaseClient, PrismaEvaluationRepository, PrismaManualOpportunityRepository, PrismaUserEligibilityRepository } from "@ai-career/database";
 import { createEvaluationExecutor } from "@ai-career/evaluation";
 import { createManualOpportunityNormalizer, readLanguageFacts } from "@ai-career/normalization";
 import { createCustomerSuccessFixtureOperations, customerSuccessTestPreferences } from "../fixtures/customer-success";
+import { collectPosting, postingById } from "../support/authentic-postings";
 
 const database = getDatabaseClient();
 const eligibility = new PrismaUserEligibilityRepository();
@@ -40,18 +41,13 @@ afterAll(async () => {
   await database.$disconnect();
 });
 
-const rawText = [
-  "This is a remote United States-only role working PST hours.",
-  "Own customer adoption, success plans, retention, and business reviews.",
-  "Collaborate with Product to share customer feedback.",
-  "Use product analytics and collaborate with engineering on API integrations.",
-  "We provide a subscription workflow platform to mid-market business customers.",
-  "Join a team of six CSMs reporting to the VP of Customer Success.",
-  "Coordinate escalations with Support, which owns technical resolution.",
-  "3+ years of Customer Success experience required.",
-  "Fluent German is required to support our DACH accounts.",
-  "Salesforce experience preferred.",
-].join("\n");
+// An authentic posting (approved December 17, 2026): N26's Senior Legal
+// Counsel posting, "Fluent in written and spoken German and English", as the
+// employer's API delivered it.
+let rawText = "";
+beforeAll(async () => {
+  rawText = (await collectPosting(postingById("8200510"))).description;
+});
 
 // Identifiers and timestamps vary by run; everything else must match.
 function canonical(value: unknown): string {

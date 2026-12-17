@@ -1,0 +1,105 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "[DACH MAG] Reliability Technician Schicht (all genders)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8383166?gh_jid=8383166",
+ "sourceJobId": "8383166",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Complete German posting, no English version.",
+ "languageWording": [],
+ "expected": {
+  "postingLanguage": "de",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8383166?gh_jid=8383166",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3618270,
+  "location": {
+   "name": "Magdeburg, Saxony-Anhalt, Germany"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Germany"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "04 - Mid Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8383166,
+  "updated_at": "2026-12-01T04:49:07-05:00",
+  "requisition_id": "JR106987",
+  "title": "[DACH MAG] Reliability Technician Schicht (all genders)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-11-19T04:26:16-05:00",
+  "language": "de",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;strong&gt;Über die Position: Was steckt in der Box&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Als &lt;strong&gt;Reliability Technician (w/m/d/x)&lt;/strong&gt; übernimmst Du die Verantwortung für die Reparatur und Wartung unserer fördertechnischen Anlagen. Du arbeitest in einem dynamischen, innovativen Umfeld, das kontinuierlich an der Optimierung seiner Systeme arbeitet. Mit Deinem Fachwissen und Deinen kreativen Ideen trägst Du entscheidend zur Weiterentwicklung bei und findest gemeinsam im Team die besten Lösungen für das Unternehmen.&lt;/p&gt;\n&lt;p&gt;In dieser Schlüsselposition wirst Du maßgeblich dazu beitragen, die Verfügbarkeit und Effizienz unserer technischen Anlagen zu maximieren und unsere Prozesse kontinuierlich zu verbessern.&lt;/p&gt;\n&lt;p&gt;Hast Du Lust, an unserem modernen Standort in &lt;strong&gt;Barleben bei Magdeburg&lt;/strong&gt; zu arbeiten und dabei Deine Expertise einzubringen?&lt;/p&gt;\n&lt;p&gt;Dann bewirb Dich bei uns! Wir bieten Dir ein attraktives Gehalt sowie Schichtzulagen!&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;Dein Aufgabenbereich: Das Rezept&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Selbstständige Wartung und Reparatur&lt;/strong&gt;: Eigenverantwortliche Durchführung komplexer Wartungs- und Reparaturaufgaben an automatisierten Systemen.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Troubleshooting und Fehleranalyse&lt;/strong&gt;: Identifikation und Behebung von Störungen an kritischen Anlagenkomponenten.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Technische Unterstützung und Projektarbeit&lt;/strong&gt;: Unterstützung bei der Planung und Durchführung technischer Projekte sowie bei Audits und Sicherheitsprüfungen.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Wissensweitergabe und Mentoring&lt;/strong&gt;: Fachliche Anleitung und Unterstützung von Junior-Technikern im Tagesgeschäft.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Erstellung technischer Dokumentationen&lt;/strong&gt;: Pflege und Aktualisierung der Dokumentation im CMMS-System.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Verbesserungsmaßnahmen&lt;/strong&gt;: Aktive Teilnahme an Verbesserungsinitiativen und Sicherheitsprojekten zur Steigerung der Anlagenverfügbarkeit und Effizienz.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Inbetriebnahme neuer Komponenten&lt;/strong&gt;: Übernahme der Inbetriebnahme und Abnahme neuer technischer Anlagen und Komponenten.&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Was du mitbringst: Die Zutaten&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Du hast eine abgeschlossene technische Ausbildung in einem relevanten Bereich, wie z. B. als Industriemechaniker, Mechatroniker, Elektroniker o. ä.&lt;/li&gt;\n&lt;li&gt;Du bringst mehrjährige Berufserfahrung im Bereich Automatisierung, Intralogistik, Lebensmitteltechnik oder Verpackungstechnik mit.&lt;/li&gt;\n&lt;li&gt;Du verfügst über fundierte Kenntnisse in Mechanik, Elektrik, Pneumatik sowie in der Fehlersuche an automatisierten Systemen (SPS, Sensorik, Antriebstechnik).&lt;/li&gt;\n&lt;li&gt;Du hast Erfahrung im Umgang mit CMMS-Systemen zur Dokumentation von Wartungsmaßnahmen.&lt;/li&gt;\n&lt;li&gt;Du kennst dich gut mit Sicherheitsvorgaben und LOTO-Prozessen (Lockout/Tagout) aus.&lt;/li&gt;\n&lt;li&gt;Du bist in der Lage zur Ursachenanalyse (z. B. RCA, 5-Why) und beteiligst Dich aktiv an technischen Verbesserungsprojekten.&lt;/li&gt;\n&lt;li&gt;Du zeigst Bereitschaft zur fachlichen Anleitung und Schulung von Junior-Technikern.&lt;/li&gt;\n&lt;li&gt;Du bist schichtbereit, auch an Wochenenden und Feiertagen.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Das bieten wir: Das gewisse Extra&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Einen Wohlfühlarbeitsplatz mit einem tollen Team in Barleben bei Magdeburg&lt;/li&gt;\n&lt;li&gt;Rabatt eauf unsere HelloFresh Kochboxen&lt;/li&gt;\n&lt;li&gt;Weiterentwicklungsmöglichkeiten durch interne Trainings&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Ein umfassendes Onboarding&lt;/li&gt;\n&lt;li&gt;Ein kompetitives Gehalt&lt;/li&gt;\n&lt;li&gt;30 Tage Urlaub&lt;/li&gt;\n&lt;li&gt;Spaß bei Teamevents&lt;/li&gt;\n&lt;li&gt;Vergünstigte Fitnessangebote bei Urban Sports Club bzw. John Reed&lt;/li&gt;\n&lt;li&gt;Initiativen für das Wohlbefinden durch Kooperationen mit der Headspace-App und Spill&lt;/li&gt;\n&lt;li&gt;Betriebliche Altersvorsorge&lt;/li&gt;\n&lt;li&gt;Selgros Karte&lt;/li&gt;\n&lt;li&gt;Persönliche Sicherheitsausrüstung&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Du bist auch hungrig nach mehr?&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Bewirb Dich jetzt mit Deinen vollständigen Bewerbungsunterlagen, gerne auch ohne Lichtbild und ohne Angabe von spezifischen Merkmalen wie Nationalität oder Geschlecht. Sprachzertifikate und Unterlagen zur Aufenthalts- und Arbeitserlaubnis können gerne mit eingereicht werden.&lt;/p&gt;\n&lt;p&gt;Wir freuen uns auf Dich!&lt;span style=&quot;font-size: 14px;&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;color: rgb(206, 212, 217);&quot;&gt;#JD1001&lt;/span&gt;&lt;span style=&quot;color: rgb(206, 212, 217);&quot;&gt;#barnmaintenance&amp;nbsp;&lt;/span&gt;&lt;/p&gt;",
+  "departments": [],
+  "offices": [
+   {
+    "id": 74901,
+    "name": "Germany",
+    "location": null,
+    "child_ids": [
+     82365,
+     84009,
+     84010,
+     84011,
+     84012,
+     210309,
+     79914,
+     84008,
+     81607,
+     87224,
+     79988,
+     81605,
+     86232,
+     80268,
+     81608,
+     81606,
+     7720,
+     4469
+    ],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

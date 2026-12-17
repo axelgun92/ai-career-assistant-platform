@@ -1,0 +1,110 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": " Accounts Payable Specialist",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8185165?gh_jid=8185165",
+ "sourceJobId": "8185165",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'additional languages (German, Spanish) a plus': the parenthetical inherits 'a plus' (clarification 2).",
+ "languageWording": [
+  "- Good written and verbal English; additional languages (German, Spanish) a plus for vendor-facing roles."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [
+   "de",
+   "es"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8185165?gh_jid=8185165",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3542039,
+  "location": {
+   "name": "Manila, Manila, Philippines"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Philippines"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "04 - Mid Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8185165,
+  "updated_at": "2026-12-16T04:20:03-05:00",
+  "requisition_id": "17069",
+  "title": " Accounts Payable Specialist",
+  "company_name": "HelloFresh",
+  "first_published": "2026-09-08T04:03:52-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;The Role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At HelloConnect, you will be part of a dynamic team in Inoza tower, BGC that embraces innovation and leverages advanced technology to create exceptional experiences. Our culture is built on collaboration, continuous learning, and a commitment to excellence. You’ll have the opportunity to work on impactful projects, develop your skills, and grow within a supportive environment that values diverse perspectives and experiences.&lt;/p&gt;\n&lt;p&gt;In this role, you will take on a key responsibility for end-to-end invoice processing, vendor communication, exception handling, and timely posting in SAP S/4HANA using OpenText VIM. This role ensures invoices are accurately captured, validated, coded, and posted while supporting the post-posting external approval workflow and contributing to our ongoing efforts to drive business success and enhance customer satisfaction.&lt;/p&gt;\n&lt;p&gt;We’re looking for passionate individuals who can bring their unique skills and ideas to the table. Even if you don&#39;t meet every requirement but believe you’d excel in this role, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What you’ll do:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Process and validate inbound supplier invoices using OpenText Core Capture and VIM (Capture Validation Workplace / Fiori). Ensure correct extraction from OCR and complete mandatory fields before routing.&lt;/li&gt;\n&lt;li&gt;Triage invoices through the VIM DP workflow: determine PO vs Non-PO routing, apply business rules, identify exceptions, and escalate to AP Expert or PtP team where required.&lt;/li&gt;\n&lt;li&gt;Post invoices in SAP: MIRO for PO invoices and FB60 for Non-PO invoices, following GYG posting rules and document types.&lt;/li&gt;\n&lt;li&gt;Support the post-posting external approval workflow: post when appropriate and route approval notifications as per process.&lt;/li&gt;\n&lt;li&gt;Resolve vendor queries by email/phone; maintain excellent vendor relationships and ensure vendor master data accuracy (liaise with Vendor Maintenance role / team).&lt;/li&gt;\n&lt;li&gt;Maintain audit-ready documentation for each invoice (attachments, metadata, approval trail) in the SAP inbound archive/OpenText.&lt;/li&gt;\n&lt;li&gt;&amp;nbsp;Reconcile AP subledger to general ledger on a periodic basis and assist month-end close activities related to AP.&lt;/li&gt;\n&lt;li&gt;Participate in continuous improvement initiatives: optimize OCR validation templates, update VIM business rules, and propose efficiencies for automation.&lt;/li&gt;\n&lt;li&gt;Adhere to controls, SOX requirements (if applicable), and internal policies.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Day-to-day tasks:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Open Capture Validation Workplace (Fiori) and process invoices in Status 74 (Ready for Validation).&lt;/li&gt;\n&lt;li&gt;Validate OCR-extracted fields; correct coding, VAT, supplier, amounts, and line-item details as needed.&lt;/li&gt;\n&lt;li&gt;Decide PO vs Non-PO workflow and route accordingly; work exceptions in VIM (price/quantity variances, missing PO, GR mismatch).&lt;/li&gt;\n&lt;li&gt;Post via MIRO or FB60 and confirm the posting was completed and archived; where posting is bypassed, ensure external approval workflow is triggered.&lt;/li&gt;\n&lt;li&gt;Monitor AP inbox for supplier queries and escalate unresolved issues.&lt;/li&gt;\n&lt;li&gt;Run daily/weekly AP aging reports; flag overdue items and liaise with business owners for clearance. Systems &amp;amp;amp; tools.&lt;/li&gt;\n&lt;li&gt;SAP S/4HANA (Fiori front-end), OpenText VIM, OpenText Core Capture (OCR).&lt;/li&gt;\n&lt;li&gt;MIRO, FB60 transaction knowledge.&lt;/li&gt;\n&lt;li&gt;Excel (advanced: pivot tables, VLOOKUP/XLOOKUP), Google Sheets.&lt;/li&gt;\n&lt;li&gt;Slack/Teams, Outlook.&lt;/li&gt;\n&lt;li&gt;Concur / expense tools (for related queries) — helpful but not mandatory.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What you’ll bring:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&amp;nbsp;2+ years of AP experience in an ERP environment; hands-on experience with SAP S/4HANA and OpenText VIM strongly preferred.&lt;/li&gt;\n&lt;li&gt;Practical knowledge of MIRO and FB60 posting flows and GR/IR clearing fundamentals.&lt;/li&gt;\n&lt;li&gt;Strong Excel skills and ability to analyze aging, reconcile lists, and prepare month-end schedules.&lt;/li&gt;\n&lt;li&gt;&amp;nbsp;Excellent attention to detail, time-management and organizational skills.&lt;/li&gt;\n&lt;li&gt;Good written and verbal English; additional languages (German, Spanish) a plus for vendor-facing roles.&lt;/li&gt;\n&lt;li&gt;Comfortable working in a fast-paced, high-volume environment and dealing with exceptions.&lt;/li&gt;\n&lt;li&gt;Understanding of VAT, withholding tax, and basic accounting principles.&lt;/li&gt;\n&lt;li&gt;Familiarity with automated invoice capture, OCR error-triage, and rule-based routing in VIM.&lt;/li&gt;\n&lt;li&gt;Prior experience with post-posting approval workflows and external approval systems.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What we offer:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Competitive Compensation&lt;/strong&gt;: Beyond the standard package, we offer perks like Long Service Benefits (anniversary bonus) to recognize and celebrate your dedication&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Wellness &amp;amp; Perks&lt;/strong&gt;: We prioritize your well-being by offering mental health support, HMO medical coverage, generous leave benefits plus life insurance for both you and your family&#39;s peace of mind&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Growth Opportunities&lt;/strong&gt;: Invest in your personal development with an annual learning &amp;amp; development budget, plus access to the 360 Learning platform&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Dynamic Environment&lt;/strong&gt;: Join a rapidly growing global Business Process Outsourcing company, where you&#39;ll collaborate with a diverse community spanning across multiple continents and cultures&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Work-Life Balance&lt;/strong&gt;: Enjoy a healthy balance between your professional and personal life, with a supportive environment that prioritizes your well-being and personal time&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Location:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;BGC &lt;em&gt;(7th Floor, Inoza Tower, 40th Street, BGC, Taguig City)&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/em&gt;&lt;/p&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Are you up for the challenge?&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;The first step to your new role starts here. Send in your application, along with your salary expectations and preferred start date. Our dedicated team will thoroughly review your details. We are excited to connect with you soon!&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&amp;nbsp;#helloconnect&lt;br&gt;#LI-Remote&lt;/span&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 7039,
+    "name": "Finance, Accounting & Legal",
+    "child_ids": [
+     62013,
+     62014
+    ],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 65745,
+    "name": "Philippines",
+    "location": null,
+    "child_ids": [
+     302868,
+     302869,
+     302870,
+     302871,
+     302872,
+     302873
+    ],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}
