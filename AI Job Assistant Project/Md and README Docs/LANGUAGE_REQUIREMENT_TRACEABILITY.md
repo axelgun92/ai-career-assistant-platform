@@ -105,3 +105,21 @@ The requirement → implementation → verification matrix for the restructured 
 - **Real professional language requirements:** 11 postings plus one page-residue statement (`tests/fixtures/real-evidence/language/requirements/statements.json`). All of them informed the December 9 corrections, so none is held out.
 - **Missing real evidence:** complete bilingual postings, mixed and/or nesting, conditional assignments, explicit not-required and optional. These are covered synthetically under Alex's approved December 7 deferral classes (§8.4).
 - **Held-out set for independent verification:** the acceptance-database descriptions that are not retained in the repository (about 84 opportunities), and future captures.
+
+## Update: authentic acceptance evidence (December 17, 2026)
+
+**Where the evidence now lives:** requirement-class evidence and the §6.4 outcome evidence moved to authentic postings, in `tests/unit/language-authentic-postings.test.ts` and `tests/fixtures/real-evidence/language/postings` (63 postings).
+- The synthetic (S) evidence named in the rows above was retired. It remains in the repository history.
+- Where a row cites a retired suite, its class is now asserted on the authentic posting named in the coverage matrix (`tests/fixtures/coverage/source-coverage.json`).
+
+**Superseded rows:**
+- I10's duty branch: the medium of a duty is not a qualification (D2).
+- The company working-language note: removed.
+- Conditions: display only.
+
+**Without authentic evidence (no longer asserted on invented text):**
+- ACTFL and numeric ILR levels;
+- one language both required and preferred (CONFLICT keeps its approved deferral, asserted on constructed facts only);
+- counterpart statements that differ between readings.
+
+Record §13.

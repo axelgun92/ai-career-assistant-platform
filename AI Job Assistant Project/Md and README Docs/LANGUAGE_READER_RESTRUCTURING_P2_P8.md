@@ -572,3 +572,164 @@ Unchanged: the medium of a duty ("support customers in German"), conditional rec
 | Typecheck, lint, build | pass |
 
 **Superseded expectations (policy change only):** the oracle catalogue rows `CTX.speaker-population`, `POL.german-speaking-customers`, `POL.french-speaking-clients` and `POL.occasionally-assigned` now expect no requirement; the R3 unit test is rewritten; two outcome-table rows move REJECT → COMPATIBLE (`language-eligibility.test.ts`). The §6.4 row "Occasionally assigned German-speaking customers" (Reject under §10) is now Compatible.
+
+---
+
+## 13. Positive qualification recognition and the authentic testing corpus (December 17, 2026)
+
+**Approval (product owner, December 17, 2026):** design items F1–F8, the authentic job-posting corpus (G), retirement of the invented-text acceptance tests (H) and a read-only search for complete bilingual postings, with clarifications:
+- eligibility is decided only by what the employer states about the languages the prospective employee must or should know;
+- a parenthetical list takes the strength of its own statement;
+- the conditional interpretation mechanisms are removed;
+- acceptance tests use authentic postings only, with applicant profiles as the only variable.
+
+### 13.1 Production changes (`packages/normalization`; net +227 / −192 lines)
+
+| Mechanism | Before (`3304085`) | After |
+|---|---|---|
+| Mention role | Exclusion lists decided which mentions were incidental: company subject, populations, products, the noun after the name, duty verbs, "skills in", a punctuation default, per-statement promotion | **Positive recognition:** a language name counts only when it heads its own phrase (`headsPhrase`) and qualification wording is attached (`qualifiedBefore` / `qualifiedAfter` / a language-list line / a labelled list / the role's working language). Everything else is incidental. |
+| Duty medium | Basis `DUTY` made "work with clients in French" a requirement | Removed (D2): the medium of a duty is no qualification |
+| Responsibilities section | A requirement could come from a duty sentence without a strength | No requirement without a stated strength (D4: `incidentalSection` includes `DUTIES`) |
+| Company working language | A note produced by a company-language lexicon | Removed: such a statement is not a qualification |
+| Conditions | Set apart before reading; blanked; an exclusive-condition cut | Display only (`conditionsIn`). A clause naming a language is the statement itself, not a condition. |
+| Parenthetical lists | A member took the strongest strength in the sentence | Takes the strength of the statement it stands in (`inherited`) |
+| Lists | Joined by commas and and/or | Also "/", "plus", "as well as", "together with", "along with", "[…]", a parenthetical level between members ("German (C1) and English"), "fluent in all three languages: …" |
+| Sentences and sections | Run-on sentences (").Spanish") and question headings were missed; a lead-in such as "Background:" reset the section | Split and recognized; an unknown lead-in keeps its section |
+| English mentions | Stem matching ("Germany" → German, "polished" → Polish) | Whole words for English text |
+| Lexicon | — | "flawless", "a strong advantage/plus" (authentic wording); French "requiert" |
+
+**Retained:** the categorical role working-language rule (D3), the posting-language detector (unchanged), the bilingual comparison, the shared representation, eligibility and the fingerprint (`packages/core` unchanged).
+
+### 13.2 Authentic corpus (`tests/fixtures/real-evidence/language/postings`)
+
+- **63 unique authentic postings**, all provenance `verified-authentic`:
+  - from 10 employers: GitLab, Adyen, Celonis, Contentful, Deliveroo, HelloFresh, N26 and trivago (Greenhouse); Contentsquare and Swile (Lever);
+  - plus 2 Hopper postings (Ashby).
+- **Each posting file holds:**
+  - the unchanged API job object;
+  - employer, title, source URL, job ID, API URL and capture date (2026-12-17);
+  - the verbatim language wording, checked against the adapter's description;
+  - expected stated languages (required / preferred / ambiguous / incidental) and per-profile outcomes, authored from the wording and the approved policy;
+  - recorded deviations.
+- **Content:** 6 complete non-English postings (German ×2, French ×2, Dutch, Portuguese) and 2 complete French–English bilingual postings.
+- **Other authentic evidence kept as before:** the RS/RN statements, Qevlar, the French Welcome to the Jungle texts and the LV2 documents.
+- **Not counted as verified coverage:** the derived Instrumentl reconstruction and the uncertain-provenance samples (kept as historical evidence).
+- **Bilingual search (read-only):** 465 postings from 13 Canadian and European boards (462 at the evening re-fetch). They yielded 7 complete Hopper French–English postings: one with language qualifications (17199b64) and six without. The corpus holds 17199b64 and one of the six (8b3a31e4). No authentic posting whose versions state the requirement *differently* was found.
+
+### 13.3 Tests
+
+**New:**
+- `tests/unit/language-authentic-postings.test.ts`: provenance; through each production adapter, the posting language and stated languages; incidental mentions; and every relevant profile.
+- Annotated requirement-class assertions, one per class, each on the authentic posting that states it.
+- 63 postings, 231 checks.
+
+**Replaced with authentic postings:**
+- path parity across every acquisition path;
+- the 25-job Mode B batch;
+- the fingerprint, triage, persistence, reader-transition and evaluator-boundary integration tests;
+- the consumer, unit fingerprint, profile-UI and unit-triage tests;
+- the E2E posting;
+- the legacy pin.
+
+**Legacy pin:** re-recorded with the unchanged `e21a711` runtime from the 63 authentic postings. `record-legacy-pin.ts` reproduces it byte for byte. Named controls: Hopper 8b3a31e4 (CURRENT) and 17199b64 (CURRENT for an English speaker; INPUT_CHANGED for an applicant without English).
+
+**Retired (kept in the repository history; no archive folders):**
+- the generated, P8, policy, variations, bilingual, paths and fingerprint-inputs oracle suites;
+- the oracle self-tests;
+- `language-requirements-association`;
+- `language-bilingual`;
+- the invented-sentence rows of `language-requirements`, `language-eligibility` and `language-triage`;
+- the oracle realisers.
+
+**Kept:** level comparison, recursive evaluation, the §6.1 rows and the profile schema (constructed facts, no posting text); the detector tests (the detector is out of scope).
+
+**Coverage matrix:** cells repointed to authentic assertions. COMPANY_WORKING_LANGUAGE → NA (mechanism removed). CONFLICT keeps its approved deferral: none of the 1,846 retrieved postings states one language as both required and preferred.
+
+### 13.4 Outcomes on the corpus: before (`3304085`) and after, through the production adapters
+
+- **Before:** 36 outcomes were wrong across 26 postings. All are corrected.
+- **After:** the only wrong outcome is the recorded Hopper 17199b64 deviation (§13.6), unchanged before and after.
+
+| Posting | Wording | Before (English only) | After |
+|---|---|---|---|
+| Deliveroo 8463517 | "Bilingual is a bonus but not essential." | Review | Compatible |
+| Deliveroo 8463791 | Pad Thai (dish name) | Review | Compatible |
+| GitLab 8970783002 | "English and Spanish and/or Portuguese" | Review (also with Spanish or Portuguese) | Reject; Compatible with Spanish or Portuguese |
+| N26 8200510 | "Fluent in written and spoken German and English" | Review | Reject; Compatible with German |
+| N26 8242571, 7758690 | "Good English (and German) language skills." | Review | Reject; Compatible with German |
+| HelloFresh 8333099, 8432992, 8185165, 8411264, 8431128, 8102697 | other languages "a plus" / "preferred" | Reject | Compatible |
+| Celonis 8037780003 | "Fluency in Dutch is a strong plus." | Reject | Compatible |
+| HelloFresh 8442091 | Polish market | Reject | Compatible |
+| Adyen 8284254 | "Full proficiency in Japanese" | Compatible | Reject |
+| Adyen 8241913, 8395768 | preferences ("strong plus", ").Spanish is a plus") | Review | Compatible |
+| N26 8473123, 8156159; Contentful 8301092; Adyen 7995074; Deliveroo 8202613 | stated requirements | Review | Reject |
+
+**Reconciliation of Section E ("five wrong Reviews", six IDs):** the five are Deliveroo 8463517 and 8463791 and N26 8200510, 8242571 and 7758690. GitLab 8970783002 was listed separately: its statement is genuinely complex, and its Review was also wrong. All six now give the expected outcome.
+
+**On all 1,369 postings the English boards publish (re-fetched December 17, evening; English-only profile):**
+- 1,090 Compatible, 273 Reject, 6 Review.
+- Against the previous reader on the same text: 13 Reject → Compatible and 4 Review → Compatible (stated preferences, incidental mentions); 11 Review → Reject and 1 Compatible → Reject (Adyen 8284254, Japanese required). Nothing else changed.
+- Remaining Reviews:
+  - 3 detector-uncertain (Deliveroo 8202339 and 8476112, Typeform 8208256);
+  - Adyen 7764908 ("Native in Mandarin with business proficiency in English": the "with" connector is not supported);
+  - Contentful 8197219 (a German-speaking role with German listed as nice to have; Review is the expected outcome);
+  - Swile c7c29d73 (non-English text not interpreted; unchanged).
+
+**Bilingual search set (462 postings):** 12 Review → Compatible and 3 Reject → Compatible; nothing moved the other way. The remaining Reviews are mostly detector-insufficient (short or empty postings; the detector is out of scope).
+
+### 13.5 Verification (candidate A)
+
+| Check | Result |
+|---|---|
+| Unit | 3,366 passed, 8 skipped, 1 failed (known `gitHead` limitation in a linked worktree) |
+| Oracle config (real evidence, legacy contract) | 8/8 |
+| Integration | 658/658 (Mode B batch: 25 authentic jobs, 17 language rejections, admission consistent with every outcome). In the replacement container the browser-driver tests needed the installed Chromium linked at the path the project's Playwright expects (environment only). |
+| Language E2E | 2/2 |
+| Differential vs `3304085` (`d876351` corpus) | 9 INTENDED, 0 unintended. Representation only: duty basis → explicit, a duplicate leaf removed, incidental notes. No triage change. |
+| Normalization baseline | 4 entries re-recorded, all representation only (classified above) |
+| Coverage matrix | 0 structural, 0 interim |
+| Typecheck, lint, build | pass |
+
+### 13.6 Remaining incorrect outcomes, unsupported forms and limitations
+
+- **Hopper 17199b64, applicant with English and French: Review (expected Compatible).**
+  - The bounded French cue reader leaves "La connaissance de l'anglais est donc nécessaire … ainsi qu'au …" unresolved, so the versions are reported as different.
+  - This is approved bilingual-comparison behaviour, preserved. It is recorded as a deviation in the fixture.
+- **Representation-only residuals (outcomes correct):**
+  - Celonis 8173111003: the garbled "Flawless English and Dutch speaking with be an advantage" is read with one strength for both languages.
+  - "[Spanish and/or Portuguese] and English", "Dutch/Flemish and English" and mixed and + and/or statements are kept as unresolved nodes.
+  - "1 Nordic language (Swedish, Danish, Norwegian)" is kept as a group of preferences.
+- **Unsupported form:** "X with business proficiency in Y" (Adyen 7764908) → Review.
+- **Requirement statements in an accepted non-English posting** are not interpreted (approved) → Review for an applicant accepting that language (Deliveroo 8382795, HelloFresh 8428914, Swile 9601b397).
+- **Structured posting language that disagrees with the text** (HelloFresh tags its Dutch posting "en") → Review (approved).
+- **No authentic example:**
+  - a re-observed listing whose language wording changed;
+  - a counterpart statement that changes between readings;
+  - written vs spoken changes;
+  - a company working language in a counterpart;
+  - ACTFL or numeric ILR levels;
+  - one language both required and preferred.
+  These transitions are no longer covered by invented text.
+
+### 13.7 Isolation
+
+- **Not changed:**
+  - the frozen evaluator, the posting-language detector, `packages/core`, the protected held-out corpus, historical job records and the integration branch;
+  - no migration, backfill, mass renormalization or reevaluation.
+- **No paid or provider calls.** Fetches were public board reads only.
+- **The 82 unrelated evaluator changes in the cloud checkout were not touched.**
+
+### 13.8 Container replacement and reconstruction
+
+- **What was lost:** the session container was replaced before this work was committed. Lost with it:
+  - the uncommitted candidate A worktree;
+  - the scratch data (the fetched board responses);
+  - the 82 unrelated, never-committed evaluator-patch changes in the cloud checkout, which were not this workstream's.
+- **How the work was reconstructed the same day:**
+  - The runtime (§13.1) was re-implemented from the recorded design.
+  - The tests, fixtures, builder and records were replayed verbatim from the session transcript.
+  - The public board responses were re-fetched. All 63 corpus postings were still published; each fixture's raw object is the evening version.
+- **Equivalence evidence:**
+  - the four classified normalization-baseline changes are identical to those before the reset;
+  - the real-corpus differential is identical (9 INTENDED, same breakdown);
+  - every authentic expectation and recorded deviation holds.

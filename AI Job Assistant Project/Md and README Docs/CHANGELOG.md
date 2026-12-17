@@ -1,5 +1,12 @@
 # Changelog
 
+
+## December 17, 2026: language requirements are read only from stated qualifications (not yet accepted)
+
+- A language counts toward eligibility only when the posting states it as a qualification, such as "Fluent German", "Spanish is a plus" or "Languages: English". Markets, customers, laws, benefits and dish names no longer affect eligibility.
+- Preferences listed in parentheses ("other European languages are a plus (German, Dutch, French)") are treated as preferences.
+- Language tests now use real job postings from real employers.
+
 ## December 16, 2026: customer populations are not language requirements (not yet accepted)
 
 - Mentions of customers who speak a language ("You will support our German-speaking customers", "You may occasionally be assigned German-speaking customers") no longer create a language requirement. Only requirements and preferences the posting states decide language eligibility.

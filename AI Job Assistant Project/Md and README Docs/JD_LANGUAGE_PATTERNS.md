@@ -210,3 +210,32 @@ This section is the evidence base for the December 9 language corrections. It is
 5. **Held-out evidence:**
    - Every statement above was inspected during design, so none is independent.
    - The acceptance database descriptions that are not retained (about 84 opportunities) and Alex's future captures are the realistic held-out set for Codex.
+
+## 5. Authentic employer wording (December 17, 2026; positive qualification recognition)
+
+**Source:** public postings retrieved through the Greenhouse, Lever and Ashby board APIs (1,369 English-board postings; 462 from a bilingual search). The 63-posting acceptance corpus is in `tests/fixtures/real-evidence/language/postings` with each employer's raw job object.
+
+**Qualification forms recognized (verbatim examples):**
+
+| Form | Example |
+|---|---|
+| Level before the name | "Fluent French" (GitLab); "Native Dutch speaker is essential" (Deliveroo) |
+| Qualification noun before | "Fluency in German (C1) and English" (trivago); "full working proficiency in German language" (N26) |
+| Qualification after | "Fluent Dutch language skills" (Contentful); "German skills are a big plus" (HelloFresh) |
+| Name as the subject of a cue | "German is a bonus." (HelloFresh); "Spanish is a plus." (Adyen) |
+| Labelled list | "Language: English, other European languages considered a plus (German, Dutch, French, Spanish, Italian)" (HelloFresh) |
+| Parenthetical list | "Good English (and German) language skills." (N26); "additional languages (German, Spanish) a plus" (HelloFresh) |
+| Slash alternatives | "Spanish/French dependent on location" (GitLab); "Dutch/Flemish and English" (Deliveroo) |
+| Numbered list | "Ideally fluent in all three languages: Dutch, French and English." (Deliveroo) |
+| Role working language | "You will work in Japanese." (Contentsquare) |
+| Preference intensifiers | "a strong advantage", "a strong plus, but not mandatory" (Celonis, Adyen) |
+
+**Incidental forms (never qualifications):**
+- markets and clients: "German clients", "the Polish marketplace";
+- laws: "German labour law";
+- benefits: "German language learning budget";
+- populations: "Spanish-speaking South America";
+- duty media: "Engage executives … in Spanish, Portuguese and English";
+- dish names: "Pad Thai".
+
+**Unsupported form:** "Native in Mandarin with business proficiency in English" (the "with" connector) → Review.
