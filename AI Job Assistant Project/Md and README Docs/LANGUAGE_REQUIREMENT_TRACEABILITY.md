@@ -123,3 +123,13 @@ The requirement → implementation → verification matrix for the restructured 
 - counterpart statements that differ between readings.
 
 Record §13.
+
+## Update: final targeted corrections (December 17, 2026)
+
+- **Ability vocabulary without qualification evidence** is not a requirement. Evidence: Contentful 8197219, the Deliveroo "Mandarin Speaking" titles and HelloFresh 8441622 in the live comparison (record §14.2); the corpus asserts Contentful 8197219.
+- **Capability phrase** is evidence: HelloFresh 8456939 ("Ability to read, write, and speak English proficiently").
+- **"With" joining:** Adyen 7764908 ("Native in Mandarin with business proficiency in English").
+- **§6.1 posting language** across applicant configurations, on authentic postings: English only, French only, complete bilingual, incidental French, partial translation (Deliveroo 8202339) and structured/text disagreement. These are in the `posting-language eligibility across applicant configurations` group.
+- **Still without authentic evidence:** English text with foreign-language boilerplate.
+
+Record §14.

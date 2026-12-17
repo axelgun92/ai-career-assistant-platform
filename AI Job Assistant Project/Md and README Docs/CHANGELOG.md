@@ -1,6 +1,12 @@
 # Changelog
 
 
+## December 17, 2026: ability wording alone is not a language requirement (not yet accepted)
+
+- Wording such as a "German-speaking" job title, "Mandarin Speaker" or "English speakers in the US" no longer creates a language requirement unless the posting also states it as a qualification ("Fluency in Chinese Mandarin", "German is a plus", "Ability to read, write, and speak English").
+- "Native in Mandarin with business proficiency in English" is now read as both languages required, instead of holding the job for review.
+- Postings written in full in more than one language stay compatible when one complete version is in a language you accept (unchanged).
+
 ## December 17, 2026: language requirements are read only from stated qualifications (not yet accepted)
 
 - A language counts toward eligibility only when the posting states it as a qualification, such as "Fluent German", "Spanish is a plus" or "Languages: English". Markets, customers, laws, benefits and dish names no longer affect eligibility.

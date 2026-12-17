@@ -733,3 +733,135 @@ Unchanged: the medium of a duty ("support customers in German"), conditional rec
   - the four classified normalization-baseline changes are identical to those before the reset;
   - the real-corpus differential is identical (9 INTENDED, same breakdown);
   - every authentic expectation and recorded deviation holds.
+
+## 14. Final targeted qualification-recognition corrections (December 17, 2026)
+
+**Assignment (product owner, December 17, 2026):** "Final targeted language eligibility corrections".
+
+**Posting-language policy:**
+- The assignment's first part proposed a stricter posting-language rule: reject any posting containing an established substantive language outside the accepted posting languages, bilingual postings included.
+- The product owner withdrew it the same day ("Posting-language eligibility — retain original policy").
+- The work in progress was reverted before any commit: the `jdLanguageEligibility` rule, its fingerprint scoping, the frozen-module argument and the Hopper 8b3a31e4 expectation.
+- **The original §6.1 policy stands unchanged** (`packages/core` is identical to `7125ce7`):
+  - a complete version in an accepted posting language makes the posting compatible, bilingual and multilingual postings included;
+  - postings only in unaccepted languages are unsupported (Reject, or Review with the switch off);
+  - partial translations and uncertain detection → Review;
+  - incidental foreign words never count.
+- The bounded bilingual comparison is preserved.
+
+### 14.1 Production changes (`packages/normalization/src/language-interpreter.ts` only)
+
+| Mechanism | Before (`7125ce7`) | After |
+|---|---|---|
+| Ability vocabulary | "speak", "-speaking", "speaker(s)", "communication in" were qualification wording, so they alone made a language a qualification | A separate role, `VOCABULARY`. It becomes a requirement only where the statement also carries qualification evidence: a strength cue, a qualification heading, a labelled list or an inherited strength. It never does on its own. `qualifiedBefore`/`qualifiedAfter` now return `QUALIFICATION`, `VOCABULARY` or nothing. |
+| Capability phrases | — | An ability verb governed by "ability to", "able to", "capable of" or "you can" ("Ability to read, write, and speak English") is qualification evidence. So is a proficiency adverb after the language ("speak English fluently/proficiently"). |
+| Joined qualifications | "Native in Mandarin with business proficiency in English" was unparsed (Review) | Generalized grammatical rule: "with" followed by qualification wording for the next language joins two qualifications that hold together (AND). |
+
+**Unchanged:**
+- proficiency levels, modality, negation, AND/OR, qualification headings and section defaults;
+- the role working-language rule, and requirements stated for some circumstances;
+- the population rule, the detector and the frozen evaluator.
+
+### 14.2 Effect on real postings (fact level, not only outcomes)
+
+The extracted requirement expressions were compared with `7125ce7` on every live posting fetched on December 17: 1,369 from the English boards and 462 from the bilingual search set. **14 postings changed; every change was checked against its wording.**
+
+| Postings | Wording | Before | After |
+|---|---|---|---|
+| Adyen 7764908 | "Native in Mandarin with business proficiency in English" | unparsed (Review) | Mandarin and English required (Reject for English only) |
+| Contentful 8197219 | "Enterprise Account Executive - German-speaking" (intro); "Fluent German language skills" under "Nice To Have" | ambiguous German (Review) | German preferred (Compatible) |
+| Deliveroo 8382711, 8383199, 8383217, 8419508, 8420431, 8420446 | job titles "…, Mandarin Speaking" | an extra ambiguous node | dropped; the explicit "Fluency in Chinese Mandarin" requirement is kept |
+| Deliveroo 8312344 | title "Mandarin Speaker (UK Market)" | an extra ambiguous node | dropped; the stated requirements are kept |
+| HelloFresh 8441622, 8446881 | "…as it does today for English speakers in the US" | ambiguous English | nothing (a population, not a qualification) |
+| GitLab 8876823002, 8877434002, 8877428002 | "…clear communication in English and Portuguese" | two ambiguous nodes beside the stated English and Portuguese requirements | the stated requirements only |
+
+**Outcomes (English-only profile):** only Adyen 7764908 and Contentful 8197219 changed. Live set: 1,091 Compatible, 274 Reject, 4 Review.
+
+**A regression caught during this check and fixed before commit:**
+- The first version of the vocabulary rule also dropped two capability statements:
+  - HelloFresh 8456939: "Ability to read, write, and speak English proficiently";
+  - HelloFresh 8444118: "Ability to read and write English…".
+- The capability-phrase rule above restores them; both again match `7125ce7`.
+
+### 14.3 Corpus and tests
+
+- **Corpus:** four authentic postings added, from the December 17 board responses. The corpus now holds 67 postings from 12 employers.
+
+  | Posting | Shows |
+  |---|---|
+  | Adyen 7764908 | "with" joining |
+  | HelloFresh 8456939 | capability phrase; ambiguous English under "You have…." |
+  | On 7823208 | "Fluent in English and Mandarin" under "Your Story:"; ambiguous |
+  | Deliveroo 8202339 | English introduction, Italian body: the first partial translation in the corpus |
+
+  - Fixtures may now record partial versions (`expected.partial`); an empty `postingLanguage` means there is no complete version.
+  - The Contentful 8197219 expectation changed from Review to Compatible.
+- **New test:** posting-language eligibility across applicant configurations, on 8 authentic postings. Configurations: English only (switch on and off), French only (switch on and off), English+French, English+German, Italian, English+Italian and English+Dutch. Postings:
+  - English only;
+  - French only;
+  - two complete French–English bilingual postings;
+  - two English postings with incidental French;
+  - one partial translation;
+  - one structured/text disagreement.
+
+  Expectations were authored from the original policy before running. All hold.
+- **Updated:**
+  - the triage row for Contentful (EVALUATE);
+  - the Mode B batch's ambiguous entry (Contentful → On 7823208, still `language-requirement-ambiguous`);
+  - the legacy pin.
+- **Legacy pin:** re-recorded with the unchanged `e21a711` runtime. The 63 existing entries are byte-identical; the four new postings are added. The size check now follows the corpus directory.
+
+### 14.4 Historical differential (`d876351` corpus, against `3304085`)
+
+There are nine changes, all INTENDED and none unintended. They are identical to §13.5, and `7125ce7` → now gives 0 changes. Triage is unchanged in every case.
+
+| # | Record | Source | Field | Change |
+|---|---|---|---|---|
+| 1 | `0c5419528d211a7f` | Himalayas, FYUL "Senior Cybersecurity Engineer" | notes | adds an incidental note for "English" (resume language, not a qualification); the English requirement is unchanged |
+| 2 | `0c5419528d211a7f` | same | evidence | the evidence for that note |
+| 3 | `0c5419528d211a7f` | same | provenance | provenance updated with the evidence |
+| 4 | `91dde4effb4297d7` | Himalayas, EWOR "AI Co-Founder / COO" | expression | `en:REQUIRED:DUTY` → `en:REQUIRED:EXPLICIT` |
+| 5 | `b6ea8ec2e4253534` | Himalayas, EWOR "HealthTech Co-Founder / Head of Engineering" | expression | `en:REQUIRED:DUTY` → `en:REQUIRED:EXPLICIT` |
+| 6 | `ce047611189b681d` | SmartRecruiters, Bosch "Senior Account Manager - Semiconductors" | mentions | incidental `de` ("Germany") removed |
+| 7 | `f01ddd50b34896dc` | browser extension, "Customer Success Manager" | expression | `ALL_OF(fr:DUTY, en:DUTY, fr:DUTY)` → `ALL_OF(fr:EXPLICIT, en:EXPLICIT)` (duplicate leaf removed) |
+| 8 | `f01ddd50b34896dc` | same | notes | adds an incidental French note ("work with clients in French") |
+| 9 | `f01ddd50b34896dc` | same | mentions | `nn` removed: the single incidental mention "Papirfly is the Norwegian word for 'paper plane'" was recorded as both `nb` and `nn`; it is now `nb` only |
+
+### 14.5 Verification (candidate A)
+
+| Check | Result |
+|---|---|
+| Unit | 3,386 passed, 8 skipped, 1 failed (known `gitHead` limitation in a linked worktree) |
+| Authentic suite | 244/244 (67 postings) |
+| Oracle config | 8/8 |
+| Integration | 658/658 |
+| Language E2E | 2/2 |
+| Differential | 9 INTENDED, 0 unintended (§14.4) |
+| Coverage matrix | 0 structural, 0 interim; report unchanged |
+| Typecheck, lint, build | pass |
+
+### 14.6 Defects and accepted limitations
+
+**Confirmed defects:** none known.
+
+**Accepted limitations (approved behaviour, unchanged):**
+- **Hopper 17199b64, applicant with English and French:** Review, because the French reader is bounded. The French reader was not expanded, as instructed.
+- **A qualifications heading without a stated strength** ("You have…", "Your Story:") leaves the language ambiguous → Review for an applicant without it (fail closed).
+- **Accepted non-English postings:** their requirement statements are not interpreted → Review.
+- **Structured/text posting-language disagreement** → Review.
+- **Partial translations** → Review, whatever the accepted posting languages.
+- **Representation-only residuals:** as listed in §13.6.
+- **No authentic example yet:**
+  - English text with foreign-language boilerplate (the detector's `boilerplateLanguages` path);
+  - ACTFL or numeric ILR levels;
+  - one language both required and preferred;
+  - a re-observed listing whose language wording changed.
+
+### 14.7 Isolation
+
+- **Not changed:**
+  - the integration branch (`20f7b18`);
+  - the frozen evaluator and the posting-language detector;
+  - `packages/core`, the larger normalization work and the acceptance database;
+  - historical records and Word documents.
+- **Not performed:** migrations, backfills, paid calls and held-out evidence access.
