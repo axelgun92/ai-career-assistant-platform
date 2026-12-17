@@ -1,0 +1,109 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Online Growth Marketing Manager (all genders)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8431128?gh_jid=8431128",
+ "sourceJobId": "8431128",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Whole statement 'is preferred but not essential'.",
+ "languageWording": [
+  "You will be based out of our Nordic head office in Island Brygge, Copenhagen and report to the Head of Growth, Nordics",
+  "- Fluency in English and 1 Nordic language (Swedish, Danish, Norwegian) is preferred but not essential"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [
+   "en",
+   "sv",
+   "da",
+   "nb"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+sv": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8431128?gh_jid=8431128",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3641823,
+  "location": {
+   "name": "København, Capital RegionDenmark, Denmark"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Denmark"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "04 - Mid Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8431128,
+  "updated_at": "2026-12-01T09:59:16-05:00",
+  "requisition_id": "17328",
+  "title": "Online Growth Marketing Manager (all genders)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-12-01T09:59:16-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;strong&gt;The role&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;As Online Growth Marketing Manager,&lt;strong&gt; &lt;/strong&gt;you will be an integral part in executing HelloFresh’s growth ambitions with the goal of acquiring high quality customers in Sweden, Denmark and Norway.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;This role is an excellent opportunity for someone who has good experience managing complex marketing campaigns while also able to understand how to optimise individual channels, primarily but not limited to online performance channels. Additionally, this role is suited for someone who thrives with stakeholder management as you will work closely with agency partners and central counterparts based in Berlin across multiple channels, such as Paid Social (Meta, Snap, Tiktok), Paid Search, Display, Video and CRM to name a few. You will be tasked with ensuring these channels are all performing as optimally as possible with the various teams.&lt;/p&gt;\n&lt;p&gt;You will be based out of our Nordic head office in Island Brygge, Copenhagen and report to the Head of Growth, Nordics&lt;/p&gt;\n&lt;p style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Above all, we are looking for people who will &lt;strong&gt;make HelloFresh&lt;/strong&gt; &lt;strong&gt;better.&lt;/strong&gt; We believe there are many different ways of developing skills and we love diverse experiences! So even if you don’t “tick all the boxes” but think you’d thrive in this role, we would really like to learn more about you.&lt;/span&gt;&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Local Growth lead:&lt;/strong&gt; Act as the local owner for identifying and executing opportunities to help drive growth and high-quality acquisition within your channel mix&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Global Collaboration:&lt;/strong&gt; Partner with the HelloFresh global marketing team to continually ensure optimal channel mix, spend, and tactics. You will be the local Point of Contact (POC) supporting global channel managers to achieve targets.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Campaign Management:&lt;/strong&gt; Plan and execute bespoke local initiatives and campaigns and contribute to the growth testing pipeline.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Creative Ownership:&lt;/strong&gt; Own the briefing process for local display and Paid Social (Meta, Tiktok, Snap) assets. You will drive our local content engine that is best in class in HelloFresh Group.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Financial Rigor:&lt;/strong&gt; Support the Head of Growth in budgeting and forecasting from a local perspective.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Market Intelligence: &lt;/strong&gt;Leverage local market data (seasonality, holidays, events etc.) to ensure optimal performance planning/flighting across channels&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Performance Analysis:&lt;/strong&gt; Comfortable tracking, understanding and acting on performance data across various channels and platforms to improve performance. This includes various attribution models (platform, Multi Mix Modelling etc.)&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll bring&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;3+ years experience in the marketing industry, preferably media agency side or within an e-commerce or subscription-based company.&lt;/li&gt;\n&lt;li&gt;Comfortable with performance metrics from various platforms (Meta, Adwords, Snap, DV360), not expected to implement but desirable to have experience working in the platforms&lt;/li&gt;\n&lt;li&gt;Fluency in English and 1 Nordic language (Swedish, Danish, Norwegian) is preferred but not essential&lt;/li&gt;\n&lt;li&gt;A strong analytical thinker who can derive actionable conclusions from diverse data sets; such as platform, MMM and customer data - likes to really understand the why&lt;/li&gt;\n&lt;li&gt;Proven project management skills, multiple stakeholder management and the ability to juggle multiple priorities with a persistence and bias to action&lt;/li&gt;\n&lt;li&gt;A strong communicator who knows how to connect easily with different types of stakeholders, from internal local and central stakeholders to external agencies&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What we offer&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Compensation &amp;amp; Financial Wellbeing&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Enjoy 65% off your HelloFresh Meal Box and 40% off Factor_ subscriptions.&lt;/li&gt;\n&lt;li&gt;Benefit from a 5% company-paid pension and insurance package.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Health &amp;amp; Wellbeing&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Access Spill online therapy (available within 24 hours) and get discounts at SATS and Beat-Riders gyms.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Flexibility &amp;amp; Work-Life&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Receive 25 days of paid vacation per year, + 5 days of &lt;em&gt;feriefridage&lt;/em&gt;. We also provide paid leave for your child’s first sick day.&lt;/li&gt;\n&lt;li&gt;Benefit from a Parental Leave policy that supports your family needs.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Career &amp;amp; Development&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Make the most of a dedicated L&amp;amp;D budget and the HelloMint mentorship program, supporting our &quot;Learning Never Stops&quot; value.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Culture &amp;amp; Environment&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Office perks include drinks and snacks, subsidized catered lunches, and breakfast every Friday.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Are you up for the challenge?&lt;/strong&gt;&lt;/h2&gt;\n&lt;p style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Please submit your complete application below including your salary expectations and earliest starting date.&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;After submitting an application our team will review this and get back to you within 5 business days.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 7476,
+    "name": "Marketing",
+    "child_ids": [
+     59714,
+     59715,
+     59717,
+     59718,
+     44208,
+     44207,
+     7042
+    ],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 75535,
+    "name": "Copenhagen, Denmark, Nordics",
+    "location": "København, Capital RegionDenmark, Denmark",
+    "child_ids": [],
+    "parent_id": 65814
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

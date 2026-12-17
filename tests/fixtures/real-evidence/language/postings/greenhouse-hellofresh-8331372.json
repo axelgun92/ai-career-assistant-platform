@@ -1,0 +1,103 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Marketing Internships (f/m/x)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8331372?gh_jid=8331372",
+ "sourceJobId": "8331372",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Dutch or French is required' and 'Fluent Dutch is required for this internship': Dutch is required in every reading; Dutch content and creators are duties.",
+ "languageWording": [
+  "Dutch or French is required for this internship.",
+  "- Create and adapt content for our Dutch social channels, staying on top of the latest trends and formats.",
+  "Fluent Dutch is required for this internship, since you'll create Dutch content and work with Dutch creators.",
+  "- You are fluent in English and Dutch or French"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "nl",
+   "fr",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+nl": "COMPATIBLE",
+   "en+fr": "REJECT"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8331372?gh_jid=8331372",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3601271,
+  "location": {
+   "name": "Amsterdam, North Holland, Netherlands"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Netherlands"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "00 - Working Student / Intern",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8331372,
+  "updated_at": "2026-12-08T03:54:38-05:00",
+  "requisition_id": "17235",
+  "title": "Marketing Internships (f/m/x)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-10-29T05:10:06-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;The role: What&#39;s in the Box&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Our Marketing team in Amsterdam shapes how HelloFresh shows up in the lives of millions of households across the Benelux: from the brands we team up with and the content people see on their feeds, to the events and activations where they meet us in person.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;From &lt;strong&gt;February 2027&lt;/strong&gt;, we&#39;re welcoming two Marketing Interns to the team, one in each of the areas below. You&#39;ll get hands-on with real campaigns and work alongside our Brand and Growth teams. You won&#39;t just observe: your ideas and work will directly help grow our brand reach and customer base. If you&#39;re curious about what makes great marketing work, this is your chance to learn by doing.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Internship 1: Field Marketing &amp;amp; Direct Sales&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;A part of how HelloFresh finds new customers happens offline: at events, pop-ups, train stations and supermarkets, and on people&#39;s doorsteps. Our sales partners and their brand ambassadors run these campaigns. As our &lt;strong&gt;Field Marketing &amp;amp; Direct Sales intern&lt;/strong&gt;, you help make them a success. You will:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Help plan and coordinate on-location campaigns and events across the Netherlands and Belgium, together with our agencies and sales partners.&lt;/li&gt;\n&lt;li&gt;Create and improve training materials, and help train brand ambassadors so they represent HelloFresh well.&lt;/li&gt;\n&lt;li&gt;Visit activations in person to check quality and spot what could work better.&lt;/li&gt;\n&lt;li&gt;Track sales and campaign results against our KPIs, and turn them into clear learnings for the next campaign.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;A great fit if you like being hands-on, get energy from working with people, think commercially and don&#39;t mind travelling within NL and BE now and then. Dutch or French is required for this internship.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Internship 2: Social Media &amp;amp; Influencer Marketing&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Our social channels and creators are often the first place people discover HelloFresh. As our &lt;strong&gt;Social Media &amp;amp; Influencer intern&lt;/strong&gt;, you help bring our recipes, products and campaigns to life online. You will:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Create and adapt content for our Dutch social channels, staying on top of the latest trends and formats.&lt;/li&gt;\n&lt;li&gt;Own our micro-influencer programme, from finding and briefing creators to keeping collaborations running smoothly.&lt;/li&gt;\n&lt;li&gt;Analyse how content and creator campaigns perform, and use the results to make the next one better.&lt;/li&gt;\n&lt;li&gt;Bring fresh ideas for content, creators and formats to the team.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;A great fit if you have a good eye for content, know your way around social media trends and also like to see the numbers behind them. Fluent Dutch is required for this internship, since you&#39;ll create Dutch content and work with Dutch creators.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;In both internships, you&#39;ll also:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Research the market, competitors and new trends to spot fresh opportunities for HelloFresh.&lt;/li&gt;\n&lt;li&gt;Bring your own ideas to the table, flag blockers early and help us improve the way we work.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What you’ll bring: The Ingredients&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;You are currently enrolled in, or recently graduated from, an HBO or WO (Bachelor&#39;s or Master&#39;s) programme in Marketing, Business, Communications or a related field.&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;You are curious about what makes marketing work, from creative content to commercial deals and the numbers behind them.&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;You are structured and detail-oriented, and comfortable juggling several projects, deadlines and stakeholders at once.&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;You enjoy working with data in Excel or Google Sheets, and you&#39;re curious about using AI tools to turn data into insights.&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;You communicate proactively and confidently, whether by email, by phone or in a meeting with a partner.&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;You are fluent in English and Dutch or French&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;The Practical Bits: Before You Start Cooking&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Start date&lt;/strong&gt;: February 2027&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Duration&lt;/strong&gt;: at least 20 weeks / ~5 months&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Hours&lt;/strong&gt;: preferably 40 hours per week, minimum 32&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Thesis&lt;/strong&gt;: no major academic assignment alongside your internship, such as a thesis. A smaller assignment is fine.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Office days&lt;/strong&gt;: 3 days per week at our Amsterdam office&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Internship allowance&lt;/strong&gt;: €700 gross per month&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;&lt;strong&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;What we offer: The Toppings&lt;/span&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;Compensation &amp;amp; Financial Wellbeing&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Enjoy 20% off HelloFresh and 40% off Factor_ subscriptions.&lt;/li&gt;\n&lt;li&gt;Access the &quot;Benefits at Work&quot; platform for discounts on brands like Nike, Bol.com, and IKEA.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;You&#39;ll receive a HelloFresh laptop.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;em&gt;Health &amp;amp; Wellbeing&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Get discounts on ClassPass and gym memberships via Bedrijfsfitness Nederland,&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Free bootcamp classes&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;em&gt;Flexibility &amp;amp; Work-Life&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Benefit from a flexible hybrid work setup with a €2.45 daily remote work allowance.&lt;/li&gt;\n&lt;li&gt;You’ll get 10 days of leave, based on 40 hours per week&lt;/li&gt;\n&lt;li&gt;Full reimbursement for 2nd-class public transport to the office, and €0.23 per km for car/bicycle travel.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;em&gt;Career &amp;amp; Development&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Access internal/external opportunities aligned with our Job Framework.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;em&gt;Culture &amp;amp; Environment&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Enjoy fresh homemade lunches in the office (€3.00/day), weekly vrij-mi-bo (Friday drinks), quarterly strategy sessions, and team events.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Are you the missing ingredient?&lt;/strong&gt; If this sounds like a tasty opportunity, we’d be excited to hear from you. We aim to review your profile and respond within 5 business days.&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 44208,
+    "name": "Growth Marketing",
+    "child_ids": [],
+    "parent_id": 7476
+   }
+  ],
+  "offices": [
+   {
+    "id": 4474,
+    "name": "Amsterdam, Netherlands",
+    "location": "Amsterdam, North Holland, Netherlands",
+    "child_ids": [],
+    "parent_id": 82126
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

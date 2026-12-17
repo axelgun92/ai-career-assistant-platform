@@ -1,0 +1,123 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "celonis",
+ "employer": "Celonis",
+ "title": "Principal Enterprise Architect",
+ "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7618724003?gh_jid=7618724003",
+ "sourceJobId": "7618724003",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'data related languages (SQL, Python...)' are programming languages.",
+ "languageWording": [
+  "- Strong background in Data Architecture, Integrations patterns, and Development background in data related languages (SQL, Python...)",
+  "- Fluency in English, an additional language such as Spanish, French or Italian is a strong advantage"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [
+   "es",
+   "fr",
+   "it"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+fr": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/7618724003?gh_jid=7618724003",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 5713669003,
+  "location": {
+   "name": "New York, US, New York"
+  },
+  "metadata": [
+   {
+    "id": 4008575003,
+    "name": "Employment Type",
+    "value": "Regular - Unlimited",
+    "value_type": "single_select"
+   },
+   {
+    "id": 13879587003,
+    "name": "Type",
+    "value": "Professional Hire",
+    "value_type": "single_select"
+   },
+   {
+    "id": 5699689003,
+    "name": "Company",
+    "value": "Celonis",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4072205003,
+    "name": "Language",
+    "value": "English",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4080290003,
+    "name": "Recruiter",
+    "value": {
+     "name": "Jake Piccoli",
+     "email": "j.piccoli@celonis.com",
+     "user_id": 4303832003,
+     "employee_id": null
+    },
+    "value_type": "user"
+   },
+   {
+    "id": 9155214003,
+    "name": "Job Function",
+    "value": "Orbit",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 7618724003,
+  "updated_at": "2026-12-08T06:08:05-05:00",
+  "requisition_id": "R13774",
+  "title": "Principal Enterprise Architect",
+  "company_name": "Celonis",
+  "first_published": "2026-04-22T14:42:49-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI&#39;s operational blind spots into operational clarity. World&#39;s leading companies trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. We believe there&#39;s a massive opportunity to unlock global productivity and sustainability by giving AI the context to understand how every business process really works. Join our mission to make processes work for people, companies, and the planet.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;The Role:&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We are looking for a curious, smart, and “learn it all” Architect with proven&amp;nbsp;experience and a passion for designing transformative solution architectures for our&amp;nbsp;prospects and customers. This high-impact role demands a unique blend of deep&amp;nbsp;technical expertise and executive presence, requiring you to confidently present to&amp;nbsp;C-level executives and translate their strategic goals into actionable technical plans.&lt;/p&gt;\n&lt;p&gt;You will work with technical teams at our prospects and customers to design&amp;nbsp;architectures that drive enterprise modernization, leveraging techniques like&amp;nbsp;capability mapping and exploring innovative solutions with Agentic AI. Your primary&amp;nbsp;goal is to support our growing sales team in achieving revenue goals by unlocking&amp;nbsp;technical blockers and partnering closely with our Sales, Value Engineering, Product&amp;nbsp;Management, Data Ops, and Information Security teams.&lt;/p&gt;\n&lt;p&gt;You will be responsible for supporting engagements with new prospects as well as&amp;nbsp;existing customers that look to expand their footprint. Measures of success include&amp;nbsp;new customer acquisition rates, retention, up-selling, and contribution to overall&amp;nbsp;sales team and business success.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The work you’ll do:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead and define the overall architecture, data and cloud strategy for our largest client accounts&lt;/li&gt;\n&lt;li&gt;Confidently engage with customers C level their strategic objectives with the Celonis technical strategy&lt;/li&gt;\n&lt;li&gt;Drive innovation by identifying and architecting solutions that leverage emergent technologies, including Agentic AI.&lt;/li&gt;\n&lt;li&gt;Be the bridge between our product &amp;amp; engineering teams within Celonis with the clients teams to provide the best technical services for our clients&lt;/li&gt;\n&lt;li&gt;Assess our customer installed base IT landscape maturity for the region&lt;/li&gt;\n&lt;li&gt;Participate in pre-Sales and post-Sales phases, engaging with customer Architecture and security teams&lt;/li&gt;\n&lt;li&gt;Coach and guide Celonis consulting teams and ecosystem partners on technical implementation related issues (architecture, integration, performance and scalability)&lt;/li&gt;\n&lt;li&gt;Develop re-usable assets for the consulting teams on projects&lt;/li&gt;\n&lt;li&gt;Develop customer facing position papers, assets and thought leadership presentations on architecture and innovation with Celonis&lt;/li&gt;\n&lt;li&gt;Creation of technical designs and presentations for internal and client stakeholders&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;The qualifications you need:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;10 to 15 years of relevant experience (Software vendor Architect, Top consulting firms CTO or Enterprise Architect at a customer)&lt;/li&gt;\n&lt;li&gt;Proven ability to think strategically, connecting technical solutions to business value and customer objectives.&lt;/li&gt;\n&lt;li&gt;Strong background in Data Architecture, Integrations patterns, and Development background in data related languages (SQL, Python...)&lt;/li&gt;\n&lt;li&gt;Excellent written and verbal communication skills&lt;/li&gt;\n&lt;li&gt;Excellent presentation and creativity skills&lt;/li&gt;\n&lt;li&gt;You can comfortably switch from explaining an architecture diagram to an environment where you coded/assembled a demo of the architecture&lt;/li&gt;\n&lt;li&gt;Strong technical background with a focus on system integrations, data operations and automation capabilities&lt;/li&gt;\n&lt;li&gt;Strong understanding of cloud native architectures, SaaS solutions (Salesforce, SAP, Dynamics CRM,ServiceNow, etc..), cybersecurity posture fundamentals, API ecosystems and legacy on-premise enterprise architectures&lt;/li&gt;\n&lt;li&gt;Fluency in English, an additional language such as Spanish, French or Italian is a strong advantage&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;MSc degree in Computer Science or equivalent in Information Technology related field&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Preferred:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Celonis Certifications and Experience with OCPM and Case Centric Data Pipelines&lt;/li&gt;\n&lt;li&gt;AWS/Azure/GCP Certifications&lt;/li&gt;\n&lt;li&gt;ESB / ETL Certifications (Mulesoft,Oracle,SAP,Talend, Informatica, etc..)&lt;/li&gt;\n&lt;li&gt;Experience in at least 2 domains among: Finance, Manufacturing, Supply Chain, Customer/Consumer Management (Service,Order Management, Sales),HR,Procurement.&lt;/li&gt;\n&lt;li&gt;Experience in at least 2 industries among: Consumer Goods, Banking, Pharma, Aerospace,Telco, and Transport.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;#LI-DB5&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;description&quot;&gt;&lt;span data-sheets-value=&quot;{&amp;quot;1&amp;quot;:2,&amp;quot;2&amp;quot;:&amp;quot;For positions in New York City only: We offer a base salary range of xxx – xxx, based on a Full Time Schedule. \\n\\nTotal compensation package will include base salary + bonus/commission + equity + benefits (health, dental, life, 401k, and paid time off). Please note that the base salary range is a guideline, and that the actual total compensation offer will be determined based on various factors, including, but not limited to, applicant&#39;s qualifications, skills, experiences, and location. &amp;quot;}&quot; data-sheets-userformat=&quot;{&amp;quot;2&amp;quot;:4480,&amp;quot;10&amp;quot;:0,&amp;quot;11&amp;quot;:4,&amp;quot;15&amp;quot;:&amp;quot;Arial&amp;quot;}&quot;&gt;The base salary range below is for the role in the specified location, based on a Full Time Schedule. &lt;br&gt;&lt;br&gt;Total compensation package will include base salary + bonus/commission + equity + benefits (health, dental, life, 401k, and paid time off). Please note that the base salary range is a guideline, and that the actual total compensation offer will be determined based on various factors, including, but not limited to, applicant&#39;s qualifications, skills, experiences, and location.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;title&quot;&gt;The base salary range below is for the role in New York, based on a Full Time Schedule.  &lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;$192,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;$264,000 USD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;What Celonis can offer you:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Pioneer Innovation:&lt;/span&gt; Work with the global leader in Process Mining and the Process Intelligence Graph to shape the future of AI-driven business operations.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Ownership from Day 1:&lt;/span&gt; Every full-time &quot;Celonaut&quot; is an owner, receiving Restricted Stock Units (RSUs) and merit-based refresh grants.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Unrivaled Family Support:&lt;/span&gt; Benefit from our inclusive parental leave policy—24 weeks of fully paid leave for primary carers and 12 weeks for supporting carers, available from your first day of employment.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Work-Life Integration:&lt;/span&gt; Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Continuous Growth:&lt;/span&gt; Elevate your skills through our 70-20-10 learning framework, mentorship programs, and access to a dedicated learning platform.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Holistic Well-being:&lt;/span&gt; Prioritize your health with subsidized Wellhub memberships, mental health counseling, and dedicated &quot;Wellness Weeks&quot; that prioritize work/life balance.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Drive Sustainability:&lt;/span&gt; Participate in annual Impact Days, where you receive paid time off to volunteer for community and environmental causes with your local office, or virtually.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Global Inclusion &amp;amp; Belonging:&lt;/span&gt; Find community through our Inclusion Think Tank and participate in our annual Inclusion Days, ensuring every voice is heard and valued.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Value-Driven Impact:&lt;/span&gt; Join a mission-led organization where our core values—Live for Customer Value, The Best Team Wins, We Own It, and Earth Is Our Future—drive every decision.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;About Us:&lt;/strong&gt;&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1264&quot;&gt;Celonis is the trusted platform to industrialize Enterprise AI, empowering organizations to analyze, design, and operate AI-driven processes. The Celonis Platform is powered by the Celonis Context Model, which combines process data, business knowledge, and intelligence to create a living digital twin of the enterprise that AI can understand — turning AI’s operational blind spots into operational clarity. Industry-leading companies around the world trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. Celonis is headquartered in Munich, Germany, and New York City, USA, with more than 20 offices worldwide.&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1982&quot;&gt;Get familiar with the Celonis Process Intelligence Platform by watching this &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _ect4ttxp _2rkolb4i _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;https://www.youtube.com/watch?v=YR5oRJGhJYg&amp;amp;list=PLuVor-ZUD4pnM6G33C5D0tjXUvlTPYBRe&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;video&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Celonis Inclusion Statement:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Celonis, we believe our people make us who we are and that “The Best Team Wins”. We know that the best teams are made up of people who bring different perspectives to the table. And when everyone feels included, able to speak up and knows their voice is heard - that&#39;s when creativity and innovation happen.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your Privacy:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Any information you submit to Celonis as part of your application will be processed in accordance with Celonis’ &lt;a href=&quot;https://www.celonis.com/careers/candidate-notices&quot;&gt;Accessibility and Candidate Notices&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;By submitting this application, you confirm that you agree to the storing and processing of your personal data by Celonis as described in our &lt;a href=&quot;https://www.celonis.com/careers/privacy-notice/&quot;&gt;Privacy Notice for the Application and Hiring Process&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Use of Artificial Intelligence Tools&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We rely on an artificial intelligence tool to match the information from your resume to the relevant Celonis job descriptions. This processing is limited to the information provided in your resume or in your candidate profile. The tool produces a match score per candidate for a role, suggests preliminary ranking, and provides recommendations.&lt;br&gt;&lt;br&gt;The tool is only used for support in parts of the job application process, including to facilitate the identification of the relevant Celonis Jobs for candidates and recruiters. All final decisions are made by hiring managers and the Celonis talent acquisition team. Hiring managers and HR specialists use this tool responsibly, are aware of the risk of potential bias, and are equipped to mitigate it.&lt;/p&gt;\n&lt;p&gt;Please be aware of common job offer scams, impersonators and frauds. Learn more &lt;a href=&quot;https://www.celonis.com/careers/fraud-alert/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4057030003,
+    "name": "Value Engineering",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4030094003,
+    "name": "New York, US, New York",
+    "location": null,
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

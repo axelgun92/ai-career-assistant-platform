@@ -1,0 +1,200 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "deliveroo",
+ "employer": "Deliveroo ",
+ "title": "Workforce Planning, Senior Manager",
+ "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8463791",
+ "sourceJobId": "8463791",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/deliveroo/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Section E defect: previously Review with no language qualification in the posting.",
+ "languageWording": [
+  "You will own workforce management for Deliveroo's Manchester European hub, covering around 350 in-house agents and an outsourced network of 500+ BPO agents."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8463791",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 3666699,
+  "location": {
+   "name": "Manchester, United Kingdom"
+  },
+  "metadata": [
+   {
+    "id": 875125,
+    "name": "Availability Date",
+    "value": "2027-01-22",
+    "value_type": "date"
+   },
+   {
+    "id": 875200,
+    "name": "Earliest Hire Date",
+    "value": "2027-01-22",
+    "value_type": "date"
+   },
+   {
+    "id": 170345,
+    "name": "Business Line",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 170346,
+    "name": "Market",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 172948,
+    "name": "Entity",
+    "value": "RooFoods Ltd",
+    "value_type": "single_select"
+   },
+   {
+    "id": 174556,
+    "name": "Job Family",
+    "value": "Sales Operations",
+    "value_type": "single_select"
+   },
+   {
+    "id": 1495483,
+    "name": "Engineering Discipline",
+    "value": null,
+    "value_type": "multi_select"
+   },
+   {
+    "id": 172717,
+    "name": "Job Location",
+    "value": "Manchester - Main Office",
+    "value_type": "single_select"
+   },
+   {
+    "id": 875215,
+    "name": "Time Type",
+    "value": "Full time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 923113,
+    "name": "Hiring Manager with Job Title",
+    "value": "Fiona Lynch (Inherited) - Senior Director, SMB and Merchant Support, EMEA",
+    "value_type": "single_select"
+   },
+   {
+    "id": 172248,
+    "name": "Careers Page Sorting: Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 32781020,
+    "name": "US1 - Base Salary Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32794284,
+    "name": "US4 - Base Salary Band Minimum",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32794304,
+    "name": "US1 - Equity Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32796921,
+    "name": "USA: Pay Transparency Range",
+    "value": null,
+    "value_type": "currency_range"
+   },
+   {
+    "id": 33181307,
+    "name": "Canada: Pay Transparency Range",
+    "value": null,
+    "value_type": "currency_range"
+   },
+   {
+    "id": 40636812,
+    "name": "Umbrella Corp:",
+    "value": "Deliveroo",
+    "value_type": "single_select"
+   },
+   {
+    "id": 40689956,
+    "name": "Wolt: Careers Site Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 50331873,
+    "name": "Business Title",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 54550527,
+    "name": "Fountain HVH",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 54550663,
+    "name": "Fountain Opening ID",
+    "value": null,
+    "value_type": "short_text"
+   }
+  ],
+  "id": 8463791,
+  "updated_at": "2026-12-16T08:19:28-05:00",
+  "requisition_id": "2026.11525",
+  "title": "Workforce Planning, Senior Manager",
+  "company_name": "Deliveroo ",
+  "first_published": "2026-12-11T12:30:20-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Our Global Structure&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.&lt;/p&gt;&lt;/div&gt;&lt;h1&gt;&lt;strong&gt;Senior Workforce Planning, Senior Manager&lt;/strong&gt;&lt;/h1&gt;\n&lt;p&gt;SMB | Reports to: Head of Operational Support | Location: Manchester&lt;/p&gt;\n&lt;p&gt;Deliveroo is part of DoorDash, alongside Wolt. Together, we’re improving how people and businesses connect through local commerce. While this role is based in Manchester, you’ll be part of an organisation that learns and grows across countries and brands.&lt;/p&gt;\n&lt;h4&gt;&lt;strong&gt;The Company&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;Deliveroo is a multi-award winning, international food business and one of the most successful recent technology companies to come out of the UK. We are on a mission to transform the way customers eat. Our aim is to bring great food to customers as fast as possible and in less than 30 minutes, whether that is Pad Thai in the evening, a salad at lunch or some forgotten grocery items.&lt;/p&gt;\n&lt;h4&gt;&lt;strong&gt;The Team&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;The Small Medium Business (SMB) teams are responsible for Deliveroo&#39;s relationships with thousands of independent restaurant and retail partners operating on the Deliveroo marketplace across EMEA, ensuring they continue to grow and operate efficiently. The SMB organisation spans the full lifecycle of partner interaction: acquisition, onboarding, reactive support and proactive account management. We deliver this through our in-house contact centre in Manchester, Italy &amp;amp; Dubai and in collaboration with third-party contact centre providers.&lt;/p&gt;\n&lt;h4&gt;&lt;strong&gt;The Role&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;As Director of Mx Experience, you will own the experience of our merchants (Mx) from the moment they join Deliveroo to the moment they need our help. This is a senior leadership role with end-to-end accountability for two connected teams: Onboarding, which brings new merchants live and trading, and Merchant Support, which resolves their issues once they are operating. You will be accountable for performance across both our in-house teams and our third-party providers. Reporting to the Senior Commercial Director, you will partner closely with the Heads of Department across Sales, Account Management and Operations to turn commercial goals into a merchant experience that is fast, consistent and cost-efficient at scale.&lt;/p&gt;\n&lt;h4&gt;&lt;strong&gt;About the role&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;You will own workforce management for Deliveroo&#39;s Manchester European hub, covering around 350 in-house agents and an outsourced network of 500+ BPO agents. You will lead three connected teams: Workforce Planning &amp;amp; Forecasting, Real-Time Analysts, and a BPO Performance team. Together they make sure the right people are in the right place at the right time, that the operation reacts quickly to changing demand, and that our outsourced partners deliver consistently against shared targets.&lt;/p&gt;\n&lt;p&gt;Your key objective is to balance service level and customer experience (CSAT) against cost metrics such as average handling time (AHT), occupancy and cost per contact, rather than trading one off against the other. You will also shape the long-term approach to reducing cost to serve. That means partnering with Product and Technology so that AI, automation and self-serve tooling are built around real workforce management needs, and then driving their adoption in the operation. You will be the planning and performance voice for Manchester to Support Operations leadership and market General Managers.&lt;/p&gt;\n&lt;h4&gt;&lt;strong&gt;Your teams&lt;/strong&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Workforce Planning &amp;amp; Forecasting:&lt;/strong&gt; Owns demand forecasting, capacity and headcount modelling, scheduling and hiring plans, across short-term and long-term horizons, for both in-house and BPO.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Real-Time Analysts:&lt;/strong&gt; Monitor live performance and make intraday decisions on staffing, queue priorities and channel balance, keeping the operation fast, productive and efficient.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;BPO Performance team:&lt;/strong&gt; Builds strong day-to-day relationships with BPO team leads and ops managers, and drives performance on SLA, schedule adherence, quality and attrition through partnership rather than arm&#39;s-length oversight.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;strong&gt;You will…&lt;/strong&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead and develop the three teams, setting clear priorities and accountability for forecast accuracy, real-time responsiveness and BPO performance&lt;/li&gt;\n&lt;li&gt;Own the Manchester forecast and capacity plan, giving Operations and Finance a reliable view of headcount, hiring needs, attrition and cost&lt;/li&gt;\n&lt;li&gt;Ensure real-time analysts react quickly to live demand, and give them the data, authority and escalation routes to act&lt;/li&gt;\n&lt;li&gt;Drive BPO performance through your BPO Performance team, holding partners accountable for forecast adherence, schedule adherence, shrinkage and capacity commitments while building trusted relationships with their team leads and ops managers&lt;/li&gt;\n&lt;li&gt;Diagnose and help reduce attrition, absence and shrinkage across in-house and outsourced teams, working with Operations, HR and BPO leadership&lt;/li&gt;\n&lt;li&gt;Set the business direction for reducing cost to serve over the long term, identifying where AI and automation can improve forecasting, scheduling, real-time decisions and BPO reporting, and building the case for them&lt;/li&gt;\n&lt;li&gt;Partner with Product and Technology as the voice of workforce management, defining requirements and priorities for AI and self-serve tooling that gives frontline team managers, in-house and BPO, visibility of their team&#39;s performance and clear ways to act on it&lt;/li&gt;\n&lt;li&gt;Drive adoption and change management so new tools improve team performance in practice, and track their impact on productivity and cost to serve&lt;/li&gt;\n&lt;li&gt;Ensure consistent metric definitions and data quality across in-house and outsourced teams&lt;/li&gt;\n&lt;li&gt;Standardise planning processes, playbooks and reporting across in-house and outsourced teams where it drives consistency, while respecting site-specific differences&lt;/li&gt;\n&lt;li&gt;Analyse contact drivers, volume trends and seasonality, turning insight into planning decisions for Operations, Product and Policy&lt;/li&gt;\n&lt;li&gt;Act as the voice of workforce planning for Manchester to market GMs and senior stakeholders, representing the function at Weekly Business Reviews and senior forums&lt;/li&gt;\n&lt;li&gt;Participate in the 24/7 Leadership Team on-call rota&lt;/li&gt;\n&lt;li&gt;Shape functional strategy and set OKRs for workforce planning, real-time and BPO performance, growing the remit from directing your own team to leading leaders, in line with DoorDash&#39;s Team Management career framework&lt;/li&gt;\n&lt;li&gt;Grow and develop the managers and leads within your teams, building the next generation of people leaders&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;strong&gt;Skills and experience you&#39;ll need&lt;/strong&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Extensive workforce planning and management experience in a high-volume, consumer-facing contact centre, with strong forecasting, capacity modelling and real-time management skills in volatile, event-driven demand.&lt;/li&gt;\n&lt;li&gt;Proven ability to lead leaders across planning, real-time and vendor-facing teams. This includes shaping strategy and OKRs beyond your own team, and building a high-performing, engaged organisation.&lt;/li&gt;\n&lt;li&gt;Track record of planning across in-house and outsourced teams, holding BPO partners accountable through strong relationships at the team lead and ops manager level, and diagnosing and reducing attrition, absence and shrinkage in a large, multi-site operation.&lt;/li&gt;\n&lt;li&gt;Strong analytical and strategic capability, with the ability to turn data into clear recommendations, shape AI, automation and self-serve tooling requirements with Product and Technology to reduce cost to serve, and influence senior stakeholders such as GMs and leaders in Operations, Finance and Product.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;strong&gt;Why Join Us?&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;At Deliveroo, you’ll do work that matters, solving real-world problems in a three-sided marketplace that’s constantly evolving. We’re food lovers, problem solvers, community builders and more, brought together by a shared drive to make things better. Working here you can expect to:&lt;/p&gt;\n&lt;p&gt;🔧 Make a visible impact every day&lt;/p&gt;\n&lt;p&gt;Your work directly improves experiences for customers, partners and riders.&lt;/p&gt;\n&lt;p&gt;🌱 Learn fast in an entrepreneurial environment&lt;/p&gt;\n&lt;p&gt;Work close to the market with autonomy, pace and real responsibility.&lt;/p&gt;\n&lt;p&gt;🧠 Build a career, not just a role&lt;/p&gt;\n&lt;p&gt;Stretch yourself, develop new skills and grow as the business evolves.&lt;/p&gt;\n&lt;p&gt;🌎 Deliver together in an inclusive culture&lt;/p&gt;\n&lt;p&gt;Collaborative, values-driven teams that support how you work best.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;Diversity, Equity and Inclusion&lt;/strong&gt;&lt;br&gt;&lt;br&gt;At Deliveroo, we know that a great workplace reflects the world around us and that true diversity and inclusion make us stronger, more creative, and better at what we do. We’re committed to fostering an environment where everyone can do their best work and feel they belong.&lt;/p&gt;\n&lt;p&gt;We believe in equality of opportunity and welcome candidates from all backgrounds regardless of age, gender, ethnicity, disability, sexual orientation, gender identity, socio-economic background, religion, or belief.&lt;/p&gt;\n&lt;p&gt;If you have a disability or long-term health condition and need support to apply for one of our roles, or require any reasonable adjustments during the recruitment process, you’ll have the opportunity to let us know once you’ve submitted your application. We’ll share details on how to request support so we can ensure you have a fair and equitable experience.&lt;/p&gt;\n&lt;p&gt;If you’re excited about making a real impact in a fast-moving marketplace and growing your career alongside ambitious, supportive teams, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Deliveroo will process your personal information in accordance with our&amp;nbsp;&lt;span&gt;&lt;a href=&quot;https://careers.deliveroo.co.uk/privacy-policy/&quot; target=&quot;_blank&quot;&gt;Candidate Privacy Policy&lt;/a&gt;&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;&lt;br&gt;Beware of recruitment scams: DASH Brands will never ask you to pay money or share sensitive financial information during hiring — learn more about DASH Brands&#39; legitimate recruiting process at&lt;/em&gt; &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _2rkolb4i _ect4ttxp _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;http://careersatdoordash.com/recruitment-scam-awareness&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;careersatdoordash.com/recruitment-scam-awareness&lt;/em&gt;&lt;/a&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 351619,
+    "name": "SMB Hub",
+    "child_ids": [],
+    "parent_id": 390473
+   }
+  ],
+  "offices": [
+   {
+    "id": 373858,
+    "name": "Manchester, United Kingdom",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 408228
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

@@ -1,15 +1,17 @@
 // Language reasons in Customer Success pre-evaluator triage (Language
-// Eligibility Plan §3.6, §6; WP-L3). Synthetic opportunities otherwise
-// evaluated; the language facts are read from posting text by the
-// production readers. Both switch states; compatible never bypasses the
+// Eligibility Plan §3.6, §6; WP-L3). Opportunities otherwise evaluated; the
+// language facts are read by the production readers from authentic postings
+// (approved December 17, 2026; tests/fixtures/real-evidence/language/postings)
+// and a real French Welcome to the Jungle posting. Both switch states; compatible never bypasses the
 // other requirements; no profile or unassessed facts add nothing.
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { languageProfileSchema, type LanguageProfile } from "@ai-career/core";
 import { defineCustomerSuccessPreferences, customerSuccessTriageRulesVersion, languageReasons, triageCustomerSuccessOpportunity } from "@ai-career/customer-success";
 import { readLanguageFacts } from "@ai-career/normalization";
 import { suggestedConfirmableFields } from "../../apps/web/src/components/confirmed-facts/suggested-fields";
 import { reasonInfo } from "../../apps/web/src/server/needs-review-diagnostic";
+import { collectPosting, postingById } from "../support/authentic-postings";
 
 const preferences = defineCustomerSuccessPreferences({
   salary: { currency: "USD", passMinimum: 60_000, reviewMinimum: 55_000, substantiallyLowerCostCountries: [] },
@@ -37,11 +39,14 @@ const alex: LanguageProfile = languageProfileSchema.parse({
 const switchesOff: LanguageProfile = { ...alex, rejectUnsupportedJdLanguage: false, rejectUnmetMandatory: false };
 const eligibility = { authorizedRegions: ["US"], citizenshipRegions: ["US"] };
 
-const BASE = `About the role
-You will own onboarding, adoption and retention for a portfolio of mid-market customers, run quarterly business reviews and partner with Sales on expansion.
-
-Requirements
-At least three years of experience in B2B SaaS customer success.`;
+// Deliveroo (no language qualification), GitLab (Fluent French), N26 (German
+// and English), HelloFresh (German a bonus), Adyen (English required, Japanese
+// or Mandarin a strong plus), Contentful (German-speaking role, German listed
+// as nice to have), GitLab (Portuguese required for Brazil-focused roles).
+const postings: Record<string, string> = {};
+beforeAll(async () => {
+  for (const id of ["8463517", "8937803002", "8200510", "8102697", "8241913", "8197219", "8971670002"]) postings[id] = (await collectPosting(postingById(id))).description;
+});
 const french = readFileSync("tests/fixtures/real-evidence/language/wttj-fr-93cde265.txt", "utf8");
 const triage = (text: string, profile: LanguageProfile | null, opportunity: Partial<Opportunity> = {}) => {
   const facts = readLanguageFacts({ description: text, observedAt: null });
@@ -55,26 +60,27 @@ const triage = (text: string, profile: LanguageProfile | null, opportunity: Part
 
 describe("language reasons in triage, both switch states", () => {
   const cases: Array<[string, string, "EVALUATE" | "NEEDS_REVIEW" | "REJECT", "EVALUATE" | "NEEDS_REVIEW" | "REJECT"]> = [
-    ["English JD, no requirements", BASE, "EVALUATE", "EVALUATE"],
-    ["French-only JD (real)", french, "REJECT", "NEEDS_REVIEW"],
-    ["Fluent German required", `${BASE}\nFluent German required.`, "REJECT", "NEEDS_REVIEW"],
-    ["English and German required", `${BASE}\nEnglish and German are required.`, "REJECT", "NEEDS_REVIEW"],
-    ["German preferred", `${BASE}\nGerman is preferred.`, "EVALUATE", "EVALUATE"],
-    ["English or German required", `${BASE}\nEnglish or German is required.`, "EVALUATE", "EVALUATE"],
-    ["Ambiguous mandatory requirement", `${BASE}\nKnowledge of German may be required.`, "NEEDS_REVIEW", "NEEDS_REVIEW"],
-    // Policy of December 15, 2026: a conditional requirement is evaluated as
-    // stated (reject, or review with the reject switch off).
-    ["Conditional requirement, unmet", `${BASE}\nIf assigned to the DACH region, fluent German is required.`, "REJECT", "NEEDS_REVIEW"],
+    ["English JD, no language qualification (Deliveroo 8463517)", "8463517", "EVALUATE", "EVALUATE"],
+    ["French-only JD (real)", "french", "REJECT", "NEEDS_REVIEW"],
+    ["Fluent French required (GitLab 8937803002)", "8937803002", "REJECT", "NEEDS_REVIEW"],
+    ["German and English required (N26 8200510)", "8200510", "REJECT", "NEEDS_REVIEW"],
+    ["German a bonus (HelloFresh 8102697)", "8102697", "EVALUATE", "EVALUATE"],
+    ["English required, other languages a strong plus (Adyen 8241913)", "8241913", "EVALUATE", "EVALUATE"],
+    ["German-speaking role without a stated strength (Contentful 8197219)", "8197219", "NEEDS_REVIEW", "NEEDS_REVIEW"],
+    // Policy of December 15, 2026: a requirement stated for some assignments
+    // is evaluated as stated (reject, or review with the reject switch off).
+    ["Portuguese required for Brazil-focused roles (GitLab 8971670002)", "8971670002", "REJECT", "NEEDS_REVIEW"],
   ];
-  it.each(cases)("%s", (_name, text, on, off) => {
-    expect(triage(text, alex).outcome).toBe(on);
-    expect(triage(text, switchesOff).outcome).toBe(off);
+  const textOf = (key: string) => (key === "french" ? french : postings[key]!);
+  it.each(cases)("%s", (_name, key, on, off) => {
+    expect(triage(textOf(key), alex).outcome).toBe(on);
+    expect(triage(textOf(key), switchesOff).outcome).toBe(off);
   });
 
   it("names the field, the language and the disposition in each reason", () => {
-    const reasons = triage(`${BASE}\nFluent German required.`, alex).reasons;
+    const reasons = triage(postings["8937803002"]!, alex).reasons;
     expect(reasons).toEqual([
-      expect.objectContaining({ code: "language-requirement-unmet", fields: ["languageRequirements"], disposition: "REJECT", message: expect.stringContaining("German") }),
+      expect.objectContaining({ code: "language-requirement-unmet", fields: ["languageRequirements"], disposition: "REJECT", message: expect.stringContaining("French") }),
     ]);
     expect(triage(french, alex).reasons.map((reason) => reason.code)).toEqual(["language-jd-unsupported"]);
   });
@@ -84,11 +90,11 @@ describe("language reasons in triage, both switch states", () => {
     expect(triageCustomerSuccessOpportunity({ opportunity: base, preferences, eligibility, language: { jdLanguage: {}, languageRequirements: {}, profile: alex } })).toEqual({ outcome: "EVALUATE", reasons: [] });
     expect(triageCustomerSuccessOpportunity({ opportunity: base, preferences, eligibility })).toEqual({ outcome: "EVALUATE", reasons: [] });
     expect(languageReasons(null)).toEqual([]);
-    const held = triage(BASE, alex, { residencyRequirement: null, residencyRegions: [], location: "Austin, TX" });
+    const held = triage(postings["8463517"]!, alex, { residencyRequirement: null, residencyRegions: [], location: "Austin, TX" });
     expect(held.outcome).toBe("NEEDS_REVIEW");
     expect(held.reasons.some((reason) => reason.code.startsWith("language-"))).toBe(false);
     // A language REJECT joins the other reasons; it never hides them.
-    const both = triage(`${BASE}\nFluent German required.`, alex, { residencyRequirement: null, residencyRegions: [], location: "Austin, TX" });
+    const both = triage(postings["8937803002"]!, alex, { residencyRequirement: null, residencyRegions: [], location: "Austin, TX" });
     expect(both.outcome).toBe("REJECT");
     expect(both.reasons.map((reason) => reason.code)).toEqual(expect.arrayContaining(["residency-unknown", "language-requirement-unmet"]));
   });

@@ -6,7 +6,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   applyConfirmedFacts,
   confirmedFactInputSchema,
@@ -16,6 +16,7 @@ import {
   type LanguageProfile,
 } from "@ai-career/core";
 import { readLanguageFacts } from "@ai-career/normalization";
+import { collectPosting, postingById } from "../support/authentic-postings";
 
 const { router } = vi.hoisted(() => ({ router: { push: vi.fn(), refresh: vi.fn() } }));
 vi.mock("../../apps/web/node_modules/next/navigation.js", () => ({ useRouter: () => router }));
@@ -165,36 +166,33 @@ describe("Work eligibility → Languages (§3.7)", () => {
   });
 });
 
+// Authentic postings (approved December 17, 2026): GitLab 8985068002 (no
+// language qualification), N26 8200510 (German and English required, French,
+// Spanish or Italian a plus), Deliveroo 8330909 (complete French posting) and
+// trivago 8937853002 (German at C1 required) and HelloFresh 8333099 (English
+// required, other European languages a plus).
+const authentic: Record<string, string> = {};
+beforeAll(async () => {
+  for (const id of ["8985068002", "8200510", "8330909", "8937853002", "8333099"]) authentic[id] = (await collectPosting(postingById(id))).description;
+});
+
 describe("opportunity page renderings (§3.7)", () => {
   it("distinguishes Not assessed from any assessed value", () => {
     expect(formatJdLanguage({})).toBe("Not assessed");
     expect(formatLanguageRequirements({})).toBe("Not assessed");
-    const english = readLanguageFacts({
-      description:
-        "About the role\nYou will onboard and support our customers, run business reviews and drive renewals across a portfolio of mid-market accounts.\n\nRequirements\n3+ years of experience in customer success at a SaaS company. Excellent written and spoken communication skills.",
-      observedAt: null,
-    });
+    const english = readLanguageFacts({ description: authentic["8985068002"]!, observedAt: null });
     expect(formatJdLanguage(english.jdLanguage)).toMatch(/^English \(complete version/);
     expect(formatLanguageRequirements(english.languageRequirements)).toBe("None stated");
   });
 
-  it("renders the nested L1 example without flattening", () => {
-    const facts = readLanguageFacts({
-      description:
-        "About the role\nYou will manage a portfolio of enterprise customers and lead their onboarding and adoption programs.\n\nRequirements\nNative English and written French at B2 level are required, or professional German is accepted instead of French.\n3+ years of customer success experience.",
-      observedAt: null,
-    });
+  it("renders nested requirements without flattening", () => {
+    const facts = readLanguageFacts({ description: authentic["8200510"]!, observedAt: null });
     const text = formatLanguageRequirements(facts.languageRequirements);
-    expect(text).toContain("English (required, native)");
-    expect(text).toMatch(/French \(required, [^)]*B2[^)]*written\) or German/);
+    expect(text).toContain("(German (required, fluent, written and spoken) and English (required, fluent, written and spoken)) and (French (preferred) or Spanish (preferred) or Italian (preferred))");
   });
 
   it("states a rejection or a review with its reasons; compatible and not configured show nothing", () => {
-    const french = readLanguageFacts({
-      description:
-        "À propos du poste\nVous accompagnez nos clients dans l'adoption de notre plateforme, pilotez les renouvellements et animez les revues d'activité.\n\nProfil recherché\nAu moins trois ans d'expérience en customer success dans une entreprise SaaS, excellent relationnel.",
-      observedAt: null,
-    });
+    const french = readLanguageFacts({ description: authentic["8330909"]!, observedAt: null });
     const reject = languageEligibility({ jdLanguage: french.jdLanguage, languageRequirements: french.languageRequirements, profile: alex });
     const html = renderToStaticMarkup(<LanguageEligibilityNote result={reject} />);
     expect(html).toContain("Outside your language preferences.");
@@ -250,7 +248,7 @@ describe("confirmed language facts (§3.4)", () => {
   it("suggests from the stored description on request and persists nothing", async () => {
     const store = { list: vi.fn(async () => []), history: vi.fn(async () => []), save: vi.fn(), revoke: vi.fn() };
     const input = vi.fn(async (id: string) =>
-      id === opportunityId ? { description: "Requirements\nFluent German is required for this customer success role. You will manage onboarding for enterprise accounts.", postingLanguage: "en", observedAt: new Date() } : null,
+      id === opportunityId ? { description: authentic["8937853002"]!, postingLanguage: "en", observedAt: new Date() } : null,
     );
     const handlers = createConfirmedFactHandlers({ store, captured: async () => captured, reassess: async () => null, languageSuggestionInput: input });
     const response = await handlers.languageSuggestion(opportunityId);
@@ -291,24 +289,32 @@ describe("Add missing information → languages", () => {
   it("fills requirement rows from a lossless suggestion and confirms them", async () => {
     render(["languageRequirements"]);
     await click("Add missing information");
-    const facts = readLanguageFacts({ description: "Requirements\nGerman at C1 level is required. You will support enterprise customers through onboarding.", observedAt: null });
+    // HelloFresh 8333099: "Language: English, other European languages considered a plus (German, Dutch, French, Spanish, Italian)".
+    const facts = readLanguageFacts({ description: authentic["8333099"]!, observedAt: null });
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, persisted: false })));
     await click("Suggest from the job description");
     expect(fetchMock.mock.calls[0]![0]).toBe(`/api/opportunities/${opportunityId}/language-suggestion`);
     expect(container.querySelector("[role=status]")!.textContent).toContain("nothing is saved until you confirm");
     const row = container.querySelector(".language-requirement-row")!;
-    expect(row.querySelector<HTMLSelectElement>("select")!.value).toBe("de");
+    expect(row.querySelector<HTMLSelectElement>("select")!.value).toBe("en");
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ facts: [], history: [], triage: null })));
     await click("Save and re-run triage");
     const body = JSON.parse(String((fetchMock.mock.calls[1]![1] as RequestInit).body));
     expect(body.fieldName).toBe("languageRequirements");
-    expect(body.value).toEqual({ none: false, requirements: [{ language: "de", strength: "REQUIRED", native: false, proficiency: { scale: "CEFR", level: "C1" }, modality: "ANY" }] });
+    expect(body.value).toEqual({
+      none: false,
+      requirements: [
+        { language: "en", strength: "REQUIRED", native: false, proficiency: null, modality: "ANY" },
+        ...["de", "nl", "fr", "es", "it"].map((language) => ({ language, strength: "PREFERRED", native: false, proficiency: null, modality: "ANY" })),
+      ],
+    });
   });
 
   it("confirms nested alternatives as read instead of flattening them", async () => {
     render(["languageRequirements"]);
     await click("Add missing information");
-    const facts = readLanguageFacts({ description: "Requirements\nFluent English or German is required for this customer-facing role. You will run onboarding for enterprise accounts.", observedAt: null });
+    // N26 8200510: German and English required; French, Spanish or Italian a plus.
+    const facts = readLanguageFacts({ description: authentic["8200510"]!, observedAt: null });
     expect(facts.languageRequirements.expression?.type).not.toBe("UNCERTAIN");
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, persisted: false })));
     await click("Suggest from the job description");

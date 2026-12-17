@@ -1,0 +1,99 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Senior Talent Acquisition Partner (all genders)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8442091?gh_jid=8442091",
+ "sourceJobId": "8442091",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Polish market and Polish contract structures: no language qualification.",
+ "languageWording": [
+  "Navigating a competitive Polish market, you will execute targeted sourcing strategies to engage high-caliber professionals and introduce them to our engineering culture.",
+  "- Proven track record of successfully hiring software developers and technical talent specifically within the Polish marketplace.",
+  "- Strong negotiation capabilities alongside an understanding of Polish business contract structures and regional market laws."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [
+   "pl"
+  ],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+pl": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8442091?gh_jid=8442091",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3649843,
+  "location": {
+   "name": "Warszawa, Masovian Voivodeship, Poland"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Poland"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "05 - Experienced Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8442091,
+  "updated_at": "2026-12-10T05:25:13-05:00",
+  "requisition_id": "JR107159",
+  "title": "Senior Talent Acquisition Partner (all genders)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-12-10T05:12:55-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;strong&gt;The role&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;As part of our global recruitment team, you will dive directly into our high-priority Warsaw hub to accelerate our tech transformation. Over a focused &lt;strong&gt;6-month contract&lt;/strong&gt;, you will own full-cycle recruitment for complex engineering roles, matching top-tier software and data talent with our specialized squads. Navigating a competitive Polish market, you will execute targeted sourcing strategies to engage high-caliber professionals and introduce them to our engineering culture. Acting as a trusted partner to tech leaders, you will use local market insights to optimize pipelines and drive immediate hiring velocity for critical openings.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead full-cycle recruitment processes for specialized software engineering, and data science disciplines within our expanding Warsaw hub.&lt;/li&gt;\n&lt;li&gt;Partner closely with Engineering Managers and Directors to align on role capabilities, establish accurate scorecard metrics, and drive efficient hiring decisions.&lt;/li&gt;\n&lt;li&gt;Build robust, diverse candidate pipelines using highly creative sourcing methodologies across specialized platforms, local networks, and technical communities.&lt;/li&gt;\n&lt;li&gt;Master localized compensation models, including standard employment schemes and B2B contracts, to guide candidates seamlessly through final negotiation stages.&lt;/li&gt;\n&lt;li&gt;Manage a transparent, communicative candidate experience from initial outreach down to offer extension, ensuring high satisfaction regardless of the application outcome.&lt;/li&gt;\n&lt;li&gt;Leverage data tracking and recruitment analytics to proactively surface funnel blockers and optimize pass-through rates with your hiring stakeholders.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll bring&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Proven track record of successfully hiring software developers and technical talent specifically within the Polish marketplace.&lt;/li&gt;\n&lt;li&gt;Advanced expertise in passive talent identification, mapping engineering environments, and utilizing deep sourcing tools beyond traditional channels.&lt;/li&gt;\n&lt;li&gt;Outstanding communication skills that allow you to articulate complex organizational values, influence senior stakeholders, and advocate effectively for candidates.&lt;/li&gt;\n&lt;li&gt;Strong negotiation capabilities alongside an understanding of Polish business contract structures and regional market laws.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Agility to adapt quickly to evolving global tech hiring frameworks and roll out standardized workflow changes autonomously.&lt;/li&gt;\n&lt;li&gt;Experience in employer branding and organizing local events is a plus.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Above all, we are looking for people who will make HelloFresh better. We believe there are many different ways of developing skills and we love diverse experiences! So even if you don’t “tick all the boxes” but think you’d thrive in this role, we would really like to learn more about&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What we offer&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Health - You are covered by private health insurance through Luxmed&lt;/li&gt;\n&lt;li&gt;Hybrid Working Schedule - We work in-office 3 days a week to align on goals, with flexible hours to support work-life balance and personal needs&lt;/li&gt;\n&lt;li&gt;Holidays - You receive 26 days of paid vacation each year, providing you time to rest and recharge&lt;/li&gt;\n&lt;li&gt;Learning and Development - An annual Learning &amp;amp; Development budget and a Mentoring Program to support your ongoing professional growth&lt;/li&gt;\n&lt;li&gt;Employee Referral Program - Our team members can participate in our internal employee referral program and receive a bonus for recommending successful candidates to open roles&lt;/li&gt;\n&lt;li&gt;Daily Comforts - Free coffee, drinks, and fresh fruit are available to keep you refreshed throughout the day&lt;/li&gt;\n&lt;li&gt;Physical Wellbeing - Subsidized Multisport membership that gives you access to thousands of sports and wellness facilities, including gyms, swimming pools, and fitness classes across the country, with various card options to suit different needs.&lt;/li&gt;\n&lt;li&gt;Employees are eligible for a reimbursement of up to PLN 250 toward the purchase of corrective glasses or contact lenses once every two years. This benefit is contingent upon a recommendation for corrective eyewear being explicitly stated on the medical certificate issued during your occupational health examination.&lt;/li&gt;\n&lt;li&gt;Retirement - Subsidized PPK Scheme&lt;/li&gt;\n&lt;li&gt;Employees will be paid a lump sum to cover the anticipated costs of electricity and necessary access to telecommunications lines. The Lump Sum shall be paid in the amount of PLN 50 monthly.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Are you up for the challenge?&lt;/strong&gt;&lt;/h2&gt;\n&lt;p style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Please submit your complete application below including your salary expectations and earliest starting date.&lt;/span&gt;&lt;/p&gt;\n&lt;p style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;After submitting an application our team will review this and get back to you within 5 business days.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 7475,
+    "name": "People",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 327322,
+    "name": "Warszawa, Masovian Voivodeship, Poland",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 254736
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

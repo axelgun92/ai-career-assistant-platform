@@ -10,7 +10,6 @@
 // and evidence source labels, raw payloads, hashes, confidence numbers) are
 // excluded and the structured case is asserted separately. Page transport
 // itself is covered by the existing Mode A / Mode B parity suites.
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   extensionCaptureSchema,
@@ -25,6 +24,7 @@ import { customerSuccessDiscoveryConfiguration } from "@ai-career/customer-succe
 import { createManualOpportunityNormalizer, createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
 import { capturedListing } from "../../apps/web/src/server/extension-capture";
 import { collectFixture, type FixtureAdapterKey } from "../support/adapter-fixture-harness";
+import { collectPosting, postingById } from "../support/authentic-postings";
 
 const alex = languageProfileSchema.parse({
   schemaVersion: 2,
@@ -35,24 +35,23 @@ const alex = languageProfileSchema.parse({
 });
 const retrieved = createRetrievedOpportunityNormalizer();
 const manual = createManualOpportunityNormalizer();
-const constructed = JSON.parse(readFileSync("tests/fixtures/synthetic/language/constructed.json", "utf8")) as Record<string, string>;
-const BASE = `About the role
-You will own onboarding, adoption and retention for a portfolio of mid-market customers, run quarterly business reviews and partner with Sales on expansion.
-
-Requirements
-At least three years of experience in B2B SaaS customer success.`;
-
-// Real French posting, English with a mandatory and an alternative
-// requirement, a conditional assignment, and a complete bilingual posting.
-const postings: Record<string, { text: string; status: string }> = {
-  frenchReal: { text: readFileSync("tests/fixtures/real-evidence/language/wttj-fr-93cde265.txt", "utf8"), status: "REJECT" },
-  germanRequired: { text: `${BASE}\nFluent German required.`, status: "REJECT" },
-  englishOrGerman: { text: `${BASE}\nEnglish or German is required.`, status: "COMPATIBLE" },
-  // Policy of December 15, 2026: the conditional requirement rejects an
-  // applicant without German, on every path.
-  conditional: { text: `${BASE}\nIf assigned to the DACH region, fluent German is required.`, status: "REJECT" },
-  bilingual: { text: `${constructed.en_short_real}\n\n${constructed.fr_short_translation}`, status: "COMPATIBLE" },
+// Authentic postings (tests/fixtures/real-evidence/language/postings): the
+// description each employer's API delivered, unchanged. A complete French
+// posting, mandatory requirements (with a parenthetical member), an English
+// requirement with stated preferences, a qualification stated for some
+// assignments ("Portuguese required for Brazil-focused roles"; kept whatever
+// the circumstance, December 15, 2026), a posting whose only language word is
+// "Bilingual", and a complete French and English bilingual posting.
+const postings: Record<string, { id: string; status: string }> = {
+  frenchComplete: { id: "8330909", status: "REJECT" },
+  germanRequired: { id: "8200510", status: "REJECT" },
+  germanParenthetical: { id: "8242571", status: "REJECT" },
+  englishWithPreferences: { id: "8241913", status: "COMPATIBLE" },
+  statedForSomeAssignments: { id: "8971670002", status: "REJECT" },
+  bilingualWordOnly: { id: "8463517", status: "COMPATIBLE" },
+  bilingualComplete: { id: "8b3a31e4", status: "COMPATIBLE" },
 };
+const textOf = async (id: string) => (await collectPosting(postingById(id))).description;
 
 type Path = "API" | "FEED" | "EMBEDDED" | "PUBLIC" | "EXT_A" | "EXT_B" | "MANUAL" | "PASTE";
 const adapterPaths: Array<[FixtureAdapterKey, Path]> = [
@@ -136,34 +135,36 @@ function manualRaw(text: string): RawOpportunity {
 
 describe("language facts are identical on every path (§7)", () => {
   for (const [name, posting] of Object.entries(postings)) {
-    it(`${name}: ${posting.status} on every path`, async () => {
-      const reference = await projection(manualRaw(posting.text), manual);
+    it(`${name} (${posting.id}): ${posting.status} on every path`, async () => {
+      const text = await textOf(posting.id);
+      const reference = await projection(manualRaw(text), manual);
       expect(reference.eligibility.status).toBe(posting.status);
 
       for (const [key, path] of adapterPaths) {
         // coverage: greenhouse.API.jdLanguage.PATH_INTEGRATION, greenhouse.API.languageRequirements.PATH_INTEGRATION, lever.API.jdLanguage.PATH_INTEGRATION, lever.API.languageRequirements.PATH_INTEGRATION, ashby.API.jdLanguage.PATH_INTEGRATION, ashby.API.languageRequirements.PATH_INTEGRATION, smartrecruiters.API.jdLanguage.PATH_INTEGRATION, smartrecruiters.API.languageRequirements.PATH_INTEGRATION, workable.API.jdLanguage.PATH_INTEGRATION, workable.API.languageRequirements.PATH_INTEGRATION, remote-ok.API.jdLanguage.PATH_INTEGRATION, remote-ok.API.languageRequirements.PATH_INTEGRATION, himalayas.API.jdLanguage.PATH_INTEGRATION, himalayas.API.languageRequirements.PATH_INTEGRATION, working-nomads.API.jdLanguage.PATH_INTEGRATION, working-nomads.API.languageRequirements.PATH_INTEGRATION, we-work-remotely.FEED.jdLanguage.PATH_INTEGRATION, we-work-remotely.FEED.languageRequirements.PATH_INTEGRATION, wellfound.EMBEDDED.jdLanguage.PATH_INTEGRATION, wellfound.EMBEDDED.languageRequirements.PATH_INTEGRATION, workday.PUBLIC.jdLanguage.PATH_INTEGRATION, workday.PUBLIC.languageRequirements.PATH_INTEGRATION
-        expect(await projection(await adapterRaw(key, posting.text)), `${key} ${path}`).toEqual(reference);
+        expect(await projection(await adapterRaw(key, text)), `${key} ${path}`).toEqual(reference);
       }
       for (const site of Object.keys(pageUrls)) {
         // coverage: greenhouse.EXT_A.jdLanguage.PATH_INTEGRATION, greenhouse.EXT_A.languageRequirements.PATH_INTEGRATION, lever.EXT_A.jdLanguage.PATH_INTEGRATION, lever.EXT_A.languageRequirements.PATH_INTEGRATION, ashby.EXT_A.jdLanguage.PATH_INTEGRATION, ashby.EXT_A.languageRequirements.PATH_INTEGRATION, smartrecruiters.EXT_A.jdLanguage.PATH_INTEGRATION, smartrecruiters.EXT_A.languageRequirements.PATH_INTEGRATION, workday.EXT_A.jdLanguage.PATH_INTEGRATION, workday.EXT_A.languageRequirements.PATH_INTEGRATION, workable.EXT_A.jdLanguage.PATH_INTEGRATION, workable.EXT_A.languageRequirements.PATH_INTEGRATION, wellfound.EXT_A.jdLanguage.PATH_INTEGRATION, wellfound.EXT_A.languageRequirements.PATH_INTEGRATION, remote-ok.EXT_A.jdLanguage.PATH_INTEGRATION, remote-ok.EXT_A.languageRequirements.PATH_INTEGRATION, we-work-remotely.EXT_A.jdLanguage.PATH_INTEGRATION, we-work-remotely.EXT_A.languageRequirements.PATH_INTEGRATION, himalayas.EXT_A.jdLanguage.PATH_INTEGRATION, himalayas.EXT_A.languageRequirements.PATH_INTEGRATION, working-nomads.EXT_A.jdLanguage.PATH_INTEGRATION, working-nomads.EXT_A.languageRequirements.PATH_INTEGRATION, linkedin.EXT_A.jdLanguage.PATH_INTEGRATION, linkedin.EXT_A.languageRequirements.PATH_INTEGRATION, welcome-to-the-jungle.EXT_A.jdLanguage.PATH_INTEGRATION, welcome-to-the-jungle.EXT_A.languageRequirements.PATH_INTEGRATION
-        expect(await projection(extensionRaw(site, posting.text, "single")), `${site} Mode A`).toEqual(reference);
+        expect(await projection(extensionRaw(site, text, "single")), `${site} Mode A`).toEqual(reference);
       }
       for (const site of ["linkedin", "welcome-to-the-jungle"]) {
         // coverage: linkedin.EXT_B.jdLanguage.PATH_INTEGRATION, linkedin.EXT_B.languageRequirements.PATH_INTEGRATION, welcome-to-the-jungle.EXT_B.jdLanguage.PATH_INTEGRATION, welcome-to-the-jungle.EXT_B.languageRequirements.PATH_INTEGRATION
-        expect(await projection(extensionRaw(site, posting.text, "batch")), `${site} Mode B`).toEqual(reference);
+        expect(await projection(extensionRaw(site, text, "batch")), `${site} Mode B`).toEqual(reference);
       }
       // coverage: manual.MANUAL.jdLanguage.PATH_INTEGRATION, manual.MANUAL.languageRequirements.PATH_INTEGRATION, manual.PASTE.jdLanguage.PATH_INTEGRATION, manual.PASTE.languageRequirements.PATH_INTEGRATION, *.*.eligibility:language.SEMANTIC_PARITY
-      expect(await projection(manualRaw(`Customer Success Manager\nParityco\n\n${posting.text}`), manual), "pasted posting").toEqual(reference);
+      expect(await projection(manualRaw(`Customer Success Manager\nParityco\n\n${text}`), manual), "pasted posting").toEqual(reference);
     });
   }
 
   it("the structured posting language is the one legitimate difference: corroboration on agreement, Review on disagreement", async () => {
-    const [listing] = await collectFixture("greenhouse");
-    const english = await retrieved.normalize({ ...listing!, description: postings.germanRequired!.text });
+    // Contentful tags its English posting "en"; HelloFresh tags its complete
+    // Dutch posting "en" too (both authentic Greenhouse records).
+    const english = await retrieved.normalize(await collectPosting(postingById("8301092")));
     expect(english.opportunity.jdLanguage).toMatchObject({ structuredPostingLanguage: "en", structuredDisagreement: false });
-    const french = await retrieved.normalize({ ...listing!, description: postings.frenchReal!.text });
-    expect(french.opportunity.jdLanguage).toMatchObject({ structuredPostingLanguage: "en", structuredDisagreement: true });
-    const result = languageEligibility({ jdLanguage: french.opportunity.jdLanguage, languageRequirements: french.opportunity.languageRequirements, profile: alex });
+    const dutch = await retrieved.normalize(await collectPosting(postingById("8428914")));
+    expect(dutch.opportunity.jdLanguage).toMatchObject({ structuredPostingLanguage: "en", structuredDisagreement: true });
+    const result = languageEligibility({ jdLanguage: dutch.opportunity.jdLanguage, languageRequirements: dutch.opportunity.languageRequirements, profile: alex });
     expect(result.status).toBe("REVIEW");
   });
 });

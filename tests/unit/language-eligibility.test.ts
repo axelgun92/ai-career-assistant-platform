@@ -125,6 +125,8 @@ describe("recursive evaluation (§5.4)", () => {
     expect(result(all(leaf("de", "REQUIRED"), uncertain()))).toBe("UNMET");
     expect(result(all(leaf("en", "REQUIRED"), uncertain()))).toBe("UNCERTAIN");
     expect(result(uncertain(leaf("en", "REQUIRED"), leaf("en", "PREFERRED")))).toBe("MET");
+    // A conflicting reading (required and preferred for one language) is never bypassed.
+    // coverage: *.*.languageRequirements.CONFLICT
     expect(result(uncertain(leaf("de", "REQUIRED"), leaf("de", "PREFERRED")))).toBe("UNCERTAIN");
     expect(result(any(leaf("de", "REQUIRED"), leaf("fr", "REQUIRED")))).toBe("UNMET");
     expect(result(any(leaf("de", "PREFERRED"), leaf("fr", "REQUIRED")))).toBe("UNMET");
@@ -258,56 +260,17 @@ describe("requirement eligibility (§6.2)", () => {
   });
 });
 
-describe("outcomes with your profile, end to end from posting text (§6.4)", () => {
-  const BASE = `About the role
-Acme helps finance teams close their books faster, and we are looking for a Customer Success Manager to join our growing European team in a fully remote position.
-You will own onboarding, adoption and retention for a portfolio of mid-market customers, run quarterly business reviews and partner with Sales on expansion.
-
-Requirements
-At least three years of experience in B2B SaaS customer success.`;
-  const constructed = JSON.parse(readFileSync("tests/fixtures/synthetic/language/constructed.json", "utf8")) as Record<string, string>;
+// The §6.4 outcomes from posting text are verified on authentic postings in
+// tests/unit/language-authentic-postings.test.ts (approved December 17, 2026;
+// the invented-sentence rows were retired and remain in the repository
+// history).
+describe("outcomes with your profile, from a real French posting", () => {
   const decide = (text: string, profile = alex) => {
     const facts = detectJdLanguages(text);
     const evaluation = languageEligibility({ jdLanguage: facts, languageRequirements: readLanguageRequirements(text, facts), profile });
     return evaluation.status;
   };
-  const withLine = (line: string) => `${BASE}\n${line}`;
   const french = readFileSync("tests/fixtures/real-evidence/language/wttj-fr-93cde265.txt", "utf8");
-  const cases: Array<[string, string, string]> = [
-    ["English JD from a German or Polish company", withLine("We are headquartered in Warsaw, Poland."), "COMPATIBLE"],
-    ["French-only JD (real)", french, "REJECT"],
-    ["Fluent German required", withLine("Fluent German required."), "REJECT"],
-    ["French B2 required", withLine("French at B2 level or above is required."), "REJECT"],
-    ["German preferred", withLine("German is preferred."), "COMPATIBLE"],
-    ["Dutch a plus", withLine("Dutch is a plus."), "COMPATIBLE"],
-    ["English required + Polish desirable", withLine("English is required; Polish is desirable."), "COMPATIBLE"],
-    ["English or German required", withLine("English or German is required."), "COMPATIBLE"],
-    ["Fluent English required, German a plus", withLine("Fluent English required, German a plus."), "COMPATIBLE"],
-    ["English and German required", withLine("English and German are required."), "REJECT"],
-    ["No requirements", BASE, "COMPATIBLE"],
-    ["Ambiguous mandatory requirement (no strength stated)", `${BASE}\n\nAdditional information\nGerman language skills.`, "REVIEW"],
-    ["Ambiguous mandatory requirement (hedged)", withLine("Knowledge of German may be required."), "REVIEW"],
-    ["English JD with foreign boilerplate", `${BASE}\n\n${constructed.de_eeo}`, "COMPATIBLE"],
-    ["Must speak German to support assigned DACH customers", withLine("Must speak German to support assigned DACH customers."), "REJECT"],
-    // Superseded rev 2.1 rows (policy of December 15, 2026): an unmet
-    // mandatory requirement rejects whatever circumstance it names.
-    ["German for one of several optional market assignments", withLine("If assigned to the DACH region, fluent German is required."), "REJECT"],
-    ["German preferred when supporting DACH customers", withLine("German is preferred when supporting DACH customers."), "COMPATIBLE"],
-    ["Supporting German customers in English", withLine("You will support German customers in English."), "COMPATIBLE"],
-    ["Supporting customers throughout Germany", withLine("You will support customers throughout Germany."), "COMPATIBLE"],
-    ["Role working language German", withLine("All work in this position is conducted in German."), "REJECT"],
-    ["Company working language and headquarters", withLine("Our working language is English. Our headquarters are in Germany."), "COMPATIBLE"],
-    // Product owner, December 16, 2026 (supersedes R3): a language-speaking population served is not a requirement (was REJECT).
-    ["Support our German-speaking customers", withLine("Support our German-speaking customers."), "COMPATIBLE"],
-    ["Company serves German-speaking markets", withLine("Our company serves German-speaking markets."), "COMPATIBLE"],
-    ["Occasionally assigned German-speaking customers", withLine("You may occasionally be assigned German-speaking customers."), "COMPATIBLE"],
-  ];
-  for (const [name, text, expected] of cases) {
-    it(name, () => {
-      // coverage: *.*.eligibility:language.OUTCOMES_6_4
-      expect(decide(text)).toBe(expected);
-    });
-  }
 
   it("switch off: a French-only JD is reviewed, not rejected", () => {
     expect(decide(french, switchesOff)).toBe("REVIEW");

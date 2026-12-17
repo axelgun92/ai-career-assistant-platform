@@ -1,0 +1,211 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "deliveroo",
+ "employer": "Deliveroo ",
+ "title": "Field Based Business Development Executive (Mandarin Speaking) - South West",
+ "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8419508",
+ "sourceJobId": "8419508",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/deliveroo/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Fluency in Chinese Mandarin' and 'Professional command or working knowledge of Mandarin'. Engaging restaurants 'in Mandarin or Cantonese' is a duty; Chinese restaurant partners and the Chinese Category team are incidental.",
+ "languageWording": [
+  "Field Based Business Development Representative, Mandarin Speaking - South West",
+  "We’re looking for a Field Based Business Development Representative, Mandarin Speaking to join our South West team.",
+  "In this role, you’ll help us build relationships with new Chinese restaurant partners across Bristol and surrounding cities, improving our proposition for customers and identifying ways to continue our fast growth.",
+  "You’ll be joining the Chinese Category team.",
+  "The Chinese Category team works alongside our entire UKI Commercial teams to drive Deliveroo’s performance across local markets, focusing on signing the best cuisine selection and expanding our footprint within this high-growth sector.",
+  "- Drive regional restaurant acquisition: Map, prospect, pitch, and close high-value Chinese restaurant partners across Bristol and surrounding territories to expand our local marketplace selection.",
+  "- Execute strategic business development: Engage directly with independent restaurants in Mandarin or Cantonese via physical visits, phone calls, and social platforms to demonstrate the commercial value of Deliveroo’s technology.",
+  "- Language proficiency: Fluency in Chinese Mandarin with the ability to negotiate and build professional commercial partnerships.",
+  "- Additional language skills: Professional command or working knowledge of Mandarin."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "zh"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+zh": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8419508",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 3634170,
+  "location": {
+   "name": "Bristol, United Kingdom"
+  },
+  "metadata": [
+   {
+    "id": 875125,
+    "name": "Availability Date",
+    "value": "2026-11-26",
+    "value_type": "date"
+   },
+   {
+    "id": 875200,
+    "name": "Earliest Hire Date",
+    "value": "2026-11-26",
+    "value_type": "date"
+   },
+   {
+    "id": 170345,
+    "name": "Business Line",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 170346,
+    "name": "Market",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 172948,
+    "name": "Entity",
+    "value": "RooFoods Ltd",
+    "value_type": "single_select"
+   },
+   {
+    "id": 174556,
+    "name": "Job Family",
+    "value": "SMB Sales",
+    "value_type": "single_select"
+   },
+   {
+    "id": 1495483,
+    "name": "Engineering Discipline",
+    "value": null,
+    "value_type": "multi_select"
+   },
+   {
+    "id": 172717,
+    "name": "Job Location",
+    "value": "Bristol - Victoria St",
+    "value_type": "single_select"
+   },
+   {
+    "id": 875215,
+    "name": "Time Type",
+    "value": "Full time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 923113,
+    "name": "Hiring Manager with Job Title",
+    "value": "RSM - Chinese Category (Zi Ye) - Regional Sales Manager, UK&I (Mandarin Speaking)",
+    "value_type": "single_select"
+   },
+   {
+    "id": 172248,
+    "name": "Careers Page Sorting: Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 32781020,
+    "name": "US1 - Base Salary Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32794284,
+    "name": "US4 - Base Salary Band Minimum",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32794304,
+    "name": "US1 - Equity Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32796921,
+    "name": "USA: Pay Transparency Range",
+    "value": null,
+    "value_type": "currency_range"
+   },
+   {
+    "id": 33181307,
+    "name": "Canada: Pay Transparency Range",
+    "value": null,
+    "value_type": "currency_range"
+   },
+   {
+    "id": 40636812,
+    "name": "Umbrella Corp:",
+    "value": "Deliveroo",
+    "value_type": "single_select"
+   },
+   {
+    "id": 40689956,
+    "name": "Wolt: Careers Site Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 50331873,
+    "name": "Business Title",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 54550527,
+    "name": "Fountain HVH",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 54550663,
+    "name": "Fountain Opening ID",
+    "value": null,
+    "value_type": "short_text"
+   }
+  ],
+  "id": 8419508,
+  "updated_at": "2026-12-16T08:19:28-05:00",
+  "requisition_id": "2026.11252",
+  "title": "Field Based Business Development Executive (Mandarin Speaking) - South West",
+  "company_name": "Deliveroo ",
+  "first_published": "2026-11-27T06:18:29-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Our Global Structure&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;span style=&quot;font-size: 18pt;&quot;&gt;&lt;strong&gt;Field Based Business Development Representative, Mandarin Speaking - South West&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&lt;br&gt;Join us in our mission to transform the way people shop and eat, where impact, innovation, and growth drives everything we do. Our Commercial team sits at the centre of Deliveroo’s marketplace—shaping how we serve restaurants, grocers, and new verticals worldwide. From negotiating key partnerships to unlocking new revenue streams and crafting data-led growth strategies, we take on big challenges that move the business forward. If you thrive in fast-paced, commercial environments and want to influence the future of a global brand—this is the team for you.&lt;/p&gt;\n&lt;p&gt;We’re looking for a Field Based Business Development Representative, Mandarin Speaking to join our South West team. This is a hybrid role. In this role, you’ll help us build relationships with new Chinese restaurant partners across Bristol and surrounding cities, improving our proposition for customers and identifying ways to continue our fast growth.&lt;/p&gt;\n&lt;p&gt;Get to know our&lt;a href=&quot;https://careers.deliveroo.co.uk/the-commercial-team/&quot;&gt; Commercial&lt;/a&gt; team — what drives us, how we work, and what you can expect.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What You’ll Be Doing&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;You’ll be joining the Chinese Category team. The Chinese Category team works alongside our entire UKI Commercial teams to drive Deliveroo’s performance across local markets, focusing on signing the best cuisine selection and expanding our footprint within this high-growth sector.&lt;/p&gt;\n&lt;p&gt;Here’s what your day-to-day might look like:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Drive regional restaurant acquisition:&lt;/strong&gt; Map, prospect, pitch, and close high-value Chinese restaurant partners across Bristol and surrounding territories to expand our local marketplace selection.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Execute strategic business development:&lt;/strong&gt; Engage directly with independent restaurants in Mandarin or Cantonese via physical visits, phone calls, and social platforms to demonstrate the commercial value of Deliveroo’s technology.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Own the commercial onboarding journey:&lt;/strong&gt; Oversee the end-to-end partner onboarding process to ensure it is fast, efficient, and seamless for new partners.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Secure early partner success:&lt;/strong&gt; Actively support and monitor new restaurant performance within their first eight weeks on the platform to maximise their long-term growth.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Act as a local territory expert:&lt;/strong&gt; Build deep insight into the regional Asian culinary scene, travelling across Bristol and adjacent areas in the South West to identify key brands that local customers crave.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What You’ll Need to Thrive&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;strong&gt;Essential&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Language proficiency:&lt;/strong&gt; Fluency in Chinese Mandarin with the ability to negotiate and build professional commercial partnerships.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Proven new business acquisition:&lt;/strong&gt; Demonstrated sales experience with a track record of actively targeting new business and consistently delivering against demanding commercial targets.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Commercial negotiation skills:&lt;/strong&gt; Strong commercial acumen with the ability to handle negotiations, understand marketplace economics, and structure profitable, sustainable deals.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Autonomy and field-based resilience:&lt;/strong&gt; A self-motivated, tenacious approach with the ability to work independently and spend significant time out on the road meeting prospects.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Right to work:&lt;/strong&gt; Valid and current right to work in the United Kingdom.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Additional language skills:&lt;/strong&gt; Professional command or working knowledge of Mandarin.&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Mobility requirement:&lt;/strong&gt; &lt;em&gt;&lt;strong&gt;Possession of a valid UK driving licence and access to a personal vehicle to facilitate travel across surrounding regions.&lt;/strong&gt;&lt;/em&gt;&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Why Join Us?&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;At Deliveroo, you’ll do work that matters, solving real-world problems in a three-sided marketplace that’s constantly evolving.&lt;/p&gt;\n&lt;p&gt;We’re food lovers, problem solvers, community builders and more, brought together by a shared drive to make things better. Working here you can expect to:&lt;/p&gt;\n&lt;p&gt;🔧 &lt;strong&gt;Make a visible impact every day&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Your work directly improves experiences for customers, partners and riders.&lt;/p&gt;\n&lt;p&gt;🌱 &lt;strong&gt;Learn fast in an entrepreneurial environment&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Work close to the market with autonomy, pace and real responsibility.&lt;/p&gt;\n&lt;p&gt;🧠 &lt;strong&gt;Build a career, not just a role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Stretch yourself, develop new skills and grow as the business evolves.&lt;/p&gt;\n&lt;p&gt;🌎 &lt;strong&gt;Deliver together in an inclusive culture&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Collaborative, values-driven teams that support how you work best.&lt;/p&gt;\n&lt;p&gt;We aim to create a fair process that lets your skills shine—our interview typically includes 3-4 stages. Find more about how we hire&lt;a href=&quot;https://careers.deliveroo.co.uk/&quot;&gt; here&lt;/a&gt;.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;Diversity, Equity and Inclusion&lt;/strong&gt;&lt;br&gt;&lt;br&gt;At Deliveroo, we know that a great workplace reflects the world around us and that true diversity and inclusion make us stronger, more creative, and better at what we do. We’re committed to fostering an environment where everyone can do their best work and feel they belong.&lt;/p&gt;\n&lt;p&gt;We believe in equality of opportunity and welcome candidates from all backgrounds regardless of age, gender, ethnicity, disability, sexual orientation, gender identity, socio-economic background, religion, or belief.&lt;/p&gt;\n&lt;p&gt;If you have a disability or long-term health condition and need support to apply for one of our roles, or require any reasonable adjustments during the recruitment process, you’ll have the opportunity to let us know once you’ve submitted your application. We’ll share details on how to request support so we can ensure you have a fair and equitable experience.&lt;/p&gt;\n&lt;p&gt;If you’re excited about making a real impact in a fast-moving marketplace and growing your career alongside ambitious, supportive teams, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Deliveroo will process your personal information in accordance with our&amp;nbsp;&lt;span&gt;&lt;a href=&quot;https://careers.deliveroo.co.uk/privacy-policy/&quot; target=&quot;_blank&quot;&gt;Candidate Privacy Policy&lt;/a&gt;&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;&lt;br&gt;Beware of recruitment scams: DASH Brands will never ask you to pay money or share sensitive financial information during hiring — learn more about DASH Brands&#39; legitimate recruiting process at&lt;/em&gt; &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _2rkolb4i _ect4ttxp _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;http://careersatdoordash.com/recruitment-scam-awareness&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;careersatdoordash.com/recruitment-scam-awareness&lt;/em&gt;&lt;/a&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 351642,
+    "name": "Regional Growth - South England & Wales",
+    "child_ids": [],
+    "parent_id": 390475
+   }
+  ],
+  "offices": [
+   {
+    "id": 373859,
+    "name": "Bristol, United Kingdom",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 408228
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

@@ -26,6 +26,7 @@ import {
 import { createManualOpportunityNormalizer, createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
 import { createExtensionCaptureService } from "../../apps/web/src/server/extension-capture";
 import { collectFixture } from "../support/adapter-fixture-harness";
+import { collectPosting, postingById } from "../support/authentic-postings";
 import { createCleanup, database } from "../support/budget-integration";
 
 const cleanup = createCleanup();
@@ -43,15 +44,11 @@ const service = createExtensionCaptureService({
 const run = randomUUID().slice(0, 8);
 let pairing: { id: string; label: string; tokenHint: string; createdAt: Date; lastUsedAt: Date | null; revokedAt: Date | null };
 
-const body = (extra: string) =>
-  [
-    "About the role",
-    "You will own onboarding, adoption and renewals for a portfolio of mid-market SaaS customers and run quarterly business reviews.",
-    "Requirements",
-    "3+ years of customer success experience at a SaaS company.",
-    extra,
-    `Reference ${run}.`,
-  ].join("\n\n");
+// Authentic postings (approved December 17, 2026), each as its employer's API
+// delivered it: Contentful's "Fluent Dutch language skills", Deliveroo and
+// GitLab postings with no language qualification, Contentsquare's Japan
+// posting ("English is not essential"), and Adyen's "Spanish is a plus".
+const text = async (id: string) => (await collectPosting(postingById(id))).description;
 
 async function capture(pageUrl: string, description: string) {
   clock.now = new Date(clock.now.getTime() + 60_000);
@@ -93,27 +90,27 @@ afterAll(() => database.$disconnect());
 describe("stored language facts", () => {
   it("are written on capture and an extension re-read never erases stated requirements", async () => {
     const pageUrl = url();
-    const first = await capture(pageUrl, body("Fluent German is required."));
+    const first = await capture(pageUrl, await text("8301092"));
     const saved = await stored(first.opportunityId);
     expect((saved.jdLanguage as { status: string }).status).toBe("ASSESSED");
     expect(summary(saved.languageRequirements)).toBe("STATED");
     // The same listing read again, now stating no language: kept as stated.
-    const again = await capture(pageUrl, body("Excellent communication skills."));
+    const again = await capture(pageUrl, await text("8463791"));
     expect(again.opportunityId).toBe(first.opportunityId);
     expect(summary((await stored(first.opportunityId)).languageRequirements)).toBe("STATED");
     // An explicit statement replaces it.
-    await capture(pageUrl, body("German is not required; all work is in English."));
+    await capture(pageUrl, await text("2d05dbb1"));
     const replaced = (await stored(first.opportunityId)).languageRequirements as { expression: unknown };
     expect(JSON.stringify(replaced.expression)).toContain('"strength":"NOT_REQUIRED"');
   });
 
   it("are assessed on the next legitimate re-observation of a job saved before assessment existed (X1(a), no backfill)", async () => {
     const pageUrl = url();
-    const first = await capture(pageUrl, body("Excellent communication skills."));
+    const first = await capture(pageUrl, await text("8463791"));
     // As saved before December 8: unassessed.
     await database.opportunity.update({ where: { id: first.opportunityId }, data: { jdLanguage: {}, languageRequirements: {} } });
     expect(await stored(first.opportunityId)).toEqual({ jdLanguage: {}, languageRequirements: {} });
-    await capture(pageUrl, body("Excellent written communication skills."));
+    await capture(pageUrl, await text("8877426002"));
     const after = await stored(first.opportunityId);
     expect((after.jdLanguage as { status: string }).status).toBe("ASSESSED");
     expect(summary(after.languageRequirements)).toBe("NONE_STATED");
@@ -127,7 +124,7 @@ describe("stored language facts", () => {
 
     const raw = rawOpportunitySchema.parse({
       source: "manual", sourceType: "MANUAL", sourceUrl: null, applicationUrl: null, domain: "customer-success", externalId: null,
-      requisitionId: null, title: "Customer Success Manager", company: `Manual ${run}`, location: null, description: body("Spanish at B2 level is preferred."),
+      requisitionId: null, title: "Customer Success Manager", company: `Manual ${run}`, location: null, description: await text("8395768"),
       salaryText: null, employmentType: null, postingDate: null, sourceMetadata: null, rawPayload: null, discoveredAt: new Date("2026-12-08T00:00:00Z"),
     });
     const { opportunity, provenance } = await createManualOpportunityNormalizer().normalize(raw);
@@ -140,7 +137,7 @@ describe("stored language facts", () => {
     const confirmed = new PrismaConfirmedFactRepository();
     expect(summary((await confirmed.capturedFacts(id))!.languageRequirements)).toBe("STATED");
     const suggestion = await confirmed.languageSuggestionInput(id);
-    expect(suggestion!.description).toContain("Spanish at B2 level is preferred.");
+    expect(suggestion!.description).toContain("Spanish is a plus.");
     expect(suggestion!.postingLanguage).toBeNull();
   });
 });

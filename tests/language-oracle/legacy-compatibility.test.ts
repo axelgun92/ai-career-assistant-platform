@@ -10,6 +10,9 @@
 // 2026 a conditional requirement now evaluated as stated) is INPUT_CHANGED
 // even when the outcome is unchanged.
 // Named controls make the two directions explicit for P5–P8.
+// Since December 17, 2026 the pin holds only authentic postings: the 63
+// postings of tests/fixtures/real-evidence/language/postings as the e21a711
+// runtime (reader /4) stored them, read through their production adapters.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
@@ -47,15 +50,20 @@ const observations = (entry: PinEntry) =>
     return { profile: item.name, pinnedFingerprint: entry.fingerprints[item.name]!, currentFingerprint: now.fingerprint, pinnedAssessment: entry.assessments[item.name]!, currentAssessment: now.assessment };
   });
 
-// Named controls for P5–P8 (design §J.3, §I.2):
-//   - unchanged: an equivalent complete counterpart whose comparison must not
-//     change — it must stay CURRENT;
-//   - expected to change: stored facts whose comparison state is corrected
-//     by the restructuring with the outcome unchanged (unresolved content
-//     recorded today as IMMATERIAL or EQUIVALENT becomes UNRESOLVED; N11) —
-//     they must become INPUT_CHANGED.
-const unchangedControls = ["bilingual:BIL.equivalent.required.fr", "bilingual:BIL.equivalent.fluent.de"];
-const changingControls = ["bilingual:BIL.unresolved.vague-level.fr", "bilingual:BIL.unresolved.alternative-in-group.fr"];
+// Named controls for P5–P8 (design §J.3, §I.2), on the two authentic
+// Hopper postings with complete French and English versions:
+//   - unchanged: an equivalent complete counterpart whose assessment must
+//     not change — it must stay CURRENT (8b3a31e4 for every profile; 17199b64
+//     for an English speaker);
+//   - expected to change: 17199b64 for an applicant without English, whose
+//     stored comparison (the French version states the requirement
+//     differently) now rejects the unmet French and English requirement
+//     instead of sending it to Review — it must become INPUT_CHANGED.
+const unchangedControls: Array<[string, string]> = [
+  ...["english-only", "no-english", "german-C1", "polyglot"].map((profile) => ["authentic:ashby:8b3a31e4-634a-46f8-a0f4-6e9722565088", profile] as [string, string]),
+  ["authentic:ashby:17199b64-cd35-48ab-868b-d18e38eef08b", "english-only"],
+];
+const changingControls: Array<[string, string]> = [["authentic:ashby:17199b64-cd35-48ab-868b-d18e38eef08b", "no-english"]];
 
 describe("[LEGACY/reassessment-contract] stored reader /4 facts", () => {
   it("facts without a complete counterpart: the fingerprint changes exactly when the assessment changes (both directions)", () => {
@@ -70,11 +78,20 @@ describe("[LEGACY/reassessment-contract] stored reader /4 facts", () => {
     expect(mismatches).toEqual([]);
   });
 
-  it("the named controls exist in the pin with complete counterparts", () => {
-    for (const key of [...unchangedControls, ...changingControls]) {
+  it("the named controls exist with complete counterparts and move in their stated direction", () => {
+    for (const [key, profile] of [...unchangedControls, ...changingControls]) {
       const entry = pin.entries.find((item) => item.key === key);
       expect(entry, key).toBeDefined();
       expect(hasCounterpart(entry!), key).toBe(true);
+      const observation = observations(entry!).find((item) => item.profile === profile)!;
+      const changed = changingControls.some(([k, p]) => k === key && p === profile);
+      expect(observation.currentFingerprint !== observation.pinnedFingerprint, `${key} [${profile}]`).toBe(changed);
+      expect(JSON.stringify(observation.currentAssessment) !== JSON.stringify(observation.pinnedAssessment), `${key} [${profile}]`).toBe(changed);
     }
+  });
+
+  it("holds only authentic postings", () => {
+    expect(pin.entries.length).toBe(63);
+    expect(pin.entries.every((entry) => entry.key.startsWith("authentic:"))).toBe(true);
   });
 });

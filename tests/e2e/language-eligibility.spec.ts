@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -65,14 +66,9 @@ test("an opportunity shows its posting language, requirements and the language n
   await page.goto("/opportunities/new");
   await page
     .getByLabel("Raw opportunity or job-description text")
-    .fill(
-      [
-        "Responsable Customer Success (H/F)",
-        "Vous accompagnez nos clients PME dans l'adoption de notre plateforme SaaS, pilotez les renouvellements et animez les revues d'activité trimestrielles.",
-        "Profil recherché : au moins trois ans d'expérience en customer success dans une entreprise SaaS, un excellent relationnel et le sens de l'organisation.",
-        `Référence ${token}.`,
-      ].join("\n\n"),
-    );
+    // An authentic French posting retained from a Welcome to the Jungle batch
+    // (approved December 17, 2026: authentic postings only).
+    .fill(readFileSync("tests/fixtures/real-evidence/language/wttj-fr-93cde265.txt", "utf8"));
   await page.getByLabel("Title (optional)").fill(`Responsable Customer Success ${token}`);
   await page.getByLabel("Company (optional)").fill(`Langue ${token}`);
   await page.getByRole("button", { name: "Save opportunity" }).click();

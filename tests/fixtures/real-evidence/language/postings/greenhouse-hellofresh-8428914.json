@@ -1,0 +1,99 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Medewerker Interne Dienst (v/m/x)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8428914?gh_jid=8428914",
+ "sourceJobId": "8428914",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Complete Dutch posting stating 'Je spreekt Nederlands en Engels'. The employer's Greenhouse record tags the posting as English ('language': 'en'); approved: structured posting language only corroborates, and its disagreement with the text is uncertain, so Review rather than Reject for an English-only applicant. For a Dutch-accepting applicant, requirement statements in an accepted non-English posting are not interpreted (approved), so Review.",
+ "languageWording": [
+  "- Je spreekt Nederlands en Engels"
+ ],
+ "expected": {
+  "postingLanguage": "nl",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "uninterpreted": [
+   "nl",
+   "en"
+  ],
+  "outcomes": {
+   "en": "REVIEW",
+   "en+nl": "REVIEW"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8428914?gh_jid=8428914",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3519805,
+  "location": {
+   "name": "Bleiswijk, South Holland, Netherlands"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Netherlands"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "03 - Entry Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8428914,
+  "updated_at": "2026-12-01T04:49:07-05:00",
+  "requisition_id": "16980",
+  "title": "Medewerker Interne Dienst (v/m/x)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-11-30T03:59:03-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;Over deze functie&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Ons Facility &amp;amp; Maintenance Team zorgt ervoor dat ons distributiecentrum in Bleiswijk elke dag soepel draait. Als &lt;strong&gt;Medewerker Interne Dienst&lt;/strong&gt; (intern heet deze rol &#39;&lt;em&gt;Jr Facility Employee&lt;/em&gt;&#39;) help je mee om de locatie schoon, veilig en op orde te houden. Je vult voorraden aan, zorgt dat het afval goed gescheiden wordt, helpt leveranciers op weg en pakt allerlei praktische klussen op.&lt;/p&gt;\n&lt;p&gt;Geen dag is hetzelfde, en met jouw werk maak je het onze collega&#39;s in de productie makkelijker. Ervaring is niet nodig: je leert alles op de werkvloer.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Wat je gaat doen&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Je houdt de voorraden in het hele gebouw op peil&lt;/li&gt;\n&lt;li&gt;Je zorgt dat afval goed gescheiden en afgevoerd wordt&lt;/li&gt;\n&lt;li&gt;Je helpt mee met schoonhouden en opruimen, binnen en rondom het pand&lt;/li&gt;\n&lt;li&gt;Je ontvangt leveranciers en checkt of hun werk goed gedaan is&lt;/li&gt;\n&lt;li&gt;Je voert meldingen in en werkt ze af in ons systeem op de laptop&lt;/li&gt;\n&lt;li&gt;Je helpt de technische dienst met kleine klussen en reparaties&lt;/li&gt;\n&lt;li&gt;Je zorgt dat er genoeg schone bedrijfskleding is&lt;/li&gt;\n&lt;li&gt;In de winter strooi je zout bij gladheid&lt;/li&gt;\n&lt;li&gt;Je helpt mee in het magazijn waar nodig&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Wat wij zoeken&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;Je bent betrouwbaar, komt je afspraken na en pakt dingen zelf op&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;Je werkt graag met je handen en houdt van afwisseling&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;Je kunt overweg met een computer (e-mail, een IT systeem, eventueel basis Excel)&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;Je bent flexibel en vindt het geen probleem om soms vroeg in de ochtend of in het weekend te werken&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;Je spreekt Nederlands en Engels&lt;/li&gt;\n&lt;li style=&quot;text-align: justify;&quot;&gt;Ervaring in een supermarkt, magazijn, horeca of productie is mooi meegenomen, maar niet nodig&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Bovenal zijn we op zoek naar mensen die HelloFresh beter maken. Er zijn veel verschillende manieren om vaardigheden te ontwikkelen, en we houden van diverse ervaringen! Dus ook als je niet &quot;aan alle eisen voldoet&quot; maar denkt dat je zou floreren in deze rol, horen we graag meer over jou.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Wat wij bieden: The Toppings&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;em&gt;Compensatie &amp;amp; Financieel Welzijn&lt;/em&gt;&lt;br&gt;\n&lt;ul&gt;\n&lt;li&gt;Profiteer van 20% korting op HelloFresh en 40% korting op Factor_ abonnementen&lt;/li&gt;\n&lt;li&gt;Bouw aan je toekomst met een pensioenregeling via Aegon Cappital (leeftijdsafhankelijke premie, 50/50 verdeling)&lt;/li&gt;\n&lt;li&gt;Je ontvangt toeslagen, zoals bijvoorbeeld een koudetoeslag&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Gezondheid &amp;amp; Welzijn&lt;/em&gt;&lt;br&gt;\n&lt;ul&gt;\n&lt;li&gt;Ontvang 7,5% korting op een aanvullende zorgverzekering bij Zilveren Kruis (2026)&lt;/li&gt;\n&lt;li&gt;Krijg korting op ClassPass en sportschoolabonnementen via Bedrijfsfitness Nederland&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Flexibiliteit &amp;amp; Werk-privébalans&lt;/em&gt;&lt;br&gt;\n&lt;ul&gt;\n&lt;li&gt;Start met 24 vakantiedagen per jaar (naar rato) op basis van een 40-urige werkweek&lt;/li&gt;\n&lt;li&gt;Reiskostenvergoeding van €0,23 per km&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Cultuur&lt;/em&gt;&lt;br&gt;\n&lt;ul&gt;\n&lt;li&gt;Bij HelloFresh organiseren we het hele jaar door leuke evenementen, waaronder een zomer- en winterevent, zodat collega&#39;s elkaar ook buiten het dagelijkse werk beter leren kennen.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Ben jij het ontbrekende ingrediënt?&lt;/strong&gt; Als dit klinkt als een smakelijke kans, horen we graag van je.&lt;/p&gt;\n&lt;p&gt;We streven ernaar je profiel binnen 5 werkdagen te bekijken en te reageren.&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 59725,
+    "name": "Production",
+    "child_ids": [],
+    "parent_id": 7044
+   }
+  ],
+  "offices": [
+   {
+    "id": 361396,
+    "name": "NL - Bleiswijk - De Kas",
+    "location": "Bleiswijk, Provinz Südholland, Niederlande",
+    "child_ids": [],
+    "parent_id": 82126
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

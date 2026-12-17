@@ -1,0 +1,101 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Product Operations Specialist (Editorial)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8372034?gh_jid=8372034",
+ "sourceJobId": "8372034",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Strong ability to write, translate and edit in both English and French is considered an asset'; the French translation pipeline is a duty.",
+ "languageWording": [
+  "- Editorial Workflow & Production Management: Manage the end-to-end flow of recipe cards and recipe content, including managing the French translation pipeline.",
+  "- Bilingual Proficiency: Strong ability to write, translate and edit in both English and French is considered an asset."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [
+   "en",
+   "fr"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+fr": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8372034?gh_jid=8372034",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3616016,
+  "location": {
+   "name": "Toronto, Ontario, Canada"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Canada"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "03 - Entry Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8372034,
+  "updated_at": "2026-12-01T04:49:07-05:00",
+  "requisition_id": "JR107022",
+  "title": "Product Operations Specialist (Editorial)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-11-13T16:18:42-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;S&#39;more about the team&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;The Product Operations Specialist supports the Editorial Operations Lead in ensuring recipe cards and associated materials move accurately and efficiently through the production pipeline each week. This role plays a direct part in shaping what customers see from our brands — accuracy, clarity, and a polished, error-free experience is the standard we hold ourselves to.&lt;/p&gt;\n&lt;p&gt;Reporting to the Editorial Operations Lead, you will contribute to day-to-day execution across editorial, culinary, production, translation, and campaign-related workflows. You are detail-oriented, proactive, and thrive in a fast-paced environment where quality and consistency matter; you take pride in all of your work. You will join an enthusiastic team that values collaboration, shared success, and a holistic approach to solving problems. This role offers real ownership within your scope: you will be trusted to manage your tasks, raise issues early, and deliver results independently. You will have a direct and meaningful impact on creating an exceptional customer experience.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Lettuce share what this role will be responsible for&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Editorial Content &amp;amp; Quality Management:&lt;/strong&gt; Edit weekly recipe and menu content across our brands. You will maintain our brand voice, tone, and editorial standards across print and digital assets, ensuring all customer-facing content is accurate, clear, and engaging.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Editorial Workflow &amp;amp; Production Management:&lt;/strong&gt; Manage the end-to-end flow of recipe cards and recipe content, including managing the French translation pipeline. Collaborate with Culinary, Production, offshore teams, and other internal stakeholders to action late-stage operational changes, resolve issues early, and maintain accuracy of assets.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Local Content &amp;amp; Editorial Initiatives: &lt;/strong&gt;Provide editorial expertise for local content, fast-track initiatives, new product development, and Marketing partnerships. Support the delivery of engaging customer experiences across seasonal and holiday promotions, merchandising moments, and other content initiatives.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Editorial Tools &amp;amp; Systems Expertise: &lt;/strong&gt;Serve as an expert in editorial tools and content systems, including recipe databases, Google Workspace, and InDesign. Support effective tool use across the team, and partner with technology and data teams to resolve issues.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Process &amp;amp; Operational Improvement: &lt;/strong&gt;Contribute to high-impact projects that optimize editorial processes, operational workflows, and team capacity. Identify bottlenecks, recommend scalable solutions, and support new ways of creating and preparing content that improve efficiency, quality, and speed to market.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Data &amp;amp; Content Hygiene: &lt;/strong&gt;Maintain accurate recipe and editorial databases and style guides, complete content clean-up and maintenance activities, and use data to inform editorial decisions and workflow improvements.&lt;/li&gt;\n&lt;li&gt;All other duties, as assigned.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Sound a-peeling? Here&#39;s what we&#39;re looking for&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Editorial Experience&lt;/strong&gt;: 2-3 years of experience in editing, copyediting, or content development. Experience in recipe or food content, journalism, or communications is an asset.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Bilingual Proficiency&lt;/strong&gt;: Strong ability to write, translate and edit in both English and French is considered an asset.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Operational Agility&lt;/strong&gt;: Is systematic and proactive when managing competing priorities and firm weekly deadlines. Able to adapt quickly, identify risks, and use data to recommend process improvements.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Attention to Detail&lt;/strong&gt;: A strong eye for accuracy, consistency, and quality.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Communication &amp;amp; Collaboration:&lt;/strong&gt; Clear, professional communication and a team-first approach, with the ability to work effectively across different departments and functions.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Technical Proficiency&lt;/strong&gt;: Proficiency in Google Workspace, including Google Sheets and Google Docs, with experience in data management. Familiarity with Adobe InDesign or other production tools.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Let’s cut to the cheese, this is why you&#39;ll love it here&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Box Discount &lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;- Amazing discounts on 1 box per week! 75% discount on weekly HelloFresh and Chefs Plate meal kits AND 50% off weekly Factor meal box.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Health &amp;amp; Wellness &lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;-&lt;/span&gt;&lt;strong&gt;&lt;em&gt; &lt;/em&gt;&lt;/strong&gt;Health &amp;amp; Dental benefits from day 1, a Health Spending Account, unlimited access to the Headspace app to meet your self-care needs, and 25% discount on GoodLife fitness memberships!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;RRSP Matching - &lt;/em&gt;&lt;/strong&gt;Competitive RRSP matching program offered&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Vacation &amp;amp; PTO &lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;-&lt;/span&gt;&lt;strong&gt;&lt;em&gt; &lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Time off is also an important part of self-care! We offer generous vacation and PTO to help you create a good work-life balance.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Family Benefits &lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;- A parental leave top-up program for expectant parents.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Growth &amp;amp; Development&lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt; - We support your career progression, provide development opportunities, and invest in your continued learning through our organization wide L&amp;amp;D fund.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Work Hard &amp;amp; Have Fun&lt;/em&gt;&lt;/strong&gt; - From team socials to engaging company days, you’ll have plenty of opportunity to experience the fun!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Diversity &amp;amp; Inclusion Initiatives &lt;/em&gt;&lt;/strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;-&amp;nbsp;&lt;/span&gt;With impactful ERG’s like FreshPride, Women Empowered and LIMES, we are committed to our diversity, equity &amp;amp; inclusion efforts.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;Food Puns&lt;/em&gt;&lt;/strong&gt; - this one is kind of a big dill if you haven’t already noticed. We even have some punny meeting room names!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Flexible Hybrid Approach&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;At HelloFresh, we know that flexible work arrangements are essential in enabling you to do your best work, while balancing your personal and life needs. Offering remote work flexibility, along with the opportunity to interact and collaborate in the office are all a part of creating a great employee experience.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;To meet these needs, we are pleased to provide Flexible Hybrid work. Flexible Hybrid is a people-first approach that is based on choice, trust, personalization, and empowers teams to choose when and how often they work from the office and work from home, in addition to team days and company days. This means a minimum of 3 days in office per week.&lt;/p&gt;\n&lt;p&gt;#LI-HYBRID&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Working Conditions&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;It’s no surprise that as a food company, we use many ingredients that may be considered common allergens (i.e. peanuts, tree nuts, milk, etc.). Whether this role is based out of our headquarters or one of our distribution centers, it is possible that you may be exposed to such allergens in this role. &lt;/span&gt;&lt;em&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;If you have any concerns with being exposed to any particular food ingredients, including meat, please disclose this during the hiring process.&amp;nbsp;&lt;/span&gt;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;HelloFresh Canada uses AI-integrated technology to help us process and evaluate applications more efficiently. This includes tools that screen and assess candidate qualifications based on the requirements for this role. While these tools assist our workflow, all final selection decisions are made by our hiring team.&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;This is a posting for an existing vacancy. We are actively seeking to fill this position.&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h4 style=&quot;text-align: center;&quot;&gt;&lt;em&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;&lt;strong&gt;Interested in joining the HelloFresh team? Don’t be chai, apply! Submit your application in PDF format today. &lt;/strong&gt;&lt;/span&gt;&lt;/em&gt;&lt;/h4&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;title&quot;&gt;Toronto, ON Pay Range&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;$57,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;$67,000 CAD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 31619,
+    "name": "Insights & Experience",
+    "child_ids": [
+     44798
+    ],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 10599,
+    "name": "Toronto, ON, Canada",
+    "location": "Toronto, Ontario, Canada",
+    "child_ids": [],
+    "parent_id": 60681
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "gitlab",
+ "employer": "GitLab",
+ "title": "Account Executive, Netherlands Public Sector",
+ "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8985068002",
+ "sourceJobId": "8985068002",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "Netherlands public sector territory, no language statement.",
+ "languageWording": [],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+nl": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8985068002",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 6601963002,
+  "location": {
+   "name": "Remote, Netherlands"
+  },
+  "metadata": [
+   {
+    "id": 4595831002,
+    "name": "Quota Coverage Type",
+    "value": "Account Executive",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8985068002,
+  "updated_at": "2026-12-16T07:41:16-05:00",
+  "requisition_id": "7607",
+  "title": "Account Executive, Netherlands Public Sector",
+  "company_name": "GitLab",
+  "first_published": "2026-12-16T04:49:42-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.&lt;/p&gt;\n&lt;p&gt;The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our values&amp;nbsp;and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems. &lt;a href=&quot;https://www.youtube.com/watch?v=OuZIb5zszQI&quot;&gt;Co-create the future with us&lt;/a&gt; as we build technology that transforms how the world develops software.&lt;/p&gt;\n&lt;p&gt;*&lt;em&gt;Fortune 500® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;An overview of this role&lt;/h2&gt;\n&lt;p&gt;As an Account Executive, you&#39;ll own a portfolio of our largest, most strategic customers and prospects in Public Sector in the Netherlands, helping them get the most value from GitLab&#39;s AI-powered DevSecOps platform. You&#39;ll win new enterprise accounts and expand GitLab&#39;s footprint within existing customers, using a consultative approach to understand their business needs and guide successful adoption and expansion. You&#39;ll also act as the voice of your customers by sharing their feedback and product ideas in GitLab&#39;s public issue tracker.&lt;/p&gt;\n&lt;p&gt;GitLab is an open core software company that develops the most comprehensive AI-powered DevSecOps platform. Our mission is to enable everyone to contribute to and co-create the software that powers our world.&lt;/p&gt;\n&lt;h2&gt;What you&#39;ll do&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li value=&quot;1&quot;&gt;Manage and support GitLab&#39;s major Public Sector accounts, providing account leadership throughout the pre- and post-sales process.&lt;/li&gt;\n&lt;li value=&quot;2&quot;&gt;Own the end-to-end sales process, coordinating solutions architects, customer success managers, professional services, marketing, executives, partners, and the channel.&lt;/li&gt;\n&lt;li value=&quot;3&quot;&gt;Prospect and develop opportunities in new and existing major accounts to meet or exceed your sales quota.&lt;/li&gt;\n&lt;li value=&quot;4&quot;&gt;Use solution selling to respond to customer needs, identify business opportunities, and build strategic, long-term partnerships.&lt;/li&gt;\n&lt;li value=&quot;5&quot;&gt;Develop account plans based on a deep understanding of your customers&#39; performance metrics, business strategies, and goals.&lt;/li&gt;\n&lt;li value=&quot;6&quot;&gt;Discuss business needs with prospects and develop formal quotes, written sales proposals, or sales presentations that address those needs.&lt;/li&gt;\n&lt;li value=&quot;7&quot;&gt;Coordinate pre- and post-sales engineering and support resources to ensure successful rollout and adoption of GitLab products.&lt;/li&gt;\n&lt;li value=&quot;8&quot;&gt;Deepen your knowledge of the industry and GitLab&#39;s competitive position, contribute to root cause analysis of wins and losses, and share lessons with account managers, marketing, and technical teams.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;What you&#39;ll bring&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li value=&quot;1&quot;&gt;Strong experience selling into Public Sector / Overheid.&lt;/li&gt;\n&lt;li value=&quot;1&quot;&gt;Experience selling into highly complex organizations.&lt;/li&gt;\n&lt;li value=&quot;2&quot;&gt;A track record of consistent results and exceeding quota.&lt;/li&gt;\n&lt;li value=&quot;3&quot;&gt;Strong communication and presentation skills, including presenting to C-level executives.&lt;/li&gt;\n&lt;li value=&quot;4&quot;&gt;Experience with solution selling and positioning value based on customer needs.&lt;/li&gt;\n&lt;li value=&quot;5&quot;&gt;A deep understanding of Git, software development tools, and application lifecycle management.&lt;/li&gt;\n&lt;li value=&quot;6&quot;&gt;Alignment with GitLab&#39;s values and an ability to work in accordance with them.&lt;/li&gt;\n&lt;li value=&quot;8&quot;&gt;Ability to travel when needed and comply with GitLab&#39;s travel policy.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;About the team&lt;/h2&gt;\n&lt;p&gt;We work across our pre- and post-sales teams and with strategic channel partners to support you throughout the full sales cycle, from prospecting and qualification through rollout, usage, and long-term growth.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;h4&gt;&lt;strong&gt;How GitLab Supports Full-Time Employees&lt;/strong&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/&quot;&gt;Benefits to support your health, finances, and well-being&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#flexible-paid-time-off-pto&quot;&gt;Flexible Paid Time Off&amp;nbsp;&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/company/culture/inclusion/tmrg-tmag/&quot;&gt;Team Member Resource Groups&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/total-rewards/stock-options/&quot;&gt;Equity Compensation &amp;amp; Employee Stock Purchase Plan&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/people-group/learning-and-development/growth-and-development/&quot;&gt;Growth and Development Fund&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/#parental-leave&quot;&gt;Parental Leave&lt;/a&gt;&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement. Additionally, studies have shown that people from &lt;a href=&quot;https://about.gitlab.com/company/culture/inclusion/#examples-of-select-underrepresented-groups&quot;&gt;underrepresented groups&lt;/a&gt; are less likely to apply to a job unless they meet every single qualification. If you&#39;re excited about this role, please apply and allow our recruiters to assess your application.&lt;/p&gt;\n&lt;hr&gt;\n&lt;p&gt;&lt;strong&gt;Country Hiring Guidelines: &lt;/strong&gt;GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process.&amp;nbsp;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy Policy: &lt;/strong&gt;Please review our &lt;a href=&quot;https://handbook.gitlab.com/handbook/hiring/candidate-faq/recruitment-privacy-policy/&quot; target=&quot;_blank&quot;&gt;Recruitment Privacy Policy.&lt;/a&gt; Your privacy is important to us.&lt;/p&gt;\n&lt;p&gt;GitLab is proud to be an equal opportunity workplace and is an affirmative action employer. GitLab’s policies and practices relating to recruitment, employment, career development and advancement, promotion, and retirement are based solely on merit, regardless of race, color, religion, ancestry, sex (including pregnancy, lactation, sexual orientation, gender identity, or gender expression), national origin, age, citizenship, marital status, mental or physical disability, genetic information (including family medical history), discharge status from the military, protected veteran status (which includes disabled veterans, recently separated veterans, active duty wartime or campaign badge veterans, and Armed Forces service medal veterans), or any other basis protected by law. GitLab will not tolerate discrimination or harassment based on any of these characteristics. See also&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/people-policies/inc-usa/#equal-employment-opportunity-policy&quot; target=&quot;_blank&quot;&gt;GitLab’s EEO Policy&lt;/a&gt;&amp;nbsp;and&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/labor-and-employment-notices/#eeoc-us-equal-employment-opportunity-commission-notices&quot; target=&quot;_blank&quot;&gt;EEO is the Law&lt;/a&gt;. If you have a disability or special need that requires&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/people-policies/inc-usa/#reasonable-accommodation&quot; target=&quot;_blank&quot;&gt;accommodation&lt;/a&gt;, please let us know during the&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/hiring/interviewing/#adjustments-to-our-interview-process&quot; target=&quot;_blank&quot;&gt;recruiting process&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4096747002,
+    "name": "EMEA - Enterprise",
+    "child_ids": [],
+    "parent_id": 4096735002
+   }
+  ],
+  "offices": [
+   {
+    "id": 4040907002,
+    "name": "Netherlands",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 4019553002
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

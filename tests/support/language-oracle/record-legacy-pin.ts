@@ -1,58 +1,92 @@
-// Records the historical-compatibility pin for stored language facts (P1,
-// December 15, 2026; K2). Run once, at the P1 baseline e21a711:
-//   pnpm exec tsx tests/support/language-oracle/record-legacy-pin.ts
-// It stores, for every stored-format (reader /4) fact set the repository
-// holds — the 403 non-LinkedIn normalization-baseline outputs and the
-// generated bilingual postings read by the e21a711 reader — the facts
-// themselves, the production fingerprint component's hash and the
-// eligibility outcome for a fixed profile set. The pin is not a correctness
+// Records the historical-compatibility pin for stored language facts (P1;
+// K2), re-recorded on December 17, 2026 from the authentic posting corpus
+// (approved: replace the pin's text with authentic postings).
+//
+// The pin holds what the unchanged e21a711 runtime (reader /4) stores for
+// each authentic posting in tests/fixtures/real-evidence/language/postings,
+// read through that runtime's production adapter and retrieved-opportunity
+// normalizer, with that runtime's fingerprint component hash and eligibility
+// assessment for the fixed profile set (legacy-profiles.ts, written out here
+// because the e21a711 tree predates it). The pin is not a correctness
 // expectation: it is the reassessment contract for historical facts
 // (LANGUAGE_READER_VERIFICATION_DESIGN.md §J), replayed by
-// tests/language-oracle/legacy-compatibility.test.ts. It refuses to
-// overwrite an existing pin.
+// tests/language-oracle/legacy-compatibility.test.ts and
+// tests/integration/language-reader-transitions.test.ts.
+//
+// It must run against the e21a711 runtime, not this tree:
+//   git worktree add --detach <dir> e21a7117c64eeffbb341a5811f6870417a210bc5
+//   (cd <dir> && pnpm install --offline --frozen-lockfile)
+//   cp tests/support/language-oracle/record-legacy-pin.ts <dir>/tests/unit/record-legacy-pin.test.ts
+//   (cd <dir> && POSTINGS=$PWD/tests/fixtures/real-evidence/language/postings OUT=<file> npx vitest run tests/unit/record-legacy-pin.test.ts)
+// then copy <file> to tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { gunzipSync, gzipSync } from "node:zlib";
-import { languageEligibility, languageFingerprintComponent } from "@ai-career/core";
-import { bilingualCases } from "./foreign";
-import { legacyProfiles } from "./legacy-profiles";
-import { read, toProductionProfile } from "./sut";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { it } from "vitest";
+import { languageEligibility, languageFingerprintComponent, languageProfileSchema } from "@ai-career/core";
+import { customerSuccessDiscoveryConfiguration } from "@ai-career/customer-success";
+import { createFixtureTransport, defaultAdapterRegistry } from "@ai-career/discovery";
+import { createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
 
-export const target = "tests/fixtures/language-oracle/legacy-pin-e21a711.json.gz";
-if (existsSync(target)) throw new Error(`${target} exists; the pin is recorded once`);
-
-interface Entry {
-  key: string;
-  jdLanguage: unknown;
-  languageRequirements: unknown;
-}
-const entries: Entry[] = [];
-const baseline = JSON.parse(gunzipSync(readFileSync("tests/fixtures/normalization-baseline/non-linkedin.json.gz")).toString("utf8")) as { entries: Array<{ key: string; output: { opportunity: { jdLanguage: unknown; languageRequirements: unknown } } }> };
-for (const entry of baseline.entries) {
-  entries.push({ key: `baseline:${entry.key}`, jdLanguage: entry.output.opportunity.jdLanguage, languageRequirements: entry.output.opportunity.languageRequirements });
-}
-for (const item of bilingualCases) {
-  for (const realisation of item.realisations) {
-    const facts = read(realisation.text);
-    entries.push({ key: `bilingual:${realisation.id}`, jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements });
-  }
-}
-
-// The assessment for each profile: status, reason codes and the counterpart
-// comparison states. A comparison that changes (DIFFERS → UNRESOLVED) while
-// the status stays REVIEW is an assessment change too (C4 refinement).
-const assessment = (entry: Entry, item: (typeof legacyProfiles)[number]) => {
-  const result = languageEligibility({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, profile: toProductionProfile(item) });
-  return { status: result.status, reasons: result.reasons.map((reason) => reason.code).sort(), counterparts: (result.counterparts ?? []).map((item) => `${item.language}:${item.state}`).sort() };
+type Entry = { code: string; level: string };
+const profile = (...languages: Entry[]) =>
+  languageProfileSchema.parse({
+    schemaVersion: 2,
+    acceptedJdLanguages: ["en"],
+    languages: languages.map((entry) => ({ code: entry.code, native: entry.level === "NATIVE", proficiency: entry.level === "NATIVE" ? null : { scale: "CEFR", level: entry.level, stated: null } })),
+    rejectUnsupportedJdLanguage: true,
+    rejectUnmetMandatory: true,
+  });
+const has = (code: string, level = "NATIVE") => ({ code, level });
+const profiles = {
+  "english-only": profile(has("en")),
+  "no-english": profile(has("fr")),
+  "german-C1": profile(has("en"), has("de", "C1")),
+  polyglot: profile(has("en"), has("de"), has("fr"), has("es")),
 };
-// The fingerprint is per profile (the profile is a component input), so it
-// is pinned per profile, next to that profile's assessment (revision 3).
-const fingerprintFor = (entry: Entry, item: (typeof legacyProfiles)[number]) =>
-  createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ jdLanguage: entry.jdLanguage, languageRequirements: entry.languageRequirements, confirmed: [], profile: toProductionProfile(item) }))).digest("hex");
-const pinned = entries.map((entry) => ({
-  ...entry,
-  fingerprints: Object.fromEntries(legacyProfiles.map((item) => [item.name, fingerprintFor(entry, item)])),
-  assessments: Object.fromEntries(legacyProfiles.map((item) => [item.name, assessment(entry, item)])),
-}));
-writeFileSync(target, gzipSync(JSON.stringify({ recordedAt: "e21a7117c64eeffbb341a5811f6870417a210bc5", note: "Historical-compatibility pin (P1). Facts are stored reader /4 facts; see LANGUAGE_READER_VERIFICATION_DESIGN.md §J.", entries: pinned })));
-console.log(`${pinned.length} entries → ${target}`);
+
+it("records the legacy pin", async () => {
+  const directory = process.env.POSTINGS!;
+  const normalizer = createRetrievedOpportunityNormalizer();
+  const entries = [];
+  for (const file of readdirSync(directory).filter((name) => name.endsWith(".json")).sort()) {
+    const posting = JSON.parse(readFileSync(`${directory}/${file}`, "utf8"));
+    const adapter = defaultAdapterRegistry.get(posting.platform)!;
+    const config = adapter.configSchema.parse(
+      posting.platform === "greenhouse" ? { board: posting.board } : posting.platform === "lever" ? { site: posting.board, company: posting.employer } : { board: posting.board, company: posting.employer },
+    );
+    const body = posting.platform === "greenhouse" ? { jobs: [posting.raw], meta: { total: 1 } } : posting.platform === "lever" ? [posting.raw] : { apiVersion: "1", jobs: [posting.raw] };
+    const result = await adapter.collect(
+      {
+        transport: createFixtureTransport({ [adapter.verificationUrl(config)]: { status: 200, contentType: "application/json", body: JSON.stringify(body) } }),
+        discovery: customerSuccessDiscoveryConfiguration,
+        keepTitle: () => true,
+        env: {},
+        now: () => new Date("2026-12-17T12:00:00Z"),
+        maxPages: 1,
+        maxDetailRequests: 1,
+      } as never,
+      config,
+    );
+    if (result.listings.length !== 1) throw new Error(file);
+    const { opportunity } = await normalizer.normalize(result.listings[0]!);
+    const facts = { jdLanguage: opportunity.jdLanguage, languageRequirements: opportunity.languageRequirements };
+    const fingerprints: Record<string, string> = {};
+    const assessments: Record<string, unknown> = {};
+    for (const [name, item] of Object.entries(profiles)) {
+      fingerprints[name] = createHash("sha256").update(JSON.stringify(languageFingerprintComponent({ ...facts, confirmed: [], profile: item }))).digest("hex");
+      const outcome = languageEligibility({ ...facts, profile: item }) as { status: string; reasons: Array<{ code: string }>; counterparts?: Array<{ language: string; state: string }> };
+      assessments[name] = { status: outcome.status, reasons: outcome.reasons.map((reason) => reason.code).sort(), counterparts: (outcome.counterparts ?? []).map((value) => `${value.language}:${value.state}`).sort() };
+    }
+    entries.push({ key: `authentic:${posting.platform}:${posting.sourceJobId}`, ...facts, fingerprints, assessments });
+  }
+  writeFileSync(
+    process.env.OUT!,
+    gzipSync(JSON.stringify({
+      recordedAt: "e21a7117c64eeffbb341a5811f6870417a210bc5",
+      recordedOn: "2026-12-17",
+      note: "Historical-compatibility pin (P1; re-recorded December 17, 2026 from the authentic posting corpus). Each entry holds the language facts the e21a711 runtime (reader /4) stores for an authentic posting read through its production adapter and normalizer, with that runtime's fingerprint component hash and assessment per profile. See LANGUAGE_READER_VERIFICATION_DESIGN.md §J.",
+      entries,
+    })),
+  );
+}, 600_000);

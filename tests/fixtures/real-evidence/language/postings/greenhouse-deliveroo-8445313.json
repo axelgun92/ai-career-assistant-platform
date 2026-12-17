@@ -1,0 +1,203 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "deliveroo",
+ "employer": "Deliveroo ",
+ "title": "VAT Compliance Manager",
+ "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8445313",
+ "sourceJobId": "8445313",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/deliveroo/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Fluent English; additional languages are a plus'; the CV instruction is not a qualification.",
+ "languageWording": [
+  "- Fluent English; additional languages are a plus",
+  "If this sounds like you, apply with your CV in English."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8445313",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 3651828,
+  "location": {
+   "name": "Hyderabad, India"
+  },
+  "metadata": [
+   {
+    "id": 875125,
+    "name": "Availability Date",
+    "value": "2026-12-03",
+    "value_type": "date"
+   },
+   {
+    "id": 875200,
+    "name": "Earliest Hire Date",
+    "value": "2026-12-03",
+    "value_type": "date"
+   },
+   {
+    "id": 170345,
+    "name": "Business Line",
+    "value": "Marketplace",
+    "value_type": "single_select"
+   },
+   {
+    "id": 170346,
+    "name": "Market",
+    "value": "Corporate",
+    "value_type": "single_select"
+   },
+   {
+    "id": 172948,
+    "name": "Entity",
+    "value": "Roofoods Private Limited",
+    "value_type": "single_select"
+   },
+   {
+    "id": 174556,
+    "name": "Job Family",
+    "value": "Tax",
+    "value_type": "single_select"
+   },
+   {
+    "id": 1495483,
+    "name": "Engineering Discipline",
+    "value": null,
+    "value_type": "multi_select"
+   },
+   {
+    "id": 172717,
+    "name": "Job Location",
+    "value": "Bangalore - Main Office",
+    "value_type": "single_select"
+   },
+   {
+    "id": 875215,
+    "name": "Time Type",
+    "value": "Full time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 923113,
+    "name": "Hiring Manager with Job Title",
+    "value": "Indirect Tax (Tuulia Nurmi) - Director Indirect Tax",
+    "value_type": "single_select"
+   },
+   {
+    "id": 172248,
+    "name": "Careers Page Sorting: Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 32781020,
+    "name": "US1 - Base Salary Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32794284,
+    "name": "US4 - Base Salary Band Minimum",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32794304,
+    "name": "US1 - Equity Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32796921,
+    "name": "USA: Pay Transparency Range",
+    "value": null,
+    "value_type": "currency_range"
+   },
+   {
+    "id": 33181307,
+    "name": "Canada: Pay Transparency Range",
+    "value": null,
+    "value_type": "currency_range"
+   },
+   {
+    "id": 40636812,
+    "name": "Umbrella Corp:",
+    "value": "Deliveroo",
+    "value_type": "single_select"
+   },
+   {
+    "id": 40689956,
+    "name": "Wolt: Careers Site Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 50331873,
+    "name": "Business Title",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 54550527,
+    "name": "Fountain HVH",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 54550663,
+    "name": "Fountain Opening ID",
+    "value": null,
+    "value_type": "short_text"
+   }
+  ],
+  "id": 8445313,
+  "updated_at": "2026-12-16T08:19:28-05:00",
+  "requisition_id": "2026.10091",
+  "title": "VAT Compliance Manager",
+  "company_name": "Deliveroo ",
+  "first_published": "2026-12-04T04:40:54-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Our Global Structure&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;DoorDash EMEA consists of our two brands, Wolt and Deliveroo, and together we run one of the fastest-growing tech companies in Europe. We’re looking for a VAT Compliance Manager to join us as an in-house advisor. As VAT Compliance Manager, you will own indirect tax compliance across our markets, covering GST and VAT in international jurisdictions. You will make sure our filings are accurate and on time, our processes scale with the business, and our teams have a trusted partner when tax questions come up.&lt;/p&gt;\n&lt;h2&gt;What you’ll be doing&lt;/h2&gt;\n&lt;p&gt;In this role you will hit the ground running, as you will be leading our indirect tax compliance transformation project, while making sure that the compliance work runs smoothly in the background. You get to hire your team and impact how the role will look in the future.&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;Day-to-day in this role you’ll:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Own end-to-end indirect tax compliance: returns, reconciliations, payments and audit trails, potentially taking on other indirect tax related data projects during periods when compliance work is slower&lt;/li&gt;\n&lt;li&gt;Manage relationships with external tax advisors and service providers, where needed&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Prepare for and lead responses to tax authority queries, notices and audits&lt;/li&gt;\n&lt;li&gt;Monitor reporting changes in GST/VAT and assess their impact on our business and systems&lt;/li&gt;\n&lt;li&gt;Improve and automate compliance processes and controls, and help configure tax logic in our ERP and billing systems. Lead introduction of new technologies for indirect tax compliance&lt;/li&gt;\n&lt;li&gt;Provide accurate data for financial reporting, including indirect tax accruals and balance sheet reconciliations&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;Our humble expectations*&amp;nbsp;&lt;/h2&gt;\n&lt;p&gt;We think you’ll thrive in this role if you enjoy variety, can manage several projects at once, and are comfortable explaining VAT concepts to non-tax colleagues.You are willing to take ownership and work well in an autonomous environment.&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Solid experience in indirect tax compliance, ideally combining in-house and Big 4 / advisory experience&lt;/li&gt;\n&lt;li&gt;Strong working knowledge of VAT/GST principles globally, particularly the EU&lt;/li&gt;\n&lt;li&gt;Experience with marketplace, platform or e-commerce business models is a strong plus&lt;/li&gt;\n&lt;li&gt;Experience with Netsuite ERP and VAT compliance technologies, and comfort working with large datasets&lt;/li&gt;\n&lt;li&gt;Clear communicator who can explain complex tax topics to non-specialists&lt;/li&gt;\n&lt;li&gt;Pragmatic, structured and comfortable working independently in a fast-paced environment&lt;/li&gt;\n&lt;li&gt;Fluent English; additional languages are a plus&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;What we offer&lt;/h2&gt;\n&lt;p&gt;You’ll join a collaborative, international tax team with a flat structure, and with real ownership over VAT matters across the markets where DoorDash EMEA has operations. Expect varied, hands-on work as the business expands into new products and geographies, plus the chance to shape how indirect tax compliance is done in the group.&amp;nbsp;&lt;/p&gt;\n&lt;h2&gt;Next steps*&lt;/h2&gt;\n&lt;p&gt;If this sounds like you, apply with your CV in English. Our process typically includes an initial call with our Talent team, followed by one or two interviews with the hiring manager and team members, concluding in an assignment. We’ll aim to keep you updated at every step along the way.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;Diversity, Equity and Inclusion&lt;/strong&gt;&lt;br&gt;&lt;br&gt;At Deliveroo, we know that a great workplace reflects the world around us and that true diversity and inclusion make us stronger, more creative, and better at what we do. We’re committed to fostering an environment where everyone can do their best work and feel they belong.&lt;/p&gt;\n&lt;p&gt;We believe in equality of opportunity and welcome candidates from all backgrounds regardless of age, gender, ethnicity, disability, sexual orientation, gender identity, socio-economic background, religion, or belief.&lt;/p&gt;\n&lt;p&gt;If you have a disability or long-term health condition and need support to apply for one of our roles, or require any reasonable adjustments during the recruitment process, you’ll have the opportunity to let us know once you’ve submitted your application. We’ll share details on how to request support so we can ensure you have a fair and equitable experience.&lt;/p&gt;\n&lt;p&gt;If you’re excited about making a real impact in a fast-moving marketplace and growing your career alongside ambitious, supportive teams, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Deliveroo will process your personal information in accordance with our&amp;nbsp;&lt;span&gt;&lt;a href=&quot;https://careers.deliveroo.co.uk/privacy-policy/&quot; target=&quot;_blank&quot;&gt;Candidate Privacy Policy&lt;/a&gt;&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;&lt;br&gt;Beware of recruitment scams: DASH Brands will never ask you to pay money or share sensitive financial information during hiring — learn more about DASH Brands&#39; legitimate recruiting process at&lt;/em&gt; &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _2rkolb4i _ect4ttxp _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;http://careersatdoordash.com/recruitment-scam-awareness&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;careersatdoordash.com/recruitment-scam-awareness&lt;/em&gt;&lt;/a&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 351743,
+    "name": "Indirect Tax",
+    "child_ids": [],
+    "parent_id": 390482
+   }
+  ],
+  "offices": [
+   {
+    "id": 373876,
+    "name": "Hyderabad, India",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 408219
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

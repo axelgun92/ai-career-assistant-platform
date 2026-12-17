@@ -1,0 +1,99 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Senior FSQA Manager - PHF (all genders)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8102697?gh_jid=8102697",
+ "sourceJobId": "8102697",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": null,
+ "languageWording": [
+  "- Excellent English communication and negotiation skills; pragmatic in solving time-sensitive issues - German skills are a big plus"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [
+   "de"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8102697?gh_jid=8102697",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3510298,
+  "location": {
+   "name": "Amsterdam, North Holland, Netherlands; Berlin, Berlin, Germany; London, England, United Kingdom"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "United Kingdom"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "05 - Experienced Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8102697,
+  "updated_at": "2026-12-01T04:49:07-05:00",
+  "requisition_id": "JR106263",
+  "title": "Senior FSQA Manager - PHF (all genders)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-08-12T03:58:47-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;About The Team:&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Are you passionate about building food safety standards and driving product quality? We are looking for someone with technical experience to drive food safety and quality compliance.&lt;/p&gt;\n&lt;p&gt;Our Food Safety &amp;amp; Quality Assurance team is recruiting and we are looking for an experienced and highly driven Food Safety professional to join our international team. You will work within a team based across Europe to drive food safety and quality compliance with our Produce, Herbs &amp;amp; Fruit (PHF) suppliers, and work collaboratively with our procurement, sourcing, supply chain and distribution centre teams. The role will share best practice, create standardized ways of working, drive improvement in food safety &amp;amp; quality and lead on various strategic projects to ensure we delight our customers.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;&lt;strong&gt;What You Will Be Doing:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;You will...&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Perform on-site supplier visits and audits to manage their approval and drive strategic improvements in quality to decrease complaints and increase customer satisfaction&lt;/li&gt;\n&lt;li&gt;Use your expertise and knowledge from industry and the supply base to develop best practice ways of working with your suppliers and internally&lt;/li&gt;\n&lt;li&gt;Strategically manage supplier product quality and performance. Delivering focussed error (complaint) reduction initiatives and identifying projects that will improve our quality and safety standards&lt;/li&gt;\n&lt;li&gt;Develop and maintain strong relationships with internal and external stakeholders to ensure optimal performance&lt;/li&gt;\n&lt;li&gt;Investigate and manage quality issues with suppliers to ensure customer availability and quality is not compromised with thorough root cause analysis and corrective action&lt;/li&gt;\n&lt;li&gt;Own your category area to achieve key performance indicators relating to out of specification deliveries, customer complaints, and compliance metrics&lt;/li&gt;\n&lt;li&gt;Manage and coordinate the onboarding of new suppliers and products ensuring compliance to food safety, legal and quality standards&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;&lt;strong&gt;Who You Are:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;4+ years of experience in quality and food safety management, ideally within the produce industry&lt;/li&gt;\n&lt;li&gt;Experience in auditing food manufacturers; additional food safety qualifications (e.g. HACCP, internal auditing) are highly desirable&lt;/li&gt;\n&lt;li&gt;Willingness to travel, including some international trips; 50% of time spent at suppliers, distribution centres and the base office&lt;/li&gt;\n&lt;li&gt;Excellent English communication and negotiation skills; pragmatic in solving time-sensitive issues - German skills are a big plus&lt;/li&gt;\n&lt;li&gt;Confident decision-maker who remains calm under pressure and in challenging situations&lt;/li&gt;\n&lt;li&gt;Thrives in a fast-paced environment with the ability to multitask across competing priorities&lt;/li&gt;\n&lt;li&gt;Comfortable working with cross-functional and international teams across HelloFresh markets (UK, DACH, France, Nordics, BNL)&lt;/li&gt;\n&lt;li&gt;intermediate to advanced skills in Google Suite / MS Office&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;&lt;strong&gt;What you will get in return:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;70% off HelloFresh or Green Chef boxes&lt;/li&gt;\n&lt;li&gt;Company pension scheme&lt;/li&gt;\n&lt;li&gt;Gym membership&lt;/li&gt;\n&lt;li&gt;Bupa private medical insurance (including dental &amp;amp; family cover options)&lt;/li&gt;\n&lt;li&gt;Mental health first aiders and an employee assistance programme&lt;/li&gt;\n&lt;li&gt;Nursery support scheme&lt;/li&gt;\n&lt;li&gt;Cycle to work scheme&lt;/li&gt;\n&lt;li&gt;Group Life Assurance&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Location&lt;/strong&gt;: The HelloFresh Farm, 60 Worship Street, EC2A 2EZ, London&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;To be considered for this role, you’ll need to have the independent right to work in the UK, as we&#39;re unfortunately unable to provide sponsorship at this time.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Hybrid Working Policy&lt;/strong&gt;&lt;br&gt;We offer a hybrid working policy for eligible roles, allowing flexibility to work from home and in the office. For more details on eligibility and how this applies to the role you&#39;re applying for, please consult with your recruiter.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Next steps&lt;/strong&gt;: Your application will be reviewed and if successful, a member of the Talent Acquisition Team will be in touch within 2 weeks.&lt;/p&gt;\n&lt;p&gt;You are required to cooperate with HelloFresh in all health and safety matters. You are responsible for ensuring you take reasonable care of your own health, and safety as well as others who may be affected by the work activities you undertake. You must report incidents immediately and actively raise health and safety-related concerns to your Line Manager.&amp;nbsp;As part of our commitment to maintaining a safe and secure environment, we will process Disclosure and Barring Service (&lt;span class=&quot;il&quot;&gt;DBS&lt;/span&gt;) checks to the successful individual. Failure to disclose relevant information at application or throughout the process could affect your employment with the company.&amp;nbsp;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 25461,
+    "name": "Food Safety and Quality",
+    "child_ids": [],
+    "parent_id": 7044
+   }
+  ],
+  "offices": [
+   {
+    "id": 4473,
+    "name": "London, United Kingdom",
+    "location": "London, England, United Kingdom",
+    "child_ids": [],
+    "parent_id": 74899
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

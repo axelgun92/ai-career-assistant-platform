@@ -1,0 +1,111 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "[HELLOCONNECT] Purchasing Coordinator",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8432992?gh_jid=8432992",
+ "sourceJobId": "8432992",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": null,
+ "languageWording": [
+  "- Good command of written and spoken English.",
+  "- Knowledge of other European languages (German, Dutch, French, Spanish, or Italian) is a plus."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [
+   "de",
+   "nl",
+   "fr",
+   "es",
+   "it"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+nl": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8432992?gh_jid=8432992",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3643227,
+  "location": {
+   "name": "Manila, Manila, Philippines"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Philippines"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "04 - Mid Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8432992,
+  "updated_at": "2026-12-09T08:26:18-05:00",
+  "requisition_id": "17333",
+  "title": "[HELLOCONNECT] Purchasing Coordinator",
+  "company_name": "HelloFresh",
+  "first_published": "2026-12-02T00:27:34-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;The Role&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;At HelloConnect, you will be part of a dynamic team&amp;nbsp; that embraces innovation and leverages advanced technology to create exceptional experiences. Our culture is built on collaboration, continuous learning, and a commitment to excellence. You’ll have the opportunity to work on impactful projects, develop your skills, and grow within a supportive environment that values diverse perspectives and experiences.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;In this role, you will take on a key responsibility in supporting our Supply Chain Operations in the generation of purchase orders for various HelloFresh markets across Europe, the UK, Australia and New Zealand. This role will ensure the accuracy and timeliness of our ordering processes using a combination of in-house tools and google suite packages. Working closely with the Supply Chain, Procurement and Forecasting teams, this role will raise, edit and send purchase orders to our suppliers, contributing to our ongoing efforts to drive business success and enhance customer satisfaction.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;We’re looking for passionate individuals who can bring their unique skills and ideas to the table. Even if you don&#39;t meet every requirement but believe you’d excel in this role, we’d love to hear from you!&lt;/span&gt;&lt;/p&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Support our inbound supply chain operations &amp;amp; external partnerships&amp;nbsp; to ensure our ingredients arrive to our customers on time and in full&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Calculate and issue purchase orders for your category area(s). Revise or raise additional purchase orders as required&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Complete the necessary audit checks to ensure orders are complete and accurate before sending to suppliers&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Resolve any queries raised by suppliers on the purchase orders or transportation, escalate where necessary&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Resolve operational issues and perform root cause analysis. Put into place corrective actions to help prevent similar issues from reoccurring&amp;nbsp;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Help to establish, create and maintain reports that support daily operations&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Distribute forecast information to HelloFresh suppliers&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Partner closely with the Suppliers and internal teams such as Forecasting, Procurement, Warehouse and Inventory to ensure purchase orders are timely and fulfill customer requirements&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Correct or escalate any data inaccuracies to your Line Manager&amp;nbsp;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Report any tooling issues and recommend improvements&amp;nbsp;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Maintain the confidentiality of our data and uphold the integrity of our business&amp;nbsp;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Support on additional day to day tasks as needed, including but not limited to, data&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;What you’ll bring&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;At least 2 years of experience in purchasing or procurement, preferably in a Buyer role.&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Proficient in Microsoft Office applications; experience with ERP/MRP systems is an advantage.&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Good command of written and spoken English.&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Knowledge of other European languages (German, Dutch, French, Spanish, or Italian) is a plus.&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Strong verbal and written communication skills, with the ability to work effectively with different teams.&lt;br&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Good analytical, problem-solving, and critical-thinking skills.&lt;br&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Responsible, adaptable, and confident in handling challenges in a fast-paced environment.&lt;br&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Strong attention to detail and organizational skills.&lt;br&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Hands-on approach with a willingness to take ownership of tasks.&lt;br&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Proactive, self-motivated, and able to take initiative.&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;What we offer&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Competitive Compensation&lt;/strong&gt;: Beyond the standard package, we offer perks like Long Service Benefits (anniversary bonus) to recognize and celebrate your dedication&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Wellness &amp;amp; Perks&lt;/strong&gt;: We prioritize your well-being by offering mental health support, HMO medical coverage, generous leave benefits plus life insurance for both you and your family&#39;s peace of mind&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Growth Opportunities&lt;/strong&gt;: Invest in your personal development with an annual learning &amp;amp; development budget, plus access to the 360 Learning platform&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Dynamic Environment&lt;/strong&gt;: Join a rapidly growing global Business Process Outsourcing company, where you&#39;ll collaborate with a diverse community spanning across multiple continents and cultures&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Work-Life Balance&lt;/strong&gt;: Enjoy a healthy balance between your professional and personal life, with a supportive environment that prioritizes your well-being and personal time&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Are you up for the challenge?&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;The first step to your new role starts here. Send in your application, along with your salary expectations and preferred start date. Our dedicated team will thoroughly review your details. We are excited to connect with you soon!&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;#helloconnect&lt;br&gt;#LI-Remote&lt;br&gt;#LI-DNI&lt;/span&gt;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 14422,
+    "name": "Procurement",
+    "child_ids": [],
+    "parent_id": 7044
+   }
+  ],
+  "offices": [
+   {
+    "id": 65745,
+    "name": "Philippines",
+    "location": null,
+    "child_ids": [
+     302868,
+     302869,
+     302870,
+     302871,
+     302872,
+     302873
+    ],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

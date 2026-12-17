@@ -1,0 +1,219 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "deliveroo",
+ "employer": "Deliveroo ",
+ "title": "Sales Team Lead",
+ "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8236391",
+ "sourceJobId": "8236391",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/deliveroo/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Ideally fluent in all three languages: Dutch, French and English.'",
+ "languageWording": [
+  "● Ideally fluent in all three languages: Dutch, French and English."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [
+   "nl",
+   "fr",
+   "en"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+nl": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8236391",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 3564171,
+  "location": {
+   "name": "Bruxelles, Belgium"
+  },
+  "metadata": [
+   {
+    "id": 875125,
+    "name": "Availability Date",
+    "value": "2027-02-15",
+    "value_type": "date"
+   },
+   {
+    "id": 875200,
+    "name": "Earliest Hire Date",
+    "value": "2027-02-15",
+    "value_type": "date"
+   },
+   {
+    "id": 170345,
+    "name": "Business Line",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 170346,
+    "name": "Market",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 172948,
+    "name": "Entity",
+    "value": "Deliveroo Belgium SPRL",
+    "value_type": "single_select"
+   },
+   {
+    "id": 174556,
+    "name": "Job Family",
+    "value": "Sales Operations",
+    "value_type": "single_select"
+   },
+   {
+    "id": 1495483,
+    "name": "Engineering Discipline",
+    "value": null,
+    "value_type": "multi_select"
+   },
+   {
+    "id": 172717,
+    "name": "Job Location",
+    "value": "Brussels - Main Office (Roo)",
+    "value_type": "single_select"
+   },
+   {
+    "id": 875215,
+    "name": "Time Type",
+    "value": "Part time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 923113,
+    "name": "Hiring Manager with Job Title",
+    "value": "General Manager - Belgium (Tomás Etcheverry) - General Manager",
+    "value_type": "single_select"
+   },
+   {
+    "id": 172248,
+    "name": "Careers Page Sorting: Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 32781020,
+    "name": "US1 - Base Salary Band Midpoint",
+    "value": {
+     "unit": "USD",
+     "amount": "130000.0"
+    },
+    "value_type": "currency"
+   },
+   {
+    "id": 32794284,
+    "name": "US4 - Base Salary Band Minimum",
+    "value": {
+     "unit": "USD",
+     "amount": "88400.0"
+    },
+    "value_type": "currency"
+   },
+   {
+    "id": 32794304,
+    "name": "US1 - Equity Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32796921,
+    "name": "USA: Pay Transparency Range",
+    "value": {
+     "unit": "USD",
+     "max_value": "130000.0",
+     "min_value": "88400.0"
+    },
+    "value_type": "currency_range"
+   },
+   {
+    "id": 33181307,
+    "name": "Canada: Pay Transparency Range",
+    "value": {
+     "unit": "CAD",
+     "max_value": "120000.0",
+     "min_value": "96000.0"
+    },
+    "value_type": "currency_range"
+   },
+   {
+    "id": 40636812,
+    "name": "Umbrella Corp:",
+    "value": "Deliveroo",
+    "value_type": "single_select"
+   },
+   {
+    "id": 40689956,
+    "name": "Wolt: Careers Site Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 50331873,
+    "name": "Business Title",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 54550527,
+    "name": "Fountain HVH",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 54550663,
+    "name": "Fountain Opening ID",
+    "value": null,
+    "value_type": "short_text"
+   }
+  ],
+  "id": 8236391,
+  "updated_at": "2026-12-16T08:19:28-05:00",
+  "requisition_id": "2026.09344",
+  "title": "Sales Team Lead",
+  "company_name": "Deliveroo ",
+  "first_published": "2026-09-29T17:22:56-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Our Global Structure&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Why Deliveroo? &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We are transforming the way the world eats and shops by making access more convenient and enjoyable. We connect consumers, restaurants, shops and riders. We give everyone the ability to get what they want, how they want it, when they want it and where they want it. We are a technology-driven company at the forefront of one of the fastest-growing sectors in the world. We move quickly, value autonomy, and are always looking for new ideas and talented people to join us!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About the role &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We are looking for a Sales Team Leader who can empower and manage a team of 6 to 10 Business Developers, in particular by setting weekly/monthly sales targets, driving performance and maintaining a strong work ethic and high moral standards.&lt;/p&gt;\n&lt;p&gt;The ideal candidate has a proven track record in sales and is passionate about mentoring and developing people.&lt;/p&gt;\n&lt;p&gt;Your main goal will be to build a strong team capable of signing new restaurants that meet Deliveroo&#39;s partnership criteria. You will develop your team&#39;s prospecting skills and put internal processes in place to ensure the success of our partner restaurants!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your main responsibilities &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;● Lead the BDM team to achieve and exceed monthly sales targets.&amp;nbsp;&lt;br&gt;● Clearly communicate company guidelines, sales targets and the reasons behind them (the why). &lt;br&gt;● Be a mentor: be there for your team with a constant presence in the field and help address partners&#39; urgent concerns. &lt;br&gt;● Hold weekly meetings with your team to improve key metrics (sales activity, P2P, quality indicators, conversion...). &lt;br&gt;● Provide feedback tailored to each salesperson&#39;s performance and professional development.&lt;br&gt;● Be responsible for team motivation, solving problems quickly and effectively. &lt;br&gt;● Comply with and implement company guidelines and team-specific protocols, including attendance and discipline. &lt;br&gt;● Drive the team&#39;s commercial performance: pipeline, forecast and execution. &lt;br&gt;● Foster a culture focused on first-class commercial support. &lt;br&gt;● Identify, develop and refine effective methodologies for your sales team. &lt;br&gt;● Work with the onboarding teams to efficiently activate the best restaurants in Belgium. &lt;br&gt;● Represent and uphold Deliveroo&#39;s values and brand.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your profile &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;● Ideally fluent in all three languages: Dutch, French and English.&amp;nbsp;&lt;br&gt;● 4+ years of sales experience; B2B experience is a plus. &lt;br&gt;● 2+ years of experience in team management. &lt;br&gt;● You want to excel in a constantly evolving environment and be part of a high-impact company.&lt;br&gt;● Willingness to take on challenges and step out of your comfort zone. &lt;br&gt;● Excellent communication and presentation skills. &lt;br&gt;● Proven leadership skills. &lt;br&gt;● Decision-making mindset, especially under pressure. &lt;br&gt;● Strong problem-solving skills.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Do you have sales experience and strong leadership skills? &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As a Sales Team Leader at Deliveroo, you will have an excellent opportunity to put your sales and leadership skills to work building a strong sales team to make our restaurant partnerships soar. If you are looking for an opportunity to guide a dedicated team and make an impact, this role could be for you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Work environment &amp;amp; benefits &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Deliveroo, we know that employees are at the heart of the company and we place great importance on their well-being. Benefits vary from country to country, but we offer hybrid working, as well as many benefits in areas such as health, well-being, parental leave, retirement, and leave to support a charity of your choice. Benefits are specific to each country. For more information, please speak to the person in charge of recruiting for this role.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Diversity &lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We believe that a great working environment is one that reflects the world we live in in all its diversity. We make no judgement about what makes you the person you are, whether that is your gender, race, sexuality, religion or even a secret dislike of coriander!&lt;/p&gt;\n&lt;p&gt;What you need to join us is, above all, the desire to be part of one of the fastest-growing companies in an exciting sector: foodtech.&lt;/p&gt;\n&lt;p&gt;Deliveroo is committed to diversity, professional equality and equal opportunities for all, including people with disabilities.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;Diversity, Equity and Inclusion&lt;/strong&gt;&lt;br&gt;&lt;br&gt;At Deliveroo, we know that a great workplace reflects the world around us and that true diversity and inclusion make us stronger, more creative, and better at what we do. We’re committed to fostering an environment where everyone can do their best work and feel they belong.&lt;/p&gt;\n&lt;p&gt;We believe in equality of opportunity and welcome candidates from all backgrounds regardless of age, gender, ethnicity, disability, sexual orientation, gender identity, socio-economic background, religion, or belief.&lt;/p&gt;\n&lt;p&gt;If you have a disability or long-term health condition and need support to apply for one of our roles, or require any reasonable adjustments during the recruitment process, you’ll have the opportunity to let us know once you’ve submitted your application. We’ll share details on how to request support so we can ensure you have a fair and equitable experience.&lt;/p&gt;\n&lt;p&gt;If you’re excited about making a real impact in a fast-moving marketplace and growing your career alongside ambitious, supportive teams, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Deliveroo will process your personal information in accordance with our&amp;nbsp;&lt;span&gt;&lt;a href=&quot;https://careers.deliveroo.co.uk/privacy-policy/&quot; target=&quot;_blank&quot;&gt;Candidate Privacy Policy&lt;/a&gt;&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;&lt;br&gt;Beware of recruitment scams: DASH Brands will never ask you to pay money or share sensitive financial information during hiring — learn more about DASH Brands&#39; legitimate recruiting process at&lt;/em&gt; &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _2rkolb4i _ect4ttxp _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;http://careersatdoordash.com/recruitment-scam-awareness&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;careersatdoordash.com/recruitment-scam-awareness&lt;/em&gt;&lt;/a&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 351900,
+    "name": "Commercial Belgium",
+    "child_ids": [],
+    "parent_id": 390463
+   }
+  ],
+  "offices": [
+   {
+    "id": 373869,
+    "name": "Bruxelles, Belgium",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 408217
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}
