@@ -78,7 +78,7 @@ const batch: Array<{ name: string; html: () => Promise<string> | string; expecte
   ...["8383166", "8401648", "8330909", "9601b397", "8428914"].map((id) => ({ name: `posting-${id}`, html: () => authentic(id), expected: unsupported })),
   ...["8200510", "8242571", "8301092", "8971670002", "8284254", "8937803002"].map((id) => ({ name: `required-${id}`, html: () => authentic(id), expected: unmet })),
   // The role is introduced as German-speaking with no stated strength; German is listed under "Nice To Have".
-  { name: "ambiguous-8197219", html: () => authentic("8197219"), expected: { language: "NEEDS_REVIEW", codes: ["language-requirement-ambiguous"] } },
+  { name: "ambiguous-7823208", html: () => authentic("7823208"), expected: { language: "NEEDS_REVIEW", codes: ["language-requirement-ambiguous"] } },
   ...["8241913", "8463517", "8463791", "8333099", "8185165", "8b3a31e4", "8860219002"].map((id) => ({ name: `compatible-${id}`, html: () => authentic(id), expected: compatible })),
 ];
 

@@ -39,7 +39,10 @@ export interface AuthenticPosting {
   languageWording: string[];
   expected: {
     // "en", a single non-English code, or "en+fr" for complete versions in both.
+    // The complete posting versions ("en", "en+fr"); empty when there is none.
     postingLanguage: string;
+    // Partial posting versions (a partial translation), where recorded.
+    partial?: string[];
     required: string[];
     preferred: string[];
     ambiguous: string[];
@@ -160,11 +163,14 @@ export function statedLanguages(expression: LanguageRequirementNode | null) {
 
 // Every profile a posting is checked against: English only, and English with
 // each language the posting involves.
+// The complete posting versions.
+export const postingVersions = (expected: { postingLanguage: string }) => expected.postingLanguage.split("+").filter(Boolean);
+
 export function profilesFor(posting: AuthenticPosting): string[] {
   const { expected } = posting;
   const involved = new Set([
     ...expected.required, ...expected.preferred, ...expected.ambiguous, ...expected.incidental, ...(expected.uninterpreted ?? []),
-    ...expected.postingLanguage.split("+"),
+    ...postingVersions(expected), ...(expected.partial ?? []),
   ]);
   involved.delete("en");
   return ["en", ...[...involved].sort().map((code) => `en+${code}`)];

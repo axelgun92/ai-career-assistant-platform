@@ -1,0 +1,193 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "onrunning",
+ "employer": "On",
+ "title": "Head of Digital Product Management, China",
+ "sourceUrl": "https://boards.greenhouse.io/onrunning/jobs/7823208?gh_jid=7823208",
+ "sourceJobId": "7823208",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/onrunning/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Fluent in English and Mandarin: You are able to operate confidently in cross-cultural environments.' under 'Your Story:', not a recognized qualification heading, with no strength cue: ambiguous strength (fail closed, unchanged).",
+ "languageWording": [
+  "- Promote a deep understanding of Chinese customer behaviors, expectations, and journeys, ensuring insights are consistently reflected in product decisions.",
+  "- Fluent in English and Mandarin: You are able to operate confidently in cross-cultural environments."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [
+   "en",
+   "zh"
+  ],
+  "incidental": [],
+  "outcomes": {
+   "en": "REVIEW",
+   "en+zh": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://boards.greenhouse.io/onrunning/jobs/7823208?gh_jid=7823208",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3415067,
+  "location": {
+   "name": "Shanghai"
+  },
+  "metadata": [
+   {
+    "id": 152058,
+    "name": "Employment Type",
+    "value": "Permanent",
+    "value_type": "single_select"
+   },
+   {
+    "id": 14595589,
+    "name": "Team for Career Site",
+    "value": "Ecommerce",
+    "value_type": "single_select"
+   },
+   {
+    "id": 14010644,
+    "name": "In short",
+    "value": "At On, our ambition is bold: to become the most premium global sports brand, built on performance, design, and sustainability. We are driven by a singular mission — to ignite the human spirit through movement.\n\n\nWe are looking for a visionary and hands-on leader to join us as Head of Digital Product for China, a strategic, consumer-centric leadership position with end-to-end accountability for shaping the full digital product and consumer experience for millions of customers in China. This covers the entire omni-channel journey — from online/offline integration to key local platforms like WeChat Miniprogram and China Digital Marketplaces.\n\n\nYou will serve as the center of consumer, digital experience, technology, and project management, defining the product vision and roadmap, and co-owning execution with Engineering and Commercial leadership to build data-driven, personalized experiences that attract, convert, and retain customers.",
+    "value_type": "long_text"
+   },
+   {
+    "id": 15271091,
+    "name": "Your mission",
+    "value": "Your mission is to shape and articulate a compelling product vision and long-term strategy for On’s omni-channel digital consumer experiences in China.\n\n\nYou will serve as the center of consumer, digital experience, technology, and project management, owning how our products attract, engage, and retain customers across all commercial channels — Retail, Wholesale, Local DTC (WeChat), and China Marketplaces — ensuring experiences are premium, locally relevant, and globally scalable.\n\n\nAs the strategic owner of the China customer product portfolio, you will define how data, personalization, and seamless cross-channel journeys come together to drive customer satisfaction, loyalty, and commercial growth. You will guide the evolution and integration of both global platforms and locally built capabilities, ensuring a seamless, end-to-end customer journey across offline and online touchpoints, with a core focus on WeChat Miniprogram and China Digital Marketplaces.\n\n\nA core part of your mission is to elevate Digital Product in China to a true strategic partnership — deeply understanding customer and business needs, shaping direction early, and co-owning outcomes with Technology and Commercial leadership.\n\n\nYou will serve as a key connector between China and the global organization, turning local insights into global advantage and helping build a world-class, interconnected digital experience that fuels On’s growth in China and beyond.\nDefine Product Vision & Strategy: \nShape and articulate a compelling product vision and long-term strategy for customer experiences in China, aligned with On’s global brand, commercial goals, and technology strategy.\nTranslate complex market dynamics, customer insights, and business priorities into clear product principles and actionable roadmaps.\nLead Omni-Channel Customer Experiences\nOwn the end-to-end product experience across Retail, Wholesale, Local DTC (WeChat), and China Marketplaces.\nEnsure a connected, cohesive, premium, and locally relevant experience across all touchpoints while enabling global scalability.\nDrive Roadmap Ownership & Execution\nLead the development, prioritization, and execution of product roadmaps, balancing speed, quality, and long-term value together with your tech counterpart. \nPartner closely with Engineering, Design, Data, and Commercial leaders to ensure high-quality, predictable delivery of strategic initiatives.\nChampion Customer & Market Insights\nPromote a deep understanding of Chinese customer behaviors, expectations, and journeys, ensuring insights are consistently reflected in product decisions.\nEmbed customer discovery, research, and validation into how teams work.\nInspire & Develop High-Performing Teams\nBuild, mentor, and empower a high-performing product organization in China.\nFoster a culture of ownership, collaboration, and outcome-driven thinking, enabling teams to do their best work.\nFoster Innovation & Continuous Improvement\nEncourage experimentation and learning to evolve customer experiences, personalization, and engagement models.\nPartner with Tech and Data leaders to leverage modern technologies and AI-driven capabilities where they create meaningful customer and business impact.\nLeverage Data for Growth & Impact\nEstablish a data-driven decision-making culture, defining success metrics tied to customer engagement, retention, and commercial performance.\nUse insights and experimentation to guide prioritization, justify investments, and continuously improve outcomes.\nAct as the China Product Voice Globally\nRepresent China’s product needs and opportunities within the global organization.\nShare learnings and innovations from China to help influence global product strategy and platform evolution.",
+    "value_type": "long_text"
+   },
+   {
+    "id": 14010912,
+    "name": "Your story",
+    "value": "Proven Product Leadership: You bring 10+ years of experience in Product Management, including senior leadership roles where you’ve led teams delivering complex, customer-facing products at scale. You have a strong track record of owning outcomes across strategy, execution, and impact.\nStrategic & Customer-Centric Mindset: You possess a sharp strategic mindset and the ability to translate complex business and customer challenges into clear, actionable product visions and roadmaps. You naturally connect customer needs, business objectives, and product strategy, and you know how to make trade-offs that drive long-term value.\nDeep Understanding of the China Digital Ecosystem: You have strong experience operating in the China digital landscape, with a solid understanding of local customer behaviors, platforms, and expectations. You are comfortable working across DTC ecosystems (e.g. WeChat), retail, wholesale, and marketplaces, and know how to tailor experiences for local relevance while contributing to global scale.\nStrong Product & Technical Acumen: You have a solid grasp of modern digital product technologies and data-driven product development. You collaborate effectively with Engineering and Data leaders, confidently engaging in discussions around architecture, feasibility, scalability, and quality, ensuring product ambition is matched by strong execution.\nInspirational People Leader: You are a people-first leader with a passion for building, mentoring, and scaling high-performing product teams. You set a high bar, create clarity, and foster an environment of trust, ownership, and continuous learning.\nExceptional Communicator & Influencer: You are a clear, compelling communicator who can articulate product strategy and complex ideas to diverse audiences — from engineering teams to senior executives. You are skilled at navigating complex stakeholder environments, building alignment, and influencing decisions across regions and functions.\nGlobal Mindset, Local Impact: You have experience working in global organizations, partnering across cultures and time zones. You are comfortable representing local needs on a global stage — and translating global strategy into meaningful, impactful execution in China.\nFluent in English and Mandarin: You are able to operate confidently in cross-cultural environments.",
+    "value_type": "long_text"
+   },
+   {
+    "id": 14010932,
+    "name": "Meet the team",
+    "value": "You will be part of the Digital and Consumer, China organization, with extended collaboration and partnership with the global and China Commercial, Digital and Tech organizations.  Working in close partnership with Commercial, Engineering, Data, and business leaders across China and APAC, you will shape and execute a cohesive product vision that enables scale, transparency, and organizational agility.",
+    "value_type": "long_text"
+   },
+   {
+    "id": 14010960,
+    "name": "What we offer",
+    "value": "On is a place that is centered around growth and progress. We offer an environment designed to give people the tools to develop holistically – to stay active, to learn, explore and innovate. Our distinctive approach combines a supportive, team-oriented atmosphere, with access to personal self-care for both physical and mental well-being, so each person is led by purpose.\n\nOn is an Equal Opportunity Employer. We are committed to creating a work environment that is fair and inclusive, where all decisions related to recruitment, advancement, and retention are free of discrimination.",
+    "value_type": "long_text"
+   },
+   {
+    "id": 15296776,
+    "name": "Primary location of the role (City, in English)",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15297986,
+    "name": "Primary country location",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298281,
+    "name": "Primary region",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15296821,
+    "name": "Secondary location of the role (City, in English)",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298077,
+    "name": "Secondary country location",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298320,
+    "name": "Secondary region",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15297337,
+    "name": "Third location of the role (City, in English)",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298116,
+    "name": "Third country location",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298344,
+    "name": "Third region",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15297449,
+    "name": "Fourth location of the role (City, in English)",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298208,
+    "name": "Fourth country location",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 15298484,
+    "name": "Fourth region",
+    "value": null,
+    "value_type": "single_select"
+   }
+  ],
+  "id": 7823208,
+  "updated_at": "2026-09-04T02:52:57-04:00",
+  "requisition_id": "JR26030420",
+  "title": "Head of Digital Product Management, China",
+  "company_name": "On",
+  "first_published": "2026-04-17T01:42:42-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h3&gt;&lt;strong&gt;In Short:&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;At On, our ambition is bold: to become the most premium global sports brand, built on performance, design, and sustainability. We are driven by a singular mission — to ignite the human spirit through movement.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking for a visionary and hands-on leader to join us as Head of &lt;strong&gt;Digital Product&lt;/strong&gt; for China, a strategic, &lt;strong&gt;consumer-centric&lt;/strong&gt; leadership position with end-to-end accountability for shaping the full digital product and consumer experience for millions of customers in China. This covers the entire &lt;strong&gt;omni-channel&lt;/strong&gt; journey — from online/offline integration to key local platforms like &lt;strong&gt;WeChat Miniprogram&lt;/strong&gt; and &lt;strong&gt;China Digital Marketplaces&lt;/strong&gt;.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;You will serve as the center of &lt;strong&gt;consumer, digital experience, technology, and project management&lt;/strong&gt;, defining the product vision and roadmap, and co-owning execution with Engineering and Commercial leadership to build data-driven, personalized experiences that attract, convert, and retain customers.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Your Mission:&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Your mission is to shape and articulate a compelling product vision and long-term strategy for On’s &lt;strong&gt;omni-channel digital consumer experiences&lt;/strong&gt; in China.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;You will serve as the &lt;strong&gt;center of consumer, digital experience, technology, and project management&lt;/strong&gt;, owning how our products attract, engage, and retain customers across all commercial channels — Retail, Wholesale, Local DTC (WeChat), and China Marketplaces — ensuring experiences are premium, locally relevant, and globally scalable.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;As the strategic owner of the China customer product portfolio, you will define how data, personalization, and seamless cross-channel journeys come together to drive customer satisfaction, loyalty, and commercial growth. You will guide the evolution and integration of both global platforms and locally built capabilities, ensuring a seamless, end-to-end customer journey across offline and online touchpoints, with a core focus on &lt;strong&gt;WeChat Miniprogram&lt;/strong&gt; and &lt;strong&gt;China Digital Marketplaces&lt;/strong&gt;.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;A core part of your mission is to elevate &lt;strong&gt;Digital Product&lt;/strong&gt; in China to a true strategic partnership — deeply understanding customer and business needs, shaping direction early, and co-owning outcomes with Technology and Commercial leadership.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;You will serve as a key connector between China and the global organization, turning local insights into global advantage and helping build a world-class, interconnected digital experience that fuels On’s growth in China and beyond.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Key Responsibilities&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;Define Product Vision &amp;amp; Strategy:&amp;nbsp;&lt;/strong&gt;&lt;strong&gt;Shape and articulate a compelling product vision and long-term strategy for customer experiences in China, aligned with On’s global brand, commercial goals, and technology strategy.&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Translate complex market dynamics, customer insights, and business priorities into clear product principles and actionable roadmaps.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Lead Omni-Channel Customer Experiences&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Own the end-to-end product experience across Retail, Wholesale, Local DTC (WeChat), and China Marketplaces.&lt;/li&gt;\n&lt;li&gt;Ensure a connected, cohesive, premium, and locally relevant experience across all touchpoints while enabling global scalability.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Drive Roadmap Ownership &amp;amp; Execution&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead the development, prioritization, and execution of product roadmaps, balancing speed, quality, and long-term value together with your tech counterpart.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Partner closely with Engineering, Design, Data, and Commercial leaders to ensure high-quality, predictable delivery of strategic initiatives.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Champion Customer &amp;amp; Market Insights&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Promote a deep understanding of Chinese customer behaviors, expectations, and journeys, ensuring insights are consistently reflected in product decisions.&lt;/li&gt;\n&lt;li&gt;Embed customer discovery, research, and validation into how teams work.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Inspire &amp;amp; Develop High-Performing Teams&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Build, mentor, and empower a high-performing product organization in China.&lt;/li&gt;\n&lt;li&gt;Foster a culture of ownership, collaboration, and outcome-driven thinking, enabling teams to do their best work.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Foster Innovation &amp;amp; Continuous Improvement&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Encourage experimentation and learning to evolve customer experiences, personalization, and engagement models.&lt;/li&gt;\n&lt;li&gt;Partner with Tech and Data leaders to leverage modern technologies and AI-driven capabilities where they create meaningful customer and business impact.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Leverage Data for Growth &amp;amp; Impact&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Establish a data-driven decision-making culture, defining success metrics tied to customer engagement, retention, and commercial performance.&lt;/li&gt;\n&lt;li&gt;Use insights and experimentation to guide prioritization, justify investments, and continuously improve outcomes.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Act as the China Product Voice Globally&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Represent China’s product needs and opportunities within the global organization.&lt;/li&gt;\n&lt;li&gt;Share learnings and innovations from China to help influence global product strategy and platform evolution.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Your Story:&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;Proven Product Leadership: You bring 10+ years of experience in Product Management, including senior leadership roles where you’ve led teams delivering complex, customer-facing products at scale. You have a strong track record of owning outcomes across strategy, execution, and impact.&lt;/strong&gt;&lt;strong&gt;Strategic &amp;amp; Customer-Centric Mindset: You possess a sharp strategic mindset and the ability to translate complex business and customer challenges into clear, actionable product visions and roadmaps. You naturally connect customer needs, business objectives, and product strategy, and you know how to make trade-offs that drive long-term value.&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Deep Understanding of the China Digital Ecosystem: &lt;/strong&gt;You have strong experience operating in the China digital landscape, with a solid understanding of local customer behaviors, platforms, and expectations. You are comfortable working across DTC ecosystems (e.g. WeChat), retail, wholesale, and marketplaces, and know how to tailor experiences for local relevance while contributing to global scale.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Strong Product &amp;amp; Technical Acumen: You have a solid grasp of modern digital product technologies and data-driven product development. You collaborate effectively with Engineering and Data leaders, confidently engaging in discussions around architecture, feasibility, scalability, and quality, ensuring product ambition is matched by strong execution.&lt;/strong&gt;&lt;strong&gt;Inspirational People Leader: You are a people-first leader with a passion for building, mentoring, and scaling high-performing product teams. You set a high bar, create clarity, and foster an environment of trust, ownership, and continuous learning.&lt;/strong&gt;&lt;strong&gt;Exceptional Communicator &amp;amp; Influencer: You are a clear, compelling communicator who can articulate product strategy and complex ideas to diverse audiences — from engineering teams to senior executives. You are skilled at navigating complex stakeholder environments, building alignment, and influencing decisions across regions and functions.&lt;/strong&gt;&lt;strong&gt;Global Mindset, Local Impact: You have experience working in global organizations, partnering across cultures and time zones. You are comfortable representing local needs on a global stage — and translating global strategy into meaningful, impactful execution in China.&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Fluent in English and Mandarin: &lt;/strong&gt;You are able to operate confidently in cross-cultural environments.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Your Team:&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;You will be part of the Digital and Consumer, China organization, with extended collaboration and partnership with the global and China Commercial, Digital and Tech organizations.&amp;nbsp; Working in close partnership with Commercial, Engineering, Data, and business leaders across China and APAC, you will shape and execute a cohesive product vision that enables scale, transparency, and organizational agility.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;On is an Equal Opportunity Employer. We are committed to creating a work environment that is fair and inclusive, where all decisions related to recruitment, advancement, and retention are free of discrimination.&amp;nbsp;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 303089,
+    "name": "Digital",
+    "child_ids": [],
+    "parent_id": 303087
+   }
+  ],
+  "offices": [
+   {
+    "id": 84319,
+    "name": "HQ Shanghai",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 67545
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

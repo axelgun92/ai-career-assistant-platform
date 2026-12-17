@@ -66,7 +66,9 @@ describe("language reasons in triage, both switch states", () => {
     ["German and English required (N26 8200510)", "8200510", "REJECT", "NEEDS_REVIEW"],
     ["German a bonus (HelloFresh 8102697)", "8102697", "EVALUATE", "EVALUATE"],
     ["English required, other languages a strong plus (Adyen 8241913)", "8241913", "EVALUATE", "EVALUATE"],
-    ["German-speaking role without a stated strength (Contentful 8197219)", "8197219", "NEEDS_REVIEW", "NEEDS_REVIEW"],
+    // December 17, 2026: ability vocabulary alone ("German-speaking") is not
+    // a qualification; the "Nice To Have" fluent German preference decides.
+    ["German-speaking role intro, fluent German a nice-to-have (Contentful 8197219)", "8197219", "EVALUATE", "EVALUATE"],
     // Policy of December 15, 2026: a requirement stated for some assignments
     // is evaluated as stated (reject, or review with the reject switch off).
     ["Portuguese required for Brazil-focused roles (GitLab 8971670002)", "8971670002", "REJECT", "NEEDS_REVIEW"],

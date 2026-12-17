@@ -18,13 +18,14 @@
 // a deviation that changes, or disappears, fails until the fixture is
 // updated.
 import { describe, expect, it } from "vitest";
-import { isAssessedLanguageRequirements, type AssessedLanguageRequirements, type LanguageRequirementNode } from "@ai-career/core";
+import { isAssessedLanguageRequirements, languageEligibility, type AssessedLanguageRequirements, type LanguageRequirementNode } from "@ai-career/core";
 import {
   applicant,
   authenticPostings,
   normalizedFacts,
   postingById,
   outcomeFor,
+  postingVersions,
   profilesFor,
   statedLanguages,
   type AuthenticPosting,
@@ -55,7 +56,11 @@ describe.each(authenticPostings.map((posting) => [`${posting.employer} ${posting
     for (const sentence of posting.languageWording) expect(facts.raw.description).toContain(sentence);
     const jd = facts.jdLanguage as { status: string; languages: Array<{ code: string; coverage: string }> };
     const complete = sorted(jd.languages.filter((language) => language.coverage === "COMPLETE").map((language) => language.code));
-    expect(complete, "complete posting versions").toEqual(sorted(posting.expected.postingLanguage.split("+")));
+    expect(complete, "complete posting versions").toEqual(sorted(postingVersions(posting.expected)));
+    if (posting.expected.partial) {
+      const partial = sorted(jd.languages.filter((language) => language.coverage === "PARTIAL").map((language) => language.code));
+      expect(partial, "partial posting versions").toEqual(sorted(posting.expected.partial));
+    }
 
     expect(isAssessedLanguageRequirements(facts.languageRequirements)).toBe(true);
     const requirements = facts.languageRequirements as AssessedLanguageRequirements;
@@ -89,7 +94,7 @@ describe.each(authenticPostings.map((posting) => [`${posting.employer} ${posting
     const extra = name.split("+")[1];
     let expected = posting.expected.outcomes[name];
     if (!expected) {
-      const decisive = [...posting.expected.required, ...posting.expected.ambiguous, ...posting.expected.postingLanguage.split("+"), ...(posting.expected.uninterpreted ?? [])];
+      const decisive = [...posting.expected.required, ...posting.expected.ambiguous, ...postingVersions(posting.expected), ...(posting.expected.partial ?? []), ...(posting.expected.uninterpreted ?? [])];
       expect(decisive, `an outcome for ${name} must be authored`).not.toContain(extra);
       expected = posting.expected.outcomes.en!;
     }
@@ -193,6 +198,42 @@ describe("requirement classes on authentic postings", () => {
   });
 });
 
+// The posting-language decision (§6.1) on authentic postings across applicant
+// configurations. Original policy, retained by the product owner on
+// December 17, 2026 (the stricter rule rejecting any substantive unaccepted
+// language was withdrawn the same day): a posting with a complete version in
+// an accepted posting language is compatible, bilingual postings included;
+// a posting only in unaccepted languages is unsupported (rejected, or held
+// for review with the switch off); partial translations and uncertain
+// detection are held for review; incidental foreign words never count.
+describe("posting-language eligibility across applicant configurations", () => {
+  const switchOff = (name: string) => ({ ...applicant(name), rejectUnsupportedJdLanguage: false });
+  const profiles = { en: applicant("en"), "en, switch off": switchOff("en"), fr: applicant("fr"), "fr, switch off": switchOff("fr"), "en+fr": applicant("en+fr"), "en+de": applicant("en+de"), it: applicant("it"), "en+it": applicant("en+it"), "en+nl": applicant("en+nl") };
+  type Name = keyof typeof profiles;
+  const C = "COMPATIBLE", V = "REVIEW", R = "UNSUPPORTED:REJECT", N = "UNSUPPORTED:NEEDS_REVIEW";
+  const matrix: Array<[string, string, Partial<Record<Name, string>>]> = [
+    ["English only (Deliveroo 8463517)", "8463517", { en: C, "en, switch off": C, fr: R, "fr, switch off": N, "en+fr": C }],
+    ["French only (Deliveroo 8330909)", "8330909", { en: R, "en, switch off": N, fr: C, "en+fr": C, "en+de": R }],
+    ["complete French and English versions (Hopper 8b3a31e4)", "8b3a31e4", { en: C, "en, switch off": C, fr: C, "en+fr": C, "en+de": C }],
+    ["complete French and English versions with stated requirements (Hopper 17199b64)", "17199b64", { en: C, fr: C, "en+fr": C }],
+    ["English with incidental French words (Celonis 7618724003)", "7618724003", { en: C, fr: R, "en+fr": C }],
+    ["English with incidental French words (GitLab 8877426002)", "8877426002", { en: C, fr: R, "en+fr": C }],
+    ["partial English and Italian versions (Deliveroo 8202339)", "8202339", { en: V, "en, switch off": V, it: V, "en+it": V, "en+de": V }],
+    ["text and structured posting language disagree (HelloFresh 8428914)", "8428914", { en: V, "en, switch off": V, "en+nl": V }],
+  ];
+  it.each(matrix)("%s", async (_name, id, expected) => {
+    const facts = await normalizedFacts(postingById(id));
+    const observed = Object.fromEntries(
+      Object.keys(expected).map((name) => {
+        const result = languageEligibility({ jdLanguage: facts.jdLanguage, languageRequirements: facts.languageRequirements, profile: profiles[name as Name] });
+        const reason = result.reasons.find((item) => item.fields.includes("jdLanguage"));
+        return [name, result.jd === "UNSUPPORTED" ? `${result.jd}:${reason!.disposition}` : result.jd];
+      }),
+    );
+    expect(observed).toEqual(expected);
+  });
+});
+
 describe("authentic corpus coverage", () => {
   it("reports unique postings separately from executed checks", () => {
     const profiles = authenticPostings.reduce((sum, posting) => sum + profilesFor(posting).length, 0);
@@ -200,7 +241,8 @@ describe("authentic corpus coverage", () => {
       postings: authenticPostings.length,
       employers: new Set(authenticPostings.map((posting) => posting.employer)).size,
       platforms: [...new Set(authenticPostings.map((posting) => posting.platform))].sort(),
-      nonEnglish: authenticPostings.filter((posting) => !posting.expected.postingLanguage.split("+").includes("en")).length,
+      nonEnglish: authenticPostings.filter((posting) => postingVersions(posting.expected).length && !postingVersions(posting.expected).includes("en")).length,
+      partialTranslations: authenticPostings.filter((posting) => posting.expected.partial).length,
       bilingual: authenticPostings.filter((posting) => posting.expected.postingLanguage.includes("+")).length,
       withQualifications: authenticPostings.filter((posting) => posting.expected.required.length + posting.expected.preferred.length + posting.expected.ambiguous.length > 0).length,
       profileChecks: profiles,

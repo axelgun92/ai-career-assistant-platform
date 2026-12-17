@@ -1,0 +1,77 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "adyen",
+ "employer": "Adyen",
+ "title": "Team Lead - Account Management",
+ "sourceUrl": "https://job-boards.greenhouse.io/adyen/jobs/7764908",
+ "sourceJobId": "7764908",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/adyen/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Native in Mandarin with business proficiency in English': two qualifications joined by 'with' (formerly an unsupported connector, Review).",
+ "languageWording": [
+  "- Native in Mandarin with business proficiency in English"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "zh",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+zh": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/adyen/jobs/7764908",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3401200,
+  "location": {
+   "name": "Shanghai"
+  },
+  "metadata": null,
+  "id": 7764908,
+  "updated_at": "2026-12-17T07:42:35-05:00",
+  "requisition_id": "JR_4411",
+  "title": "Team Lead - Account Management",
+  "company_name": "Adyen",
+  "first_published": "2026-04-14T11:42:29-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;This is Adyen&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Adyen provides payments, data, and financial products in a single solution for customers like Meta, Uber, H&amp;amp;M, and Microsoft - making us the financial technology platform of choice. At Adyen, everything we do is engineered for ambition.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;For our teams, we create an environment with opportunities for our people to succeed, backed by the culture and support to ensure they are enabled to truly own their careers. We are motivated individuals who tackle unique technical challenges at scale and solve them as a team. Together, we deliver innovative and ethical solutions that help businesses achieve their ambitions faster.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Team Lead, Account Management&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We’re looking for an experienced and inspirational leader to join the Account Management team. You will build, mentor, and coach a team of account managers who are responsible for growing strategic merchant relationships and payments revenue. You excel in driving revenue, streamlining operations, fostering collaboration, and engaging with executives.&lt;/p&gt;\n&lt;p&gt;As a key contributor in our China business, you&#39;ll help shape our culture and team environment, creating future leaders for Adyen. You&#39;ll encourage growth by helping the team increase wallet share, cross-selling, upselling, and building strong relationships with enterprise merchants. The ideal candidate is a born networker with a sharp commercial acumen, who thrives in a fast-paced, diverse and entrepreneurial environment. You&#39;ll help manage relationships with merchants across multiple industries and understand the unique needs of a merchant, while providing them with payments expertise and guidance to help them grow.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Drive commercial growth by providing advice and strategic consultation for your team members on best practices to increase share of wallet, upselling and cross selling, building strong relationships, and bringing valuable insights to your merchants.&lt;/li&gt;\n&lt;li&gt;Set clear individual and team goals focused on revenue growth, report on performance and metrics at an executive level;&lt;/li&gt;\n&lt;li&gt;Create an inspiring and collaborative environment with an open feedback culture, motivate team members and encourage creativity while understanding training needs;&lt;/li&gt;\n&lt;li&gt;Provide coaching in areas as strategic account planning, contract negotiations, product roadmap discussions, and executive engagement;&lt;/li&gt;\n&lt;li&gt;Provide strategic and consultative advice to help influence and full-fill the global payments strategy of enterprise companies;&lt;/li&gt;\n&lt;li&gt;Collaborate cross-functionally to communicate merchant needs and feedback, impacting Adyen’s product innovation and development, and delivering merchant projects;&lt;/li&gt;\n&lt;li&gt;Serve as a thought leader and extensive source of knowledge for your colleagues in the account management team and other company departments;&lt;/li&gt;\n&lt;li&gt;Proactively foster a positive working environment for our business and maintain good relationships with external and internal stakeholders.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Who you are&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You&#39;re a dynamic, hands-on self-starter with a proven commercial edge and entrepreneurial drive;&lt;/li&gt;\n&lt;li&gt;You have a strong network in the payment/fintech industry in China&lt;/li&gt;\n&lt;li&gt;Enjoy engaging others, working collaboratively, and developing strong working relationships at all levels of management;&lt;/li&gt;\n&lt;li&gt;Passionate about leading strategic payments conversations, presenting business reviews, and coordinating high level technical discussions;&lt;/li&gt;\n&lt;li&gt;Highly skilled in leveraging your business acumen and analytical abilities to strategically assess and help reach client goals;&lt;/li&gt;\n&lt;li&gt;Excited to prioritize and manage multiple projects across different departments, while motivating and collaborating with others to achieve results.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Native in Mandarin with business proficiency in English&lt;/li&gt;\n&lt;li&gt;Solid experience in payments, alternative payments methods, or card acquiring industry&lt;/li&gt;\n&lt;li&gt;Experience in engaging with C-suites in enterprise companies within e-commerce, digital, online marketplaces or platform industry&lt;/li&gt;\n&lt;li&gt;At least 2+ years experience in managing teams&lt;/li&gt;\n&lt;li&gt;Experience in revenue driving position with track record of growing share of wallet, cross-selling, upselling is highly desirable&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Our Diversity, Equity and Inclusion commitments&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Our unique approach is a product of our diverse perspectives. This diversity of backgrounds and cultures is essential in helping us maintain our momentum. Our business and technical challenges are unique, and we need as many different voices as possible to join us in solving them - voices like yours. No matter who you are or where you’re from, we welcome you to be your true self at Adyen.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Studies show that women and members of underrepresented communities apply for jobs only if they meet 100% of the qualifications. Does this sound like you? If so, Adyen encourages you to reconsider and apply. We look forward to your application!&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What’s next?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Ensuring a smooth and enjoyable candidate experience is critical for us. We aim to get back to you regarding your application within 5 business days. Our interview process tends to take about 4 weeks to complete, but may fluctuate depending on the role. &lt;/span&gt;&lt;a href=&quot;https://careers.adyen.com/how-we-hire&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Learn more about our hiring process here&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;. Don’t be afraid to let us know if you need more flexibility.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;This role is based out of our Shanghai office. We are an office-first company and value in-person collaboration; we do not offer remote-only roles.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 8348,
+    "name": "Account Management",
+    "child_ids": [],
+    "parent_id": 78317
+   }
+  ],
+  "offices": [
+   {
+    "id": 24867,
+    "name": "Shanghai",
+    "location": "Shanghai",
+    "child_ids": [],
+    "parent_id": 82306
+   }
+  ],
+  "ai_disclaimer": "<p>We use Greenhouse’s AI-powered Talent Matching tool to compare your application against our job requirements.</p>",
+  "include_ai_disclaimer": true,
+  "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/7764908/ai_opt_out"
+ }
+}

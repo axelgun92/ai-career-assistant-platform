@@ -1,0 +1,112 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Environmental Compliance Technician",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8456939?gh_jid=8456939",
+ "sourceJobId": "8456939",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Ability to read, write, and speak English proficiently' under 'You have….': ability verbs governed by a capability phrase are qualification evidence (December 17, 2026), so the statement is read, not dropped as ability vocabulary; no recognized strength, so ambiguous.",
+ "languageWording": [
+  "- Ability to read, write, and speak English proficiently"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [
+   "en"
+  ],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8456939?gh_jid=8456939",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3661884,
+  "location": {
+   "name": "Goodyear, AZ, United States"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "United States of America"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Hourly",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "02 - Associate",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8456939,
+  "updated_at": "2026-12-16T17:17:23-05:00",
+  "requisition_id": "17361",
+  "title": "Environmental Compliance Technician",
+  "company_name": "HelloFresh",
+  "first_published": "2026-12-07T10:28:04-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Factor_ &lt;/strong&gt;a brand of HelloFresh is seeking an Environmental Compliance Technician. The Environmental Compliance Technician proactively monitors and enforces adherence to company policy and procedures for the proper disposal of food and waste within the production and surrounding areas for all employees. This role takes a frontline hands on approach to training employees in real time, while eliminating risk to the components that may damage company property or public infrastructure. This role will be reliant on building strong partnerships with all personnel on the production floor. Additionally, this position will require the gathering of data in order to report out trends and high risk areas regarding the proper disposal of food waste to the leadership teams. This role is responsible for anticipating possible risks and violations to the food waste process and addressing them in real time with a solution based coaching type of approach.&amp;nbsp; The Environmental Compliance Technician is responsible for following and enforcing all safety, GMP and SQF policies/procedures, as well as adherence to PPE/hygiene policies, in accordance with company policy.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;&lt;strong&gt;Shift: Wednesday to Saturday - 5:00 AM to 3:30 PM&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;You will…&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Model proper sanitation and personal hygiene practices.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Oversees and performs typical sanitation tasks to support the production team and the entire facility up to and including removing waste and debris, transporting empty boxes to compactors, monitoring outside of facility for waste and debris, sanitizing equipment and floors at end of shifts, cleaning and sanitizing tools and receptacles and other custodial functions as needed.&lt;/li&gt;\n&lt;li&gt;Coach employees on proper food waste practices to population in the building&lt;/li&gt;\n&lt;li&gt;Enforce all policies and procedures&lt;/li&gt;\n&lt;li&gt;Support the production department by cleaning and preparing for next shift&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Required to communicate with all departments to collaborate and solve problems&lt;/li&gt;\n&lt;li&gt;Responsible for promoting standard operating procedures (safety, GMP AND SQF policies /procedures, PPE / hygiene policies)&lt;/li&gt;\n&lt;li&gt;Complete daily sanitation, safety and quality documents as needed&lt;/li&gt;\n&lt;li&gt;Escalates all food safety and sanitation issues in a timely manner&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;You are….&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;A leader fostering team cooperation for a large group of employees&lt;/li&gt;\n&lt;li&gt;Agile and prioritize multiple assignments while meeting deadlines&lt;/li&gt;\n&lt;li&gt;Able to adapt to Factor_ programs and procedure&lt;/li&gt;\n&lt;li&gt;Versatile and able to step into function and assist team in a moments notice&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;You have….&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;High School Diploma, or equivalent&lt;/li&gt;\n&lt;li&gt;Ability to read, write, and speak English proficiently&lt;/li&gt;\n&lt;li&gt;Previous food, grocery, or restaurant experience preferred, but not required&lt;/li&gt;\n&lt;li&gt;Basic computer skills required&lt;/li&gt;\n&lt;li&gt;Strong problem solving skills required&lt;/li&gt;\n&lt;li&gt;Strong communication skills required&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;You’ll get…&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Competitive hourly rate, 401K company match that vests immediately upon participation&lt;/li&gt;\n&lt;li&gt;Generous PTO and additional sick leave&lt;/li&gt;\n&lt;li&gt;Comprehensive health and wellness benefits with options at $0 monthly, effective first day of employment&lt;/li&gt;\n&lt;li&gt;Up to 85% discount on subscriptions to HelloFresh meal plans (HelloFresh, Green Chef, Everyplate, and Factor_) &amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Access to Employee Resource Groups that are open to all employees, including those pertaining to BIPOC, women, veterans, parents, and LGBTQ+&lt;/li&gt;\n&lt;li&gt;Inclusive, collaborative, and dynamic work environment within a fast-paced, mission-driven company that is disrupting the traditional food supply chain&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Work Environment:&lt;/strong&gt; While performing the duties of this job, the employee is in a manufacturing and assembly environment and is regularly exposed to cool and/or cold temperatures (10º - 40º). The employee is frequently exposed to fumes or airborne particles, moving mechanical parts and vibration. The noise level in the work environment and job sites can be loud.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Physical Demands:&lt;/strong&gt; While performing the duties of this job, the employee is regularly required to stand, walk, stoop, reach and lift for a minimum of 10 to 12 hours with or without reasonable accommodation. The employee is required to use hands to handle objects and/or tools. The employee is required to talk or hear with or without reasonable accommodation. The employee must regularly lift and move up to 25 pounds, and occasionally lift and move up to 50 pounds with or without assistance. Specific vision abilities required by this job include close vision and peripheral vision.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Position Type/Expected Hours of Work:&lt;/strong&gt; This is a full-time position. Days and hours of work are varied according to shift.&amp;nbsp; There are occasions where overtime is required based upon operational needs. The Sanitation Lead is expected to work the hours it takes to finish assignments each day.&lt;/p&gt;\n&lt;p&gt;This job description is intended to provide a general overview of the responsibilities. However, the Company reserves the right to adjust, modify, or reassign work tasks and responsibilities as needed to meet changing business needs, operational requirements, or other factors.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;/strong&gt;&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;title&quot;&gt;Arizona Pay Range&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;$24.50&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;$24.50 USD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 7044,
+    "name": "Supply Chain Management & Operations",
+    "child_ids": [
+     73755,
+     64978,
+     68262,
+     72719,
+     59719,
+     59720,
+     59722,
+     59723,
+     59724,
+     59725,
+     59726,
+     59727,
+     59728,
+     25461,
+     14422
+    ],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 89221,
+    "name": "Goodyear, AZ, United States",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 76195
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}
