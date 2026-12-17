@@ -1,6 +1,18 @@
 # Current Progress
 
 
+## Language eligibility: final targeted qualification-recognition corrections (December 17, 2026; not accepted)
+
+- **Posting-language policy:** unchanged. A stricter rule rejecting bilingual postings was assigned and then withdrawn by the product owner the same day; the work in progress was reverted before any commit. A complete version in an accepted posting language keeps a posting compatible.
+- **Change (`language-interpreter.ts` only):**
+  - ability vocabulary alone ("German-speaking", "Mandarin Speaker", "communication in") no longer establishes a requirement without qualification evidence;
+  - capability phrases ("Ability to … speak English") and proficiency adverbs count as evidence;
+  - "with" joins two qualifications ("Native in Mandarin with business proficiency in English").
+- **Effect:** 14 of 1,831 live postings change at fact level; all were checked against their wording. 2 outcomes change for an English-only applicant (Adyen 7764908 Reject; Contentful 8197219 Compatible).
+- **Corpus:** 67 authentic postings (4 added, including the first partial translation). New posting-language matrix across 9 applicant configurations.
+- **Verified on A:** authentic 244/244; unit 3,386 (known `gitHead` failure); integration 658/658; oracle 8/8; E2E 2/2; differential 9 INTENDED, 0 unintended; typecheck, lint, build.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §14. **Next:** targeted independent Codex verification.
+
 ## Language eligibility: positive qualification recognition and the authentic testing corpus (December 17, 2026; not accepted)
 
 - **Approved:** eligibility is decided only by what the employer states about the languages the prospective employee must or should know. Incidental mentions take no part. Acceptance tests use authentic postings only.

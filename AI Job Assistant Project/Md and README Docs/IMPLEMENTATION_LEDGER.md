@@ -197,4 +197,6 @@ This assignment's commits, on the language-only branch:
 
 **Positive qualification recognition and the authentic testing corpus (December 17, 2026):** approved F1–F8, G and H implemented on candidate A, synchronized to B by `cherry-pick -x`. Record §13.
 
-**Next action:** STOPPED after the December 17 implementation. Independent Codex verification, then Alex's decision. No integration publication.
+**Final targeted qualification-recognition corrections (December 17, 2026):** ability vocabulary needs qualification evidence; capability phrases and "with" joining recognized (`language-interpreter.ts` only); 4 authentic postings and a posting-language configuration matrix added. A stricter posting-language rule was assigned and withdrawn the same day; it was reverted before commit, and the original §6.1 policy is retained. A, then B by `cherry-pick -x`. Record §14.
+
+**Next action:** STOPPED after the December 17 final targeted corrections. Targeted independent Codex verification, then Alex's decision. No integration publication.

@@ -230,6 +230,8 @@ This section is the evidence base for the December 9 language corrections. It is
 | Role working language | "You will work in Japanese." (Contentsquare) |
 | Preference intensifiers | "a strong advantage", "a strong plus, but not mandatory" (Celonis, Adyen) |
 
+**Ability vocabulary (December 17, 2026):** "Enterprise Account Executive - German-speaking" (Contentful), "Field Sales Executive, Mandarin Speaking" (Deliveroo), "English speakers in the US" (HelloFresh) and "clear communication in English and Portuguese" (GitLab) are not qualifications by themselves. "Ability to read, write, and speak English proficiently" (HelloFresh) is a qualification (capability phrase). "Native in Mandarin with business proficiency in English" (Adyen) states both languages as required.
+
 **Incidental forms (never qualifications):**
 - markets and clients: "German clients", "the Polish marketplace";
 - laws: "German labour law";
