@@ -66,7 +66,6 @@ export interface Locale {
   // A statement of the company's own working language (P8 correction 5):
   // the working-language wording, a company subject and no role subject.
   // English uses the interpreter's own rules.
-  companyLanguage: { working: RegExp; company: RegExp; role: RegExp } | null;
 }
 
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]").replace(/ /g, "\\s+");
@@ -126,7 +125,8 @@ const englishLevels: LevelPattern[] = [
   { pattern: /\bbilingual\b/iu, kind: "TERM", value: "bilingual" },
   { pattern: /\bprofessional\b/iu, kind: "TERM", value: "professional" },
   { pattern: /\bfluent(?:ly)?\b|\bfluency\b/iu, kind: "TERM", value: "fluent" },
-  { pattern: /\bstrong\b|\bsolid\b|\bgood\b|\bdecent\b/iu, kind: "UNMAPPED" },
+  // "flawless" (authentic: Celonis 8173111003) is stated but not mapped.
+  { pattern: /\bstrong\b|\bsolid\b|\bgood\b|\bdecent\b|\bflawless\b/iu, kind: "UNMAPPED" },
 ];
 
 const englishHeadings: Array<[RegExp, SectionType]> = [
@@ -150,7 +150,8 @@ export const english: Locale = {
   mentions: englishMentions,
   notRequired: /\b(?:not\s+(?:required|necessary|needed|mandatory|essential|a\s+requirement|a\s+must|expected)|no\s+need|(?:do|does|did|will)\s+not\s+need|don['’]t\s+need|doesn['’]t\s+need|won['’]t\s+need|isn['’]t\s+(?:required|necessary|needed)|aren['’]t\s+(?:required|necessary|needed))\b/giu,
   required: /\b(?:must|required|requires?|requirement|essential|mandatory|need(?:s|ed)?|necessary|non[\s-]negotiable|looking\s+for|seeking|prerequisite)\b|\ba\s+must\b/giu,
-  preferred: /\b(?:preferred|preferably|prefer|desirable|an?\s+advantage|advantageous|a\s+plus|a\s+bonus|bonus|nice[\s-]to[\s-]have|ideally|an?\s+asset|beneficial|welcome[d]?|helpful|useful|appreciated|valued|valuable|would\s+be\s+(?:great|nice|good)|great\s+to\s+have|good\s+to\s+have)\b/giu,
+  // "a strong advantage", "a strong plus" (authentic: Celonis, Adyen, Deliveroo).
+  preferred: /\b(?:preferred|preferably|prefer|desirable|an?\s+(?:(?:strong|big|huge|real|great|definite|major|significant|distinct)\s+)?(?:advantage|plus|bonus|asset)|advantageous|a\s+plus|a\s+bonus|bonus|nice[\s-]to[\s-]have|ideally|an?\s+asset|beneficial|welcome[d]?|helpful|useful|appreciated|valued|valuable|would\s+be\s+(?:great|nice|good)|great\s+to\s+have|good\s+to\s+have)\b/giu,
   optional: /\boptional(?:ly)?\b/giu,
   hedged: /\b(?:may|might|could)\s+be\s+(?:required|needed|necessary|expected)\b/iu,
   memberAdverb: /\b(?:ideally|preferably|optionally)(?:\s+(?:also|even))?\s*$/iu,
@@ -180,14 +181,13 @@ export const english: Locale = {
   // list is needed.
   countries: [],
   headings: englishHeadings,
-  companyLanguage: null,
 };
 
 // ---------------------------------------------------------------------------
 // Bounded foreign locales (fr, de, es, nl, pl, it, pt): the approved LE-01
 // cue lexicons, with inflected forms, in the same shape.
 // ---------------------------------------------------------------------------
-const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; notRequired?: string[]; strongAnd?: string[]; either?: string[]; both?: string[]; copula: string[]; neutral: string[]; conditional?: string[]; unnamed: RegExp; labelled: string[]; countries: Array<[string, string]>; contrast: string[]; written?: string[]; spoken?: string[]; bothModality?: string[]; duties: RegExp; sections: { company: string[]; benefits: string[]; legal: string[] }; companyLanguage: { working: RegExp; company: RegExp; role: RegExp } }> = {
+const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; notRequired?: string[]; strongAnd?: string[]; either?: string[]; both?: string[]; copula: string[]; neutral: string[]; conditional?: string[]; unnamed: RegExp; labelled: string[]; countries: Array<[string, string]>; contrast: string[]; written?: string[]; spoken?: string[]; bothModality?: string[]; duties: RegExp; sections: { company: string[]; benefits: string[]; legal: string[] } }> = {
   fr: {
     copula: ["est", "sont", "sera", "seront", "serait", "seraient", "être"],
     neutral: ["comme", "le", "la", "les", "l", "un", "une", "de", "du", "des", "d", "en", "langue", "langues", "maîtrise", "connaissance", "connaissances", "pratique", "compétences", "linguistiques", "niveau", "minimum", "au", "moins", "et", "ou", "également", "aussi", "requis", "est", "sont", "à", "l'oral", "l'écrit", "comme"],
@@ -202,11 +202,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       company: ["à propos de nous", "à propos de l'entreprise", "à propos de la société", "à propos", "qui sommes-nous", "qui sommes nous", "notre entreprise", "notre société", "l'entreprise", "la société", "notre histoire", "notre culture", "nos valeurs"],
       benefits: ["avantages", "nos avantages", "ce que nous offrons", "ce que nous proposons", "pourquoi nous rejoindre"],
       legal: ["égalité des chances", "diversité", "protection des données"],
-    },
-    companyLanguage: {
-      working: /\blangues?\s+(?:de\s+travail|officielle|de\s+l['’]entreprise|de\s+communication\s+interne)\b|\b(?:entreprise|société|équipe)\s+(?:franco|germano|anglo|hispano|italo|lusophone)\w*/iu,
-      company: /\b(?:notre|nos|la|l['’])\s*(?:entreprise|société|groupe|équipe|organisation|siège)\b|\bnous\b|\bchez\s+\p{Lu}/iu,
-      role: /\b(?:poste|rôle|fonction|mission|vous\s+(?:travaillerez|devrez|communiquerez))\b/iu,
     },
   },
   de: {
@@ -229,11 +224,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       benefits: ["was wir bieten", "wir bieten", "unser angebot", "benefits", "vorteile"],
       legal: ["chancengleichheit", "datenschutz", "vielfalt"],
     },
-    companyLanguage: {
-      working: /\b(?:Arbeits|Unternehmens|Firmen|Konzern|Geschäfts)sprache\b/iu,
-      company: /\b(?:Unternehmens|Firmen|Konzern)sprache\b|\b(?:unser(?:e[mnrs]?)?|bei\s+uns|im\s+Unternehmen|des\s+Unternehmens|in\s+unserem|wir)\b/iu,
-      role: /\b(?:Position|Stelle|Rolle|Sie\s+arbeiten|du\s+arbeitest)\b/iu,
-    },
   },
   es: {
     required: ["obligatorios", "obligatorias", "requeridas", "imprescindible", "imprescindibles", "necesarios", "necesarias", "requisito", "requisitos", "se requiere", "requiere", "requerimos", "se necesita", "necesitamos"],
@@ -253,11 +243,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       benefits: ["beneficios", "qué ofrecemos", "te ofrecemos", "ofrecemos"],
       legal: ["igualdad de oportunidades", "protección de datos", "diversidad"],
     },
-    companyLanguage: {
-      working: /\b(?:idioma|lengua)s?\s+(?:de\s+trabajo|oficial(?:es)?|corporativ[oa]s?)\b/iu,
-      company: /\b(?:nuestra|la)\s+(?:empresa|compañía|organización|sociedad)\b|\bnosotros\b|\b(?:nuestro|el)\s+equipo\b/iu,
-      role: /\b(?:puesto|rol|cargo|posición|trabajarás|trabajará)\b/iu,
-    },
   },
   pt: {
     required: ["obrigatórios", "obrigatórias", "exigidos", "exigidas", "necessários", "necessárias", "exige-se", "é exigido", "é necessário"],
@@ -276,11 +261,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       benefits: ["benefícios", "o que oferecemos", "oferecemos"],
       legal: ["igualdade de oportunidades", "proteção de dados", "diversidade"],
     },
-    companyLanguage: {
-      working: /\b(?:idioma|língua)s?\s+(?:de\s+trabalho|oficia(?:l|is)|corporativ[oa]s?)\b/iu,
-      company: /\b(?:nossa|a)\s+(?:empresa|companhia|organização)\b|\bnós\b|\b(?:nossa|a)\s+equipe\b/iu,
-      role: /\b(?:vaga|cargo|função|posição|você\s+trabalhará)\b/iu,
-    },
   },
   nl: {
     copula: ["is", "zijn", "wordt", "worden"],
@@ -298,11 +278,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       benefits: ["wat wij bieden", "wat bieden wij", "wat we bieden", "arbeidsvoorwaarden", "voordelen"],
       legal: ["gelijke kansen", "diversiteit"],
     },
-    companyLanguage: {
-      working: /\b(?:voer|werk|bedrijfs)taal\b/iu,
-      company: /\b(?:ons|het)\s+(?:bedrijf|team|organisatie)\b|\b(?:binnen|bij)\s+ons\b|\bonze\b|\bwij\b|\bbedrijfstaal\b/iu,
-      role: /\b(?:functie|rol|je\s+werkt|u\s+werkt)\b/iu,
-    },
   },
   pl: {
     copula: ["jest", "są", "będzie"],
@@ -316,11 +291,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       company: ["o nas", "o firmie", "kim jesteśmy", "nasza firma"],
       benefits: ["oferujemy", "co oferujemy", "benefity"],
       legal: ["równe szanse", "ochrona danych", "różnorodność"],
-    },
-    companyLanguage: {
-      working: /\bjęzyk\w*\s+(?:roboczy\w*|firmow\w*|korporacyjn\w*|służbow\w*)\b/iu,
-      company: /\b(?:nasz\w*|w\s+firmie|w\s+naszej|firm\w*|spółk\w*)\b/iu,
-      role: /\b(?:stanowisk\w*|rol[ia]\b|będziesz\s+pracować)\b/iu,
     },
   },
   it: {
@@ -339,11 +309,6 @@ const foreignExtra: Record<string, { required?: string[]; preferred?: string[]; 
       company: ["chi siamo", "l'azienda", "la nostra azienda", "sull'azienda", "su di noi", "la nostra cultura"],
       benefits: ["cosa offriamo", "offriamo", "benefit", "vantaggi"],
       legal: ["pari opportunità", "protezione dei dati", "diversità"],
-    },
-    companyLanguage: {
-      working: /\blingu[ae]\s+(?:di\s+lavoro|ufficial[ei]|aziendal[ei])\b/iu,
-      company: /\b(?:nostra|l['’])\s*(?:azienda|società|organizzazione)\b|\bnoi\b|\b(?:nostro|il)\s+team\b/iu,
-      role: /\b(?:ruolo|posizione|lavorerai|mansione)\b/iu,
     },
   },
 };
@@ -442,7 +407,6 @@ function foreignLocale(code: string): Locale {
       [wordsPattern(extra.sections.benefits, "iu"), "BENEFITS"],
       [wordsPattern(extra.sections.legal, "iu"), "LEGAL"],
     ],
-    companyLanguage: extra.companyLanguage,
   };
 }
 
@@ -461,7 +425,7 @@ function unknownLocale(code: string): Locale {
     }
     return found;
   };
-  return { ...foreignLocale("fr"), code, mentions, notRequired: never, required: never, preferred: never, optional: never, memberAdverb: /(?!)/u, levels: [], headings: [], countries: [], neutral: never, labelledList: /(?!)/u, companyLanguage: null };
+  return { ...foreignLocale("fr"), code, mentions, notRequired: never, required: never, preferred: never, optional: never, memberAdverb: /(?!)/u, levels: [], headings: [], countries: [], neutral: never, labelledList: /(?!)/u };
 }
 
 export function localeFor(code: string): Locale & { bounded: boolean } {

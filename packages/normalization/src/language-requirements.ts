@@ -46,11 +46,17 @@ function stemsFor(locales: string[]): Array<[string, string]> {
   return stems;
 }
 export function languageMentions(text: string, locale: string | null): { languages: string[]; cefrLevels: string[] } {
-  const locales = locale && namesTable[locale] ? [locale] : Object.keys(namesTable);
-  const stems = stemsFor(locales);
-  const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
   const found = new Set<string>();
-  for (const word of words) for (const [stem, code] of stems) if (word.startsWith(stem)) found.add(code);
+  if (locale === "en") {
+    // English names are matched as whole words ("Germany" is not German,
+    // "polished" is not Polish).
+    for (const mention of englishLocale.mentions(text)) if (mention.code) found.add(mention.code);
+  } else {
+    const locales = locale && namesTable[locale] ? [locale] : Object.keys(namesTable);
+    const stems = stemsFor(locales);
+    const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
+    for (const word of words) for (const [stem, code] of stems) if (word.startsWith(stem)) found.add(code);
+  }
   const levels = new Set((text.match(cefrGlobal) ?? []).map((level) => level.toUpperCase().replace("PRE-A1", "PRE_A1").replace("PREA1", "PRE_A1")));
   return { languages: [...found].filter((code) => languageByCode.has(code)).sort(), cefrLevels: [...levels].sort() };
 }
@@ -76,24 +82,29 @@ const stripBullet = (text: string) => text.replace(/^[\s\-•*·–▪◦●]+/u
 // language is content; a bulleted line is content; a short line that matches
 // no heading type and is not title case (an unmarked list item such as "CRM
 // expertise") is content and never ends a section.
-function lineKind(raw: string, locale: Locale): { heading: SectionType } | null {
+// A short question that names a heading type ("What Do You Need To Be
+// Successful?") is a heading too.
+function lineKind(raw: string, locale: Locale): { heading: SectionType; leadIn: boolean } | null {
   if (bullet.test(raw)) return null;
   const text = stripBullet(raw);
   if (!text || locale.mentions(text).length) return null;
   const words = text.match(/\p{L}[\p{L}'’-]*/gu) ?? [];
   const leadIn = /:\s*$/.test(text) && words.length <= 12;
-  const headingShaped = leadIn || (words.length <= 8 && text.length <= 70 && !/[.!?;,]$/.test(text) && !/\d{2,}/.test(text));
+  const question = /\?\s*$/.test(text) && words.length <= 10;
+  const headingShaped = leadIn || question || (words.length <= 8 && text.length <= 70 && !/[.!?;,]$/.test(text) && !/\d{2,}/.test(text));
   if (!headingShaped) return null;
-  const bare = text.replace(/:\s*$/, "").trim();
-  for (const [pattern, type] of locale.headings) if (pattern.test(bare)) return { heading: type };
-  if (leadIn) return { heading: "UNKNOWN" };
+  const bare = text.replace(/[:?]\s*$/, "").trim();
+  for (const [pattern, type] of locale.headings) if (pattern.test(bare)) return { heading: type, leadIn };
+  if (question) return null;
+  if (leadIn) return { heading: "UNKNOWN", leadIn };
   const titled = words.length >= 2 && words.every((word) => /^\p{Lu}/u.test(word) || /^(and|or|of|the|a|an|to|for|in|on|at|with|&|our|your|we)$/iu.test(word));
-  return titled ? { heading: "UNKNOWN" } : null;
+  return titled ? { heading: "UNKNOWN", leadIn } : null;
 }
 
 function sentencesOf(line: string): string[] {
   return line
-    .split(/(?<=[.!?])\s+(?=[\p{Lu}(•\-*])|\s+[•·]\s+|\s+-\s+(?=\p{Lu})/u)
+    // Run-on sentences ("…in English).Spanish is a plus.") split too.
+    .split(/(?<=[.!?])\s+(?=[\p{Lu}(•\-*[])|(?<=[\p{Ll})][.!?])(?=\p{Lu}\p{Ll})|\s+[•·]\s+|\s+-\s+(?=\p{Lu})/u)
     .map(stripBullet)
     .filter((sentence) => sentence.length > 0);
 }
@@ -115,7 +126,8 @@ function readVersion(segments: LanguageSegment[], locale: Locale & { bounded: bo
       if (!line.trim()) continue;
       const kind = lineKind(line, locale);
       if (kind) {
-        section = kind.heading;
+        // An unknown lead-in ("Background:") inside a known section keeps it.
+        if (!(kind.heading === "UNKNOWN" && kind.leadIn && section !== "UNKNOWN")) section = kind.heading;
         continue;
       }
       for (const sentence of sentencesOf(line)) {

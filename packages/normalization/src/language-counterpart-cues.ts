@@ -50,7 +50,7 @@ export type TermCategory = "fluent" | "professional" | "business" | "good" | "ba
 export const lexicons: Record<string, Lexicon> = {
   fr: {
     notRequired: ["pas obligatoire", "pas nécessaire", "pas requis", "pas requise", "non requis", "non requise", "n'est pas exigé", "n'est pas exigée", "pas exigé", "pas exigée", "non obligatoire", "facultatif", "facultative"],
-    required: ["obligatoire", "obligatoires", "exigé", "exigée", "exigés", "exigées", "requis", "requise", "requises", "indispensable", "indispensables", "impératif", "impérative", "nécessaire", "nécessaires", "doit", "devez", "devrez", "devra", "maîtrise impérative"],
+    required: ["obligatoire", "obligatoires", "exigé", "exigée", "exigés", "exigées", "requis", "requise", "requises", "indispensable", "indispensables", "impératif", "impérative", "nécessaire", "nécessaires", "doit", "devez", "devrez", "devra", "requiert", "maîtrise impérative"],
     preferred: ["souhaité", "souhaitée", "souhaités", "souhaitées", "apprécié", "appréciée", "appréciés", "appréciées", "un plus", "un atout", "atout", "idéalement", "de préférence", "préférable", "bienvenu", "bienvenue"],
     optional: ["optionnel", "optionnelle"],
     and: ["et", "ainsi que"],
