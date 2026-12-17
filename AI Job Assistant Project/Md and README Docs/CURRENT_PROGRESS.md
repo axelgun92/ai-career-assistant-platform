@@ -1,5 +1,15 @@
 # Current Progress
 
+
+## Language eligibility: positive qualification recognition and the authentic testing corpus (December 17, 2026; not accepted)
+
+- **Approved:** eligibility is decided only by what the employer states about the languages the prospective employee must or should know. Incidental mentions take no part. Acceptance tests use authentic postings only.
+- **Change:** positive recognition replaces the exclusion lists (`language-interpreter.ts`). Also: duty-medium and company-language mechanisms removed, conditions kept for display only, parenthetical lists inherit their own statement's strength, and authentic list and sentence forms supported. `packages/core` is unchanged.
+- **Corpus:** 63 authentic postings (Greenhouse, Lever, Ashby; 12 employers, raw API objects) with independently authored expectations. Synthetic acceptance suites retired; the remaining tests switched to authentic postings; legacy pin re-recorded.
+- **Verified on A:** authentic suite 225/225; unit 3,366 (known `gitHead` failure); integration 658/658; E2E 2/2; differential 9 INTENDED, 0 unintended; typecheck, lint, build.
+- **Before/after:** 36 wrong outcomes before, none after. One recorded deviation remains: the Hopper bilingual comparison.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §13. **Next:** independent Codex verification.
+
 ## Language eligibility: a language-speaking population is never a requirement (December 16, 2026; not accepted)
 
 - **Decision (product owner, final):** "German-speaking customers" and similar references never establish a mandatory or preferred requirement, as a duty or in a condition. Supersedes rule R3.

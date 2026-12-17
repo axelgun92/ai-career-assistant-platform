@@ -185,4 +185,6 @@ This assignment's commits, on the language-only branch:
 
 **Population served (December 16, 2026):** R3 superseded; a language-speaking population is never a requirement (A `ff5ca5f`, `28ebcda`, records; B by `cherry-pick -x`). Record §12.
 
-**Next action:** STOPPED after the December 16 decisions. Targeted Codex verification, then Alex's decision. No integration publication.
+**Positive qualification recognition and the authentic testing corpus (December 17, 2026):** approved F1–F8, G and H implemented on candidate A, synchronized to B by `cherry-pick -x`. Record §13.
+
+**Next action:** STOPPED after the December 17 implementation. Independent Codex verification, then Alex's decision. No integration publication.

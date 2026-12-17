@@ -4,6 +4,17 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: positive qualification recognition and authentic corpus ready for independent Codex verification (December 17, 2026)
+
+- **What:** positive qualification recognition (F1–F8), the 63-posting authentic corpus (G), and synthetic acceptance suites retired or switched to authentic postings (H). Record §13.
+- **Where:** candidate A (`claude/language-eligibility-corrections-2026-12-09`); candidate B (`claude/gallant-pasteur-y1ou3i`), synchronized by `cherry-pick -x`. Commit hashes are in the completion report.
+- **For Codex:**
+  - `language-interpreter.ts`, `language-lexicon.ts`, `language-requirements.ts` and `language-counterpart-cues.ts`;
+  - `tests/unit/language-authentic-postings.test.ts` and its fixtures;
+  - the replaced integration tests;
+  - the re-recorded legacy pin (`record-legacy-pin.ts` reproduces it from `e21a711`).
+- **Known deviation:** Hopper 17199b64 bilingual comparison (Review for an English and French speaker).
+
 ## Language eligibility: population-served decision ready for targeted Codex verification (December 16, 2026)
 
 - **What:** a language-speaking population served is never a requirement (supersedes R3). Record §12.
