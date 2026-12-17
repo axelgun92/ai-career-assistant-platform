@@ -8,7 +8,7 @@
  "sourceJobId": "8197219",
  "apiUrl": "https://boards-api.greenhouse.io/v1/boards/contentful/jobs?content=true",
  "captured": "2026-12-17",
- "note": "The role is introduced as 'Enterprise Account Executive - German-speaking' with no stated strength, and 'Fluent German language skills' is listed under 'Nice To Have'. The posting does not establish whether German is mandatory: Review for an applicant without German.",
+ "note": "The role is introduced as 'Enterprise Account Executive - German-speaking' (ability vocabulary, no qualification evidence), and 'Fluent German language skills' is listed under 'Nice To Have'. Policy of December 17, 2026: ability vocabulary alone never establishes a requirement, so the stated preference decides (formerly Review).",
  "languageWording": [
   "As an Enterprise Account Executive - German-speaking (f/m/d), you’ll drive Contentful’s growth by leading the end-to-end sales process with our top-tier clients.",
   "- Fluent German language skills"
@@ -19,12 +19,10 @@
   "preferred": [
    "de"
   ],
-  "ambiguous": [
-   "de"
-  ],
+  "ambiguous": [],
   "incidental": [],
   "outcomes": {
-   "en": "REVIEW",
+   "en": "COMPATIBLE",
    "en+de": "COMPATIBLE"
   }
  },

@@ -1,0 +1,218 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "deliveroo",
+ "employer": "Deliveroo ",
+ "title": "Business Development Manager - Bergamo ",
+ "sourceUrl": "https://job-boards.greenhouse.io/deliveroo/jobs/8202339",
+ "sourceJobId": "8202339",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/deliveroo/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "English introduction with the role, requirements and offer in Italian: two partial versions and no complete one (a partial translation). Original posting-language policy, retained December 17, 2026: partial versions are held for review whatever the accepted posting languages.",
+ "languageWording": [],
+ "expected": {
+  "postingLanguage": "",
+  "partial": [
+   "en",
+   "it"
+  ],
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REVIEW",
+   "en+it": "REVIEW"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8202339",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "education": "education_optional",
+  "internal_job_id": 3549946,
+  "location": {
+   "name": "Bergamo, Italy"
+  },
+  "metadata": [
+   {
+    "id": 875125,
+    "name": "Availability Date",
+    "value": "2025-10-23",
+    "value_type": "date"
+   },
+   {
+    "id": 875200,
+    "name": "Earliest Hire Date",
+    "value": "2025-10-23",
+    "value_type": "date"
+   },
+   {
+    "id": 170345,
+    "name": "Business Line",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 170346,
+    "name": "Market",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 172948,
+    "name": "Entity",
+    "value": "Deliveroo Italy S.R.L.",
+    "value_type": "single_select"
+   },
+   {
+    "id": 174556,
+    "name": "Job Family",
+    "value": "Business Development",
+    "value_type": "single_select"
+   },
+   {
+    "id": 1495483,
+    "name": "Engineering Discipline",
+    "value": null,
+    "value_type": "multi_select"
+   },
+   {
+    "id": 172717,
+    "name": "Job Location",
+    "value": "Italy - Home Office",
+    "value_type": "single_select"
+   },
+   {
+    "id": 875215,
+    "name": "Time Type",
+    "value": "Full time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 923113,
+    "name": "Hiring Manager with Job Title",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 172248,
+    "name": "Careers Page Sorting: Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 32781020,
+    "name": "US1 - Base Salary Band Midpoint",
+    "value": {
+     "unit": "USD",
+     "amount": "99800.0"
+    },
+    "value_type": "currency"
+   },
+   {
+    "id": 32794284,
+    "name": "US4 - Base Salary Band Minimum",
+    "value": {
+     "unit": "USD",
+     "amount": "67800.0"
+    },
+    "value_type": "currency"
+   },
+   {
+    "id": 32794304,
+    "name": "US1 - Equity Band Midpoint",
+    "value": null,
+    "value_type": "currency"
+   },
+   {
+    "id": 32796921,
+    "name": "USA: Pay Transparency Range",
+    "value": {
+     "unit": "USD",
+     "max_value": "99800.0",
+     "min_value": "67800.0"
+    },
+    "value_type": "currency_range"
+   },
+   {
+    "id": 33181307,
+    "name": "Canada: Pay Transparency Range",
+    "value": {
+     "unit": "CAD",
+     "max_value": "92500.0",
+     "min_value": "74000.0"
+    },
+    "value_type": "currency_range"
+   },
+   {
+    "id": 40636812,
+    "name": "Umbrella Corp:",
+    "value": "Deliveroo",
+    "value_type": "single_select"
+   },
+   {
+    "id": 40689956,
+    "name": "Wolt: Careers Site Department",
+    "value": null,
+    "value_type": "single_select"
+   },
+   {
+    "id": 50331873,
+    "name": "Business Title",
+    "value": null,
+    "value_type": "short_text"
+   },
+   {
+    "id": 54550527,
+    "name": "Fountain HVH",
+    "value": null,
+    "value_type": "yes_no"
+   },
+   {
+    "id": 54550663,
+    "name": "Fountain Opening ID",
+    "value": null,
+    "value_type": "short_text"
+   }
+  ],
+  "id": 8202339,
+  "updated_at": "2026-12-16T08:19:28-05:00",
+  "requisition_id": "EV4020",
+  "title": "Business Development Manager - Bergamo ",
+  "company_name": "Deliveroo ",
+  "first_published": "2026-09-18T09:58:11-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;Our Global Structure&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking new possibilities as one global team.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Why Deliveroo&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Our mission is to transform the way you shop and eat, bringing the neighbourhood to your door by connecting consumers, restaurants, shops and riders. We are transforming the way the world eats and shops by making access to food and products more convenient and enjoyable. We give people the opportunity to buy what they want, as they want it, when and where they want it.&lt;/p&gt;\n&lt;p&gt;We are a technology-driven company at the forefront of the most rapidly expanding industry in the world. We are still a small team, making a very large impact, looking to answer some of the most interesting questions out there. We move fast, value autonomy and ownership, and we are always looking for new ideas.&lt;strong&gt;&lt;br&gt;&lt;br&gt;About the role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We are looking for a Business Development Manager &lt;u&gt;based in Bergamo.&lt;/u&gt;&lt;/p&gt;\n&lt;p&gt;This is a rare opportunity to become a founding and important member of a growing, well-funded company. You&#39;ll collaborate with Italy&#39;s most premium and regarded restaurants.&lt;/p&gt;\n&lt;p&gt;As a member of the regional sales team, you will report to the Sales Lead, and your role will focus on developing new relationships with restaurants and stores.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What you&#39;ll be doing&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;\n&lt;p&gt;Gestire l&#39;intero processo di vendita sul territorio di riferimento: mappatura della zona, prospezione, trattativa commerciale e chiusura dei contratti. Diventerai un/a vero/a esperto/a del mercato locale, individuando i locali di tendenza e i brand più richiesti dai clienti.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Seguire i partner nella fase di onboarding, garantendo loro un&#39;esperienza di ingresso ottimale sulla piattaforma.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Promuovere e far comprendere il valore della tecnologia Deliveroo ai ristoratori attraverso visite commerciali sul campo, chiamate, e-mail e contatti social.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Gestire le obiezioni e supportare i titolari dei locali nel superare eventuali esitazioni.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Rappresentare l&#39;azienda partecipando a eventi, meet-up e fiere di settore.&lt;/p&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;\n&lt;p&gt;Spiccata attitudine commerciale e consolidata esperienza nella vendita / sviluppo business (B2B).&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Ottime doti comunicative e relazionali, con esperienza nella gestione dei clienti sia di persona sia da remoto (telefono ed e-mail).&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Capacità di presentare prodotti e soluzioni digitali evidenziandone il valore aggiunto per il cliente.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Forti competenze negoziali e orientamento al risultato.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;La conoscenza delle dinamiche del settore Ristorazione / Ho.Re.Ca. rappresenta un importante plus.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Determinazione, tenacia e resilienza.&lt;/p&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Workplace &amp;amp; Benefits&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Deliveroo, we know that people are the heart of the business and we prioritise their welfare. Benefits differ by country, but we offer many benefits in areas including healthcare, well-being, parental leave, pensions, and generous annual leave allowances, including time off to support a charitable cause of your choice. Benefits are country-specific; please ask your recruiter for more information.&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;&lt;strong&gt;Compensation&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;CCNL applicato:&lt;/strong&gt; Commercio e Terziario&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Inquadramento:&lt;/strong&gt; 4° Livello&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Retribuzione Target TOTALE (OTE):&lt;/strong&gt; 35.200 € – 44.000 € lordi all&#39;anno al raggiungimento del 100% degli obiettivi.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;RAL Base:&lt;/strong&gt; 17.200 € – 26.000 € lordi all&#39;anno. La proposta salariale effettiva terrà conto dell&#39;esperienza maturata, delle competenze tecniche e della posizione di partenza nel mercato.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;The total target compensation (OTE (On-Target Earnings), ovvero la retribuzione totale prevista al raggiungimento del 100% degli obiettivi) for this role is €35,200 – €44,000 gross per year, of which the base salary range is €17,200 – €26,000. The successful candidate&#39;s starting pay will fall within the pay range listed above and is determined based on a number of job-related factors including, but not limited to, skills, experience, qualifications, work location, and market conditions.&lt;/p&gt;\n&lt;p&gt;This position is not eligible for consideration for an equity/RSU grant.&lt;/p&gt;\n&lt;p&gt;To learn more about our benefits, please do not hesitate to bring this up with your Talent Acquisition Partner!&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;description&quot;&gt;&lt;p&gt;The successful candidate&#39;s starting total target compensation (On-Target Earnings) for this role will fall within the pay range listed below and is determined based on a number of job-related factors including, but not limited to, skills, experience, qualifications, work location, and market conditions. This compensation is composed of a percentage based split between base salary and variable pay (where the base salary represents a percentage of the total range below. Eligible employees may earn variable compensation if they meet 100% of their performance targets. Actual earnings may be higher if targets are exceeded or lower if targets are not fully met.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;title&quot;&gt;Pay Range:&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;€35.200&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;€44.000 EUR&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;Diversity, Equity and Inclusion&lt;/strong&gt;&lt;br&gt;&lt;br&gt;At Deliveroo, we know that a great workplace reflects the world around us and that true diversity and inclusion make us stronger, more creative, and better at what we do. We’re committed to fostering an environment where everyone can do their best work and feel they belong.&lt;/p&gt;\n&lt;p&gt;We believe in equality of opportunity and welcome candidates from all backgrounds regardless of age, gender, ethnicity, disability, sexual orientation, gender identity, socio-economic background, religion, or belief.&lt;/p&gt;\n&lt;p&gt;If you have a disability or long-term health condition and need support to apply for one of our roles, or require any reasonable adjustments during the recruitment process, you’ll have the opportunity to let us know once you’ve submitted your application. We’ll share details on how to request support so we can ensure you have a fair and equitable experience.&lt;/p&gt;\n&lt;p&gt;If you’re excited about making a real impact in a fast-moving marketplace and growing your career alongside ambitious, supportive teams, we’d love to hear from you!&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Deliveroo will process your personal information in accordance with our&amp;nbsp;&lt;span&gt;&lt;a href=&quot;https://careers.deliveroo.co.uk/privacy-policy/&quot; target=&quot;_blank&quot;&gt;Candidate Privacy Policy&lt;/a&gt;&lt;/span&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;&lt;br&gt;Beware of recruitment scams: DASH Brands will never ask you to pay money or share sensitive financial information during hiring — learn more about DASH Brands&#39; legitimate recruiting process at&lt;/em&gt; &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _2rkolb4i _ect4ttxp _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;http://careersatdoordash.com/recruitment-scam-awareness&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;careersatdoordash.com/recruitment-scam-awareness&lt;/em&gt;&lt;/a&gt;&lt;em data-renderer-mark=&quot;true&quot;&gt;.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 351897,
+    "name": "Commercial Italy",
+    "child_ids": [],
+    "parent_id": 390470
+   }
+  ],
+  "offices": [
+   {
+    "id": 373877,
+    "name": "Milan, Italy",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 408221
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

@@ -44,7 +44,14 @@ import { type LevelPattern, type Locale, type Mention, type SectionType } from "
 type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
 type Node = LanguageRequirementNode;
 type Note = AssessedLanguageRequirements["notes"][number];
-type Role = "SKILL" | "MEDIUM" | "INCIDENTAL";
+// SKILL: a qualification the employee must or should have. VOCABULARY: a
+// language linked to its phrase only by ability vocabulary ("speak",
+// "-speaking", "speaker", "communication"); it is a qualification only where
+// the statement also carries qualification evidence (a strength cue, or a
+// qualification heading, labelled list or inherited strength), never on its
+// own (December 17, 2026). MEDIUM: the role's working language.
+type Role = "SKILL" | "VOCABULARY" | "MEDIUM" | "INCIDENTAL";
+type Evidence = "QUALIFICATION" | "VOCABULARY" | null;
 
 export interface SentenceContext {
   locale: Locale & { bounded: boolean };
@@ -242,36 +249,48 @@ function headsPhrase(after: string): boolean {
 // Qualification wording before the language, within its own phrase.
 const qualificationIn =
   /\b(?:fluen(?:t|cy)|proficien(?:t|cy)|skills?|competen\w*|native|bilingual|literate|comfortable|confident|command|knowledge|mastery|speakers?|communication(?!s)|abilit(?:y|ies)\s+to\b[^.;:]*|able\s+to\b[^.;:]*|capable\s+of\b[^.;:]*|you\s+can\b[^.;:]*)\s*(?:\([^)]*\)\s*)?(?:[^\s.;:]+\s+){0,3}?(?:in|of)\s+(?:the\s+)?(?:both\s+|either\s+)?(?:(?:all\s+)?(?:two|three|four|following)\s+languages\s*:?\s*)?[[(]?$/iu;
+// The same without ability vocabulary ("speakers of", "communication in").
+const qualificationNounIn =
+  /\b(?:fluen(?:t|cy)|proficien(?:t|cy)|skills?|competen\w*|native|bilingual|literate|comfortable|confident|command|knowledge|mastery|abilit(?:y|ies)\s+to\b[^.;:]*|able\s+to\b[^.;:]*|capable\s+of\b[^.;:]*|you\s+can\b[^.;:]*)\s*(?:\([^)]*\)\s*)?(?:[^\s.;:]+\s+){0,3}?(?:in|of)\s+(?:the\s+)?(?:both\s+|either\s+)?(?:(?:all\s+)?(?:two|three|four|following)\s+languages\s*:?\s*)?[[(]?$/iu;
 const abilityVerb = /\b(?:speak|speaks|write|writes|read|reads|understand|understands)\s+(?:fluent(?:ly)?\s+)?(?:both\s+|either\s+)?$/iu;
+const capabilityPhrase = /\b(?:abilit(?:y|ies)\s+to|able\s+to|capable\s+of|you\s+can)\b[^.;:]*$/iu;
 const governingCue = /\b(?:requires?|required\s*:|must\s+(?:have|know|speak)|needs?|looking\s+for|seeking)\s+(?:a\s+|an\s+)?$/iu;
 const generalLanguageList = /\blanguages?\s*,?\s*(?:such\s+as|e\.g\.,?|for\s+example|including|like|especially)\s+$|\blanguages?\s*\(\s*$/iu;
-function qualifiedBefore(before: string, locale: Locale): boolean {
+function qualifiedBefore(before: string, locale: Locale): Evidence {
   // A language name modifying the next ("Chinese Mandarin") is set aside.
   const text = before.replace(/(?:\p{Lu}[\p{L}-]*\s+)$/u, (word) => (locale.mentions(word).some((item) => item.code) ? "" : word));
   const window = text.slice(-80);
   const last = /[^\s(]+\s*$/u.exec(window)?.[0] ?? "";
-  if (locale.levels.some((level) => test(level.pattern, last)) || test(locale.written, last) || test(locale.spoken, last) || test(locale.bothModality, window.slice(-30))) return true;
-  if (/(?:&|and)\s*$/iu.test(window) && (test(locale.written, window.slice(-30)) || test(locale.spoken, window.slice(-30)))) return true;
-  return locale.english && (qualificationIn.test(text) || abilityVerb.test(text) || governingCue.test(text) || generalLanguageList.test(text));
+  if (locale.levels.some((level) => test(level.pattern, last)) || test(locale.written, last) || test(locale.spoken, last) || test(locale.bothModality, window.slice(-30))) return "QUALIFICATION";
+  if (/(?:&|and)\s*$/iu.test(window) && (test(locale.written, window.slice(-30)) || test(locale.spoken, window.slice(-30)))) return "QUALIFICATION";
+  if (!locale.english) return null;
+  if (qualificationNounIn.test(text) || governingCue.test(text) || generalLanguageList.test(text)) return "QUALIFICATION";
+  // "Ability to read, write, and speak English": an ability verb governed by
+  // a capability phrase states the applicant's capability.
+  if (abilityVerb.test(text) && capabilityPhrase.test(text)) return "QUALIFICATION";
+  // "speak German", "communication in German", "speakers of German": ability
+  // vocabulary only.
+  return qualificationIn.test(text) || abilityVerb.test(text) ? "VOCABULARY" : null;
 }
 
 // Qualification wording after the language: a qualification noun, a level,
 // a parenthetical with a level or cue, or a requirement or preference the
 // language is the subject of ("German is a bonus.").
-const qualificationAfter = /^(?:[\s-]speaking\b|\s+speakers?\b|[\s-]+(?:languages?\s+)?(?:skills?|proficiency|fluency|knowledge|competenc\w*|abilit\w*|communication|level)\b)/iu;
+const qualificationAfter = /^(?:[\s-]+(?:languages?\s+)?(?:skills?|proficiency|fluency|knowledge|competenc\w*|abilit\w*|level)\b|\s+(?:fluently|proficiently)\b)/iu;
+const vocabularyAfter = /^(?:[\s-]speaking\b|\s+speakers?\b|[\s-]+(?:languages?\s+)?communication\b)/iu;
 const predicateStart = /^\s*(?:is|are|was|were|will|would|must|should|shall|may|can|could|be|also|too|an?|preferred|required|essential|mandatory|optional|desirable|beneficial|necessary|needed|highly|strongly|considered|nice|not|plus)\b/iu;
 const levelNoun = /^\s*,?\s*at\s+an?\s+(?:[\p{L}-]+\s+){0,2}level\b/iu;
-function qualifiedAfter(after: string, locale: Locale): boolean {
-  if (qualificationAfter.test(after) || levelNoun.test(after)) return true;
+function qualifiedAfter(after: string, locale: Locale): Evidence {
+  if (qualificationAfter.test(after) || levelNoun.test(after)) return "QUALIFICATION";
   const rest = after.replace(/^[\s,:–—-]*(?:\(\s*)?(?:(?:at|level|to)\s+)?/iu, "");
-  if (locale.levels.some((level) => find(level.pattern, rest)?.index === 0)) return true;
+  if (locale.levels.some((level) => find(level.pattern, rest)?.index === 0)) return "QUALIFICATION";
   const paren = /^\s*\(([^()]*)\)/u.exec(after);
-  if (paren && (strengthClasses(paren[1]!, locale).classes.length || levelsIn(paren[1]!, locale).length)) return true;
+  if (paren && (strengthClasses(paren[1]!, locale).classes.length || levelsIn(paren[1]!, locale).length)) return "QUALIFICATION";
   if (predicateStart.test(after)) {
     const statement = after.split(/[.;]|,\s*but\b/iu)[0] ?? "";
-    if (strengthClasses(statement, locale).classes.length) return true;
+    if (strengthClasses(statement, locale).classes.length) return "QUALIFICATION";
   }
-  return false;
+  return vocabularyAfter.test(after) ? "VOCABULARY" : null;
 }
 
 // A line that is nothing but a list of languages with levels, cues and
@@ -329,7 +348,9 @@ function roleOf(sentence: string, mentions: Mention[], index: number, locale: Lo
   if (!headsPhrase(after)) return "INCIDENTAL";
   if (roleWorkingLanguage.test(sentence) && /\bin\s+(?:both\s+)?$/iu.test(before)) return "MEDIUM";
   if (test(locale.labelledList, subject)) return "SKILL";
-  return qualifiedBefore(before, locale) || qualifiedAfter(after, locale) || languageListLine(sentence, locale) ? "SKILL" : "INCIDENTAL";
+  const evidence = [qualifiedBefore(before, locale), qualifiedAfter(after, locale)];
+  if (evidence.includes("QUALIFICATION") || languageListLine(sentence, locale)) return "SKILL";
+  return evidence.includes("VOCABULARY") ? "VOCABULARY" : "INCIDENTAL";
 }
 
 // A general phrase after a statement ("…, an additional language such as
@@ -356,8 +377,17 @@ interface Link {
   kind: LinkKind;
   comma: boolean;
 }
+// "Native in Mandarin with business proficiency in English": "with" followed
+// by qualification wording for the next language joins two qualifications
+// that hold together (a generalized grammatical rule; the span of "with").
+function qualifiedWith(gap: string, locale: Locale): { start: number; end: number } | null {
+  if (!locale.english) return null;
+  const match = /^(\s*,?\s*)with\s+/iu.exec(gap);
+  return match && qualifiedBefore(gap.slice(match[0].length), locale) === "QUALIFICATION" ? { start: match[1]!.length, end: match[0].length } : null;
+}
 function linkOf(gap: string, locale: Locale): Link {
   const comma = gap.includes(",");
+  if (qualifiedWith(gap, locale)) return { kind: "AND", comma };
   // "Spanish/French", "Dutch/Flemish" (authentic): a slash between two
   // language names offers either.
   if (locale.english && /^\s*\/\s*$/u.test(gap)) return { kind: "OR", comma };
@@ -764,7 +794,8 @@ function buildClause(
   // Split a gap at its last connector or comma: the left part is the previous
   // member's own wording, the right part the next member's.
   const cutOf = (gap: string, offset: number) => {
-    const all = [...spans(/,/g, gap), ...spans(locale.and, gap), ...spans(locale.or, gap), ...spans(locale.strongAnd, gap), ...spans(locale.strongOr, gap), ...spans(locale.contrast, gap)].sort((a, b) => a.end - b.end);
+    const withSpan = qualifiedWith(gap, locale);
+    const all = [...spans(/,/g, gap), ...spans(locale.and, gap), ...spans(locale.or, gap), ...spans(locale.strongAnd, gap), ...spans(locale.strongOr, gap), ...spans(locale.contrast, gap), ...(withSpan ? [withSpan] : [])].sort((a, b) => a.end - b.end);
     const last = all[all.length - 1];
     const original = plain.slice(offset, offset + gap.length);
     return last ? { left: original.slice(0, last.start), right: original.slice(last.end) } : { left: original, right: "" };
@@ -817,6 +848,7 @@ function buildClause(
     let basis: Leaf["basis"] = labelled ? "LABELLED_LIST" : member.role === "MEDIUM" && kind.roleWorking ? "ROLE_WORKING_LANGUAGE" : "EXPLICIT";
     if (memberStrength === null) {
       if (member.role === "MEDIUM") memberStrength = "REQUIRED";
+      else if (member.role === "VOCABULARY" && !sectionDefault) return;
       else if (sectionDefault) {
         memberStrength = sectionDefault;
         if (!labelled && !locale.english) basis = "SECTION_DEFAULT";

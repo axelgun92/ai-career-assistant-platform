@@ -10,11 +10,11 @@
 // 2026 a conditional requirement now evaluated as stated) is INPUT_CHANGED
 // even when the outcome is unchanged.
 // Named controls make the two directions explicit for P5–P8.
-// Since December 17, 2026 the pin holds only authentic postings: the 63
-// postings of tests/fixtures/real-evidence/language/postings as the e21a711
+// Since December 17, 2026 the pin holds only authentic postings: every
+// posting of tests/fixtures/real-evidence/language/postings as the e21a711
 // runtime (reader /4) stored them, read through their production adapters.
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it, vi } from "vitest";
 import { languageEligibility, languageFingerprintComponent } from "@ai-career/core";
@@ -91,7 +91,7 @@ describe("[LEGACY/reassessment-contract] stored reader /4 facts", () => {
   });
 
   it("holds only authentic postings", () => {
-    expect(pin.entries.length).toBe(63);
+    expect(pin.entries.length).toBe(readdirSync("tests/fixtures/real-evidence/language/postings").filter((name) => name.endsWith(".json")).length);
     expect(pin.entries.every((entry) => entry.key.startsWith("authentic:"))).toBe(true);
   });
 });
