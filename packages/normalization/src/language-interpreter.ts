@@ -7,14 +7,16 @@
 //
 // Mechanisms (LANGUAGE_READER_VERIFICATION_DESIGN.md; architecture
 // investigation R1–R8):
-// - mention roles (R2): a language name is a skill the candidate uses, the
-//   medium of a duty, or an incidental modifier (a market, customers, a
-//   speaker population served, a team, a law, a product, a benefit, a
-//   word's origin); only the first two can be requirements;
-// - conditions: a conditional clause is set apart before anything else is
-//   read, only so that a language naming the circumstance is not read as a
-//   requirement; a condition never decides eligibility (policy of December
-//   15, 2026);
+// - positive recognition (December 17, 2026): a language name is a
+//   qualification only when it heads its own phrase and the posting attaches
+//   qualification wording to it (a level, a strength, "fluency in", "skills",
+//   "speaker", a labelled language list, the role's working language);
+//   every other mention (a market, customers, a speaking population, a law,
+//   a product, a benefit, the medium of a duty) is incidental and takes no
+//   part in eligibility;
+// - conditions: kept as wording for display only; a qualification is
+//   evaluated as stated whatever the circumstance (policies of December 15
+//   and 16, 2026);
 // - constituents (R1): parentheticals and set-off members are constituents
 //   with their own cues; clauses with their own predicates are separate
 //   statements; one scope rule for every cue — a cue applies to its own
@@ -48,6 +50,9 @@ export interface SentenceContext {
   locale: Locale & { bounded: boolean };
   section: SectionType;
   evidenceId: string;
+  // The strength of the statement a parenthetical list stands in
+  // ("additional languages (German, Spanish) a plus").
+  inherited?: RequirementStrength;
 }
 export interface SentenceReading {
   node: Node | null;
@@ -155,37 +160,20 @@ function modalityIn(window: string, locale: Locale): Leaf["modality"] | null {
   return written ? "WRITTEN" : spoken ? "SPOKEN" : null;
 }
 
-// --- conditions -----------------------------------------------------------------
+// --- conditions (display only) ------------------------------------------------------
 // The eligibility filter compares the applicant's language abilities with the
-// employer's professional language requirements (policy of December 15,
-// 2026). A condition attached to a requirement ("German is required when
-// assigned to the DACH market") never decides eligibility: the requirement is
-// evaluated as stated. Conditional wording is still read for one purpose: to
-// tell the language a sentence requires from a language that only names the
-// circumstance ("When supporting French-speaking clients, German is
-// required": French is the circumstance, German the requirement). The
-// condition's text is kept for display.
+// employer's stated qualifications (policies of December 15 and 16, 2026). A
+// condition attached to a qualification ("German is required when assigned to
+// the DACH market") never decides eligibility: the qualification is
+// evaluated as stated. The condition's wording is kept for display only.
 interface ConditionSpan {
   start: number;
   end: number;
   condition: Condition;
-  // False when the clause holds the requirement itself ("a role where fluent
-  // German is essential"): nothing in it is set apart.
-  exclusive: boolean;
 }
 
-// Two members of one list: only a comma or a connector between them.
-const listGap = (gap: string, locale: Locale) => {
-  const words = gap.replace(/[\s,]+/g, " ").trim();
-  return words === "" || (words.split(" ").length <= 2 && (test(locale.and, ` ${words} `) || test(locale.or, ` ${words} `)));
-};
-
-function conditionsIn(sentence: string, locale: Locale, evidenceId: string, mentions: Mention[]): ConditionSpan[] {
+function conditionsIn(sentence: string, locale: Locale, evidenceId: string): ConditionSpan[] {
   const found: ConditionSpan[] = [];
-  const make = (start: number, end: number) => {
-    const text = sentence.slice(start, end).replace(/^[\s,;]+|[\s,;.]+$/g, "");
-    found.push({ start, end, condition: { text: text.slice(0, 200), kind: "OTHER", sourceApplicability: "UNDETERMINED", evidenceId }, exclusive: true });
-  };
   for (const cue of spans(locale.conditional, sentence)) {
     if (found.some((span) => cue.start >= span.start && cue.start < span.end)) continue;
     const before = sentence.slice(0, cue.start);
@@ -196,98 +184,158 @@ function conditionsIn(sentence: string, locale: Locale, evidenceId: string, ment
     // A condition placed first runs to its comma; one placed after the
     // requirement runs to the end of the sentence (or a semicolon).
     const leading = before.trim() === "" || /[,;:]\s*$/.test(before);
-    let end = leading ? cue.end + (stops.length ? Math.min(...stops) : after.length) : cue.end + (after.search(/;/) >= 0 ? after.search(/;/) : stops.length ? Math.min(...stops.filter((stop) => stop > 0), after.length) : after.length);
-    // A clause that runs on to a strength cue without a comma ("when
-    // supporting DACH clients German is also required") ends before the
-    // language list that heads the cue: that language is the requirement,
-    // not the circumstance.
-    if (end < sentence.length && !/[;,]/.test(sentence[end]!)) {
-      const inside = mentions.filter((mention) => mention.start >= cue.end && mention.end <= end);
-      let first = inside.length - 1;
-      if (first >= 0 && roleOf(sentence, mentions, mentions.indexOf(inside[first]!), locale) === "SKILL") {
-        while (first > 0 && listGap(sentence.slice(inside[first - 1]!.end, inside[first]!.start), locale)) first -= 1;
-        end = inside[first]!.start;
-        // Nothing but requirement wording is left ("a role where fluent
-        // German is essential"): no circumstance is stated.
-        const rest = sentence.slice(cue.end, end).trim().toLowerCase();
-        if (rest === "" || (locale.english && rest.split(/\s+/).every((word) => headOk.has(word)))) continue;
-      }
-    }
-    make(cue.start, end);
+    const end = leading ? cue.end + (stops.length ? Math.min(...stops) : after.length) : cue.end + (after.search(/;/) >= 0 ? after.search(/;/) : stops.length ? Math.min(...stops.filter((stop) => stop > 0), after.length) : after.length);
+    const text = sentence.slice(cue.start, end).replace(/^[\s,;]+|[\s,;.]+$/g, "");
+    // A clause naming a language is the statement itself, not a condition on
+    // it ("markets where Mandarin is essential"; authentic: GitLab 8627768002).
+    if (locale.mentions(text).some((mention) => mention.code)) continue;
+    found.push({ start: cue.start, end, condition: { text: text.slice(0, 200), kind: "OTHER", sourceApplicability: "UNDETERMINED", evidenceId } });
   }
   return found.sort((a, b) => a.start - b.start);
 }
 
-
-// --- mention roles (English; P2) --------------------------------------------------
+// --- employee language qualifications (positive recognition) -----------------------
+// Language eligibility is decided by what the posting states about the
+// languages the prospective employee must or should know (product owner,
+// December 17, 2026). A language name is a requirement candidate only when it
+// heads its own phrase and qualification wording is attached to it; every
+// other mention is incidental and takes no part in eligibility. Validated on
+// authentic employer postings (JD_LANGUAGE_PATTERNS.md, authentic corpus).
+//
+// Words that may follow a language name heading its own phrase: verbs,
+// copulas, cues, connectors, prepositions, qualification nouns and level
+// words. Any other word after the name is a noun the name describes ("German
+// labour law", "Polish business contract structures", "Chinese restaurant
+// partners").
 const headOk = new Set(
   (
     "is are was were would will must should shall may can could be being at as to in on for with and or nor but both each plus also too either alternatively " +
     "together along alongside preferred required essential mandatory optional desirable beneficial necessary needed skills skill proficiency proficient fluency knowledge level levels " +
-    "speaker speakers abilities ability communication native fluent written spoken verbal oral writing speaking reading working business a an nice ideally preferably highly strongly not would " +
-    "equivalent requirement requirements " +
+    "speaker speakers abilities ability communication native fluent written spoken verbal oral writing speaking reading a an nice ideally preferably highly strongly not would " +
+    "equivalent requirement requirements which that who whom dependent depending according " +
     "language languages is."
   ).split(/\s+/),
 );
-const incidentalAfterLanguage = /^[\s-]*languages?\s+(?:classes|class|courses?|lessons?|workshops?|tuition|training|school|schools|arts|media|content|versions?|editions?|websites?|sites?|markets?|support|teachers?|tutoring|apps?|learning|exchange|programs?|programmes?)\b/iu;
-const productBefore = /\b(?:available|offered|translated|localized|localised|published|supported|provided|launched|released)\s+(?:in|into)\s+(?:both\s+)?$/iu;
-const skillBeforeIn = /\b(?:fluen(?:t|cy)|proficien(?:t|cy)|skills?|communicat\w*|work(?:ing)?|conduct\w*|native|competen\w*|comfortable|confident|literate|capable|ability\s+to\s+\w+|able\s+to\s+\w+)\s+(?:\w+\s+){0,2}in\s+(?:both\s+)?$/iu;
-const dutyVerb =
-  /\b(?:support\w*|serv(?:e|es|ing)|communicat\w*|work(?:s|ing)?\s+with|manag\w*|handl\w*|speak(?:s|ing)?\s+with|present\w*|engag\w*|onboard\w*|interact\w*|liais\w*|assist\w*|help\w*|advis\w*|own(?:s|ing)?|look\s+after|run(?:s|ning)?|lead(?:s|ing)?|deliver\w*|conduct\w*|hold(?:s|ing)?|train\w*|coach\w*|negotiat\w*|sell\w*|write|writing|respond\w*|answer\w*|work)\b/iu;
-const companySubject = /^(?:we|we['’]re|we\s+are|our\s+(?:company|team|platform|product|business|customers|organi[sz]ation)|the\s+company|the\s+team)\b/iu;
-const companyWorkingLanguage =
-  /\b(?:our|the)\s+(?:company|team|organi[sz]ation|business|workplace|group|office)(?:['’]s)?\s+(?:working|official|corporate|internal|common|business)\s+language\b|\b(?:our\s+)?(?:working|official|corporate|company)\s+language\s+(?:is|at)\b|\bwe\s+are\s+an?\s+[\p{L}-]+-speaking\s+(?:company|team|organi[sz]ation|business|workplace)\b/iu;
+// The role's working language (approved D3; unchanged in scope).
 const roleWorkingLanguage =
   /\b(?:this|the)\s+(?:role|position|job)\b[^.]*\b(?:conducted|performed|carried\s+out|done|operates?|operating|run)\b[^.]*\bin\b|\ball\s+(?:work|communication)\s+in\s+this\s+(?:role|position)\b|\byou\s+will\s+(?:work|communicate|operate)\s+(?:entirely\s+|exclusively\s+|daily\s+|primarily\s+|mainly\s+)?in\b/iu;
-function companyLanguageStatement(sentence: string, locale: Locale): boolean {
-  if (locale.english) return companyWorkingLanguage.test(sentence) && !roleWorkingLanguage.test(sentence);
-  const rules = locale.companyLanguage;
-  return !!rules && rules.working.test(sentence) && rules.company.test(sentence) && !rules.role.test(sentence);
+
+// Does the language name head its own phrase? `after` is the text after the
+// last member of its list.
+function headsPhrase(after: string): boolean {
+  let rest = after;
+  for (;;) {
+    const stripped = rest.replace(/^(?:[\s-]*speak(?:ing|ers?)\b|[\s-]+languages?\b)/iu, "");
+    if (stripped === rest) break;
+    rest = stripped;
+  }
+  if (/^\s*(?:[(),;:.!?/–—\]]|$)/u.test(rest) || /^\s+-\s/u.test(rest)) return true;
+  // "business fluency", "working proficiency": a level phrase, not a noun.
+  if (/^\s+(?:business|working)\s+(?:level|fluen\w*|proficien\w*|knowledge|competen\w*)/iu.test(rest)) return true;
+  const next = /^\s*([\p{L}][\p{L}\d+'’.-]*)/u.exec(rest);
+  if (!next) return true;
+  const token = next[1]!.replace(/[.’'-]+$/u, "");
+  const word = token.toLowerCase();
+  return headOk.has(word) || /^(?:pre-?a1|[abc][12]\+?)$/i.test(token) || /ly$/u.test(word);
 }
-const populationAfter = /^(?:-|\s+)speaking\s+(?:customers?|clients?|accounts?|users|partners|markets?|regions?|stakeholders|audiences?|countries|people|teams?|colleagues|communit(?:y|ies)|patients|students|parents|callers|merchants|buyers)\b/iu;
+
+// Qualification wording before the language, within its own phrase.
+const qualificationIn =
+  /\b(?:fluen(?:t|cy)|proficien(?:t|cy)|skills?|competen\w*|native|bilingual|literate|comfortable|confident|command|knowledge|mastery|speakers?|communication(?!s)|abilit(?:y|ies)\s+to\b[^.;:]*|able\s+to\b[^.;:]*|capable\s+of\b[^.;:]*|you\s+can\b[^.;:]*)\s*(?:\([^)]*\)\s*)?(?:[^\s.;:]+\s+){0,3}?(?:in|of)\s+(?:the\s+)?(?:both\s+|either\s+)?(?:(?:all\s+)?(?:two|three|four|following)\s+languages\s*:?\s*)?[[(]?$/iu;
+const abilityVerb = /\b(?:speak|speaks|write|writes|read|reads|understand|understands)\s+(?:fluent(?:ly)?\s+)?(?:both\s+|either\s+)?$/iu;
+const governingCue = /\b(?:requires?|required\s*:|must\s+(?:have|know|speak)|needs?|looking\s+for|seeking)\s+(?:a\s+|an\s+)?$/iu;
+const generalLanguageList = /\blanguages?\s*,?\s*(?:such\s+as|e\.g\.,?|for\s+example|including|like|especially)\s+$|\blanguages?\s*\(\s*$/iu;
+function qualifiedBefore(before: string, locale: Locale): boolean {
+  // A language name modifying the next ("Chinese Mandarin") is set aside.
+  const text = before.replace(/(?:\p{Lu}[\p{L}-]*\s+)$/u, (word) => (locale.mentions(word).some((item) => item.code) ? "" : word));
+  const window = text.slice(-80);
+  const last = /[^\s(]+\s*$/u.exec(window)?.[0] ?? "";
+  if (locale.levels.some((level) => test(level.pattern, last)) || test(locale.written, last) || test(locale.spoken, last) || test(locale.bothModality, window.slice(-30))) return true;
+  if (/(?:&|and)\s*$/iu.test(window) && (test(locale.written, window.slice(-30)) || test(locale.spoken, window.slice(-30)))) return true;
+  return locale.english && (qualificationIn.test(text) || abilityVerb.test(text) || governingCue.test(text) || generalLanguageList.test(text));
+}
+
+// Qualification wording after the language: a qualification noun, a level,
+// a parenthetical with a level or cue, or a requirement or preference the
+// language is the subject of ("German is a bonus.").
+const qualificationAfter = /^(?:[\s-]speaking\b|\s+speakers?\b|[\s-]+(?:languages?\s+)?(?:skills?|proficiency|fluency|knowledge|competenc\w*|abilit\w*|communication|level)\b)/iu;
+const predicateStart = /^\s*(?:is|are|was|were|will|would|must|should|shall|may|can|could|be|also|too|an?|preferred|required|essential|mandatory|optional|desirable|beneficial|necessary|needed|highly|strongly|considered|nice|not|plus)\b/iu;
+const levelNoun = /^\s*,?\s*at\s+an?\s+(?:[\p{L}-]+\s+){0,2}level\b/iu;
+function qualifiedAfter(after: string, locale: Locale): boolean {
+  if (qualificationAfter.test(after) || levelNoun.test(after)) return true;
+  const rest = after.replace(/^[\s,:–—-]*(?:\(\s*)?(?:(?:at|level|to)\s+)?/iu, "");
+  if (locale.levels.some((level) => find(level.pattern, rest)?.index === 0)) return true;
+  const paren = /^\s*\(([^()]*)\)/u.exec(after);
+  if (paren && (strengthClasses(paren[1]!, locale).classes.length || levelsIn(paren[1]!, locale).length)) return true;
+  if (predicateStart.test(after)) {
+    const statement = after.split(/[.;]|,\s*but\b/iu)[0] ?? "";
+    if (strengthClasses(statement, locale).classes.length) return true;
+  }
+  return false;
+}
+
+// A line that is nothing but a list of languages with levels, cues and
+// connectors ("Fluent French", "Dutch, French and English").
+function languageListLine(sentence: string, locale: Locale): boolean {
+  let rest = sentence;
+  const blankAll = (pattern: RegExp) => {
+    for (const match of spans(pattern, rest)) rest = blank(rest, match.start, match.end);
+  };
+  for (const mention of locale.mentions(sentence)) rest = blank(rest, mention.start, mention.end);
+  for (const level of locale.levels) blankAll(level.pattern);
+  for (const pattern of [locale.bothModality, locale.written, locale.spoken, locale.required, locale.preferred, locale.optional, locale.notRequired, locale.and, locale.or, locale.strongAnd, locale.strongOr, locale.minimum]) blankAll(pattern);
+  if (locale.english) blankAll(/\b(?:e\.g\.|for\s+example|such\s+as|especially|including|either|both|at\s+least|one\s+of|any\s+of|languages?\s*:|the|a|an|is|are|in|level)\b|e\.g\./giu);
+  else blankAll(locale.neutral);
+  return !/\p{L}/u.test(rest);
+}
+
+// The list a mention belongs to: members joined only by commas, connectors or
+// a suspended hyphen ("Portuguese- and Spanish-speaking"); a parenthetical
+// level may stand between them ("German (C1) and English").
+function listOf(sentence: string, mentions: Mention[], index: number) {
+  const joined = (gap: string) => /^[\])]?(?:\s*\([^()]*\))?-?[\s,]*(?:(?:and|or|and\/or|&|plus|as\s+well\s+as|together\s+with|along\s+with)\s+|\/\s*)?$/iu.test(gap);
+  let last = index;
+  while (last + 1 < mentions.length && joined(sentence.slice(mentions[last]!.end, mentions[last + 1]!.start))) last += 1;
+  let first = index;
+  while (first > 0 && joined(sentence.slice(mentions[first - 1]!.end, mentions[first]!.start))) first -= 1;
+  return { first, last };
+}
 
 function roleOf(sentence: string, mentions: Mention[], index: number, locale: Locale): Role {
   const mention = mentions[index]!;
   if (mention.code === null) return "SKILL";
+  const subject = sentence.replace(/^[\s\-•*·–]+/, "");
   if (!locale.english) {
-    // A name next to a nationality, market or population noun modifies it.
+    // Bounded foreign versions: a name next to a nationality, market or
+    // population noun modifies it; otherwise the name is a qualification when
+    // its own phrase carries qualification wording.
     const before = /([\p{L}]+)\s*$/u.exec(sentence.slice(0, mention.start))?.[1] ?? "";
     const after = /^\s*([\p{L}]+)/u.exec(sentence.slice(mention.end))?.[1] ?? "";
-    return test(locale.modifiedNouns, before) || test(locale.modifiedNouns, after) ? "INCIDENTAL" : "SKILL";
+    if (test(locale.modifiedNouns, before) || test(locale.modifiedNouns, after)) return "INCIDENTAL";
+    if (test(locale.labelledList, subject) || languageListLine(sentence, locale)) return "SKILL";
+    const start = Math.max(...[...sentence.slice(0, mention.start).matchAll(/[,;:.(]/gu)].map((match) => (match.index ?? 0) + 1), 0);
+    const tailEnd = sentence.slice(mention.end).search(/[,;:.)]/u);
+    const phrase = sentence.slice(start, tailEnd >= 0 ? mention.end + tailEnd : sentence.length);
+    if (levelsIn(phrase, locale).length || strengthClasses(phrase, locale).classes.length || modalityIn(phrase, locale)) return "SKILL";
+    if (index > 0) {
+      const gap = sentence.slice(mentions[index - 1]!.end, mention.start);
+      if (gap.trim().split(/\s+/).filter(Boolean).length <= 2 && (test(locale.and, gap) || test(locale.or, gap) || /^[\s,]*$/u.test(gap)) && roleOf(sentence, mentions, index - 1, locale) === "SKILL") return "SKILL";
+    }
+    return "INCIDENTAL";
   }
-  // The list this mention belongs to: members joined only by connectors.
-  let last = index;
-  while (last + 1 < mentions.length && /^[\s,]*(?:(?:and|or|and\/or|&)\s+)?$/iu.test(sentence.slice(mentions[last]!.end, mentions[last + 1]!.start))) last += 1;
-  let first = index;
-  while (first > 0 && /^[\s,]*(?:(?:and|or|and\/or|&)\s+)?$/iu.test(sentence.slice(mentions[first - 1]!.end, mentions[first]!.start))) first -= 1;
+  const { first, last } = listOf(sentence, mentions, index);
   const after = sentence.slice(mentions[last]!.end);
   const before = sentence.slice(0, mentions[first]!.start);
-  // A language-speaking population ("German-speaking customers") describes
-  // the people served, never a language requirement, mandatory or preferred
-  // (product owner, December 16, 2026): only a stated requirement or
-  // preference decides eligibility.
-  if (populationAfter.test(after)) return "INCIDENTAL";
-  // A nationality adjective coordinated with another adjective that is not a
-  // language ("a Dutch or Belgian company").
-  const coordinated = /^\s*(?:and|or|&|\/)\s+(\p{Lu}[\p{L}-]*)/u.exec(after);
-  if (coordinated && !locale.mentions(coordinated[1]!).some((item) => item.code)) return "INCIDENTAL";
-  if (incidentalAfterLanguage.test(after)) return "INCIDENTAL";
-  if (productBefore.test(before)) return "INCIDENTAL";
-  if (/^[\s-]*languages?\b/iu.test(after)) return "SKILL";
-  if (/\bin\s+(?:both\s+)?$/iu.test(before)) {
-    if (roleWorkingLanguage.test(sentence)) return "MEDIUM";
-    if (skillBeforeIn.test(before)) return "SKILL";
-    if (dutyVerb.test(before)) return "MEDIUM";
-  }
-  const next = /^\s*([\p{L}][\p{L}\d+'’.-]*)/u.exec(after);
-  if (!next || /^\s*[(,;:.!?/–—-]/u.test(after) || after.trim() === "") return "SKILL";
-  const token = next[1]!.replace(/[.’'-]+$/u, "");
-  const word = token.toLowerCase();
-  // A verb, a cue, a level, a scale value or an adverb ("fluently") after
-  // the name: the name is the head, a language used.
-  if (headOk.has(word) || /^(?:pre-?a1|[abc][12]\+?)$/i.test(token) || /ly$/u.test(word)) return "SKILL";
-  return "INCIDENTAL";
+  if (!headsPhrase(after)) return "INCIDENTAL";
+  if (roleWorkingLanguage.test(sentence) && /\bin\s+(?:both\s+)?$/iu.test(before)) return "MEDIUM";
+  if (test(locale.labelledList, subject)) return "SKILL";
+  return qualifiedBefore(before, locale) || qualifiedAfter(after, locale) || languageListLine(sentence, locale) ? "SKILL" : "INCIDENTAL";
 }
+
+// A general phrase after a statement ("…, an additional language such as
+// Spanish is a plus") starts a statement of its own.
+const generalLanguagePhrase =
+  /(?:,|\s[-–—])\s+(?:(?:fluency|proficiency|knowledge|command)\s+(?:in|of)\s+)?(?:an?\s+)?(?:other|additional|further|any(?:\s+other|\s+additional)?|another|a\s+second)\s+(?:[\p{L}-]+\s+)?languages?\b/iu;
 
 // --- clause and member structure -----------------------------------------------------
 interface Member {
@@ -310,6 +358,9 @@ interface Link {
 }
 function linkOf(gap: string, locale: Locale): Link {
   const comma = gap.includes(",");
+  // "Spanish/French", "Dutch/Flemish" (authentic): a slash between two
+  // language names offers either.
+  if (locale.english && /^\s*\/\s*$/u.test(gap)) return { kind: "OR", comma };
   if (test(locale.strongOr, gap)) return { kind: "STRONG_OR", comma };
   if (test(locale.or, gap)) return { kind: "OR", comma };
   if (test(locale.strongAnd, gap)) return { kind: "STRONG_AND", comma };
@@ -436,42 +487,40 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   const notes: Note[] = [];
   const allMentions = locale.mentions(sentence);
   if (!allMentions.length) return { node: null, notes };
-  const conditions = conditionsIn(sentence, locale, evidenceId, allMentions);
-  const inCondition = (mention: Mention) => conditions.some((span) => span.exclusive && mention.start >= span.start && mention.end <= span.end);
-  // A conditional clause that holds every language of its own statement
-  // (up to a semicolon or a contrast such as "but"), in a statement that
-  // states a strength, holds the requirement itself: "a role where fluent
-  // German is essential"; "If you are fluent in French, that's a bonus;
-  // German is required". Without a strength ("If you speak German, you will
-  // support our DACH clients") it states no requirement.
-  const bounds = [0, ...spans(locale.contrast, sentence).flatMap((item) => [item.start, item.end]), sentence.length];
-  for (const span of conditions) {
-    const index = bounds.findIndex((bound, position) => position % 2 === 0 && span.start >= bound && span.start < bounds[position + 1]!);
-    if (index < 0) continue;
-    const [start, end] = [bounds[index]!, bounds[index + 1]!];
-    const own = allMentions.filter((mention) => mention.start >= start && mention.end <= end);
-    if (own.every(inCondition) && strengthClasses(sentence.slice(start, end), locale).classes.length) span.exclusive = false;
+  // "Fluency in English, an additional language such as Spanish is a strong
+  // advantage": the general phrase starts a statement of its own.
+  if (locale.english) {
+    const general = generalLanguagePhrase.exec(sentence);
+    if (general && general.index > 0 && locale.mentions(sentence.slice(0, general.index)).some((mention) => mention.code)) {
+      const head = interpretSentence(sentence.slice(0, general.index), context);
+      const tail = interpretSentence(sentence.slice(general.index).replace(/^[\s,–—-]+/u, ""), context);
+      const nodes = [head.node, tail.node].filter((node): node is Node => node !== null);
+      return { node: nodes.length ? groupNode("ALL_OF", nodes, evidenceId) : null, notes: [...head.notes, ...tail.notes] };
+    }
   }
-  const mentions = allMentions.filter((mention) => !inCondition(mention));
-  if (!mentions.length) return { node: null, notes };
+  // Conditions are kept for display only.
+  const conditions = conditionsIn(sentence, locale, evidenceId);
+  const mentions = allMentions;
   const note = (mention: Mention, kind: Note["kind"], reason: string) => {
     if (mention.code) notes.push({ kind, language: mention.code, reason, evidenceId });
   };
-  // A company's working language is a note, never a requirement, in every
-  // version (P8 correction 5) — unless the sentence itself states a
-  // requirement ("…, so fluent English is required"), which is read as one.
-  if (companyLanguageStatement(sentence, locale) && !strengthClasses(sentence, locale).classes.length) {
-    for (const mention of mentions) note(mention, "COMPANY_WORKING_LANGUAGE", "company-level working language");
-    return { node: null, notes };
-  }
   const subject = sentence.replace(/^[\s\-•*·–]+/, "");
-  let members: Member[] = mentions.map((mention, index) => ({ mention, role: roleOf(sentence, mentions, index, locale), attached: "", ownStrength: null }));
+  const parentheses = [...sentence.matchAll(/\(([^()]*)\)/g)].map((match) => ({ start: match.index ?? 0, end: (match.index ?? 0) + match[0].length, content: match[1]! }));
+  // A parenthetical that elaborates a language word or a language name
+  // ("additional languages (German, Spanish)", "English (and German)") and
+  // holds only a list of languages: its members are qualifications.
+  const elaborates = (start: number) => {
+    const window = sentence.slice(Math.max(0, start - 40), start);
+    if (/\blanguages?\b[^()]*$/iu.test(window)) return true;
+    return mentions.some((mention) => mention.end <= start && start - mention.end <= 40 && /^[\p{L}\s]*$/u.test(sentence.slice(mention.end, start)));
+  };
+  let members: Member[] = mentions.map((mention, index) => {
+    const paren = parentheses.find((item) => mention.start > item.start && mention.end < item.end);
+    const role = paren && elaborates(paren.start) && languageListLine(paren.content, locale) ? "SKILL" : roleOf(sentence, mentions, index, locale);
+    return { mention, role, attached: "", ownStrength: null };
+  });
   for (const member of members) {
     if (member.role === "INCIDENTAL") note(member.mention, "NATIONALITY_OR_GEOGRAPHY", `"${member.mention.text}" names a market, customers, an organization, a product or a benefit, not a language the candidate uses`);
-    if (member.role === "MEDIUM" && companySubject.test(subject) && !roleWorkingLanguage.test(sentence)) {
-      member.role = "INCIDENTAL";
-      note(member.mention, "NATIONALITY_OR_GEOGRAPHY", "company context: a language-speaking population is not a candidate requirement");
-    }
   }
   // The medium of a duty in a language the sentence already requires as a
   // skill is the same requirement.
@@ -479,18 +528,23 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   members = members.filter((member) => member.role !== "INCIDENTAL");
   if (!members.length) return { node: null, notes };
 
-  // Working text: conditions blanked; parentheticals handled per member.
+  // Working text: parentheticals handled per member.
   let work = sentence;
-  for (const span of conditions) if (span.exclusive) work = blank(work, span.start, span.end);
   const statements: Node[] = [];
-  // Parentheticals: with a member inside, an embedded statement of its own;
-  // without one, right after a member, that member's own wording.
-  for (const match of [...sentence.matchAll(/\(([^()]*)\)/g)]) {
-    const start = match.index ?? 0;
-    const end = start + match[0].length;
+  // Parentheticals: with a member inside, an embedded statement of its own,
+  // with the strength of the statement it stands in; without one, right
+  // after a member, that member's own wording.
+  const bounds = [0, ...spans(locale.contrast, sentence).flatMap((item) => [item.start, item.end]), sentence.length];
+  for (const paren of parentheses) {
+    const { start, end } = paren;
     const inside = members.filter((member) => member.mention.start >= start && member.mention.end <= end);
     if (inside.length) {
-      const embedded = interpretSentence(match[1]!, { ...context });
+      const position = bounds.findIndex((bound, index) => index % 2 === 0 && start >= bound && start < bounds[index + 1]!);
+      const segment = position >= 0 ? blank(sentence, start, end).slice(bounds[position]!, bounds[position + 1]!) : "";
+      const { classes } = strengthClasses(segment, locale);
+      const inherited: RequirementStrength | undefined =
+        classes.length === 1 ? classes[0]! : classes.length > 1 && !classes.includes("REQUIRED") ? (classes.includes("PREFERRED") ? "PREFERRED" : classes.includes("OPTIONAL") ? "OPTIONAL" : "NOT_REQUIRED") : undefined;
+      const embedded = interpretSentence(paren.content, { ...context, ...(inherited ? { inherited } : {}) });
       if (embedded.node) statements.push(embedded.node);
       notes.push(...embedded.notes);
       members = members.filter((member) => !inside.includes(member));
@@ -499,8 +553,8 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
     }
     const owner = [...members].reverse().find((member) => member.mention.end <= start);
     if (owner && !/[,;]|\b(?:and|or)\b/iu.test(sentence.slice(owner.mention.end, start)) && sentence.slice(owner.mention.end, start).trim().split(/\s+/).filter(Boolean).length <= 4) {
-      owner.attached += ` ${match[1]}`;
-      const own = strengthClasses(match[1]!, locale).classes;
+      owner.attached += ` ${paren.content}`;
+      const own = strengthClasses(paren.content, locale).classes;
       if (own.length === 1) owner.ownStrength = own[0]!;
       work = blank(work, start, end);
     }
@@ -555,6 +609,14 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
       current = { start: cut.end, end: sentence.length, members: [right], join: cut.join };
     } else current.members.push(right);
   }
+  // A semicolon followed by a statement with its own strength and no
+  // language ("Fluency in English and Spanish and/or Portuguese; both is a
+  // plus") ends the statement before it.
+  const semicolon = work.indexOf(";", current.members[current.members.length - 1]!.mention.end);
+  if (semicolon >= 0 && semicolon < current.end) {
+    const rest = work.slice(semicolon + 1);
+    if (strengthClasses(rest, locale).classes.length && !predicateStart.test(rest) && !locale.mentions(rest).length) current.end = semicolon;
+  }
   clauses.push(current);
 
   // Strength per clause.
@@ -586,8 +648,10 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   });
 
   const labelled = test(locale.labelledList, subject);
-  const sectionDefault: RequirementStrength | null = labelled ? "REQUIRED" : context.section === "REQUIREMENTS" ? "REQUIRED" : context.section === "PREFERRED" ? "PREFERRED" : null;
-  const incidentalSection = context.section === "BENEFITS" || context.section === "COMPANY" || context.section === "LEGAL";
+  const sectionDefault: RequirementStrength | null = context.inherited ?? (labelled ? "REQUIRED" : context.section === "REQUIREMENTS" ? "REQUIRED" : context.section === "PREFERRED" ? "PREFERRED" : null);
+  // Without a stated strength, a mention in a benefits, company, legal or
+  // responsibilities section is no requirement (D4, December 17, 2026).
+  const incidentalSection = context.section === "BENEFITS" || context.section === "COMPANY" || context.section === "LEGAL" || context.section === "DUTIES";
   // A condition applies to the clause it stands in (or the only clause).
   const clauseNodes: Array<{ node: Node; join: "AND" | "OR" }> = [];
   clauses.forEach((clause, clauseIndex) => {
@@ -595,8 +659,8 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
     // members of that segment.
     const segment = (position: number) => (sentence.slice(0, position).match(/;/g) ?? []).length;
     const own = conditions.filter((span) => clause.members.some((member) => segment(member.mention.start) === segment(span.start)));
-    const condition = (own.find((span) => span.exclusive) ?? own[0])?.condition ?? null;
-    const kind = { roleWorking: locale.english && roleWorkingLanguage.test(sentence), duty: locale.english && dutyVerb.test(sentence) && !companySubject.test(subject) };
+    const condition = own[0]?.condition ?? null;
+    const kind = { roleWorking: locale.english && roleWorkingLanguage.test(sentence) };
     const node = buildClause(clause, work, plain, resolvedStrength[clauseIndex]!, sectionDefault, labelled, incidentalSection, condition, context, kind);
     if (node) clauseNodes.push({ node, join: clause.join });
   });
@@ -642,7 +706,7 @@ function buildClause(
   incidentalSection: boolean,
   condition: Condition | null,
   context: SentenceContext,
-  kind: { roleWorking: boolean; duty: boolean },
+  kind: { roleWorking: boolean },
 ): Node | null {
   const { locale, evidenceId } = context;
   // Substitution: "…, or B is accepted instead of A" — B is an alternative to
@@ -748,15 +812,9 @@ function buildClause(
     // Strength.
     let memberStrength: RequirementStrength | "AMBIGUOUS" | null = member.ownStrength ?? strength;
     // The kind of statement (display): a labelled list, the role's working
-    // language, a duty, or an explicit statement. For a counterpart, a
-    // strength taken only from a heading is marked (the comparison reads it).
-    let basis: Leaf["basis"] = labelled
-      ? "LABELLED_LIST"
-      : member.role === "MEDIUM" && kind.roleWorking
-        ? "ROLE_WORKING_LANGUAGE"
-        : member.role === "MEDIUM" || kind.duty
-          ? "DUTY"
-          : "EXPLICIT";
+    // language, or an explicit statement. For a counterpart, a strength taken
+    // only from a heading is marked (the comparison reads it).
+    let basis: Leaf["basis"] = labelled ? "LABELLED_LIST" : member.role === "MEDIUM" && kind.roleWorking ? "ROLE_WORKING_LANGUAGE" : "EXPLICIT";
     if (memberStrength === null) {
       if (member.role === "MEDIUM") memberStrength = "REQUIRED";
       else if (sectionDefault) {
