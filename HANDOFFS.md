@@ -4,6 +4,23 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: qualification association corrections ready for Codex re-verification (December 18, 2026)
+
+- **What:** corrections A and B from Codex's December 18 verification, in `language-interpreter.ts`:
+  - `othersSpeakerPhrase` / `othersSpeakerSpan` in `roleOf` and `interpretSentence`;
+  - `sharedSetOff` in the parenthetical handling;
+  - `parenSetOffLevels` in `buildClause`.
+
+  Plus the read-only Citylogix detector finding. Record §16.
+- **Where:** candidate A (`claude/language-eligibility-corrections-2026-12-09`); candidate B (`claude/gallant-pasteur-y1ou3i`), synchronized by `cherry-pick -x`. Commit hashes are in the completion report.
+- **For Codex:**
+  - rerun the same 23 postings;
+  - the `qualification association across ILR profiles` group;
+  - the Arena.im and Energy Exemplar fixtures and the Corsearch page capture;
+  - the 8 live-posting changes listed in §16.3.
+
+  The evaluator boundary test is unchanged (provenance-ordering finding left for Codex's separate rerun).
+
 ## Language eligibility: coordinated modality correction ready for targeted Codex verification (December 18, 2026)
 
 - **What:** coordinated spoken and written ability lists now read as both modalities (`language-lexicon.ts` `coordinatedModality`; `language-interpreter.ts` `modalityIn`). Record §15.

@@ -960,3 +960,156 @@ The pattern sets the modality of an established qualification only. It is not qu
 - **Not changed:** the integration branch (`20f7b18`), the frozen evaluator, the posting-language detector and eligibility policy, `packages/core`, the acceptance database and Word documents.
 - **Not performed:** migrations, backfills and paid calls.
 - **Network:** two public hosts (www.purpose.jobs, www.sizeup.com) were added to the environment with the product owner's approval, to capture the two pages.
+
+## 16. Qualification association corrections after Codex's December 18 verification (December 18, 2026)
+
+**Context:**
+- Codex's independent verification of `8e78ea3` confirmed the coordinated-modality correction (§15) on Bidease, WorkForce Software and SizeUp.
+- On 20 further authentic Customer Success postings it found four material defects; all four also reproduce on `d429a2d`.
+- The product owner reviewed the postings and authorized corrections A and B, plus a read-only investigation of Citylogix.
+
+**Product-owner decisions recorded with this assignment (December 18, 2026):**
+- **Turno:** the Compatible outcome is accepted. The omitted foreign-language preferences are not acceptance blockers, and recognition is not expanded to capture them.
+- **Venn:** the December 9 L3 conservative association of trailing standardized levels is kept.
+- **Similarweb:** Compatible is correct. Genuinely ambiguous mandatory/preferred wording keeps its conservative handling.
+- **Citylogix:** Review is appropriate because the language qualifications differ. The detector is unchanged pending a separate decision (§16.4).
+- **Unchanged:** CEFR, ILR and ACTFL thresholds and equivalences; the posting-language gate; and the policy for postings without stated language requirements (no new rule requiring English to be stated).
+- **Coordinated modality (§15):** independently verified; preserved.
+- **Evaluator boundary:** the byte-identity failure Codex saw comes from provenance ordering in the evaluator's subject loader (`createdAt` without a tie-breaker), not from language fields. The frozen evaluator and the boundary test are not changed; Codex reruns that test separately.
+
+### 16.1 Correction A: applicant qualification versus other people's language
+
+**Root cause (`language-interpreter.ts`, `roleOf`):** in "Fluent English, both written and spoken, with confidence communicating with native English speakers on a daily basis" (Arena.im), the second "English" was read as a second requirement:
+- `headsPhrase()` strips "speakers", so the name looks like the head of its phrase;
+- `qualifiedBefore()` then reads the preceding "native" as a level;
+- the qualification heading supplies mandatory strength.
+
+The phrase describes the people the applicant communicates with, not the applicant.
+
+**Change:**
+- `othersSpeakerPhrase()` recognizes a speaker noun phrase that is the object of a preposition ("with", "to", "among", "amongst", "alongside", "between", "from"). Before testing for the preposition, it sets aside the phrase's own level, modality and article words.
+- `roleOf()` makes such a mention incidental.
+- `interpretSentence()` blanks the whole phrase from the working text (`othersSpeakerSpan()`), so its "native" never attaches to the applicant's statement.
+
+**Generality:** this is a grammatical rule, with no population, market or employer vocabulary. A speaker phrase that stands for the applicant ("Native Dutch speaker is essential", "Native Italian speaker and proficient in English", "Fluent Dutch speaker") is never the object of such a preposition and is unchanged.
+
+### 16.2 Correction B: a level shared by a whole statement
+
+**Root cause (`interpretSentence()` parenthetical handling, then `buildClause()`):**
+- A parenthetical right after the last member of a list was always attached as that member's own wording.
+- **Energy Exemplar,** "Exceptional communication and presentation skills in English and German (fluency required)":
+  - "(fluency required)" became German's own wording, including its own strength, which split the list into two segments;
+  - English then took only the wording before the list ("Exceptional" → excellent).
+- **Corsearch,** "Fluent in English and either German or French (written and spoken)":
+  - "(written and spoken)" became French's own modality;
+  - the guard `if (!levels.length && n > 1 && !ownModality && !setOff)` then stopped French from taking the shared "Fluent in", leaving it with no level.
+- **Purpose of that guard:** a member with its own distinct wording ("Fluent English and written German") is a separately qualified member and must not inherit the list's level. The guard is correct and kept. The defect is that the shared parenthetical was treated as the member's own wording.
+
+**Change:**
+- `sharedSetOff()` keeps in the list's tail a parenthetical after the last member of a list that holds only a level word or native category, a modality and their strength. The list then shares it, as it already shared a set-off tail such as ", written and spoken,".
+- In `buildClause()`, a level from such a parenthetical (`parenSetOffLevels`) governs every member of the last list segment, as it already governed the last member.
+- **Kept:** a standardized scale level in the parenthetical ("(C1)") still belongs to the last member only (L3). Members with their own level, modality or strength keep it. Separate statements stay separate (WorkForce).
+
+**A change tried and reverted:** letting any level stated after the list outrank the level before it. On the live postings it changed 15 correct readings, for example "Fluency in German and English, with exceptional communication…" turned German from fluent into excellent. Only the explicitly set-off parenthetical takes precedence.
+
+### 16.3 Results on the affected postings (ILR profiles from Codex's report)
+
+| Employer and role | JD wording | Profile | Expected requirements | Before (`8e78ea3`) | After | Expected | Before | After |
+|---|---|---|---|---|---|---|---|---|
+| Arena.im, Customer Success Manager | "Fluent English, both written and spoken, with confidence communicating with native English speakers on a daily basis." | English ILR 5, not native | EN required, fluent, BOTH | EN fluent BOTH + EN native (required) | EN fluent BOTH | C | Review | **C** |
+| | | English ILR 3 | | | | R | R | R |
+| | | native English | | | | C | C | C |
+| Energy Exemplar, Senior CSM | "Exceptional communication and presentation skills in English and German (fluency required)." | native German, English ILR 3 | EN and DE required, both fluent | EN excellent, DE fluent | EN fluent, DE fluent | R | Review | **R** |
+| | | native German, English ILR 5 | | | | C | C | C |
+| | | native English, German ILR 3 | | | | R | R | R |
+| Corsearch, Customer Success Manager | "Fluent in English and either German or French (written and spoken)." | native English, French ILR 1 | EN AND (DE OR FR), all fluent, BOTH | EN fluent ANY; DE fluent ANY; FR no level, BOTH | all fluent, BOTH | R | Review | **R** |
+| | | native English, French ILR 5 | | | | C | Review | **C** |
+| | | native English, German ILR 5 | | | | C | C | C |
+| | | native English only | | | | R | R | R |
+
+**Unchanged by these corrections (checked):**
+- Similarweb 8440366 (Compatible; ambiguous strength kept);
+- Minitab 8201966003 (separate statements, native-level German and professional English);
+- Deliveroo 8206175 (native Dutch required);
+- Adyen 7764908 (distinct native and business levels);
+- trivago 8937853002 (C1 stays German's, L3);
+- the §15 postings.
+
+Venn was not reachable on a public API here; Codex reruns it.
+
+**Live postings (1,831; extracted facts compared with `8e78ea3`):** 8 changed, all the intended class (a shared "(written and spoken)" or "(written and verbal)" parenthetical):
+- the shared level now reaches every listed language, and the modality now covers every listed language;
+- e.g. Adyen 7645721 "Fluent in both Czech and English (written and verbal)", N26 8156159 "fluent in English and Italian (spoken and written)", Deliveroo 8202544 and 8202613 "Native or fluent in both … (written and spoken)", HelloFresh 8398742, Adyen 7656959, Contentsquare 6447b9b9, Lightspeed 408b6920.
+
+### 16.4 Citylogix: read-only detector investigation (no change)
+
+**Finding:**
+- The captured description has a French introduction, then an English introduction, a bilingual marker line, the complete French version, and finally the complete English version.
+- The detector (`language-detection.ts`, `detectJdLanguages`) counts maximal runs of consecutive chunks per language:
+
+```ts
+const contiguous: Array<{ franc: string; letters: number }> = [];
+for (const chunk of substantive) {
+  const last = contiguous[contiguous.length - 1];
+  if (last && last.franc === chunk.franc) last.letters += chunk.letters;
+  else contiguous.push({ franc: chunk.franc, letters: chunk.letters });
+}
+// …
+} else if (entry.runs !== 1) {
+  entry.detected.coverage = "PARTIAL";
+  entry.detected.coverageReason = "NOT_CONTIGUOUS";
+}
+```
+
+- The two introductions give each language two runs (fr, en, fr, en), so both versions are PARTIAL / NOT_CONTIGUOUS, the state is MIXED, and the posting goes to Review as `language-detection-uncertain` without reaching the counterpart comparison.
+- Running the unchanged detector on the same description without the introduction gives both versions COMPLETE (CONFIDENT); each body alone is COMPLETE; the introduction alone has no responsibilities or qualifications content.
+
+**Assessment:**
+- The rule "a complete version is one contiguous block" is a deliberate conservative safeguard against interleaved partial translations.
+- It does not distinguish a short bilingual preamble without role content from interleaving. That is a limitation of the safeguard, not a coding error.
+- **A straightforward generalized correction exists:** count contiguity over runs that carry posting-role content only.
+- On the 1,831 live postings only 3 are NOT_CONTIGUOUS (Deliveroo 8202339, Typeform 8208256, Swile b2046869). All are genuine partial translations whose other language also fails role coverage, so they would stay PARTIAL under that correction.
+- Not implemented: the detector is accepted and needs the product owner's approval to change.
+
+### 16.5 Evidence and tests
+
+- **Corpus:**
+  - Arena.im 4740415005 and Energy Exemplar 5512432008 added from their Greenhouse boards (70 postings);
+  - Corsearch stored as a complete page (`tests/fixtures/real-evidence/language/pages/corsearch-8807950.*`), read through the extension capture path.
+- **New test group:** `qualification association across ILR profiles`, which covers:
+  - the three corrections with Codex's ILR profiles;
+  - a preservation test: applicant native requirement, distinct per-language levels, and L3.
+
+  The three correction tests fail on `8e78ea3`; the preservation test passes on both.
+- **Legacy pin:** re-recorded from `e21a711`. The 68 existing entries are unchanged and the 2 new postings are added.
+- **`normalization-baseline` test:** given an explicit 60-second timeout.
+  - It already took 4.6–5.2 s on `8e78ea3` against the 5 s default and timed out when run beside other suites.
+  - Its expectations are unchanged.
+
+### 16.6 Verification (candidate A)
+
+| Check | Result |
+|---|---|
+| Unit | 3,400 passed, 8 skipped, 1 failed (known `gitHead` limitation in a linked worktree) |
+| Authentic suite | 258/258 |
+| Oracle config | 8/8 |
+| Integration | 658/658 |
+| Language E2E | 2/2 |
+| Normalization baseline | unchanged |
+| Differential (`d876351` corpus) | 9 INTENDED, 0 unintended against `3304085`; 0 changes against `8e78ea3` |
+| Coverage matrix | unchanged |
+| Typecheck, lint, build | pass |
+
+### 16.7 Limitations (not defects)
+
+- **Citylogix:** detector contiguity (§16.4); Review is the accepted outcome.
+- **Turno:** the omitted preferences are accepted.
+- **Venn:** bounded level association (L3).
+- **WorkForce:** separately stated level and modality.
+- **Prepositions:** the other-people rule covers the prepositions listed in §16.1. A speaker phrase governed by a verb alone ("support native German speakers") falls under the existing vocabulary rule, which needs qualification evidence.
+
+### 16.8 Isolation
+
+- **Not changed:** the integration branch (`20f7b18`), the frozen evaluator and its boundary test, the posting-language detector, `packages/core`, the acceptance database and Word documents.
+- **Not performed:** migrations, backfills, paid calls, use of held-out evidence, or the K12 posting.
+- **Network:** careers.corsearch.com and ats.rippling.com were added to the environment with the product owner's approval, to read those two postings.

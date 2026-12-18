@@ -1,6 +1,11 @@
 # Changelog
 
 
+## December 18, 2026: shared language levels and other people's languages (not yet accepted)
+
+- "Communicating with native English speakers" no longer adds a native-English requirement; it describes the people you work with.
+- A level or modality stated once for several languages ("English and German (fluency required)", "English and either German or French (written and spoken)") now applies to every language in the list.
+
 ## December 18, 2026: "speak, read, and write" means spoken and written (not yet accepted)
 
 - A requirement such as "Ability to speak, read, and write in English fluently" now applies to both your spoken and your written ability, in any word order ("read, write and speak", "read/write/speak").

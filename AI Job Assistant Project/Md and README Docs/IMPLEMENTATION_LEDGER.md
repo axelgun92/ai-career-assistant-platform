@@ -201,4 +201,6 @@ This assignment's commits, on the language-only branch:
 
 **Coordinated modality (December 18, 2026):** coordinated spoken and written ability lists read as both modalities (`language-lexicon.ts`, `language-interpreter.ts`); verified on Bidease, WorkForce Software and SizeUp; page captures added as authentic evidence. A, then B by `cherry-pick -x`. Record §15.
 
-**Next action:** STOPPED after the December 18 modality correction. Targeted independent Codex verification, then Alex's decision. No integration publication.
+**Qualification association (December 18, 2026):** other-people speaker phrases and shared set-off parentheticals (`language-interpreter.ts`); Citylogix detector contiguity investigated read-only; Arena.im, Energy Exemplar and Corsearch added as evidence. A, then B by `cherry-pick -x`. Record §16.
+
+**Next action:** STOPPED after the December 18 qualification association corrections. Targeted independent Codex verification, then Alex's decision. No integration publication.
