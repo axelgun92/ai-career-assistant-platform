@@ -4,6 +4,14 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: ACCEPTED; language-only integration prepared (December 18, 2026)
+
+- **Accepted** by Alex: A `fd7979bfc0ce8ec9ad493f4ad45cab2382c4dcdc`, B `bb9f63adc26335270facc4d3e23b5b572b80bf55`. Record §17 of `LANGUAGE_READER_RESTRUCTURING_P2_P8.md`.
+- **Integration (awaiting Alex's authorization):** fast-forward `integration/final-evaluator-product` from `20f7b18` to branch A's head (language only, with the acceptance records).
+  - Applying migration `20261208090000_language_eligibility` to the acceptance database is a separate authorized step.
+- **Branch B:** keeps WP0 (`0f85572`) and WP1 (`be28cd0`) for their own reconciliation and acceptance after the integration. WP2 work stays out of both branches.
+- **No further language implementation or dedicated language testing.** Accepted limitations are listed in record §17.2.
+
 ## Language eligibility: qualification association corrections ready for Codex re-verification (December 18, 2026)
 
 - **What:** corrections A and B from Codex's December 18 verification, in `language-interpreter.ts`:

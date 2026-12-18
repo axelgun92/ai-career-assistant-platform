@@ -193,4 +193,6 @@ This assignment's commits, on the language-only branch:
 
 **Qualification association (December 18, 2026):** other-people speaker phrases and shared set-off parentheticals (`language-interpreter.ts`); Citylogix detector contiguity investigated read-only; Arena.im, Energy Exemplar and Corsearch added as evidence. A, then B by `cherry-pick -x`. Record §16.
 
-**Next action:** STOPPED after the December 18 qualification association corrections. Targeted independent Codex verification, then Alex's decision. No integration publication.
+**Language eligibility ACCEPTED (December 18, 2026):** Alex approved A `fd7979b` / B `bb9f63a`. The Corsearch full-text paste limitation is accepted. Language-only integration is prepared (fast-forward to A), awaiting authorization. Record §17.
+
+**Next action:** language eligibility accepted. Language-only integration awaits Alex's authorization; then WP0/WP1 reconciliation on branch B.

@@ -1,6 +1,30 @@
 # Current Progress
 
 
+## Language eligibility: ACCEPTED (December 18, 2026)
+
+- **Approval:** Alex formally approved the implementation.
+  - Accepted commits: A `fd7979b` (language only) and B `bb9f63a` (same language changes plus the separate WP0/WP1 work).
+- **Acceptance basis:**
+  - all 23 authentic target-role postings correct for Alex's profile;
+  - qualification recognition, proficiency comparison, modalities, AND/OR and profile-driven eligibility independently verified;
+  - historical differential and frozen evaluator boundary passed;
+  - original posting-language policy intact.
+- **Accepted limitation:** Corsearch full-text paste (conservative Review for certain alternative profiles). Codex's remaining NOT READY finding is resolved by this acceptance, not by a code change.
+- **Integration:** prepared, not merged. Proposed: fast-forward `integration/final-evaluator-product` (`20f7b18`) to branch A; awaits Alex's authorization.
+- **Next:** WP0/WP1 reconciliation and acceptance; then WP2–WP6.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §17.
+
+| Workstream | Status |
+|---|---|
+| Final evaluator | Accepted and frozen |
+| Language eligibility | **Accepted** |
+| Language integration | Pending (authorization) |
+| Larger normalization WP0/WP1 | Pending reconciliation |
+| Larger normalization WP2–WP6 | Pending implementation |
+| Combined formal documentation revisions | Pending |
+| Final product integration testing | Pending |
+
 ## Language eligibility: qualification association corrections (December 18, 2026; not accepted)
 
 - **Codex verification of `8e78ea3`:** coordinated modality confirmed; four defects found (Arena.im, Energy Exemplar, Corsearch, Citylogix).

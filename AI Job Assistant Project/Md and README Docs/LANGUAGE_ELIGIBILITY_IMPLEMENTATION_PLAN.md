@@ -1,5 +1,7 @@
 ## Dedicated Implementation Plan — Language Eligibility and JD Language Detection (WP-L0, revision 2.1; December 8 dependency reconciliation)
 
+**Final status (December 18, 2026):** implemented and **accepted** by Alex (A `fd7979b`, B `bb9f63a`). Later product-owner decisions supersede parts of this plan; they are listed in `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §17.3 and `PENDING_SPEC_AMENDMENTS.md`. The text below is kept as history.
+
 **Status:** Revision 2 reviewed; Alex approved R1–R5 on December 7, with the revised R3 below. Awaiting applicable parent-plan dependencies and explicit implementation approval. Nothing is implemented, nothing is committed, and no database was touched.\
 
 **Implementation record (December 9, 2026; this note does not change the approved text below).** The plan was implemented as WP-C1 and WP-L1 to WP-L4. Independent verification found two blockers:

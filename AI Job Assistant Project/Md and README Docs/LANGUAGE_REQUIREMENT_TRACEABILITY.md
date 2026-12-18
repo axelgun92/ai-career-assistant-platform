@@ -152,3 +152,10 @@ Record §15.
 - **Preserved:** Deliveroo 8206175 (applicant native), Adyen 7764908 (distinct levels), trivago 8937853002 (L3).
 
 All are in the `qualification association across ILR profiles` group. Record §16.
+
+## Final acceptance (December 18, 2026)
+
+- Alex accepted the implementation (A `fd7979b`, B `bb9f63a`) on the evidence recorded in this matrix and in Codex's independent verification of 23 authentic target-role postings.
+- **Accepted limitation:** the Corsearch full-text paste path (conservative Review for certain alternative profiles).
+- This matrix is the final traceability record for the accepted language workstream. Record §17.
+

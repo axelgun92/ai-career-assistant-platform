@@ -1113,3 +1113,69 @@ for (const chunk of substantive) {
 - **Not changed:** the integration branch (`20f7b18`), the frozen evaluator and its boundary test, the posting-language detector, `packages/core`, the acceptance database and Word documents.
 - **Not performed:** migrations, backfills, paid calls, use of held-out evidence, or the K12 posting.
 - **Network:** careers.corsearch.com and ats.rippling.com were added to the environment with the product owner's approval, to read those two postings.
+
+## 17. Final acceptance (December 18, 2026)
+
+**Alex formally approved the language eligibility implementation on December 18, 2026.**
+
+**Accepted candidate commits:**
+- Branch A `claude/language-eligibility-corrections-2026-12-09`: `fd7979bfc0ce8ec9ad493f4ad45cab2382c4dcdc` (language only).
+- Branch B `claude/gallant-pasteur-y1ou3i`: `bb9f63adc26335270facc4d3e23b5b572b80bf55` (the same language changes by `cherry-pick -x`, plus the separate WP0/WP1 work, which is not part of this acceptance).
+
+### 17.1 Acceptance basis (product owner)
+
+- **Target-role postings:** all 23 authentic postings produced the correct eligibility outcome for Alex's profile.
+- **Independently verified by Codex:**
+  - generalized language qualification recognition;
+  - proficiency comparisons;
+  - written and spoken modalities;
+  - AND/OR relationships;
+  - profile-driven eligibility.
+- **Historical differential verification:** passed.
+- **Frozen evaluator boundary:** passed.
+- **Original posting-language eligibility policy (§6.1):** intact. The stricter rule assigned on December 17 was withdrawn before commit (§14).
+- **Corsearch full-text paste limitation: accepted.**
+  - When the Corsearch posting is entered as full pasted text, certain alternative applicant profiles receive a conservative Review.
+  - This is not an acceptance blocker. Alex's own eligibility result was correct, and the explicit language qualification ("Fluent in English and either German or French (written and spoken)") was correctly extracted.
+- **Codex's remaining NOT READY finding:** reviewed and resolved by product-owner acceptance of that known limitation, not by a code correction.
+
+### 17.2 Accepted limitations (not defects)
+
+| Limitation | Reference |
+|---|---|
+| Corsearch, full-text paste path: conservative Review for certain alternative profiles | §17.1 |
+| Citylogix: the detector's contiguity safeguard marks complete versions behind a bilingual introduction as partial (Review accepted; no detector change without approval) | §16.4 |
+| Turno: named foreign-language preferences omitted (Compatible accepted) | §16 |
+| Venn: bounded association of a trailing standardized level (L3, December 9) | §16 |
+| Similarweb: genuinely ambiguous mandatory/preferred wording kept conservative (Compatible) | §16 |
+| WorkForce Software: a level and modalities stated in separate statements are not combined | §15.2 |
+| Hopper 17199b64: the bounded French cue reader leaves one counterpart sentence unresolved (Review for an English+French applicant) | §13.6 |
+| Requirement statements in accepted non-English postings are not interpreted; structured/text posting-language disagreement → Review | §13.6 |
+
+### 17.3 Superseded decisions (history preserved above)
+
+| Superseded | By | Where |
+|---|---|---|
+| Conditional applicability: conditions deciding eligibility, comparison or fingerprints | Professional language policy of December 15, 2026 | §10 |
+| Rule R3 (a language-speaking population served is a requirement) | Population decision of December 16, 2026 | §12 |
+| The NEVER applicability exemption | December 16 decision | §11 |
+| Exclusion-list mention roles, the duty medium (D2) and company working-language notes | Positive qualification recognition, December 17 | §13 |
+| Ability vocabulary alone as qualification wording | December 17 corrections | §14 |
+| The stricter posting-language rule (assigned December 17) | Withdrawn the same day; the original §6.1 policy stands | §14 |
+| Coordinated ability lists without modality (L4 applies only to a lone verb) | December 18 modality correction | §15 |
+| A set-off parenthetical read as the last member's own wording; other-people speaker phrases read as requirements | December 18 qualification association | §16 |
+
+### 17.4 Integration (prepared; not merged)
+
+- `20f7b18` (the current `integration/final-evaluator-product`) is an ancestor of branch A. Branch A is language-only:
+  - it holds no WP0 or WP1 commit (those are on B only: `0f85572`, `be28cd0`);
+  - it holds no WP2 work.
+- **Proposed path:** a fast-forward of `integration/final-evaluator-product` to branch A's head, which carries this acceptance record.
+- **Branch B:** keeps its WP0/WP1 work for its own later reconciliation and acceptance against the updated integration branch.
+- **The merge awaits Alex's explicit authorization.**
+- **Migration `20261208090000_language_eligibility`:** arrives with the integration. Applying it to the acceptance database is a separate, authorized step.
+
+### 17.5 Formal documents
+
+- The language amendments (`PENDING_SPEC_AMENDMENTS.md`) will be consolidated into new formal PRD/TDD versions together with the larger normalization changes. No Word document is revised yet.
+- The four language eligibility Word drafts remain amendment references only.
