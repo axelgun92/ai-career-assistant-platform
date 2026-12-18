@@ -160,7 +160,7 @@ export function levelsIn(window: string, locale: Locale): Proficiency[] {
 
 function modalityIn(window: string, locale: Locale): Leaf["modality"] | null {
   const text = window.replace(/[\p{L}]+-speaking/gu, " ");
-  if (test(locale.bothModality, text)) return "BOTH";
+  if (test(locale.bothModality, text) || test(locale.coordinatedModality, text)) return "BOTH";
   const written = test(locale.written, text);
   const spoken = test(locale.spoken, text);
   if (written && spoken) return "BOTH";
