@@ -1,6 +1,14 @@
 # Changelog
 
 
+## December 18, 2026: language eligibility accepted
+
+- Job language checks are complete and approved.
+  - Jobs are checked against the languages and levels you set in Profile → Work eligibility → Languages, including written and spoken ability, before any paid evaluation.
+  - Jobs written only in languages you don't accept, or requiring a language you don't have, are rejected when the matching switch is on (held for review otherwise).
+  - Unclear cases are held for review.
+- One known case is accepted as is: a pasted job description that offers alternative languages (for example "English and either German or French") may be held for review for some language profiles.
+
 ## December 18, 2026: shared language levels and other people's languages (not yet accepted)
 
 - "Communicating with native English speakers" no longer adds a native-English requirement; it describes the people you work with.

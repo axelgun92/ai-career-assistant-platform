@@ -1,5 +1,7 @@
 # Language Requirement Reader: P1 Verification Design and Baseline
 
+> **Final status (December 18, 2026):** the language eligibility implementation verified against this gate and its later revisions was **accepted** by Alex (A `fd7979b`, B `bb9f63a`; `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §17). This design is kept as history.
+>
 > **Status (December 15, 2026):** P1 revision 3 was **accepted and closed** by Alex and ChatGPT and is the binding acceptance gate. P2–P8 are implemented and verified against this gate without any change to it; see `LANGUAGE_READER_RESTRUCTURING_P2_P8.md`. Not yet independently accepted. The status notes below describe P1 as written.
 >
 > **Policy revision (December 15–16, 2026):** the approved professional language eligibility policy supersedes this design's conditional-applicability expectations (C3 condition identity; unresolved condition scopes; conditional rows of §6.4). Conditions no longer decide eligibility, comparison or fingerprints. The oracle changed only there; see `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §10.
