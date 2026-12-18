@@ -55,5 +55,7 @@ describe("non-LinkedIn normalization is unchanged", () => {
       if (!isDeepStrictEqual(output, entry.output)) changed.push(`${entry.key}: ${differingPaths(entry.output, output).slice(0, 6).join(", ")}`);
     }
     expect(changed).toEqual([]);
-  });
+    // More than 400 recorded normalizations: about five seconds on its own,
+    // above the default limit when the suite runs in parallel.
+  }, 60_000);
 });

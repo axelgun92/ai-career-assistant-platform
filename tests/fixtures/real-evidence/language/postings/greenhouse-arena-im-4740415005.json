@@ -1,0 +1,91 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "arenaim",
+ "employer": "Arena.im",
+ "title": "Customer Success Manager",
+ "sourceUrl": "https://job-boards.greenhouse.io/arenaim/jobs/4740415005",
+ "sourceJobId": "4740415005",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/arenaim/jobs?content=true",
+ "captured": "2026-12-18",
+ "note": "'Fluent English, both written and spoken, with confidence communicating with native English speakers on a daily basis.' under 'Must-Have Experience': English required, fluent, written and spoken. 'with native English speakers' names other people (the object of a preposition), so it is no native-English requirement and its 'native' never attaches to the applicant's English (formerly an extra native requirement).",
+ "languageWording": [
+  "- Fluent English, both written and spoken, with confidence communicating with native English speakers on a daily basis."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [
+   "en"
+  ],
+  "outcomes": {
+   "en": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/arenaim/jobs/4740415005",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "education": "education_optional",
+  "internal_job_id": 4457719005,
+  "location": {
+   "name": "São Paulo, Brazil"
+  },
+  "metadata": [
+   {
+    "id": 4014631005,
+    "name": "Employment Type",
+    "value": "Full-time",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4110679005,
+    "name": "Seniority",
+    "value": "Mid",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 4740415005,
+  "updated_at": "2026-10-06T17:06:37-04:00",
+  "requisition_id": "111",
+  "title": "Customer Success Manager",
+  "company_name": "Arena.im",
+  "first_published": "2026-10-05T11:36:30-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;strong&gt;About Arena:&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Arena is a startup created in Silicon Valley with a mission to build communities for creators, publishers and brands with the power of AI. Companies using Arena include Disney, Reuters, Fox, Red Bull and NFL. We have +2,000 customers in 150 countries, with +50M users having conversations on Arena every month and engaging with our AI tools.&lt;/p&gt;\n&lt;p&gt;We are a Series A company backed by top-tier investors such as CRV, Redpoint and Craft Ventures. Arena offers a unique work environment and the chance to collaborate with diverse teammates across multiple countries, with a culture of ownership, autonomy, and high performance.&lt;/p&gt;\n&lt;p&gt;Arena is expanding its AI product portfolio with MyAvatar.AI, a multimodal platform that enables users to create intelligent, personalized AI avatars through voice, video, and conversational interfaces.&lt;/p&gt;\n&lt;p&gt;Sometimes you&#39;re stuck in a customer success role where you&#39;re focused on solving tickets instead of building relationships and driving customer outcomes. If you enjoy understanding customers, solving business problems, and turning relationships into long-term value — then Arena is the company you&#39;re looking for.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;About the Role:&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;We’re looking for a Customer Success Manager to help our customers maximize the value they get from Arena.&lt;/p&gt;\n&lt;p&gt;You’ll work across the full customer lifecycle — from onboarding and adoption to retention, renewals, and expansion — while partnering closely with Sales, Product, Engineering, and Support. This is a highly collaborative and hands-on role. As part of a growing Customer Success organization, you’ll also have the opportunity to help build and improve our CS processes, playbooks, and success metrics.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What you will be doing:&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Own a portfolio of customers and build strong, long-term relationships with key stakeholders.&lt;/li&gt;\n&lt;li&gt;Lead onboarding, adoption, and customer success initiatives throughout the customer lifecycle.&lt;/li&gt;\n&lt;li&gt;Understand customer goals and translate them into clear success plans and actionable next steps.&lt;/li&gt;\n&lt;li&gt;Monitor customer health, adoption, and engagement to proactively identify risks and opportunities.&lt;/li&gt;\n&lt;li&gt;Drive retention, renewals, and expansion opportunities in partnership with Sales.&lt;/li&gt;\n&lt;li&gt;Work closely with Product, Engineering, and Support to solve customer problems and communicate product feedback.&lt;/li&gt;\n&lt;li&gt;Conduct regular customer meetings, business reviews, and QBRs with key stakeholders.&lt;/li&gt;\n&lt;li&gt;Help build and improve Customer Success processes, playbooks, and success metrics.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Must-Have Experience:&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;3+ years of experience in Customer Success, Account Management, or a similar customer-facing role, preferably in B2B SaaS.&lt;/li&gt;\n&lt;li&gt;Experience managing the customer lifecycle, including onboarding, adoption, retention, and renewals.&lt;/li&gt;\n&lt;li&gt;Strong business acumen and ability to understand customer goals and identify opportunities and risks.&lt;/li&gt;\n&lt;li&gt;Excellent communication and stakeholder management skills across both technical and business audiences.&lt;/li&gt;\n&lt;li&gt;Strong organizational skills and ability to manage multiple customers and priorities simultaneously.&lt;/li&gt;\n&lt;li&gt;Experience working cross-functionally with Sales, Product, Engineering, and Support teams.&lt;/li&gt;\n&lt;li&gt;Fluent English, both written and spoken, with confidence communicating with native English speakers on a daily basis.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Nice-to-Have Experience:&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience with enterprise customers, global brands, publishers, media, sports, or creator-focused businesses.&lt;/li&gt;\n&lt;li&gt;Experience with SaaS, MarTech, AdTech, Creator Economy, or AI products.&lt;/li&gt;\n&lt;li&gt;Experience with Salesforce or other CRM platforms.&lt;/li&gt;\n&lt;li&gt;Technical curiosity and familiarity with APIs, integrations, and web technologies.&lt;/li&gt;\n&lt;li&gt;Experience building Customer Success processes or playbooks in a startup environment.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;We also have some sweet perks like:&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;🔥 Be a part of the team in Silicon Valley and join a global team.&lt;br&gt;💪 A team of exceptional engineers leading the cutting-edge AI Agents.&lt;br&gt;💶 Competitive salary package &amp;amp; benefits.&lt;br&gt;⛱️ 4 weeks of paid time-off.&lt;br&gt;📖 Learning and Development budget.&lt;br&gt;🚀 Key moment to join Arena in terms of growth and opportunities.&lt;br&gt;💻 Ability to put your stamp on real-world AI applications that serve millions of users.&lt;br&gt;📚 Fast-learning environment, entrepreneurial and strong team spirit.&lt;br&gt;🌍 Multiple nationalities: cosmopolite &amp;amp; multi-cultural mindset.&lt;br&gt;💆‍♀️ Our people matter, work-life balance is important at Arena.&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 4006025005,
+    "name": "Sales",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4001864005,
+    "name": "Brazil",
+    "location": "São Paulo, Brazil",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}
