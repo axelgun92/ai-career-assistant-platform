@@ -355,6 +355,91 @@ describe("coordinated spoken and written abilities across proficiency profiles (
   });
 });
 
+// Qualification association (December 18, 2026), verified with the ILR
+// profiles of the independent verification. (1) A speaker noun phrase that is
+// the object of a preposition names other people ("communicating with native
+// English speakers"): no requirement, and its level words never attach to the
+// applicant's qualification. (2) A parenthetical set off after a list that
+// states a level word, native category or modality ("(fluency required)",
+// "(written and spoken)") qualifies the whole list. A scale level after an
+// unmarked list still belongs to the last member only (L3), and genuinely
+// per-language levels stay distinct.
+describe("qualification association across ILR profiles", () => {
+  type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
+  const leavesOf = (node: LanguageRequirementNode | null): Leaf[] =>
+    !node ? [] : node.type === "LANGUAGE" ? [node] : node.type === "UNCERTAIN" ? node.readings.flatMap(leavesOf) : node.children.flatMap(leavesOf);
+  const described = (requirements: AssessedLanguageRequirements) =>
+    leavesOf(requirements.expression).map((item) => `${item.language} ${item.strength} ${item.modality} ${item.proficiency.term ?? item.proficiency.level ?? item.proficiency.source}`).sort();
+  const shape = (node: LanguageRequirementNode | null): string =>
+    !node ? "-" : node.type === "LANGUAGE" ? node.language : node.type === "UNCERTAIN" ? `UNCERTAIN(${node.readings.map(shape).join(",")})` : `${node.type}(${node.children.map(shape).join(",")})`;
+  const ilr = (level: string) => ({ scale: "ILR" as const, level, stated: null });
+  const nativeIn = (code: string) => ({ code, native: true, proficiency: null });
+  const atIlr = (code: string, level: string) => ({ code, native: false, proficiency: ilr(level) });
+  const verdicts = (facts: { jdLanguage: unknown; languageRequirements: unknown }, profiles: Record<string, Array<Record<string, unknown>>>) =>
+    Object.fromEntries(
+      Object.entries(profiles).map(([name, languages]) => {
+        const result = outcomeFor(facts, languageProfileSchema.parse({ schemaVersion: 2, acceptedJdLanguages: ["en"], languages, rejectUnsupportedJdLanguage: true, rejectUnmetMandatory: true }));
+        return [name, result.status];
+      }),
+    );
+
+  it("Arena.im 4740415005: 'Fluent English, both written and spoken, with confidence communicating with native English speakers'", async () => {
+    const facts = await normalizedFacts(postingById("4740415005"));
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    expect(described(requirements)).toEqual(["en REQUIRED BOTH fluent"]);
+    expect(requirements.notes.map((item) => item.language)).toEqual(["en"]);
+    expect(verdicts(facts, { "English ILR 5 (not native)": [atIlr("en", "5")], "English ILR 3": [atIlr("en", "3")], "native English": [nativeIn("en")] })).toEqual({
+      "English ILR 5 (not native)": "COMPATIBLE",
+      "English ILR 3": "REJECT",
+      "native English": "COMPATIBLE",
+    });
+  });
+
+  it("Energy Exemplar 5512432008: 'Exceptional communication and presentation skills in English and German (fluency required)'", async () => {
+    const facts = await normalizedFacts(postingById("5512432008"));
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    expect(shape(requirements.expression)).toBe("ALL_OF(en,de)");
+    expect(described(requirements)).toEqual(["de REQUIRED ANY fluent", "en REQUIRED ANY fluent"]);
+    expect(
+      verdicts(facts, {
+        "native German, English ILR 3": [nativeIn("de"), atIlr("en", "3")],
+        "native German, English ILR 5": [nativeIn("de"), atIlr("en", "5")],
+        "native English, German ILR 3": [nativeIn("en"), atIlr("de", "3")],
+        "native English and German": [nativeIn("en"), nativeIn("de")],
+      }),
+    ).toEqual({ "native German, English ILR 3": "REJECT", "native German, English ILR 5": "COMPATIBLE", "native English, German ILR 3": "REJECT", "native English and German": "COMPATIBLE" });
+  });
+
+  it("Corsearch 8807950: 'Fluent in English and either German or French (written and spoken)'", async () => {
+    const facts = await capturedPageFacts(pageByEmployer("Corsearch"));
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    expect(requirements.evidence.map((item) => item.text)).toEqual(["Fluent in English and either German or French (written and spoken)."]);
+    expect(shape(requirements.expression)).toBe("ALL_OF(en,ANY_OF(de,fr))");
+    expect(described(requirements)).toEqual(["de REQUIRED BOTH fluent", "en REQUIRED BOTH fluent", "fr REQUIRED BOTH fluent"]);
+    expect(
+      verdicts(facts, {
+        "native English, French ILR 1": [nativeIn("en"), atIlr("fr", "1")],
+        "native English, French ILR 5": [nativeIn("en"), atIlr("fr", "5")],
+        "native English, German ILR 5": [nativeIn("en"), atIlr("de", "5")],
+        "native English only": [nativeIn("en")],
+      }),
+    ).toEqual({ "native English, French ILR 1": "REJECT", "native English, French ILR 5": "COMPATIBLE", "native English, German ILR 5": "COMPATIBLE", "native English only": "REJECT" });
+  });
+
+  it("preserved: applicant native requirements, distinct per-language levels and trailing scale levels (L3)", async () => {
+    // "Native Dutch speaker is essential": the speaker phrase is the applicant.
+    expect(described((await normalizedFacts(postingById("8206175"))).languageRequirements as AssessedLanguageRequirements)).toContain("nl REQUIRED ANY NATIVE_CATEGORY");
+    // "Native in Mandarin with business proficiency in English": distinct levels.
+    const adyen = described((await normalizedFacts(postingById("7764908"))).languageRequirements as AssessedLanguageRequirements);
+    expect(adyen.find((item) => item.startsWith("zh"))).toMatch(/NATIVE_CATEGORY|native/);
+    expect(adyen.find((item) => item.startsWith("en"))).not.toMatch(/NATIVE_CATEGORY|native/);
+    // "Fluency in German (C1) and English": the scale level stays German's.
+    const trivago = leavesOf(((await normalizedFacts(postingById("8937853002"))).languageRequirements as AssessedLanguageRequirements).expression);
+    expect(trivago.find((item) => item.language === "de")!.proficiency).toMatchObject({ scale: "CEFR", level: "C1" });
+    expect(trivago.find((item) => item.language === "en")!.proficiency.level).not.toBe("C1");
+  });
+});
+
 describe("authentic corpus coverage", () => {
   it("reports unique postings separately from executed checks", () => {
     const profiles = authenticPostings.reduce((sum, posting) => sum + profilesFor(posting).length, 0);

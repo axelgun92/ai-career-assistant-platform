@@ -320,6 +320,64 @@ function listOf(sentence: string, mentions: Mention[], index: number) {
   return { first, last };
 }
 
+// A speaker noun phrase ("native English speakers", "fluent German speaker")
+// names people. It is the applicant's qualification where it stands for the
+// applicant ("Native Dutch speaker is essential", "You are a fluent German
+// speaker"); as the object of a preposition it names other people the
+// applicant deals with ("communicating with native English speakers"), and
+// its level words describe them, not the applicant (December 18, 2026).
+// The phrase's own level, modality and article words are set aside to find
+// the word that governs it.
+function othersSpeakerPhrase(before: string, after: string, locale: Locale): { start: number; end: number } | null {
+  const speakers = /^[\s-]*speakers?\b/iu.exec(after);
+  if (!speakers) return null;
+  let rest = before;
+  for (;;) {
+    const word = /(?:^|\s)([^\s]+)\s*$/u.exec(rest);
+    if (!word) break;
+    const token = word[1]!.replace(/[,]+$/u, "");
+    const qualifier =
+      /^(?:a|an|the|and|or|&|\/|both|either)$/iu.test(token) ||
+      locale.levels.some((level) => test(level.pattern, token)) ||
+      test(locale.written, token) ||
+      test(locale.spoken, token);
+    if (!qualifier) break;
+    rest = rest.slice(0, rest.length - word[0].length);
+  }
+  // Offsets: the phrase starts after the governing preposition (in `before`)
+  // and ends after "speaker(s)" (in `after`).
+  return /\b(?:with|to|among|amongst|alongside|between|from)\s*$/iu.test(rest) ? { start: rest.length, end: speakers[0].length } : null;
+}
+// A parenthetical set off right after the last member of a list, holding only
+// a level word or native category, a modality and their strength ("English
+// and German (fluency required)", "English and either German or French
+// (written and spoken)"), qualifies the whole list, as a set-off tail does
+// (", written and spoken,"); it stays in the list's tail instead of becoming
+// the last member's own wording (December 18, 2026). A scale level ("(C1)")
+// after an unmarked list still belongs to the last member only (L3).
+function sharedSetOff(sentence: string, mentions: Mention[], owner: Mention, content: string, locale: Locale): boolean {
+  if (!locale.english) return false;
+  const index = mentions.indexOf(owner);
+  const { first, last } = listOf(sentence, mentions, index);
+  if (first === index || last !== index) return false;
+  const levels = levelsIn(content, locale);
+  if (levels.some((level) => level.source !== "EMPLOYER_TERM" && level.source !== "NATIVE_CATEGORY")) return false;
+  if (!levels.length && !modalityIn(content, locale)) return false;
+  let rest = content;
+  for (const pattern of [...locale.levels.map((level) => level.pattern), locale.bothModality, locale.coordinatedModality, locale.written, locale.spoken, locale.required, locale.preferred, locale.optional, locale.and, locale.or]) {
+    for (const match of spans(pattern, rest)) rest = blank(rest, match.start, match.end);
+  }
+  return !/\p{L}/u.test(rest.replace(/\b(?:both|each|all|languages?|level|proficiency|is|are)\b/giu, " "));
+}
+
+// The phrase in the sentence for the mention at `index`, or null.
+function othersSpeakerSpan(sentence: string, mentions: Mention[], index: number, locale: Locale): { start: number; end: number } | null {
+  if (!locale.english || mentions[index]!.code === null) return null;
+  const { first, last } = listOf(sentence, mentions, index);
+  const phrase = othersSpeakerPhrase(sentence.slice(0, mentions[first]!.start), sentence.slice(mentions[last]!.end), locale);
+  return phrase ? { start: phrase.start, end: mentions[last]!.end + phrase.end } : null;
+}
+
 function roleOf(sentence: string, mentions: Mention[], index: number, locale: Locale): Role {
   const mention = mentions[index]!;
   if (mention.code === null) return "SKILL";
@@ -346,6 +404,7 @@ function roleOf(sentence: string, mentions: Mention[], index: number, locale: Lo
   const after = sentence.slice(mentions[last]!.end);
   const before = sentence.slice(0, mentions[first]!.start);
   if (!headsPhrase(after)) return "INCIDENTAL";
+  if (othersSpeakerPhrase(before, after, locale)) return "INCIDENTAL";
   if (roleWorkingLanguage.test(sentence) && /\bin\s+(?:both\s+)?$/iu.test(before)) return "MEDIUM";
   if (test(locale.labelledList, subject)) return "SKILL";
   const evidence = [qualifiedBefore(before, locale), qualifiedAfter(after, locale)];
@@ -558,8 +617,16 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
   members = members.filter((member) => member.role !== "INCIDENTAL");
   if (!members.length) return { node: null, notes };
 
-  // Working text: parentheticals handled per member.
+  // Working text: parentheticals handled per member. A speaker phrase naming
+  // other people is set aside whole, so its level words ("with native English
+  // speakers") never attach to the applicant's qualification.
   let work = sentence;
+  if (/speaker/iu.test(sentence)) {
+    for (const index of mentions.keys()) {
+      const span = othersSpeakerSpan(sentence, mentions, index, locale);
+      if (span) work = blank(work, span.start, span.end);
+    }
+  }
   const statements: Node[] = [];
   // Parentheticals: with a member inside, an embedded statement of its own,
   // with the strength of the statement it stands in; without one, right
@@ -582,6 +649,7 @@ export function interpretSentence(sentence: string, context: SentenceContext): S
       continue;
     }
     const owner = [...members].reverse().find((member) => member.mention.end <= start);
+    if (owner && sharedSetOff(sentence, mentions, owner.mention, paren.content, locale)) continue;
     if (owner && !/[,;]|\b(?:and|or)\b/iu.test(sentence.slice(owner.mention.end, start)) && sentence.slice(owner.mention.end, start).trim().split(/\s+/).filter(Boolean).length <= 4) {
       owner.attached += ` ${paren.content}`;
       const own = strengthClasses(paren.content, locale).classes;
@@ -819,6 +887,7 @@ function buildClause(
   const distributiveLevels = attachedDistributive.length ? attachedDistributive : distributive ? levelsIn(tail.slice(distributive.index), locale) : [];
   const setOffTail = /^\s*[,(]\s*(?:both\s+)?/u.test(tail) ? tail.replace(/^\s*[,(]/, "").split(/[,)]/)[0] ?? "" : "";
   const tailModality = setOffTail ? modalityIn(setOffTail, locale) : null;
+  const parenSetOffLevels = /^\s*\(/u.test(tail) ? levelsIn(setOffTail, locale).filter((level) => level.source === "EMPLOYER_TERM" || level.source === "NATIVE_CATEGORY") : [];
 
   const nodes: Node[] = [];
   const openers: Array<"EITHER" | "BOTH" | "ONE_OF" | null> = [];
@@ -872,6 +941,10 @@ function buildClause(
       }
     }
     if (index === 0 && n > 1 && !ownLevels.length && preLevels.length) levels = preLevels;
+    // A level in a parenthetical set off after the list qualifies the whole
+    // list ("… skills in English and German (fluency required)") and governs
+    // its members, as it governs the last one (December 18, 2026).
+    if (n > 1 && !ownLevels.length && !setOff && segmentOf[index] === lastSegment && parenSetOffLevels.length) levels = parenSetOffLevels;
     let modality = ownModality;
     if (!modality && n > 1 && !setOff) {
       if (segmentOf[index] === firstSegment && preModality) modality = preModality;
