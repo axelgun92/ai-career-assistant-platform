@@ -4,6 +4,16 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Language eligibility: coordinated modality correction ready for targeted Codex verification (December 18, 2026)
+
+- **What:** coordinated spoken and written ability lists now read as both modalities (`language-lexicon.ts` `coordinatedModality`; `language-interpreter.ts` `modalityIn`). Record §15.
+- **Where:** candidate A (`claude/language-eligibility-corrections-2026-12-09`); candidate B (`claude/gallant-pasteur-y1ou3i`), synchronized by `cherry-pick -x`. Commit hashes are in the completion report.
+- **For Codex (targeted):**
+  - the two-file runtime diff;
+  - the `coordinated spoken and written abilities across proficiency profiles` group;
+  - the Bidease fixture, the captured pages and `tests/support/authentic-pages.ts`;
+  - the WorkForce distinction between modality and separately stated proficiency (§15.2).
+
 ## Language eligibility: final targeted qualification-recognition corrections ready for targeted Codex verification (December 17, 2026)
 
 - **What:** ability vocabulary needs qualification evidence; capability phrases and "with" joining are recognized (`language-interpreter.ts` only). 4 authentic postings added (67), plus a posting-language matrix across applicant configurations. Record §14.

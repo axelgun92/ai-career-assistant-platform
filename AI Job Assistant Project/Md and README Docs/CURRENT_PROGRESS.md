@@ -1,6 +1,14 @@
 # Current Progress
 
 
+## Language eligibility: coordinated spoken and written abilities (December 18, 2026; not accepted)
+
+- **Defect (confirmed by Codex):** "speak, read, and write in English" and similar coordinated lists were read with no modality.
+- **Change:** a new English pattern in `language-lexicon.ts`, used by `modalityIn`, reads such lists as both modalities. It sets modality only and never creates a requirement.
+- **Verified on the three authentic postings** (Bidease from Greenhouse; WorkForce Software and SizeUp from captured pages) across proficiency profiles. WorkForce's remaining Review comes from its level being stated separately, not from modality.
+- **Regression:** 5 of 1,831 live postings change, all ANY → BOTH. A: authentic 249/249; unit 3,391 (known `gitHead` failure); integration 658/658; oracle 8/8; E2E 2/2; differential unchanged; typecheck, lint, build.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §15. **Next:** targeted Codex verification.
+
 ## Language eligibility: final targeted qualification-recognition corrections (December 17, 2026; not accepted)
 
 - **Posting-language policy:** unchanged. A stricter rule rejecting bilingual postings was assigned and then withdrawn by the product owner the same day; the work in progress was reverted before any commit. A complete version in an accepted posting language keeps a posting compatible.
