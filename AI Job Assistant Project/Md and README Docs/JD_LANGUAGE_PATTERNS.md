@@ -232,6 +232,8 @@ This section is the evidence base for the December 9 language corrections. It is
 
 **Ability vocabulary (December 17, 2026):** "Enterprise Account Executive - German-speaking" (Contentful), "Field Sales Executive, Mandarin Speaking" (Deliveroo), "English speakers in the US" (HelloFresh) and "clear communication in English and Portuguese" (GitLab) are not qualifications by themselves. "Ability to read, write, and speak English proficiently" (HelloFresh) is a qualification (capability phrase). "Native in Mandarin with business proficiency in English" (Adyen) states both languages as required.
 
+**Coordinated abilities (December 18, 2026):** "Ability to speak, read, and write in English fluently" (Bidease), "be able to read, write, and speak English, Portuguese, and Spanish" (WorkForce Software), "It is preferred that you can read, write, and speak Spanish." (SizeUp), "read/write/speak English" and "Speak, read, write, and understand English" (HelloFresh) state both spoken and written ability.
+
 **Incidental forms (never qualifications):**
 - markets and clients: "German clients", "the Polish marketplace";
 - laws: "German labour law";

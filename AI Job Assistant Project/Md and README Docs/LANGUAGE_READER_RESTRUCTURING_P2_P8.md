@@ -865,3 +865,98 @@ There are nine changes, all INTENDED and none unintended. They are identical to 
   - `packages/core`, the larger normalization work and the acceptance database;
   - historical records and Word documents.
 - **Not performed:** migrations, backfills, paid calls and held-out evidence access.
+
+## 15. Coordinated spoken and written abilities (December 18, 2026)
+
+**Assignment (product owner, December 18, 2026):** "Final targeted modality correction". Codex confirmed the defect on three authentic Customer Success postings: Bidease (Customer Success Manager, EU), WorkForce Software (Customer Success Manager, LATAM) and SizeUp (Customer Success Manager).
+
+**Defect:**
+- A coordinated list of language abilities, such as "speak, read, and write in English", was read with no modality (`ANY`).
+- A lone "speak" correctly carries no modality (L4). The combined-modality pattern, however, recognized only the adjacent pairs "speak and write" and "write and speak".
+- So any other order, or a third ability in between ("read,"), fell through.
+
+### 15.1 Production change
+
+| File | Change |
+|---|---|
+| `language-lexicon.ts` | New English pattern `coordinatedModality`. It matches two or more ability terms (speak/speaking/spoken/verbal/oral, write/writing/written, read/reading, understand/understanding) joined by commas, "and", "&", "/" or "as well as", in any order, naming at least one spoken and one written ability. It does not match a list followed by an addressee ("speak and write to clients"), which is a duty. Other languages get a pattern that never matches, so non-English interpretation is unchanged. |
+| `language-interpreter.ts` | `modalityIn` returns `BOTH` when the existing pattern or `coordinatedModality` matches. |
+
+The pattern sets the modality of an established qualification only. It is not qualification evidence, so incidental vocabulary and duties cannot create requirements through it.
+
+**Unchanged:**
+- the lone-verb rule (L4) and the existing modality categories;
+- proficiency comparison and thresholds, strength, AND/OR;
+- the posting-language detector and eligibility policy.
+
+### 15.2 The three postings, before and after
+
+| Posting | Statement | Before | After |
+|---|---|---|---|
+| Bidease 4584352006 (Greenhouse API) | "Ability to speak, read, and write in English fluently" | English required, fluent, ANY | required, fluent, **BOTH** |
+| WorkForce Software 47492432 (purpose.jobs page) | "…must reside in the United States AND be able to read, write, and speak English, Portuguese, and Spanish." | three languages required, no level, ANY | required, no level, **BOTH** |
+| | "Must be fluent in English, Spanish and Portuguese." (Requirements) | required, fluent, ANY | unchanged |
+| SizeUp (sizeup.com page) | "Fluency in reading, writing, and speaking English" (Requirements) | required, fluent, BOTH | unchanged (gerunds were already modality words) |
+| | "It is preferred that you can read, write, and speak Spanish." | preferred, ANY | preferred, **BOTH** |
+
+**Outcomes across proficiency profiles:**
+
+| Profile | Bidease before → after | WorkForce (before = after) | SizeUp (before = after) |
+|---|---|---|---|
+| Native in every required language | Compatible → Compatible | Compatible | Compatible |
+| English C2 | Review → Review | — | Review |
+| English C2, written B1 | **Review → Reject** | — | Reject |
+| English B2, spoken C2 | Reject → Reject | — | Reject |
+| Native English only | — | Reject | Compatible |
+| Native English; Spanish and Portuguese C2 | — | Review | — |
+| Native English; Spanish and Portuguese C2, written B1 | — | Review | — |
+| Native English; Spanish B1 | — | Reject (no Portuguese) | Compatible (Spanish preferred) |
+
+**WorkForce: the modality defect versus the separate proficiency uncertainty.**
+- The modality defect is corrected: the coordinated statement now records both modalities.
+- The written-B1 profile stays Review, for a reason unrelated to modality. The level ("fluent") is stated in a different statement, which states no modality, and the coordinated statement states no level.
+- Comparing written B1 with "fluent" would mean combining two statements, which is a change to proficiency interpretation. As instructed, it was not made.
+- The C2 Reviews in all three postings come from the existing calibration of the approximate term "fluent" against CEFR. The Bidease test shows they are the same with the modality set back to ANY.
+
+### 15.3 Evidence and tests
+
+- **Bidease 4584352006:** added to the authentic corpus (68 postings) from the public Greenhouse board.
+- **WorkForce and SizeUp:** these sites have no API adapter. Their complete pages, captured on December 18, are stored in `tests/fixtures/real-evidence/language/pages`.
+  - They are read through the product's page-capture path (`tests/support/authentic-pages.ts`): the extension's page reader in the page, the capture envelope, the capture intake and the shared normalizer.
+  - SizeUp: the page reader alone picks a side block, so the posting area is selected and the title and company are corrected, as a user would in the preview. Neither affects language reading.
+  - Both listings are old (WorkForce posted March 2025; SizeUp published January 2022) but are still served.
+- **New test group:** `coordinated spoken and written abilities across proficiency profiles` covers the three postings. All three tests fail on the previous runtime (`d429a2d`) and pass now.
+- **Legacy pin:** re-recorded from `e21a711`. The 67 existing entries are unchanged; Bidease is added.
+
+### 15.4 Regression
+
+- **Extracted facts on 1,831 live postings, compared with `d429a2d`:** 5 changed, all HelloFresh. Each changed only from ANY to BOTH on a coordinated list:
+  - "Ability to read, write, and speak English proficiently" (8079790, 8456939);
+  - "Speak, read, write, and understand English at an intermediate level" (8163027, 8256112);
+  - "able to read/write/speak English" (8163406).
+
+  No strength, structure or language changed.
+- **Pattern checks:** "read and write English" alone, a lone "speak", "-speaking", "speak or write" and "speak and write to clients" are not matched.
+
+| Check | Result (candidate A) |
+|---|---|
+| Unit | 3,391 passed, 8 skipped, 1 failed (known `gitHead` limitation in a linked worktree) |
+| Authentic suite | 249/249 |
+| Oracle config | 8/8 |
+| Integration | 658/658 |
+| Language E2E | 2/2 |
+| Differential (`d876351` corpus) | 9 INTENDED, 0 unintended against `3304085` (§14.4); 0 changes against `d429a2d` |
+| Coverage matrix | unchanged |
+| Typecheck, lint, build | pass |
+
+### 15.5 Limitations
+
+- **WorkForce written ability:** when the level and the modalities are stated in separate statements, a written ability below the level is not compared with that level → Review (§15.2).
+- **Coordinated non-English ability lists:** not recognized. Foreign interpretation is bounded, and its existing combined-modality phrases are unchanged.
+- **"Read and write" without a spoken ability:** stays ANY. Only lists naming both a spoken and a written ability were in scope.
+
+### 15.6 Isolation
+
+- **Not changed:** the integration branch (`20f7b18`), the frozen evaluator, the posting-language detector and eligibility policy, `packages/core`, the acceptance database and Word documents.
+- **Not performed:** migrations, backfills and paid calls.
+- **Network:** two public hosts (www.purpose.jobs, www.sizeup.com) were added to the environment with the product owner's approval, to capture the two pages.

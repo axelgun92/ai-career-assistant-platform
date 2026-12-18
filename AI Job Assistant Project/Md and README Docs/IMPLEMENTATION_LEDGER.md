@@ -199,4 +199,6 @@ This assignment's commits, on the language-only branch:
 
 **Final targeted qualification-recognition corrections (December 17, 2026):** ability vocabulary needs qualification evidence; capability phrases and "with" joining recognized (`language-interpreter.ts` only); 4 authentic postings and a posting-language configuration matrix added. A stricter posting-language rule was assigned and withdrawn the same day; it was reverted before commit, and the original §6.1 policy is retained. A, then B by `cherry-pick -x`. Record §14.
 
-**Next action:** STOPPED after the December 17 final targeted corrections. Targeted independent Codex verification, then Alex's decision. No integration publication.
+**Coordinated modality (December 18, 2026):** coordinated spoken and written ability lists read as both modalities (`language-lexicon.ts`, `language-interpreter.ts`); verified on Bidease, WorkForce Software and SizeUp; page captures added as authentic evidence. A, then B by `cherry-pick -x`. Record §15.
+
+**Next action:** STOPPED after the December 18 modality correction. Targeted independent Codex verification, then Alex's decision. No integration publication.

@@ -133,3 +133,12 @@ Record §13.
 - **Still without authentic evidence:** English text with foreign-language boilerplate.
 
 Record §14.
+
+## Update: coordinated modality (December 18, 2026)
+
+- **Coordinated spoken and written abilities → BOTH.** Evidence:
+  - Bidease 4584352006 (corpus);
+  - WorkForce Software 47492432 and SizeUp (captured pages in `tests/fixtures/real-evidence/language/pages`).
+  These are in the `coordinated spoken and written abilities across proficiency profiles` group.
+
+Record §15.

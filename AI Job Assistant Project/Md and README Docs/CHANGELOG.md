@@ -1,6 +1,11 @@
 # Changelog
 
 
+## December 18, 2026: "speak, read, and write" means spoken and written (not yet accepted)
+
+- A requirement such as "Ability to speak, read, and write in English fluently" now applies to both your spoken and your written ability, in any word order ("read, write and speak", "read/write/speak").
+- If your written level is below what the posting asks, the job is rejected instead of held for review.
+
 ## December 17, 2026: ability wording alone is not a language requirement (not yet accepted)
 
 - Wording such as a "German-speaking" job title, "Mandarin Speaker" or "English speakers in the US" no longer creates a language requirement unless the posting also states it as a qualification ("Fluency in Chinese Mandarin", "German is a plus", "Ability to read, write, and speak English").
