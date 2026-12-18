@@ -18,7 +18,7 @@
 // a deviation that changes, or disappears, fails until the fixture is
 // updated.
 import { describe, expect, it } from "vitest";
-import { isAssessedLanguageRequirements, languageEligibility, type AssessedLanguageRequirements, type LanguageRequirementNode } from "@ai-career/core";
+import { isAssessedLanguageRequirements, languageEligibility, languageProfileSchema, type AssessedLanguageRequirements, type LanguageRequirementNode } from "@ai-career/core";
 import {
   applicant,
   authenticPostings,
@@ -30,6 +30,7 @@ import {
   statedLanguages,
   type AuthenticPosting,
 } from "../support/authentic-postings";
+import { capturedPageFacts, pageByEmployer } from "../support/authentic-pages";
 
 const sorted = (list: string[]) => [...new Set(list)].sort();
 const deviation = (posting: AuthenticPosting, kind: "representation" | "outcome", profile?: string) =>
@@ -231,6 +232,126 @@ describe("posting-language eligibility across applicant configurations", () => {
       }),
     );
     expect(observed).toEqual(expected);
+  });
+});
+
+// Coordinated spoken and written abilities (December 18, 2026): a list of
+// ability terms naming both a spoken and a written ability ("speak, read,
+// and write") states the requirement in both modalities, so each of the
+// applicant's spoken and written abilities must meet it. Outcomes are
+// compared across proficiency profiles. Where the employer states its level
+// with an approximate term ("fluently"), a CEFR profile compares as
+// uncertain under the existing calibration whatever the modality; that
+// proficiency uncertainty is separate from the modality and is shown by
+// evaluating the same facts with the modality set back to ANY.
+describe("coordinated spoken and written abilities across proficiency profiles (Bidease, WorkForce Software, SizeUp)", () => {
+  const cefr = (level: string) => ({ scale: "CEFR" as const, level, stated: null });
+  const profile = (english: Record<string, unknown>) =>
+    languageProfileSchema.parse({ schemaVersion: 2, acceptedJdLanguages: ["en"], languages: [{ code: "en", native: false, ...english }], rejectUnsupportedJdLanguage: true, rejectUnmetMandatory: true });
+  const profiles = {
+    native: applicant("en"),
+    C2: profile({ proficiency: cefr("C2") }),
+    "C2, written B1": profile({ proficiency: cefr("C2"), written: cefr("B1") }),
+    "B2, spoken C2": profile({ proficiency: cefr("B2"), spoken: cefr("C2") }),
+    B2: profile({ proficiency: cefr("B2") }),
+  };
+  const withModality = (expression: LanguageRequirementNode, modality: "ANY"): LanguageRequirementNode =>
+    expression.type === "LANGUAGE" ? { ...expression, modality } : expression.type === "UNCERTAIN" ? { ...expression, readings: expression.readings.map((reading) => withModality(reading, modality)) } : { ...expression, children: expression.children.map((child) => withModality(child, modality)) };
+  const outcomes = (facts: { jdLanguage: unknown; languageRequirements: unknown }) =>
+    Object.fromEntries(Object.entries(profiles).map(([name, item]) => { const result = outcomeFor(facts, item); return [name, `${result.status}${result.reasons.length ? ` ${result.reasons.join(",")}` : ""}`]; }));
+
+  it("Bidease 4584352006: 'Ability to speak, read, and write in English fluently'", async () => {
+    const facts = await normalizedFacts(postingById("4584352006"));
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    const english = (requirements.expression as Extract<LanguageRequirementNode, { type: "ALL_OF" }>).children[0] as Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
+    expect([english.language, english.strength, english.modality, english.proficiency.term]).toEqual(["en", "REQUIRED", "BOTH", "fluent"]);
+    expect(outcomes(facts)).toEqual({
+      native: "COMPATIBLE",
+      C2: "REVIEW language-requirement-ambiguous",
+      "C2, written B1": "REJECT language-requirement-unmet",
+      "B2, spoken C2": "REJECT language-requirement-unmet",
+      B2: "REJECT language-requirement-unmet",
+    });
+    // The same facts with the modality set back to ANY: only the profile
+    // whose written ability is below the stated level changes; the C2 Review
+    // is the proficiency comparison, not the modality.
+    const anyModality = { ...facts, languageRequirements: { ...requirements, expression: withModality(requirements.expression!, "ANY") } };
+    expect(outcomes(anyModality)).toMatchObject({ C2: "REVIEW language-requirement-ambiguous", "C2, written B1": "REVIEW language-requirement-ambiguous" });
+  });
+
+  // Pages from sites without an API adapter, read through the extension
+  // capture path (tests/support/authentic-pages.ts).
+  type Leaf = Extract<LanguageRequirementNode, { type: "LANGUAGE" }>;
+  const leavesOf = (node: LanguageRequirementNode | null): Leaf[] =>
+    !node ? [] : node.type === "LANGUAGE" ? [node] : node.type === "UNCERTAIN" ? node.readings.flatMap(leavesOf) : node.children.flatMap(leavesOf);
+  const described = (requirements: AssessedLanguageRequirements) =>
+    leavesOf(requirements.expression).map((leaf) => `${leaf.evidenceIds.join("+")} ${leaf.language} ${leaf.strength} ${leaf.modality} ${leaf.proficiency.term ?? leaf.proficiency.source}`).sort();
+  const multilingual = (languages: Array<Record<string, unknown>>) =>
+    languageProfileSchema.parse({ schemaVersion: 2, acceptedJdLanguages: ["en"], languages, rejectUnsupportedJdLanguage: true, rejectUnmetMandatory: true });
+  const nativeIn = (code: string) => ({ code, native: true, proficiency: null });
+  const verdict = (facts: { jdLanguage: unknown; languageRequirements: unknown }, item: ReturnType<typeof multilingual>) => {
+    const result = outcomeFor(facts, item);
+    return `${result.status}${result.reasons.length ? ` ${result.reasons.join(",")}` : ""}`;
+  };
+
+  it("WorkForce Software 47492432: coordinated abilities in one statement, the level in another", async () => {
+    const facts = await capturedPageFacts(pageByEmployer("WorkForce Software"));
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    expect(requirements.evidence.map((item) => item.text)).toEqual([
+      "Candidates for this role must reside in the United States AND be able to read, write, and speak English, Portuguese, and Spanish.",
+      "Must be fluent in English, Spanish and Portuguese.",
+    ]);
+    // The modality defect: the coordinated statement now states both
+    // modalities (formerly ANY). It states no level; the separately stated
+    // level ("fluent") states no modality.
+    expect(described(requirements)).toEqual([
+      "lr-1 en REQUIRED BOTH UNSPECIFIED",
+      "lr-1 es REQUIRED BOTH UNSPECIFIED",
+      "lr-1 pt REQUIRED BOTH UNSPECIFIED",
+      "lr-2 en REQUIRED ANY fluent",
+      "lr-2 es REQUIRED ANY fluent",
+      "lr-2 pt REQUIRED ANY fluent",
+    ]);
+    const outcomes = Object.fromEntries(
+      Object.entries({
+        "native English, Spanish and Portuguese": multilingual([nativeIn("en"), nativeIn("es"), nativeIn("pt")]),
+        "native English only": multilingual([nativeIn("en")]),
+        "native English, Spanish B1 only": multilingual([nativeIn("en"), { code: "es", native: false, proficiency: cefr("B1") }]),
+        "native English, Spanish and Portuguese C2": multilingual([nativeIn("en"), { code: "es", native: false, proficiency: cefr("C2") }, { code: "pt", native: false, proficiency: cefr("C2") }]),
+        "native English, Spanish and Portuguese C2, written B1": multilingual([nativeIn("en"), { code: "es", native: false, proficiency: cefr("C2"), written: cefr("B1") }, { code: "pt", native: false, proficiency: cefr("C2"), written: cefr("B1") }]),
+      }).map(([name, item]) => [name, verdict(facts, item)]),
+    );
+    expect(outcomes).toEqual({
+      "native English, Spanish and Portuguese": "COMPATIBLE",
+      "native English only": "REJECT language-requirement-unmet",
+      "native English, Spanish B1 only": "REJECT language-requirement-unmet",
+      // Remaining proficiency uncertainty, separate from the modality: an
+      // approximate employer term against CEFR C2 compares as uncertain, and
+      // a written ability below the level is not compared with it because the
+      // level and the modalities are stated in different statements.
+      "native English, Spanish and Portuguese C2": "REVIEW language-requirement-ambiguous",
+      "native English, Spanish and Portuguese C2, written B1": "REVIEW language-requirement-ambiguous",
+    });
+  });
+
+  it("SizeUp: 'Fluency in reading, writing, and speaking English'; 'preferred that you can read, write, and speak Spanish'", async () => {
+    const facts = await capturedPageFacts(pageByEmployer("SizeUp"));
+    const requirements = facts.languageRequirements as AssessedLanguageRequirements;
+    expect(requirements.evidence.map((item) => item.text)).toEqual([
+      "Fluency in reading, writing, and speaking English",
+      "It is preferred that you can read, write, and speak Spanish.",
+    ]);
+    // Spanish: both modalities (formerly ANY); a preference never decides
+    // eligibility. English already had both (its gerunds are modality words).
+    expect(described(requirements)).toEqual(["lr-1 en REQUIRED BOTH fluent", "lr-2 es PREFERRED BOTH UNSPECIFIED"]);
+    expect({ ...outcomes(facts), "native English, Spanish B1": verdict(facts, multilingual([nativeIn("en"), { code: "es", native: false, proficiency: cefr("B1") }])) }).toEqual({
+      native: "COMPATIBLE",
+      C2: "REVIEW language-requirement-ambiguous",
+      "C2, written B1": "REJECT language-requirement-unmet",
+      "B2, spoken C2": "REJECT language-requirement-unmet",
+      B2: "REJECT language-requirement-unmet",
+      "native English, Spanish B1": "COMPATIBLE",
+    });
   });
 });
 

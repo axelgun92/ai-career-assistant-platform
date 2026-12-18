@@ -46,6 +46,10 @@ export interface Locale {
   copulaEnd: RegExp; // an elliptical clause ("…, but English is.")
   copula: RegExp;
   bothModality: RegExp;
+  // A coordinated list of language abilities naming both a spoken and a
+  // written ability ("speak, read, and write"); sets the modality of an
+  // established qualification only, never qualification evidence.
+  coordinatedModality: RegExp;
   written: RegExp;
   spoken: RegExp;
   conditional: RegExp;
@@ -144,6 +148,23 @@ const englishHeadings: Array<[RegExp, SectionType]> = [
   [/^(?:additional|other|further|more|general|important)\s+(?:information|info|details|notes?)$|^good to know$|^miscellaneous$|^notes?$|^location$|^logistics$/iu, "UNKNOWN"],
 ];
 
+// Coordinated language abilities (December 18, 2026): two or more ability
+// terms joined by commas, "and", "&", "/" or "as well as", in any order,
+// naming at least one spoken and one written ability: "speak, read, and
+// write", "reading, writing and speaking", "write and speak". A bare "speak"
+// stays without modality (L4), and a list ending in an addressee ("speak and
+// write to clients") is a duty, not an ability.
+const abilityTerm = String.raw`(?:speak(?:ing)?|spoken|verbal(?:ly)?|oral(?:ly)?|write|writing|written|read(?:ing)?|understand(?:ing)?)`;
+const spokenTerm = String.raw`(?:speak(?:ing)?|spoken|verbal(?:ly)?|oral(?:ly)?)`;
+const writtenTerm = String.raw`(?:write|writing|written)`;
+const abilitySeparator = String.raw`\s*(?:,\s*(?:and\b|&)?|&|\band\b|\/|\bas\s+well\s+as\b)\s*`;
+const abilityList = (first: string, second: string) =>
+  String.raw`(?:${abilityTerm}${abilitySeparator})*?${first}(?:${abilitySeparator}${abilityTerm})*?${abilitySeparator}${second}(?:${abilitySeparator}${abilityTerm})*`;
+const coordinatedModality = new RegExp(
+  String.raw`(?<![\p{L}-])(?:${abilityList(spokenTerm, writtenTerm)}|${abilityList(writtenTerm, spokenTerm)})(?![\p{L}-])(?!\s+(?:with|to)\b)`,
+  "iu",
+);
+
 export const english: Locale = {
   code: "en",
   english: true,
@@ -167,6 +188,7 @@ export const english: Locale = {
   copula: /\b(?:is|are|be|will|would|must|should)\b/iu,
   bothModality:
     /\b(?:written\s*(?:and|&)\s*(?:spoken|verbal|oral)|(?:spoken|verbal|oral)\s*(?:and|&)\s*written|speaking\s*(?:and|&)\s*writing|writing\s*(?:and|&)\s*speaking|speak\s+and\s+write|write\s+and\s+speak|orally\s+and\s+in\s+writing)\b/iu,
+  coordinatedModality,
   written: /\b(?:written|writing)\b/iu,
   // "speaking" as a verb ("speaking with customers") is bare "speak" (L4):
   // no modality.
@@ -388,6 +410,7 @@ function foreignLocale(code: string): Locale {
     copulaEnd: new RegExp(`${wordsPattern(extra.copula, "iu").source}\\s*[.!]?\\s*$`, "iu"),
     copula: wordsPattern(extra.copula, "iu"),
     bothModality: extra.bothModality?.length ? wordsPattern(extra.bothModality, "iu") : /(?!)/u,
+    coordinatedModality: /(?!)/u,
     written: wordsPattern([...base.written, ...(extra.written ?? [])], "iu"),
     spoken: wordsPattern([...base.spoken, ...(extra.spoken ?? [])], "iu"),
     conditional: wordsPattern(extra.conditional ?? base.conditional, "iu"),

@@ -1,0 +1,76 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "bidease",
+ "employer": "Bidease",
+ "title": "Customer Success Manager, EU",
+ "sourceUrl": "https://job-boards.greenhouse.io/bidease/jobs/4584352006",
+ "sourceJobId": "4584352006",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/bidease/jobs?content=true",
+ "captured": "2026-12-18",
+ "note": "'Ability to speak, read, and write in English fluently': a coordinated list naming spoken and written abilities, so English is required in both modalities (formerly any modality). 'Excellent written and verbal communication, organizational, & time management skills' names no language and states nothing.",
+ "languageWording": [
+  "- Ability to speak, read, and write in English fluently"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/bidease/jobs/4584352006",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "education": "education_optional",
+  "internal_job_id": 4503760006,
+  "location": {
+   "name": "Barcelona"
+  },
+  "metadata": null,
+  "id": 4584352006,
+  "updated_at": "2026-10-02T09:53:19-04:00",
+  "requisition_id": "30",
+  "title": "Customer Success Manager, EU",
+  "company_name": "Bidease",
+  "first_published": "2025-10-29T11:25:48-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p style=&quot;text-align: left;&quot;&gt;&lt;strong&gt;Work Type:&lt;/strong&gt; Full Time&lt;/p&gt;\n&lt;p style=&quot;text-align: left;&quot;&gt;&lt;strong&gt;Location:&lt;/strong&gt; Barcelona, Hybrid&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Bidease is a fast-growing mobile ad tech company specializing in in-app programmatic advertising. Our Demand-Side Platform (DSP) empowers advertisers to efficiently reach their target audience across mobile devices. We are seeking a skilled and experienced Customer Success Manager to join our dynamic team and contribute to our continued success.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Job Description:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As a &lt;strong&gt;Customer Success Manager&lt;/strong&gt;, you’ll play a crucial role in growing revenue and driving adoption of the Bidease platform through strategic account management and relationship building. You will be responsible for growing current revenue alongside the Sales and Media Buying teams by communicating and working with clients to identify and meet their business objectives to ensure success as they adopt a new platform. From training them on Bidease usage, demand-side platform (DSP) strategy, and optimization, to strengthening client relationships, you’ll become an integral part of your client’s digital strategy.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Responsibilities:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Collaborate with cross-functional teams as a customer advocate to integrate client feedback and experience metrics into decisions on products to simplify client usability and improve overall client experience&lt;/li&gt;\n&lt;li&gt;Work closely with the Media Buying team to help them understand client objectives and goals to create the best media buying strategy for each new client&lt;/li&gt;\n&lt;li&gt;Review campaign performance and provide detailed feedback to media buyers to adjust campaign setup and achieve optimization&lt;/li&gt;\n&lt;li&gt;Work closely with the Media Buying and Sales teams to drive revenue and enhance the performance of client campaigns&lt;/li&gt;\n&lt;li&gt;Educate clients on new platform features, DSP partners, services, and relevant practices&lt;/li&gt;\n&lt;li&gt;Educate and grow the programmatic buying knowledge of clients.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Requirements:&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience in advertising technology or a related field&lt;/li&gt;\n&lt;li&gt;3+ years of experience in a DSP/programmatic work environment&lt;/li&gt;\n&lt;li&gt;Ability to adapt quickly to a rapidly changing technology environment&lt;/li&gt;\n&lt;li&gt;Ability to learn complex software applications and thrive in a fast-paced, digital environment&lt;/li&gt;\n&lt;li&gt;Excellent written and verbal communication, organizational, &amp;amp; time management skills&lt;/li&gt;\n&lt;li&gt;A passion for achieving higher levels of growth and development with Bidease&lt;/li&gt;\n&lt;li&gt;Ability to assist, manage and abide by client’s needs and work with complaints in a concise and respectful manner&lt;/li&gt;\n&lt;li&gt;Comfortable working with multiple clients and accounts at a time across a diverse set of industries&lt;/li&gt;\n&lt;li&gt;Ability to analyze and interpret significant amounts of data&lt;/li&gt;\n&lt;li&gt;Ability to speak, read, and write in English fluently&lt;/li&gt;\n&lt;/ul&gt;",
+  "departments": [
+   {
+    "id": 4007863006,
+    "name": "Customer Success",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4011772006,
+    "name": "Bidease UK/EU",
+    "location": null,
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}
