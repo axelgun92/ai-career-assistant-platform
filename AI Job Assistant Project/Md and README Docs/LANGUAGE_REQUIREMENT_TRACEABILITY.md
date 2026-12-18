@@ -142,3 +142,13 @@ Record §14.
   These are in the `coordinated spoken and written abilities across proficiency profiles` group.
 
 Record §15.
+
+
+## Update: qualification association (December 18, 2026)
+
+- **Other-people speaker phrase → incidental:** Arena.im 4740415005 (corpus).
+- **Shared set-off parenthetical level:** Energy Exemplar 5512432008 (corpus).
+- **Shared set-off parenthetical modality with alternatives:** Corsearch 8807950 (captured page).
+- **Preserved:** Deliveroo 8206175 (applicant native), Adyen 7764908 (distinct levels), trivago 8937853002 (L3).
+
+All are in the `qualification association across ILR profiles` group. Record §16.

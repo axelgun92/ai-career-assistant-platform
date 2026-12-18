@@ -234,6 +234,10 @@ This section is the evidence base for the December 9 language corrections. It is
 
 **Coordinated abilities (December 18, 2026):** "Ability to speak, read, and write in English fluently" (Bidease), "be able to read, write, and speak English, Portuguese, and Spanish" (WorkForce Software), "It is preferred that you can read, write, and speak Spanish." (SizeUp), "read/write/speak English" and "Speak, read, write, and understand English" (HelloFresh) state both spoken and written ability.
 
+**Shared qualifiers and other people's language (December 18, 2026):**
+- "Exceptional communication and presentation skills in English and German (fluency required)" (Energy Exemplar) and "Fluent in English and either German or French (written and spoken)" (Corsearch): the parenthetical applies to every language.
+- "with confidence communicating with native English speakers" (Arena.im) describes other people.
+
 **Incidental forms (never qualifications):**
 - markets and clients: "German clients", "the Polish marketplace";
 - laws: "German labour law";

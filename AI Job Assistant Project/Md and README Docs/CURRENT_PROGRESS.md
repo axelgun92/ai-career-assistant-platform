@@ -1,6 +1,18 @@
 # Current Progress
 
 
+## Language eligibility: qualification association corrections (December 18, 2026; not accepted)
+
+- **Codex verification of `8e78ea3`:** coordinated modality confirmed; four defects found (Arena.im, Energy Exemplar, Corsearch, Citylogix).
+- **Corrected (`language-interpreter.ts`):**
+  - a speaker phrase that is the object of a preposition ("communicating with native English speakers") names other people and creates no requirement;
+  - a set-off parenthetical level or modality after a list ("(fluency required)", "(written and spoken)") is shared by the whole list.
+  Scale levels after a list stay with the last member (L3).
+- **Citylogix:** read-only finding. The bilingual introduction splits each complete version into two runs, so the detector's contiguity safeguard marks both partial. A role-content-based correction is possible; not implemented without approval.
+- **Product-owner decisions:** Turno, Venn and Similarweb accepted as is; thresholds, posting-language gate and coordinated modality unchanged.
+- **Verified on A:** authentic 258/258; unit 3,400 (known `gitHead` failure); integration 658/658; oracle 8/8; E2E 2/2; baseline and differential unchanged; 8 of 1,831 live postings change, all the intended class.
+- **Record:** `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §16. **Next:** Codex re-verification on the same 23 postings.
+
 ## Language eligibility: coordinated spoken and written abilities (December 18, 2026; not accepted)
 
 - **Defect (confirmed by Codex):** "speak, read, and write in English" and similar coordinated lists were read with no modality.
