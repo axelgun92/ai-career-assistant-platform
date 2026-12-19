@@ -1,6 +1,12 @@
 # Changelog
 
 
+## December 19, 2026: Adzuna removed as a job source (not yet accepted)
+
+- Adzuna is no longer offered as a job source. It was never verified or enabled.
+- A previously saved Adzuna source, if any, is shown as an unknown source type and cannot be enabled; nothing saved is deleted or changed.
+- An Adzuna job page can still be saved with the browser extension like any other page.
+
 ## December 18, 2026: language eligibility accepted
 
 - Job language checks are complete and approved.

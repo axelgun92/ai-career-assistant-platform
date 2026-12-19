@@ -1,6 +1,31 @@
 # Current Progress
 
 
+## Larger normalization WP0/WP1 reconciled on the accepted language baseline (December 19, 2026; not accepted)
+
+- **Baseline:** `integration/final-evaluator-product` at `c1a41d6`. Language eligibility is accepted (December 18) and was integrated by fast-forward from `20f7b18` with Alex's authorization.
+- **WP0:** the normalization plan is reconciled in place for the accepted baseline:
+  - status, step 5 complete, the WP0 reconciliation section after section H, and the Adzuna inventory entry;
+  - it supersedes the provisional December 8 text (`0f85572`);
+  - no approved scope reopened.
+- **WP1 (Adzuna removal, plan section G):** B's `be28cd0` applied, with these changes:
+  - its duplicate normalization-baseline timeout dropped;
+  - the remaining current wording that described Adzuna as pending verification corrected (architecture README, product status, development plan, source inventory);
+  - regressions added for the worker (`ADAPTER_UNAVAILABLE`) and the doctor ("unknown source type") on a stored Adzuna row.
+  - No migration; historical Adzuna records stay readable.
+- **Candidate:** `claude/wp0-wp1-reconciliation-2026-12-19`. Branch B and the WP2 holding branch are unchanged.
+- **Next:** WP0/WP1 acceptance, then integration on Alex's authorization; then WP2.
+
+| Workstream | Status |
+|---|---|
+| Final evaluator | Accepted and frozen |
+| Language eligibility | Accepted |
+| Language integration | **Complete** (December 18, `c1a41d6`) |
+| Larger normalization WP0/WP1 | Reconciled; acceptance pending |
+| Larger normalization WP2–WP6 | Pending implementation |
+| Combined formal documentation revisions | Pending |
+| Final product integration testing | Pending |
+
 ## Language eligibility: ACCEPTED (December 18, 2026)
 
 - **Approval:** Alex formally approved the implementation.
@@ -19,8 +44,8 @@
 |---|---|
 | Final evaluator | Accepted and frozen |
 | Language eligibility | **Accepted** |
-| Language integration | Pending (authorization) |
-| Larger normalization WP0/WP1 | Pending reconciliation |
+| Language integration | Pending (authorization) — *superseded: integrated December 18 at `c1a41d6`* |
+| Larger normalization WP0/WP1 | Pending reconciliation — *superseded: reconciled December 19* |
 | Larger normalization WP2–WP6 | Pending implementation |
 | Combined formal documentation revisions | Pending |
 | Final product integration testing | Pending |

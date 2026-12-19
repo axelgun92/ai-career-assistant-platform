@@ -26,9 +26,9 @@ Read this first after any context compaction, session interruption or usage-limi
 | 2 | WP-L1 detection / interpretation / comparison | complete |
 | 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (f770950; backup pushed) |
 | 4 | WP-L3 triage / fingerprints | complete (23c8785; integration 630/630) |
-| 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | implemented; Codex's independent verification confirmed LE-01 and LE-02; both corrected on this branch on December 9 (`8e34b9b`, `f2a33e9`); **not accepted**: Codex re-verification and Alex's approval pending |
-| 6 | WP0 reconcile | not on this language-only branch; implemented early on `claude/gallant-pasteur-y1ou3i` (`0f85572`), unaccepted |
-| 7 | WP1 Adzuna removal | not on this branch (Adzuna is still present here); implemented early on `claude/gallant-pasteur-y1ou3i` (`be28cd0`), unaccepted |
+| 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | **complete: accepted December 18, 2026; integrated into `integration/final-evaluator-product` at `c1a41d6`** (history below) |
+| 6 | WP0 reconcile | reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19` (from `c1a41d6`; supersedes the provisional `0f85572`); acceptance pending |
+| 7 | WP1 Adzuna removal | implemented December 8 (`be28cd0`), reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19`; acceptance pending |
 | 8 | WP2 coverage PRODUCT_WIDE | paused; unfinished draft only on `claude/wp2-unaccepted-holding-2026-12-08` (`cf32ba4`) |
 | 9 | WP3 shared corrections (Codex verification) | pending |
 | 10 | WP4 source mappings (V4 gate) | pending |
@@ -195,4 +195,8 @@ This assignment's commits, on the language-only branch:
 
 **Language eligibility ACCEPTED (December 18, 2026):** Alex approved A `fd7979b` / B `bb9f63a`. The Corsearch full-text paste limitation is accepted. Language-only integration is prepared (fast-forward to A), awaiting authorization. Record §17.
 
-**Next action:** language eligibility accepted. Language-only integration awaits Alex's authorization; then WP0/WP1 reconciliation on branch B.
+**Language integration (December 18, 2026):** `integration/final-evaluator-product` fast-forwarded from `20f7b18` to `c1a41d6` with Alex's authorization.
+
+**WP0/WP1 reconciliation (December 19, 2026):** WP0 rewritten for the accepted baseline (plan, after section H); WP1 applied from `be28cd0` with its normalization-baseline timeout dropped (already present) and one documentation correction. Candidate `claude/wp0-wp1-reconciliation-2026-12-19`.
+
+**Next action:** WP0/WP1 acceptance, then integration on Alex's authorization; then WP2.

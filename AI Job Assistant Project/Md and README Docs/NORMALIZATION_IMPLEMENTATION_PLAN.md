@@ -15,7 +15,12 @@
   - the Dec 6 audits.
 - **Not changed:** no code, test, fixture, document or database. The evaluator stays frozen.
 - **Evidence references:** `B:` = bundle path; `T:` = test at d876351; `C:` = code at d876351.
-- **Status:** all decision-register items approved by Alex on December 8. Consolidated roadmap ready for final review and explicit implementation authorization; no implementation performed.
+- **Status (December 19, 2026):**
+  - all decision-register items approved by Alex on December 8; implementation authorized the same day, unified with the Language Eligibility Plan rev 2.1;
+  - step 5 (language eligibility: WP-C1, WP-L1 to WP-L4 and the later corrections) is **complete: accepted on December 18 and integrated into `integration/final-evaluator-product` at `c1a41d6`**;
+  - step 6 resumes on that baseline: WP0 and WP1 are reconciled and await acceptance (see "WP0 reconciliation" after section H); WP2–WP6 are pending.
+  - Progress: `IMPLEMENTATION_LEDGER.md`.
+- *Superseded status (December 8):* consolidated roadmap ready for final review and explicit implementation authorization; no implementation performed.
 
 ### Integrated technical clarifications (Alex-directed revision)
 1. Conditional language requirements preserve source-established conditions; user-dependent applicability is computed only during eligibility assessment.
@@ -454,7 +459,7 @@ The questions per source: (Q1) structured fields; (Q2) meaning; (Q3) multiple va
 - **Status:** SY/R for the shared readers; V5 open.
 
 ### Adzuna
-Excluded (removal approved; G).
+Removed (WP1; G). Historical Adzuna records stay readable through the unknown-adapter handling.
 
 ### Isolation and cross-source risk
 - Source differences sit in adapters, the extension site readers and the capture site rules.
@@ -694,7 +699,7 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
 
 ---
 
-## G. Adzuna removal plan (approved scope; implemented in step 6, WP1)
+## G. Adzuna removal plan (approved scope; implemented in step 6, WP1; reconciled December 19, 2026, acceptance pending)
 - **Actual dependencies (d876351):**
   - `packages/discovery/src/adapters/adzuna.ts` (adapter, client, redaction);
   - `registry.ts:1,48`;
@@ -743,15 +748,15 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
    - acceptance fixtures;
    - X1's resolution applied.
    Completed and approved as revision 2.1; implementation remains pending.
-5. **Implement, verify and publish language eligibility:**
+5. **Implement, verify and publish language eligibility** — *complete: accepted December 18, 2026; integrated at `c1a41d6`:*
    - **WP-C1:** coverage resources (matrix file and schema; INTERIM completeness check; fixture meta flags; differential command; the language portions of both inventories; AGENTS.md workflow).
    - **WP-L1:** core module, detection, shared requirement interpretation, posting-language mapping for the 3 adapters, normalizer wiring, unit tests per class.
    - **WP-L2:** migration, persistence and projection groups, confirmed facts, evaluator withheld list, eligibility API and profile UI, opportunity display.
    - **WP-L3:** triage reasons and outcome matrix.
    - **WP-L4:** parity integration across every path; the 25-item mixed-language Mode B batch; evaluator-subject regression evidence; differential; full gate; Codex review; docs; commit and push after approval; remote, checkout, sync and clean-worktree verification; refresh of Alex's documentation copies.
 6. **Resume the larger plan on the new baseline:**
-   - **WP0 Reconcile:** reconcile references; mark WP-C1 and WP-L* complete; adjust only affected dependencies and references; incorporate relevant completed work and implementation findings into the preserved plan without reopening unaffected approved scope.
-   - **WP1:** Adzuna removal (G).
+   - **WP0 Reconcile** (*reconciled December 19, 2026; acceptance pending*): reconcile references; mark WP-C1 and WP-L* complete; adjust only affected dependencies and references; incorporate relevant completed work and implementation findings into the preserved plan without reopening unaffected approved scope.
+   - **WP1:** Adzuna removal (G) (*implemented December 8 and reconciled December 19, 2026; acceptance pending*).
    - **WP2 Coverage completion:** extend the same resources to every remaining field, source and path; completeness at PRODUCT_WIDE.
    - **WP3 Shared corrections**, each with class-level positive and negative tests:
      - S2: grouped alternatives and multiple remote options; re-establish the 754f956 behaviour inside the current splitter; office options kept;
@@ -784,6 +789,106 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
   - existing evaluator suites pass unchanged;
   - no paid calls.
 - **Gate:** full unit, integration and E2E (retries 0), typecheck, lint, build, prisma validate.
+
+### WP0 reconciliation (December 19, 2026)
+
+This section is recorded in place, per Language Eligibility Plan §13 and step 6 above.
+- Approved scope, decisions, dependencies, deferrals and acceptance criteria are not reopened.
+- It supersedes the provisional WP0 text written on December 8 on `claude/gallant-pasteur-y1ou3i` (`0f85572`), which preceded the language corrections and acceptance.
+
+**Baseline**
+
+- **Workstream A (language eligibility) is complete:**
+  - accepted by Alex on December 18, 2026 (accepted commits A `fd7979b`, B `bb9f63a`);
+  - integrated by fast-forward into `integration/final-evaluator-product` at `c1a41d65dfd282e11f77825a9f81d6c616e49403` (from `20f7b18`);
+  - final record: `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §17.
+- **Workstream B builds on `c1a41d6`.** WP0 and WP1 are reconciled on an isolated candidate branch; WP2–WP6 are pending.
+- **WP2 holding branch:** the unfinished WP2 draft stays on `claude/wp2-unaccepted-holding-2026-12-08` (`cf32ba4`) and is not part of this baseline.
+- **Fingerprint neutrality:** the gate remains measured against `d876351`. Later geographic rule versioning is tested separately and is not a language regression.
+
+**Final language contracts on the baseline (43-field normalized contract)**
+
+- **Facts:**
+  - `jdLanguage` (schema v2; detector parameters `jd-language/2`);
+  - `languageRequirements` (schema v2; reader `language-requirements/5`);
+  - `{}` means not assessed.
+- **Profile:** `LanguageProfile` v2 in `UserEligibility.languageProfile`, beside `authorizedRegions` and `citizenshipRegions`, which keep their API semantics.
+- **`/api/eligibility`:** every key is optional. A save keeps the keys it does not send, and `null` clears the language profile.
+- **Eligibility rules version:** `language-eligibility-2026-12-09.2`.
+- **Historical compatibility:** facts from earlier readers are evaluated through the frozen projection `packages/core/src/language-legacy-e21a711.ts`, with scoped reassessment.
+- **Migration:** `20261208090000_language_eligibility` (additive; 33 migrations).
+  - It is in the integrated code. Applying it to the acceptance database is a separate, authorized step.
+
+**Modules reusable by WP3–WP6**
+
+- `packages/core/src/language.ts`:
+  - the language tables (`supportedLanguages`, `additionalLanguages`, `languageByCode`) and the schemas;
+  - `compareProficiency`, `compareWithModality`, `evaluateRequirementExpression`, `languageEligibility`, `languageFingerprintComponent`.
+- `packages/normalization/src/`:
+  - `language-detection.ts`: `detectJdLanguages`, `languageSegments`, `scriptShares`, `boilerplatePattern`;
+  - `language-roles.ts`: `postingRoles`;
+  - `language-requirements.ts`: `readLanguageRequirements`, `languageMentions`;
+  - `language-interpreter.ts`: the constituent interpreter;
+  - `language-lexicon.ts`;
+  - `language-counterpart-cues.ts`;
+  - `language-facts.ts`: `readLanguageFacts`.
+- **Tooling:**
+  - `tests/support/coverage-matrix.ts`;
+  - `apps/web/src/server/normalization-differential(-cli).ts`;
+  - `tests/integration/evaluator-subject-regression.test.ts`;
+  - the authentic evidence corpora: `tests/fixtures/real-evidence/language/postings` and `…/pages`, with `tests/support/authentic-postings.ts` and `authentic-pages.ts`.
+- **Triage:** the `language` input of `triageCustomerSuccessOpportunity`. The language fingerprint component is added only for language-assessable jobs.
+
+**Coverage**
+
+- `tests/fixtures/coverage/source-coverage.json` covers every retained source × applicable path × the 43-field contract. Its source list already excludes Adzuna (`removedSources` in `coverage-matrix.ts`).
+- Enforcement: INTERIM_WORKSTREAM `enforce`; PRODUCT_WIDE `report`. Report state at `c1a41d6`: 0 structural, 0 interim, 1,148 product-wide open.
+- WP2 extends the same matrix to PRODUCT_WIDE.
+
+**Inventory additions** (recorded in `SOURCE_SCHEMA_INVENTORY.md` and `JD_LANGUAGE_PATTERNS.md`)
+
+- The three posting-language fields: Greenhouse `language`, SmartRecruiters `language.code`, Workable `language`.
+- UI and URL-locale exclusions.
+- The accepted language classes, which supersede the December 8 list:
+  - positive qualification recognition;
+  - the role working language (D3);
+  - other people's language and speaker populations as incidental;
+  - shared set-off qualifiers;
+  - coordinated modality.
+- Confusable groups and the `sco`→`eng` sentinel alias; role-coverage lexicons.
+
+**Acceptance evidence**
+
+- Codex's independent verification on 23 authentic target-role postings.
+- The historical differential (`d876351` corpus: 9 INTENDED, 0 unintended against `3304085`).
+- The frozen evaluator boundary.
+- Full gates: `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §13–§17.
+
+**Accepted limitations:** record §17.2 (Corsearch full-text paste; Citylogix detector contiguity; Turno; Venn L3; Similarweb; WorkForce separate statements; Hopper 17199b64; uninterpreted accepted non-English requirements).
+
+**Implementation findings relevant to Workstream B**
+
+1. Combining marks are not letters. Any new script- or letter-share computation must count letters only.
+2. `.gitignore`'s bare `coverage/` rule hid the matrix. New fixture directories must be checked with `git check-ignore`.
+3. The differential's `record` command gzips `.gz` outputs. It re-normalizes stored raw inputs and needs no adapter, so records of removed sources stay replayable.
+4. Description edits that change no decision must not make a job stale. WP5 and WP6 fingerprint components should hold decision results or decision-relevant projections, not raw evidence.
+5. Acceptance evidence is authentic postings only, with authored expectations, read through the production adapters or the capture path (`AGENTS.md` standards of December 9). A fact-level comparison over the fetched live sets catches regressions that outcome comparisons hide.
+6. The normalization-baseline replay (400+ normalizations) has an explicit 60-second timeout; it already took about 5 seconds.
+
+**Dependency notes**
+
+- WP1 (Adzuna removal) is reconciled on this baseline:
+  - the adapter, its harness key, fixture cells and content hashes are removed;
+  - the evaluator-subject regression ignores only the baseline's two Adzuna listings;
+  - the historical Adzuna records in the normalization baseline, the differential corpus and the evaluator-subject baseline still normalize unchanged.
+- WP2 extends the matrix to PRODUCT_WIDE.
+- WP3 reuses the shared helpers above.
+- The D6 profile fields (residence, structured permits) extend `UserEligibility` and its explicit triage projection, with their own fingerprint handling.
+
+**Documentation**
+
+- PRD/TDD Word revisions are not produced per work package. The reconciled authoritative documents are Core PRD v1.21, Core TDD v1.24, CS PRD v1.18 and CS TDD v1.18 (`20f7b18`).
+- All amendments accumulate in `PENDING_SPEC_AMENDMENTS.md`, including the accepted language amendments. They are consolidated into new formal versions after the larger normalization work is accepted, coordinated with ChatGPT and Alex.
 
 ---
 

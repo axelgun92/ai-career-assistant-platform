@@ -223,4 +223,19 @@ This file holds every amendment the unified implementation needs. It covers Work
 
 ## Workstream B — Remaining normalization (WP0–WP6)
 
-To be added as each work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; Adzuna removal; S1–S7 corrections. Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.
+### WP1 — Adzuna removal (implemented December 8; reconciled December 19, 2026; acceptance pending)
+
+- **Core TDD, Section 51:**
+  - Retrieval sources no longer include Adzuna: no adapter, registry entry, known-site host or environment variables.
+  - Historical compatibility comes from the existing unknown-adapter handling:
+    - the source summary shows `adapter: null` and "This source's adapter is no longer available.";
+    - enabling is refused;
+    - the worker reports `ADAPTER_UNAVAILABLE`;
+    - the doctor reports "unknown source type".
+  - Creating an Adzuna source is refused with `ADAPTER_UNKNOWN` (400).
+  - No migration and no data transformation. Historical Adzuna records stay readable and replayable.
+  - An Adzuna URL is an ordinary capture (host-named aggregator, lowest link precedence).
+- **Core PRD, Current Product Status:** the source list without Adzuna.
+- **Decision:** Adzuna removal approved (larger plan section G; V7 recorded 0 Adzuna rows in the acceptance database).
+
+To be added as each work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; S1–S7 corrections (Adzuna removal: above). Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.

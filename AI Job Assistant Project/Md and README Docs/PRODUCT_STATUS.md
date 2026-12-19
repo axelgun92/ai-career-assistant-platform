@@ -7,7 +7,7 @@ Evaluator accepted and frozen; final product integration testing is underway, in
 **Project:** AI Career Platform / AI Job Assistant  
 **Primary implemented domain:** Customer Success  
 **Status:** Evaluator accepted and frozen December 5, 2026; final product integration testing underway (see the opening paragraph). Running history of earlier statuses: active development; pre-evaluator triage complete; extension Mode B committed, LinkedIn enabled (awaiting end-to-end acceptance), Welcome to the Jungle / Otta P2 committed (awaiting live acceptance; not complete); workstreams C–E and Workstream B capture correctness committed; Workstream B Mode B live-round fixes (worker resilience, selective re-observation, evidence-based updates, LinkedIn listing fallback, residency exclusions, country salary tiers) and every E4-independent gap implemented and verified offline; committed as `58ef504`; Mode B Rev 3 final review committed as `4847751`; **WTTJ Mode B Rev 3 accepted by Alex in the November 7 live round**; LinkedIn Mode B not yet accepted (three jobs read, then LinkedIn answered HTTP 429 to its fourth logged-out page in five minutes); the November 7 follow-up fixes (no Retry per job when the worker has no browser; TENEX.AI Hybrid with remote only by exception; Nearmap Remote within the continental U.S.; Thomson Reuters target total cash; WTTJ refresh dates) implemented, verified offline and approved (not LinkedIn acceptance); a controlled LinkedIn live round pending separate authorization; **November 15: normalization fixes F1–F7 and continuous Mode B (LinkedIn and Welcome to the Jungle) implemented and verified offline on top of `eacf5c2`, live-accepted November 17–18 (LinkedIn after one Resume) and committed as `05cb9c6`; the November 18 follow-up (bounded LinkedIn loading, Mode B role-family title check, apply-link evidence) committed as `e881b4c`**; **November 22: universal pre-capture target job titles and opportunity management (Move to, bulk actions, Dismissed restore and permanent deletion) implemented and verified offline on top of `85727dd`, approved and committed as `eaa0297`**; **November 23: automatic triage of configured-source jobs after ingestion and processing-status visibility (dashboard triage badge and summary, opportunity-page breakdown) implemented and verified offline, approved and committed with it as `eaa0297`; next: the read-only triage coverage audit of Alex's opportunities, then a separate backfill decision**; **November 25: Feature 14B final corrections (triage-to-lifecycle routing and the historical cleanup command, dashboard triage results, Possible Duplicates review, the duplicate-notice fix, identifier-first duplicate lookup, the stale-client doctor check; migration 30) implemented and verified offline, approved by Alex and committed (with the per-listing Keep/Dismiss correction); next: Alex's dry run of `pnpm triage:route-historical` on the acceptance database**
-**Last updated:** December 18, 2026 (language eligibility accepted)
+**Last updated:** December 19, 2026 (language eligibility integrated; WP0/WP1 reconciled, acceptance pending)
 **Earlier (December 1, 2026; superseded by the December 5 freeze):** the consolidated corrections after the November 30 live acceptance are implemented and verified offline (uncommitted): Organizational Maturity prompt v8, the 8-call Budget page minimum, the worker lease and routing diagnostics, a pre-send spending ceiling and the rejected-output diagnostic. Live re-acceptance needs separate authorization.
 **Earlier (November 30, 2026; superseded by the December 5 freeze):** final evaluator corrections C1–C5 and the GPT-6.1 Terra routing (policy v5) are implemented and verified offline (uncommitted); integrated evaluator acceptance, including the bridge validation, migration 32 on the acceptance database and closeout each await separate approval.
 
@@ -19,14 +19,14 @@ Evaluator accepted and frozen; final product integration testing is underway, in
 - the historical differential and the frozen evaluator boundary passed;
 - the original posting-language policy is intact.
 
-The Corsearch full-text paste limitation is accepted. Language-only integration into `integration/final-evaluator-product` is prepared and awaits authorization. See `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §17.
+The Corsearch full-text paste limitation is accepted. Language eligibility was integrated into `integration/final-evaluator-product` on December 18, 2026 (`c1a41d6`). See `LANGUAGE_READER_RESTRUCTURING_P2_P8.md` §17.
 
 | Workstream | Status |
 |---|---|
 | Final evaluator | Accepted and frozen |
 | Language eligibility | Accepted |
-| Language integration | Pending |
-| Larger normalization WP0/WP1 | Pending reconciliation |
+| Language integration | Complete (December 18, 2026; `integration/final-evaluator-product` at `c1a41d6`) |
+| Larger normalization WP0/WP1 | Reconciled December 19, 2026; acceptance pending (WP1 removes Adzuna) |
 | Larger normalization WP2–WP6 | Pending implementation |
 | Combined formal documentation revisions | Pending |
 | Final product integration testing | Pending |
@@ -488,7 +488,7 @@ Feature 14 has two parts and is not complete yet. **Feature 14B, the browser-ext
 - **Not enabled yet, but viable:** from the Claude cloud environment, LinkedIn answered the single automated check with HTTP 429 and an anti-bot page, so retrieval stopped there as designed. A separate logged-out check from a local browser loaded normal public results (about 11,000 Customer Success jobs in the United States, with titles, companies, locations and links), under a "Sign in to view more jobs" modal that did not hide them. So LinkedIn is not generally blocked: the cloud result is specific to that environment. The adapter's own check from the local runtime (October 20, 2026) found 60 public jobs on the search page, then the first job page answered HTTP 429 and the run stopped at once with no retry. That is LinkedIn limiting requests, not a fault in the product, so LinkedIn stays unverified and disabled. The source is listed on `/sources` but cannot be enabled until one logged-out check of a real search page and job page succeeds (`pnpm sources:verify linkedin`). It also needs `RETRIEVAL_BROWSER_EXECUTABLE` (a Chromium or Chrome binary) for the retrieval worker.
 - **We Work Remotely** now reads its official all-jobs RSS feed and applies the Customer Success title filter itself, instead of one category feed; it never reads WWR's web pages.
 - **Wellfound** requests are now at least 12 seconds apart (was 2), still one at a time from the page's embedded data.
-- **Audited and unchanged:** Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, Working Nomads (its public `exposed_jobs` feed, not the site's internal search), Workday (tenant JSON) and Workable (anonymous JSON). Adzuna stays disabled until verified.
+- **Audited and unchanged:** Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, Working Nomads (its public `exposed_jobs` feed, not the site's internal search), Workday (tenant JSON) and Workable (anonymous JSON). Adzuna, then disabled pending verification, was removed as a source on December 8, 2026 (WP1).
 - **Welcome to the Jungle / Otta:** now treated as a public-webpage source (it has no public jobs API) rather than ruled out by its terms, but still not enabled, because no tested public page shows usable job records. Its public search page shows no listings. From the Claude cloud environment a browser load was refused (HTTP 403), but a local browser check loaded its public company jobs page without any block; that page needs JavaScript and, once rendered, showed a job count but "We didn’t find any jobs for your search", with no job details.
 - **Feature 14B, the browser-extension companion (committed `e6bacc6`; accepted October 29, 2026; earlier: normalization correction awaiting review):** a Chrome extension (`apps/extension`; `pnpm extension:build`, then load `apps/extension/dist` unpacked) that saves the job page you are viewing into your local AI Job Assistant, only when you ask it to.
   - **Before saving:** you see an editable preview and can correct the title, company, location or description; nothing is sent until you press Save.
@@ -505,7 +505,7 @@ How each source is read (least intrusive method that works):
 
 | Method | Sources |
 | --- | --- |
-| Official API or feed | Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, We Work Remotely (RSS), Adzuna (once credentials exist and it is verified) |
+| Official API or feed | Greenhouse, Lever, Ashby, SmartRecruiters, Himalayas, Remote OK, We Work Remotely (RSS) |
 | Public feed | Working Nomads (`exposed_jobs` JSON) |
 | Public structured data, no browser | Workday (tenant career-site JSON), Workable (anonymous search JSON) |
 | Public data embedded in a webpage | Wellfound (conservative 12-second cadence) |
@@ -549,7 +549,7 @@ Feature 11B is implemented and verified on the isolated test database and awaiti
 
 Feature 11A is implemented and verified on the isolated test database and awaiting user review; it is not committed. It adds automated retrieval from the verified official API and feed sources:
 
-- **Sources:** Greenhouse, Lever, Ashby and SmartRecruiters (employer ATS), plus Remote OK, We Work Remotely, Himalayas and Working Nomads. Each was verified against one approved live response and a small committed fixture. Adzuna is listed but stays disabled until it is verified.
+- **Sources:** Greenhouse, Lever, Ashby and SmartRecruiters (employer ATS), plus Remote OK, We Work Remotely, Himalayas and Working Nomads. Each was verified against one approved live response and a small committed fixture. Adzuna, listed then but never verified or enabled, was removed as a source on December 8, 2026 (WP1).
 - **`/sources`:** add, configure, enable or disable a source, Run now, view run history, remove (archived when it has history) or restore. Sources start disabled and run every 12 hours once enabled.
 - **Discovery:** only listings whose title contains a Customer Success core or adjacent role-family term are kept. The complete description and raw source data are preserved.
 - **Deduplication across sources:** exact duplicates are attached (engine `core-dedup-v2`, with source-scoped listing IDs) and possible duplicates are flagged. An employer-ATS application link replaces an aggregator's, and a link you entered is never replaced.

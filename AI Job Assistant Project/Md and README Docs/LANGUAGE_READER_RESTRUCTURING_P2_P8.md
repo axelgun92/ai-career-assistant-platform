@@ -1175,6 +1175,8 @@ for (const chunk of substantive) {
 - **The merge awaits Alex's explicit authorization.**
 - **Migration `20261208090000_language_eligibility`:** arrives with the integration. Applying it to the acceptance database is a separate, authorized step.
 
+**Integrated (December 18, 2026):** with Alex's authorization, `integration/final-evaluator-product` was fast-forwarded from `20f7b18` to `c1a41d6` (branch A's head). No migration was applied to any database.
+
 ### 17.5 Formal documents
 
 - The language amendments (`PENDING_SPEC_AMENDMENTS.md`) will be consolidated into new formal PRD/TDD versions together with the larger normalization changes. No Word document is revised yet.
