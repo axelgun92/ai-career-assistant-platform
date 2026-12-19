@@ -14,6 +14,14 @@
   - regressions added for the worker (`ADAPTER_UNAVAILABLE`) and the doctor ("unknown source type") on a stored Adzuna row.
   - No migration; historical Adzuna records stay readable.
 - **Candidate:** `claude/wp0-wp1-reconciliation-2026-12-19`. Branch B and the WP2 holding branch are unchanged.
+- **Verified on the candidate:**
+  - typecheck, lint, Prisma validate and build pass;
+  - unit 3,401 passed (only the known `gitHead` failure in a linked worktree);
+  - integration 657/657;
+  - E2E 81/81 with retries 0;
+  - differential: 0 changes against `c1a41d6`, and the 9 historical INTENDED changes against `3304085` intact; both historical Adzuna records still replay;
+  - coverage report unchanged (0 structural, 0 interim).
+- **E2E environment note:** in this container the extension projects need `PLAYWRIGHT_CHROMIUM_EXECUTABLE` set to the full Chromium, because the bundled headless shell cannot load extensions. Without it the extension project fails identically on `c1a41d6`.
 - **Next:** WP0/WP1 acceptance, then integration on Alex's authorization; then WP2.
 
 | Workstream | Status |

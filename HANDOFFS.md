@@ -20,6 +20,13 @@ Technical and semantic acceptance is approved; the evaluator is frozen. Preserve
   - other adapters' content hashes are unchanged;
   - no migration;
   - the documentation grep is clean.
+- **Verified:**
+  - typecheck, lint, Prisma validate and build pass;
+  - unit 3,401 (known `gitHead` worktree failure only);
+  - integration 657/657;
+  - E2E 81/81 with retries 0 (full Chromium via `PLAYWRIGHT_CHROMIUM_EXECUTABLE`; the headless shell cannot load the extension);
+  - differential 0 changes against `c1a41d6`;
+  - coverage unchanged.
 - **Not included:** branch B's other commits (its language records duplicate the integrated history); the WP2 holding branch (`cf32ba4`) is untouched.
 - **Integration:** awaits Alex's authorization after acceptance.
 
