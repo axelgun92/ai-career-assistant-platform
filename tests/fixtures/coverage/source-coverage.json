@@ -19757,7 +19757,7 @@
         "tests/unit/source-field-coverage.test.ts::we-work-remotely.FEED#growth-minded (historical)"
       ],
       "status": "DEF",
-      "limitation": "we-work-remotely.FEED#growth-minded.currency: N1 (holding-branch finding: shared K suffix) → UNASSIGNED (proposed WP3): '$45–60K' with one K suffix for both bounds is not read.",
+      "limitation": "we-work-remotely.FEED#growth-minded.currency: Pay statement discarded by the business-metric exclusion (holding finding N1, diagnosis corrected) → WP6 (Alex, December 19, 2026): 'Compensation: $45–60K plus revenue-share bonus (we profit share every month)' is discarded by the shared job-text pay-statement filter: its business-metric exclusion (job-text-facts.ts notCompensation, present since November 10, 2026) matches 'revenue' inside 'revenue-share', a variable-pay component. The K suffix is not the cause: the parser reads $45K–$60K, $45k–$60k, $45–60K, $45–60k and $45,000–$60,000 (tests/unit/compensation-abbreviated-ranges.test.ts), and without 'revenue-share' this statement reads 45,000–60,000 USD. Shared mechanism (every path using the job-text fallback); tested scope: this WWR feed specimen.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -20143,7 +20143,7 @@
         "tests/unit/source-field-coverage.test.ts::we-work-remotely.FEED#growth-minded (historical)"
       ],
       "status": "DEF",
-      "limitation": "we-work-remotely.FEED#growth-minded.salaryMax: N1 (holding-branch finding: shared K suffix) → UNASSIGNED (proposed WP3): '$45–60K' with one K suffix for both bounds is not read.",
+      "limitation": "we-work-remotely.FEED#growth-minded.salaryMax: Pay statement discarded by the business-metric exclusion (holding finding N1, diagnosis corrected) → WP6 (Alex, December 19, 2026): 'Compensation: $45–60K plus revenue-share bonus (we profit share every month)' is discarded by the shared job-text pay-statement filter: its business-metric exclusion (job-text-facts.ts notCompensation, present since November 10, 2026) matches 'revenue' inside 'revenue-share', a variable-pay component. The K suffix is not the cause: the parser reads $45K–$60K, $45k–$60k, $45–60K, $45–60k and $45,000–$60,000 (tests/unit/compensation-abbreviated-ranges.test.ts), and without 'revenue-share' this statement reads 45,000–60,000 USD. Shared mechanism (every path using the job-text fallback); tested scope: this WWR feed specimen.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -20169,7 +20169,7 @@
         "tests/unit/source-field-coverage.test.ts::we-work-remotely.FEED#growth-minded (historical)"
       ],
       "status": "DEF",
-      "limitation": "we-work-remotely.FEED#growth-minded.salaryMin: N1 (holding-branch finding: shared K suffix) → UNASSIGNED (proposed WP3): '$45–60K' with one K suffix for both bounds is not read.",
+      "limitation": "we-work-remotely.FEED#growth-minded.salaryMin: Pay statement discarded by the business-metric exclusion (holding finding N1, diagnosis corrected) → WP6 (Alex, December 19, 2026): 'Compensation: $45–60K plus revenue-share bonus (we profit share every month)' is discarded by the shared job-text pay-statement filter: its business-metric exclusion (job-text-facts.ts notCompensation, present since November 10, 2026) matches 'revenue' inside 'revenue-share', a variable-pay component. The K suffix is not the cause: the parser reads $45K–$60K, $45k–$60k, $45–60K, $45–60k and $45,000–$60,000 (tests/unit/compensation-abbreviated-ranges.test.ts), and without 'revenue-share' this statement reads 45,000–60,000 USD. Shared mechanism (every path using the job-text fallback); tested scope: this WWR feed specimen.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -20612,7 +20612,7 @@
       "path": "EXT_A",
       "field": "closingDate",
       "class": "FIELD",
-      "expected": "closingDate of wwr-dropbox-default: null — Proposed (Alex decides): 'Apply before Nov 5th, 2026' is the board's 30-day listing window, not an employer deadline. The same posting's RSS expires_at equals its page's 'Apply before' (New Law Business Model: 18 Nov 2026 on both), fresh RSS items expire exactly 30 days after pubDate, and Dropbox's date is 30 days after its stated posting age. §51 treats listing expiries (validThrough on LinkedIn/WTTJ/Otta, Himalayas expiresAt) as no closing date.",
+      "expected": "closingDate of wwr-dropbox-default: null — Alex (December 19, 2026): the Closing date is an established employer-stated application deadline, and an automatically generated job-board listing expiry is not one. WWR's 'Apply before Nov 5th, 2026' matched the board's 30-day listing window on the evidence so far; its source-wide interpretation is being investigated on fresh postings and source metadata before it is finalized. Investigation result: tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/README.md.",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -20625,7 +20625,7 @@
         "tests/unit/source-field-coverage.test.ts::we-work-remotely.EXT_A (wwr-dropbox-default)"
       ],
       "status": "UV",
-      "limitation": "Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date; evidence shows it is the board's 30-day listing expiry. If Alex confirms it is a listing expiry, this becomes a defect (proposed WP3, stated-deadline reading); otherwise the displayed date is the closing date and the cell is RT.",
+      "limitation": "Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Proposed: listing expiry, not a closing date, so this becomes a defect (WP3). Alex finalizes; pending until then.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -23200,7 +23200,7 @@
       "path": "API",
       "field": "bonus",
       "class": "FIELD",
-      "expected": "bonus of working-nomads:1936318: null — '$300 certification bonus once you complete 200 productive hours' is a one-time incentive, not the role's variable pay (read like the sign-on and referral bonuses excluded elsewhere).",
+      "expected": "bonus of working-nomads:1936318: null — Unknown expected. Alex's compensation-scope decision (December 19, 2026): the product needs base salary, OTE, comparable stated total or target compensation and amounts that establish the overall package, not separate extraction of small incentives or certification bonuses. §51 also counts a compensation statement only with an amount of at least 10,000. '$300 certification bonus' and '+$50 bonus' are therefore not read, and no production correction is made for them.",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {

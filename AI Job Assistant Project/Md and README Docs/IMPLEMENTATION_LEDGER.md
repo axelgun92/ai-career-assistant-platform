@@ -229,4 +229,11 @@ This assignment's commits, on the language-only branch:
 
 **WP2 Phase 0 (December 19, 2026):** the five blockers are repaired at their mechanisms. Record in CURRENT_PROGRESS; report and pilot plan delivered to Alex. Field cells: RT 849, EXP 154, DEF 62, UV 83. Holding defects: 40 of 41 retained, 1 reassessed. Differential 0 changes.
 
-**Next action:** Alex's review of the Phase 0 report and the Phase 1 pilot plan; no fresh collection before approval.
+**Owner decisions and investigations (December 19, 2026):**
+
+- **Decisions:** closing date (an employer-stated deadline, never a board expiry); compensation scope (no extraction of small incentives or certification bonuses); abbreviated salary ranges.
+- **N1 reproduced.** The parser reads every K/k and shared-suffix form (16 regression tests). The defect is the upstream business-metric exclusion matching "revenue-share" (WP6, confirmed, no phrase exception).
+- **WWR "Apply before".** The targeted investigation shows board-set expiries; the cell stays DECISION_PENDING for Alex.
+- Record in CURRENT_PROGRESS.
+
+**Next action:** Codex verification of the Phase 0 candidate; Alex's decision on WWR and on the Phase 1 pilot. Full corpus collection is not authorized.

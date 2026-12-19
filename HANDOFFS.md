@@ -4,6 +4,15 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2: ready for Codex verification of Phase 0 and the owner-decision follow-ups (December 19, 2026)
+
+- **Scope for Codex:**
+  - the Phase 0 repairs (entry below);
+  - the N1 reproduction: parser regression tests pass, and the upstream `notCompensation` "revenue" match on "revenue-share" is kept as a WP6 defect;
+  - the WWR investigation evidence and the DECISION_PENDING closing-date cell;
+  - the compensation-scope decision applied to the certification bonus.
+- **Unchanged:** production code, the integration branch and the holding branch. Full Phase 1 collection is not started.
+
 ## Larger normalization WP2: Phase 0 complete; Phase 1 pilot awaiting Alex (December 19, 2026)
 
 - Codex found the first WP2 candidate (`0303600`) NOT READY. Alex approved a revised WP2 and authorized Phase 0 only.

@@ -1,6 +1,37 @@
 # Current Progress
 
 
+## Larger normalization WP2: owner decisions and targeted investigations after Phase 0 (December 19, 2026)
+
+**Alex's decisions:**
+
+1. **Closing date:** the Closing date is an established employer-stated application deadline.
+   - Do not equate a board-generated listing expiry with it.
+   - Neither an expired listing window nor a passed deadline alone shows that applications are closed.
+   - WWR's "Apply before" is to be investigated on fresh postings and source metadata before its source-wide interpretation is final.
+2. **Compensation scope:** the product priority is base salary, OTE, comparable stated total or target compensation, and amounts and variable components that establish the overall package.
+   - Small incentives, certification bonuses, reimbursements, allowances and monetary benefits are not separately extracted.
+   - There is no production correction for the Working Nomads $300 certification bonus.
+3. **Abbreviated salary ranges:** K and k, shared and per-end suffixes, and written-out forms must all be read. Reproduce the historical finding before proposing anything; a genuine defect goes to WP6, fixed at its mechanism.
+
+**N1 investigation** (no production change):
+
+- **Parser:** `parseCompensation` reads $45K–$60K, $45k–$60k, $45–60K, $45–60k, $45,000–$60,000 and spaced variants as 45,000–60,000 USD, and so does the shared job-text pay-statement reader. Regression tests: `tests/unit/compensation-abbreviated-ranges.test.ts`, 16 passing.
+- **Defect** (reproduced on the current baseline): the original statement "Compensation: $45–60K plus revenue-share bonus (we profit share every month)" is discarded upstream by the job-text pay-statement filter. Its business-metric exclusion (`job-text-facts.ts` `notCompensation`, present since November 10, 2026) matches "revenue" inside "revenue-share", a variable-pay component.
+  - Not a regression.
+  - The holding branch's "shared K suffix" diagnosis was wrong; the finding itself is real.
+  - Kept as a confirmed defect on its original specimen (`we-work-remotely.FEED#growth-minded`), assigned to WP6. A shared mechanism; tested scope is this one specimen.
+  - No phrase exception was made.
+
+**WWR "Apply before" investigation** (targeted, authorized; evidence in `tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/`):
+
+- **Feed analysis:** in the current public feed (100 items), 69 expire exactly 30 days after `pubDate` and others at fixed renewal durations. Three employers share one identical expiry timestamp. The only employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3).
+- **Pages blocked:** current job pages returned a Cloudflare challenge to the cloud client, so page requests stopped. Page-level checks need an ordinary local browser.
+- **Proposal:** "Apply before" is the board's listing expiry, not a closing date. The WWR page-path cell stays DECISION_PENDING until Alex finalizes.
+- **Observation for Phase 1:** Meowtel's own yearless deadline is not read.
+
+**Full Phase 1 collection is not authorized; nothing beyond this targeted investigation was collected.**
+
 ## Larger normalization WP2: Phase 0 verification-resource repair complete (December 19, 2026)
 
 - **Scope:** Alex approved the revised WP2 plan and authorized Phase 0 only: repair Codex's five WP2 blockers and apply the plan clarifications. No fresh collection, production change, merge or migration.

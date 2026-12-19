@@ -1,0 +1,791 @@
+{
+ "note": "Targeted WWR investigation (Alex, December 19, 2026). Derived from the unedited RSS snapshot in this folder; never from normalizer output.",
+ "fetchedAt": "2026-12-19T21:18:54Z",
+ "sha256": "c20b9395a1f740a47d886a9c356cc5bb8656f5d1222d667a58e8a1e0945fe473",
+ "items": 100,
+ "expiresMinusPubDays": [
+  [
+   "30.0",
+   69
+  ],
+  [
+   "60.0",
+   9
+  ],
+  [
+   "90.0",
+   4
+  ],
+  [
+   "39.35",
+   3
+  ],
+  [
+   "240.0",
+   2
+  ],
+  [
+   "930.0",
+   2
+  ],
+  [
+   "270.0",
+   1
+  ],
+  [
+   "420.0",
+   1
+  ],
+  [
+   "960.0",
+   1
+  ],
+  [
+   "1290.0",
+   1
+  ],
+  [
+   "32.99",
+   1
+  ],
+  [
+   "34.82",
+   1
+  ],
+  [
+   "56.36",
+   1
+  ],
+  [
+   "150.0",
+   1
+  ],
+  [
+   "32.04",
+   1
+  ],
+  [
+   "37.21",
+   1
+  ],
+  [
+   "39.33",
+   1
+  ]
+ ],
+ "employerDeadlines": [
+  {
+   "link": "https://weworkremotely.com/remote-jobs/meowtel-community-specialist-support-social-media-remote",
+   "pubDate": "2026-12-01T19:47:17+00:00",
+   "expires_at": "2027-01-03T19:37:00+00:00",
+   "days": 32.99,
+   "employerDeadlineText": [
+    "Please apply by Tuesday, December 29th at 9pm PT"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "link": "https://weworkremotely.com/remote-jobs/code4ai-python-coding-ai-trainer",
+   "pubDate": "2026-12-19T19:09:12+00:00",
+   "expires_at": "2027-01-18T19:09:12+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/grouse-software-labs-inc-part-time-growth-marketing-manager-4",
+   "pubDate": "2026-12-19T01:17:40+00:00",
+   "expires_at": "2027-01-18T01:17:40+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/garden3d-head-of-marketing-communications-1",
+   "pubDate": "2026-12-17T16:06:01+00:00",
+   "expires_at": "2027-01-16T16:06:01+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/acera-remote-market-mentor-training",
+   "pubDate": "2026-12-16T09:40:00+00:00",
+   "expires_at": "2027-01-15T09:40:00+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/oasis-marketing-solutions-healthcare-sales-specialist",
+   "pubDate": "2026-12-15T16:00:29+00:00",
+   "expires_at": "2027-01-14T16:00:29+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/acera-defi-trader",
+   "pubDate": "2026-12-08T14:22:08+00:00",
+   "expires_at": "2027-01-07T14:22:08+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/contra-copy-writer",
+   "pubDate": "2026-12-01T23:45:59+00:00",
+   "expires_at": "2026-12-31T23:45:59+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/contra-content-writer-2",
+   "pubDate": "2026-12-01T23:44:56+00:00",
+   "expires_at": "2026-12-31T23:44:56+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/expensify-customer-success-manager",
+   "pubDate": "2026-11-18T21:56:22+00:00",
+   "expires_at": "2027-01-17T21:56:22+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/sanctuary-computer-head-of-technology-1",
+   "pubDate": "2026-11-16T15:09:29+00:00",
+   "expires_at": "2027-01-15T15:09:29+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/native-camp-online-english-teacher-37",
+   "pubDate": "2026-10-29T14:41:01+00:00",
+   "expires_at": "2026-12-28T14:41:01+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/flag-theory-customer-onboarding-specialist-for-company-incorporations-full-time-3",
+   "pubDate": "2026-10-28T15:26:29+00:00",
+   "expires_at": "2026-12-27T15:26:29+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/tailscale-head-of-communications",
+   "pubDate": "2026-10-26T20:09:42+00:00",
+   "expires_at": "2026-12-25T20:09:42+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/podcasthub-podcast-distribution-growth-manager",
+   "pubDate": "2026-10-19T14:45:59+00:00",
+   "expires_at": "2027-01-17T14:45:59+00:00",
+   "days": 90.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/toptal-enterprise-sales-development-representative",
+   "pubDate": "2026-09-30T15:20:47+00:00",
+   "expires_at": "2026-12-29T15:20:47+00:00",
+   "days": 90.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/nogigiddy-entry-level-account-manager-4",
+   "pubDate": "2026-05-20T10:55:57+00:00",
+   "expires_at": "2027-01-15T10:55:57+00:00",
+   "days": 240.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/your-resource-group-llc-remote-inside-sales-1",
+   "pubDate": "2026-05-06T18:04:24+00:00",
+   "expires_at": "2027-01-01T18:04:24+00:00",
+   "days": 240.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/credit-wellness-llc-inside-sales-account-executive",
+   "pubDate": "2026-04-13T14:03:37+00:00",
+   "expires_at": "2027-01-08T14:03:37+00:00",
+   "days": 270.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/nogigiddy-remote-data-entry-clerk-7",
+   "pubDate": "2025-11-11T00:58:24+00:00",
+   "expires_at": "2027-01-05T00:58:24+00:00",
+   "days": 420.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect",
+   "pubDate": "2024-06-16T18:08:52+00:00",
+   "expires_at": "2027-01-02T18:08:52+00:00",
+   "days": 930.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/a-team-senior-independent-software-developer-90-170-hr",
+   "pubDate": "2024-06-16T17:30:51+00:00",
+   "expires_at": "2027-01-02T17:30:51+00:00",
+   "days": 930.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer-remote-flexible-3",
+   "pubDate": "2024-05-13T03:14:30+00:00",
+   "expires_at": "2026-12-29T03:14:30+00:00",
+   "days": 960.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/dataannotation-tech-ft-pt-remote-ai-prompt-engineering-evaluation-will-train",
+   "pubDate": "2023-06-21T14:22:59+00:00",
+   "expires_at": "2027-01-01T14:22:59+00:00",
+   "days": 1290.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/lunavia-ai-drama-creative-strategist-3k-10k-mo-base-of-ad-spend-uncapped",
+   "pubDate": "2026-12-17T14:02:13+00:00",
+   "expires_at": "2027-01-16T14:02:13+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/working-solutions-intuit-turbotax-customer-support-representative-us-remote",
+   "pubDate": "2026-12-17T00:32:23+00:00",
+   "expires_at": "2027-01-16T00:32:20+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/collaboration-ai-senior-software-engineer-1",
+   "pubDate": "2026-12-16T18:35:56+00:00",
+   "expires_at": "2027-01-15T18:35:56+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/c4media-inc-enterprise-account-executive-1",
+   "pubDate": "2026-12-15T18:56:41+00:00",
+   "expires_at": "2027-01-14T18:56:41+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/fansapi-technical-support-engineer-laravel-php",
+   "pubDate": "2026-12-15T12:16:51+00:00",
+   "expires_at": "2027-01-14T12:16:51+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/flag-theory-junior-client-accounting-manager",
+   "pubDate": "2026-12-13T15:51:28+00:00",
+   "expires_at": "2027-01-12T15:51:28+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/cosella-sales-closer",
+   "pubDate": "2026-12-09T12:04:06+00:00",
+   "expires_at": "2027-01-08T12:04:03+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/maverick-trading-remote-stock-options-trader-firm-funded-account-coaching-profit-share",
+   "pubDate": "2026-12-08T21:12:32+00:00",
+   "expires_at": "2027-01-07T21:12:32+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/maverick-currencies-remote-forex-crypto-trader-firm-capital-1-1-coaching-profit-share",
+   "pubDate": "2026-12-08T21:09:52+00:00",
+   "expires_at": "2027-01-07T21:09:52+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/lemon-io-senior-net-developer",
+   "pubDate": "2026-12-04T12:49:47+00:00",
+   "expires_at": "2027-01-03T12:49:47+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/meowtel-community-specialist-support-social-media-remote",
+   "pubDate": "2026-12-01T19:47:17+00:00",
+   "expires_at": "2027-01-03T19:37:00+00:00",
+   "days": 32.99,
+   "employerDeadlineText": [
+    "Please apply by Tuesday, December 29th at 9pm PT"
+   ]
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/indus-travels-business-development-manager",
+   "pubDate": "2026-11-19T16:48:31+00:00",
+   "expires_at": "2027-01-18T16:48:31+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/proxify-ab-senior-fullstack-developer-react-js-node-js-6",
+   "pubDate": "2026-11-19T10:40:24+00:00",
+   "expires_at": "2026-12-24T06:27:00+00:00",
+   "days": 34.82,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/turtles-customer-happiness-advocate-remote-canada",
+   "pubDate": "2026-11-03T18:34:08+00:00",
+   "expires_at": "2027-01-02T18:34:08+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/cambridge-information-group-inc-front-end-developer",
+   "pubDate": "2026-10-28T21:42:43+00:00",
+   "expires_at": "2026-12-24T06:27:00+00:00",
+   "days": 56.36,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home",
+   "pubDate": "2026-10-27T03:42:29+00:00",
+   "expires_at": "2026-12-26T03:42:29+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/cata-kor-graphic-designer",
+   "pubDate": "2026-10-21T12:51:00+00:00",
+   "expires_at": "2026-12-20T12:51:00+00:00",
+   "days": 60.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/reframe-space-inc-full-cycle-sales-success-manager",
+   "pubDate": "2026-10-19T23:56:15+00:00",
+   "expires_at": "2027-01-17T23:56:15+00:00",
+   "days": 90.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/seat-geek-senior-ux-designer",
+   "pubDate": "2026-09-30T15:13:43+00:00",
+   "expires_at": "2026-12-29T15:13:43+00:00",
+   "days": 90.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/yooli-full-time-software-engineer-position-react-and-rest-1",
+   "pubDate": "2026-08-05T05:52:46+00:00",
+   "expires_at": "2027-01-02T05:52:46+00:00",
+   "days": 150.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/mortgage-and-beyond-mortgage-originator-team-leader-remote",
+   "pubDate": "2026-12-17T08:01:13+00:00",
+   "expires_at": "2027-01-18T09:00:34+00:00",
+   "days": 32.04,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/the-copper-river-family-of-companies-rice-object-developer-oracle-database-administrator-system-programmer",
+   "pubDate": "2026-12-15T14:02:13+00:00",
+   "expires_at": "2027-01-14T14:02:13+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/acrisure-mortgage-llc-non-qm-underwriter",
+   "pubDate": "2026-12-12T10:00:56+00:00",
+   "expires_at": "2027-01-18T15:01:06+00:00",
+   "days": 37.21,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/the-judge-group-seasonal-tax-reviewer-signer",
+   "pubDate": "2026-12-09T22:04:31+00:00",
+   "expires_at": "2027-01-18T06:01:13+00:00",
+   "days": 39.33,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/commercial-realty-mortgage-originator-no-experience-required",
+   "pubDate": "2026-12-09T21:41:48+00:00",
+   "expires_at": "2027-01-18T06:01:13+00:00",
+   "days": 39.35,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/standard-mortgage-group-llc-mortgage-loan-originators",
+   "pubDate": "2026-12-09T21:41:02+00:00",
+   "expires_at": "2027-01-18T06:01:13+00:00",
+   "days": 39.35,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/local-maryland-title-company-senior-title-processor-remote",
+   "pubDate": "2026-12-09T21:40:54+00:00",
+   "expires_at": "2027-01-18T06:01:13+00:00",
+   "days": 39.35,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/syneos-health-site-contracts-specialist-i-ii-sponsor-dedicated",
+   "pubDate": "2026-12-19T15:00:19+00:00",
+   "expires_at": "2027-01-18T15:00:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/the-nielsen-company-it-support-specialist-ii",
+   "pubDate": "2026-12-19T14:20:07+00:00",
+   "expires_at": "2027-01-18T14:20:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/crowdstrike-director-corporate-development-m-a-integration-operations-remote",
+   "pubDate": "2026-12-19T13:40:07+00:00",
+   "expires_at": "2027-01-18T13:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/eversana-vp-product-design-ai-agency",
+   "pubDate": "2026-12-19T12:40:07+00:00",
+   "expires_at": "2027-01-18T12:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/docker-director-trust-safety",
+   "pubDate": "2026-12-19T12:00:09+00:00",
+   "expires_at": "2027-01-18T12:00:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/everai-llm-engineer-post-training-remote-turkey",
+   "pubDate": "2026-12-19T11:40:07+00:00",
+   "expires_at": "2027-01-18T11:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/clickhouse-cloud-qa-engineer",
+   "pubDate": "2026-12-19T11:00:32+00:00",
+   "expires_at": "2027-01-18T11:00:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/equinix-principal-engineer-product-software",
+   "pubDate": "2026-12-18T20:00:08+00:00",
+   "expires_at": "2027-01-17T20:00:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/hi-rasmus-senior-product-manager-integrations",
+   "pubDate": "2026-12-18T18:20:08+00:00",
+   "expires_at": "2027-01-17T18:20:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/vetsez-software-product-engineer-remote-opportunity",
+   "pubDate": "2026-12-18T17:00:07+00:00",
+   "expires_at": "2027-01-17T17:00:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/the-nielsen-company-senior-product-manager-gracenote-sports",
+   "pubDate": "2026-12-18T16:20:07+00:00",
+   "expires_at": "2027-01-17T16:20:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/pinpoint-customer-support-specialist",
+   "pubDate": "2026-12-18T14:40:10+00:00",
+   "expires_at": "2027-01-17T14:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/clickhouse-solutions-architect-france",
+   "pubDate": "2026-12-18T09:20:07+00:00",
+   "expires_at": "2027-01-17T09:20:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/red-hat-strategic-accounts-manager-uk-defence-primes",
+   "pubDate": "2026-12-17T13:40:08+00:00",
+   "expires_at": "2027-01-16T13:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/lyra-health-data-integration-senior-associate",
+   "pubDate": "2026-12-16T20:40:08+00:00",
+   "expires_at": "2027-01-15T20:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/trm-labs-gtm-ai-systems-revenue-ops",
+   "pubDate": "2026-12-16T17:00:30+00:00",
+   "expires_at": "2027-01-15T17:00:07+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/vetsez-devsecops-engineer-configuration-and-release-management-sme-remote-opportunity",
+   "pubDate": "2026-12-15T20:40:07+00:00",
+   "expires_at": "2027-01-14T20:40:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/crossfit-director-product-design",
+   "pubDate": "2026-12-15T13:20:13+00:00",
+   "expires_at": "2027-01-14T13:20:05+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/coinbase-senior-engineering-manager-ai-foundations",
+   "pubDate": "2026-12-13T18:33:50+00:00",
+   "expires_at": "2027-01-12T18:33:50+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/coinbase-senior-engineering-manager",
+   "pubDate": "2026-12-13T18:33:44+00:00",
+   "expires_at": "2027-01-12T18:33:44+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/stripe-product-designer-terminal",
+   "pubDate": "2026-12-13T18:33:13+00:00",
+   "expires_at": "2027-01-12T18:33:13+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/pinterest-staff-software-engineering-analytics-engineering-core-data-science",
+   "pubDate": "2026-12-13T18:31:35+00:00",
+   "expires_at": "2027-01-12T18:31:35+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/pinterest-staff-software-engineer-infrastructure-data-engineering",
+   "pubDate": "2026-12-13T18:31:35+00:00",
+   "expires_at": "2027-01-12T18:31:35+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer-pipeline-authoring",
+   "pubDate": "2026-12-13T18:30:48+00:00",
+   "expires_at": "2027-01-12T18:30:48+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer-abuse-engineering",
+   "pubDate": "2026-12-13T18:30:48+00:00",
+   "expires_at": "2027-01-12T18:30:48+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/okta-staff-software-engineer-ts-sci",
+   "pubDate": "2026-12-12T18:33:18+00:00",
+   "expires_at": "2027-01-11T18:33:18+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/mercury-senior-product-designer-personal-banking",
+   "pubDate": "2026-12-12T18:32:55+00:00",
+   "expires_at": "2027-01-11T18:32:55+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/stripe-people-systems-recruiting-administrator",
+   "pubDate": "2026-12-12T18:32:55+00:00",
+   "expires_at": "2027-01-11T18:32:55+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/dropbox-principal-product-manager-tigris-agent-cloud",
+   "pubDate": "2026-12-12T18:32:21+00:00",
+   "expires_at": "2027-01-11T18:32:21+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer",
+   "pubDate": "2026-12-12T18:32:08+00:00",
+   "expires_at": "2027-01-11T18:32:08+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer",
+   "pubDate": "2026-12-12T18:32:08+00:00",
+   "expires_at": "2027-01-11T18:32:08+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/databricks-lakebase-associate-director-public-sector",
+   "pubDate": "2026-12-12T18:31:09+00:00",
+   "expires_at": "2027-01-11T18:31:09+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/cortex-senior-product-designer",
+   "pubDate": "2026-12-12T08:40:09+00:00",
+   "expires_at": "2027-01-11T08:40:06+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/coinbase-screening-manager",
+   "pubDate": "2026-12-11T18:34:25+00:00",
+   "expires_at": "2027-01-10T18:34:25+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/bybit-lifecycle-crm-lead-eu",
+   "pubDate": "2026-12-11T18:34:12+00:00",
+   "expires_at": "2027-01-10T18:34:12+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/okta-senior-software-engineer-core-service-interfaces",
+   "pubDate": "2026-12-11T18:33:31+00:00",
+   "expires_at": "2027-01-10T18:33:31+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/greenlight-senior-product-designer",
+   "pubDate": "2026-12-10T20:20:23+00:00",
+   "expires_at": "2027-01-09T20:20:18+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/bybit-senior-creative-specialist",
+   "pubDate": "2026-12-10T18:33:42+00:00",
+   "expires_at": "2027-01-09T18:33:42+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/dropbox-senior-backend-product-software-engineer",
+   "pubDate": "2026-12-10T18:32:28+00:00",
+   "expires_at": "2027-01-09T18:32:28+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/okx-vip-lead-northeast-asia",
+   "pubDate": "2026-12-10T18:31:24+00:00",
+   "expires_at": "2027-01-09T18:31:24+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/jetbrains-technical-program-manager-business-systems",
+   "pubDate": "2026-12-09T18:33:43+00:00",
+   "expires_at": "2027-01-08T18:33:43+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/gitlab-engineering-manager-switchboard",
+   "pubDate": "2026-12-09T18:32:18+00:00",
+   "expires_at": "2027-01-08T18:32:18+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/necsws-senior-service-designer-12-week-contract",
+   "pubDate": "2026-12-09T13:20:29+00:00",
+   "expires_at": "2027-01-08T13:20:16+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/mercury-senior-product-designer-invoicing",
+   "pubDate": "2026-12-09T06:02:01+00:00",
+   "expires_at": "2027-01-08T06:02:01+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/okx-assistant-vip-relationship-manager-western-europe",
+   "pubDate": "2026-12-08T18:31:28+00:00",
+   "expires_at": "2027-01-07T18:31:28+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/stripe-people-process-optimization-specialist",
+   "pubDate": "2026-12-08T18:31:14+00:00",
+   "expires_at": "2027-01-07T18:31:14+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/pinterest-staff-motion-designer-design-innovation",
+   "pubDate": "2026-12-08T18:30:46+00:00",
+   "expires_at": "2027-01-07T18:30:46+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/okx-vip-relationship-manager-northeast-asia",
+   "pubDate": "2026-12-07T18:34:31+00:00",
+   "expires_at": "2027-01-06T18:34:31+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/okx-institution-growth-business-management-manager",
+   "pubDate": "2026-12-07T18:34:26+00:00",
+   "expires_at": "2027-01-06T18:34:26+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  },
+  {
+   "link": "https://weworkremotely.com/remote-jobs/reddit-senior-frontend-software-engineer-consumer-engineering",
+   "pubDate": "2026-12-07T06:03:41+00:00",
+   "expires_at": "2027-01-06T06:03:41+00:00",
+   "days": 30.0,
+   "employerDeadlineText": []
+  }
+ ]
+}

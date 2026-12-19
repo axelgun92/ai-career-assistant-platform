@@ -2102,7 +2102,7 @@
     "residencyRequirement": "geolocked to the United States",
     "salaryMin": "labelled page value 'Salary $100,000 or more USD': a floor only",
     "postingDate": "labelled page line 'Posted on 23 days ago', observed 2026-10-29: day precision",
-    "closingDate": "Proposed (Alex decides): 'Apply before Nov 5th, 2026' is the board's 30-day listing window, not an employer deadline. The same posting's RSS expires_at equals its page's 'Apply before' (New Law Business Model: 18 Nov 2026 on both), fresh RSS items expire exactly 30 days after pubDate, and Dropbox's date is 30 days after its stated posting age. §51 treats listing expiries (validThrough on LinkedIn/WTTJ/Otta, Himalayas expiresAt) as no closing date.",
+    "closingDate": "Alex (December 19, 2026): the Closing date is an established employer-stated application deadline, and an automatically generated job-board listing expiry is not one. WWR's 'Apply before Nov 5th, 2026' matched the board's 30-day listing window on the evidence so far; its source-wide interpretation is being investigated on fresh postings and source metadata before it is finalized. Investigation result: tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/README.md.",
     "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (872 canonical characters)"
    },
    "specimen": {
@@ -3304,7 +3304,7 @@
     "remoteStatus": "'You set your own schedule, work remotely …' (role subject)",
     "residencyRequirement": "'Remote, U.S.-based, 1099 independent contractor' (explicit remote base)",
     "salaryMin": "'$15.00–$17.00 per hour' is below the 10,000 threshold",
-    "bonus": "'$300 certification bonus once you complete 200 productive hours' is a one-time incentive, not the role's variable pay (read like the sign-on and referral bonuses excluded elsewhere).",
+    "bonus": "Unknown expected. Alex's compensation-scope decision (December 19, 2026): the product needs base salary, OTE, comparable stated total or target compensation and amounts that establish the overall package, not separate extraction of small incentives or certification bonuses. §51 also counts a compensation statement only with an amount of at least 10,000. '$300 certification bonus' and '+$50 bonus' are therefore not read, and no production correction is made for them.",
     "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2957 canonical characters)"
    },
    "specimen": {
@@ -3721,7 +3721,7 @@
    "disposition": "DECISION_PENDING",
    "defect": "WWR 'Apply before' (listing window vs deadline)",
    "workPackage": "decision for Alex",
-   "explanation": "The page's 'Apply before' date is read as the closing date; evidence shows it is the board's 30-day listing expiry. If Alex confirms it is a listing expiry, this becomes a defect (proposed WP3, stated-deadline reading); otherwise the displayed date is the closing date and the cell is RT."
+   "explanation": "The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Proposed: listing expiry, not a closing date, so this becomes a defect (WP3). Alex finalizes; pending until then."
   },
   "ashby.API.location": {
    "observed": "Australia",
@@ -3791,23 +3791,23 @@
   "we-work-remotely.FEED#growth-minded.salaryMin": {
    "observed": null,
    "disposition": "DEFECT",
-   "defect": "N1 (holding-branch finding: shared K suffix)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
-   "explanation": "'$45–60K' with one K suffix for both bounds is not read."
+   "defect": "Pay statement discarded by the business-metric exclusion (holding finding N1, diagnosis corrected)",
+   "workPackage": "WP6 (Alex, December 19, 2026)",
+   "explanation": "'Compensation: $45–60K plus revenue-share bonus (we profit share every month)' is discarded by the shared job-text pay-statement filter: its business-metric exclusion (job-text-facts.ts notCompensation, present since November 10, 2026) matches 'revenue' inside 'revenue-share', a variable-pay component. The K suffix is not the cause: the parser reads $45K–$60K, $45k–$60k, $45–60K, $45–60k and $45,000–$60,000 (tests/unit/compensation-abbreviated-ranges.test.ts), and without 'revenue-share' this statement reads 45,000–60,000 USD. Shared mechanism (every path using the job-text fallback); tested scope: this WWR feed specimen."
   },
   "we-work-remotely.FEED#growth-minded.salaryMax": {
    "observed": null,
    "disposition": "DEFECT",
-   "defect": "N1 (holding-branch finding: shared K suffix)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
-   "explanation": "'$45–60K' with one K suffix for both bounds is not read."
+   "defect": "Pay statement discarded by the business-metric exclusion (holding finding N1, diagnosis corrected)",
+   "workPackage": "WP6 (Alex, December 19, 2026)",
+   "explanation": "'Compensation: $45–60K plus revenue-share bonus (we profit share every month)' is discarded by the shared job-text pay-statement filter: its business-metric exclusion (job-text-facts.ts notCompensation, present since November 10, 2026) matches 'revenue' inside 'revenue-share', a variable-pay component. The K suffix is not the cause: the parser reads $45K–$60K, $45k–$60k, $45–60K, $45–60k and $45,000–$60,000 (tests/unit/compensation-abbreviated-ranges.test.ts), and without 'revenue-share' this statement reads 45,000–60,000 USD. Shared mechanism (every path using the job-text fallback); tested scope: this WWR feed specimen."
   },
   "we-work-remotely.FEED#growth-minded.currency": {
    "observed": null,
    "disposition": "DEFECT",
-   "defect": "N1 (holding-branch finding: shared K suffix)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
-   "explanation": "'$45–60K' with one K suffix for both bounds is not read."
+   "defect": "Pay statement discarded by the business-metric exclusion (holding finding N1, diagnosis corrected)",
+   "workPackage": "WP6 (Alex, December 19, 2026)",
+   "explanation": "'Compensation: $45–60K plus revenue-share bonus (we profit share every month)' is discarded by the shared job-text pay-statement filter: its business-metric exclusion (job-text-facts.ts notCompensation, present since November 10, 2026) matches 'revenue' inside 'revenue-share', a variable-pay component. The K suffix is not the cause: the parser reads $45K–$60K, $45k–$60k, $45–60K, $45–60k and $45,000–$60,000 (tests/unit/compensation-abbreviated-ranges.test.ts), and without 'revenue-share' this statement reads 45,000–60,000 USD. Shared mechanism (every path using the job-text fallback); tested scope: this WWR feed specimen."
   },
   "linkedin.EXT_A#linkedin-tenex.relocationSupport": {
    "observed": null,
@@ -3986,7 +3986,7 @@
     ]
    },
    "corrected": null,
-   "reason": "Corrected rationale (Phase 0, Codex): §51 counts a compensation statement only with an amount of at least 10,000, and the shared fallback fills bonus only from such a variable-pay statement; '$300 certification bonus' and '+$50 bonus' are below it, so Unknown is expected. (The first rationale, a one-time incentive, had no approved basis.)"
+   "reason": "Corrected rationale (Phase 0, Codex): §51 counts a compensation statement only with an amount of at least 10,000, and the shared fallback fills bonus only from such a variable-pay statement; '$300 certification bonus' and '+$50 bonus' are below it, so Unknown is expected. (The first rationale, a one-time incentive, had no approved basis.) Confirmed by Alex's compensation-scope decision (December 19, 2026): no separate extraction of small incentives or certification bonuses."
   },
   {
    "cell": "lever.EXT_A.remoteStatus",
@@ -5184,7 +5184,7 @@
     "currency": "USD"
    },
    "basis": {
-    "salaryMin": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). 'Compensation: $45–60K plus revenue-share': a shared K suffix applies to both bounds (N1)",
+    "salaryMin": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen. 'Compensation: $45–60K plus revenue-share bonus': one range with a shared K suffix (45,000–60,000 USD); revenue-share is the role's variable pay, not a business metric.",
     "salaryMax": "60K",
     "currency": "'$' is US dollars"
    },

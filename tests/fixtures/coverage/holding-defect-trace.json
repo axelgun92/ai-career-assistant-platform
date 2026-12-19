@@ -178,21 +178,24 @@
    "outcome": "RETAINED_DEF",
    "reproduced_by": [
     "we-work-remotely.FEED#growth-minded.salaryMin"
-   ]
+   ],
+   "note": "Reproduced on the current baseline; the holding branch's 'shared K suffix' diagnosis is corrected: the statement is discarded by the business-metric exclusion matching 'revenue-share' (WP6)."
   },
   "we-work-remotely.FEED.salaryMax": {
    "holding": "N1 (WP3).",
    "outcome": "RETAINED_DEF",
    "reproduced_by": [
     "we-work-remotely.FEED#growth-minded.salaryMax"
-   ]
+   ],
+   "note": "Reproduced on the current baseline; the holding branch's 'shared K suffix' diagnosis is corrected: the statement is discarded by the business-metric exclusion matching 'revenue-share' (WP6)."
   },
   "we-work-remotely.FEED.currency": {
    "holding": "N1 (WP3).",
    "outcome": "RETAINED_DEF",
    "reproduced_by": [
     "we-work-remotely.FEED#growth-minded.currency"
-   ]
+   ],
+   "note": "Reproduced on the current baseline; the holding branch's 'shared K suffix' diagnosis is corrected: the statement is discarded by the business-metric exclusion matching 'revenue-share' (WP6)."
   },
   "workday.PUBLIC.closingDate": {
    "holding": "N2: 'The application deadline … is the same as the posting end date stated as below: 11/30/2026' not read (WP3).",
