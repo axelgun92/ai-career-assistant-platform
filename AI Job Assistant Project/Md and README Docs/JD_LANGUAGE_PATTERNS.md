@@ -72,6 +72,13 @@ Unresolved evidence: V1-0239 (relative jurisdiction, D11) — retain the require
 
 ## 2a. WP2 class coverage (December 19, 2026; candidate, awaiting Codex verification)
 
+*Phase 0 (December 19, 2026):*
+
+- Each class demonstration now cites the statement that shows the class, inside its own specimen (`demonstratedBy[].excerpt`, checked by test).
+- The grouped-alternatives class is bound to the posting that states "USA, Canada, Ireland or UK only" (Working Nomads 1944774), not ShyftOff.
+- A base-pay-tier class (D1) was added.
+- The 8 DEF classes with no specimen in the repository are labelled historical findings.
+
 Every class in sections 1 and 2 is now a cross-source matrix cell (`*.*.<field>.<CLASS>`). The classes, their demonstrating assertions and their status are listed in `tests/fixtures/coverage/field-coverage-expectations.json` (`classes`) and in `SOURCE_COVERAGE.md`. A class is RT only when every demonstrating assertion is real evidence that equals its hand-authored value; DEF when one of them is a recorded deviation, or when it is a V1 confirmed missed class.
 
 - **RT (13):**

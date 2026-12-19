@@ -19,7 +19,10 @@
   - all decision-register items approved by Alex on December 8; implementation authorized the same day, unified with the Language Eligibility Plan rev 2.1;
   - step 5 (language eligibility: WP-C1, WP-L1 to WP-L4 and the later corrections) is **complete: accepted on December 18 and integrated into `integration/final-evaluator-product` at `c1a41d6`**;
   - step 6 resumes on that baseline: WP0 and WP1 were reconciled, **accepted and integrated on December 19, 2026** (see "WP0 reconciliation" after section H);
-  - WP2 (coverage completion) is a **candidate for independent Codex verification** on `claude/wp2-coverage-completion-2026-12-19` (December 19; record in `IMPLEMENTATION_LEDGER.md`), not accepted or integrated; WP3–WP6 are pending.
+  - WP2 (coverage completion) on `claude/wp2-coverage-completion-2026-12-19` (record in `IMPLEMENTATION_LEDGER.md`) is not accepted or integrated:
+    - Codex judged the first candidate NOT READY;
+    - Alex approved a revised WP2: a systemic repair (Phase 0, complete December 19), then a fresh live authentic corpus (Phase 1 pilot, awaiting approval; then Phase 2);
+    - WP3–WP6 are pending.
   - Progress: `IMPLEMENTATION_LEDGER.md`.
 - *Superseded status (December 8):* consolidated roadmap ready for final review and explicit implementation authorization; no implementation performed.
 

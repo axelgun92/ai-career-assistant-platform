@@ -4,6 +4,23 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2: Phase 0 complete; Phase 1 pilot awaiting Alex (December 19, 2026)
+
+- Codex found the first WP2 candidate (`0303600`) NOT READY. Alex approved a revised WP2 and authorized Phase 0 only.
+- Phase 0 (same branch) repairs the five blockers: evidence binding, field-type comparators, the Unknown audit, displaced defects and correction citations. It adds the product-facing mapping, historical/live tiers and deviation dispositions. Full record in CURRENT_PROGRESS.
+- For the next Codex review:
+  - `tests/support/field-coverage.ts` (comparators, locators, excerpts, cue scan);
+  - `tests/fixtures/coverage/field-coverage-expectations.json` (specimens, excerpts, corrections, deviations with dispositions, historical items);
+  - `field-coverage-cue-audit.json`, `holding-defect-trace.json`;
+  - `tests/unit/field-coverage-comparators.test.ts`, `field-coverage-trace.test.ts`.
+- **Reproduce:** `pnpm coverage:field-tests && pnpm coverage:report && git diff --exit-code`, then `pnpm vitest run tests/unit/source-field-coverage.test.ts tests/unit/field-coverage-comparators.test.ts tests/unit/field-coverage-trace.test.ts tests/unit/source-coverage-matrix.test.ts`.
+- **Waiting on Alex:**
+  - the WWR "Apply before" decision (listing window proposed);
+  - the certification bonus (Unknown proposed);
+  - N1's work package;
+  - Phase 1 pilot approval.
+- No fresh collection, production change, merge or migration has been made.
+
 ## Larger normalization WP2 (coverage completion): candidate for Codex verification (December 19, 2026)
 
 - **Branch:** `claude/wp2-coverage-completion-2026-12-19`, from the accepted baseline `81bc330`. Not accepted, not integrated. Test resources and documentation only.

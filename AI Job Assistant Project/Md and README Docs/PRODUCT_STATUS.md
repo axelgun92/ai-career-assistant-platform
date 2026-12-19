@@ -27,7 +27,7 @@ The Corsearch full-text paste limitation is accepted. Language eligibility was i
 | Language eligibility | Accepted |
 | Language integration | Complete (December 18, 2026; `integration/final-evaluator-product` at `c1a41d6`) |
 | Larger normalization WP0/WP1 | Accepted and integrated December 19, 2026 (WP1 removed Adzuna) |
-| Larger normalization WP2 | Candidate awaiting Codex verification (December 19, 2026); test resources only, no behaviour change |
+| Larger normalization WP2 | Revised after Codex review: Phase 0 verification repair complete (December 19, 2026); fresh-corpus pilot awaits approval; test resources only, no behaviour change |
 | Larger normalization WP3–WP6 | Pending implementation |
 | Combined formal documentation revisions | Pending |
 | Final product integration testing | Pending |

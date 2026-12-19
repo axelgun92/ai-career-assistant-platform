@@ -9,7 +9,14 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | Scope | Cells | Pending | RT | DEFER | SY | EXP/EXT/NA | UV | DEF | Other |
 |---|---|---|---|---|---|---|---|---|---|
 | INTERIM_WORKSTREAM | 125 | 0 | 94 | 30 | 0 | 1 | 0 | 0 | 0 |
-| PRODUCT_WIDE | 1194 | 82 | 880 | 0 | 0 | 158 | 85 | 71 | 0 |
+| PRODUCT_WIDE | 1194 | 82 | 862 | 0 | 0 | 158 | 86 | 88 | 0 |
+
+## Live acceptance
+
+| Scope | RT on live evidence | RT on historical evidence only |
+|---|---|---|
+| INTERIM_WORKSTREAM | 0 | 94 |
+| PRODUCT_WIDE | 0 | 862 |
 
 ## Workstream and non-placeholder cells
 
@@ -140,1122 +147,1122 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `*.*.eligibility:language.REJECT_NOT_ADMITTED` | * | * | eligibility:language | REJECT_NOT_ADMITTED | RT | real, real |  |
 | `*.*.eligibility:language.REJECT_RETAINED` | * | * | eligibility:language | REJECT_RETAINED | RT | real, real |  |
 | `*.*.eligibility:language.MODE_B_BATCH` | * | * | eligibility:language | MODE_B_BATCH | RT | real, real |  |
-| `greenhouse.API.additionalNotes.FIELD` | greenhouse | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.API.applicationUrl.FIELD` | greenhouse | API | applicationUrl | FIELD | RT | real |  |
-| `greenhouse.API.atsPlatform.FIELD` | greenhouse | API | atsPlatform | FIELD | RT | real |  |
-| `greenhouse.API.atsRequisitionId.FIELD` | greenhouse | API | atsRequisitionId | FIELD | RT | real |  |
-| `greenhouse.API.benefits.FIELD` | greenhouse | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.API.bonus.FIELD` | greenhouse | API | bonus | FIELD | RT | real |  |
-| `greenhouse.API.canonicalUrl.FIELD` | greenhouse | API | canonicalUrl | FIELD | RT | real |  |
-| `greenhouse.API.closingDate.FIELD` | greenhouse | API | closingDate | FIELD | RT | real |  |
-| `greenhouse.API.companyId.FIELD` | greenhouse | API | companyId | FIELD | RT | real |  |
-| `greenhouse.API.compensationBasis.FIELD` | greenhouse | API | compensationBasis | FIELD | RT | real |  |
-| `greenhouse.API.compensationNotes.FIELD` | greenhouse | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.API.compensationTiers.FIELD` | greenhouse | API | compensationTiers | FIELD | RT | real |  |
-| `greenhouse.API.currency.FIELD` | greenhouse | API | currency | FIELD | RT | real |  |
-| `greenhouse.API.department.FIELD` | greenhouse | API | department | FIELD | RT | real |  |
-| `greenhouse.API.employerOfRecordRegions.FIELD` | greenhouse | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `greenhouse.API.employmentType.FIELD` | greenhouse | API | employmentType | FIELD | RT | real |  |
-| `greenhouse.API.equity.FIELD` | greenhouse | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `greenhouse.API.externalListingId.FIELD` | greenhouse | API | externalListingId | FIELD | RT | real |  |
-| `greenhouse.API.jobDescription.FIELD` | greenhouse | API | jobDescription | FIELD | RT | real |  |
-| `greenhouse.API.location.FIELD` | greenhouse | API | location | FIELD | RT | real |  |
-| `greenhouse.API.postingDate.FIELD` | greenhouse | API | postingDate | FIELD | RT | real |  |
-| `greenhouse.API.relocationSupport.FIELD` | greenhouse | API | relocationSupport | FIELD | RT | real |  |
-| `greenhouse.API.remoteStatus.FIELD` | greenhouse | API | remoteStatus | FIELD | RT | real |  |
-| `greenhouse.API.requirements.FIELD` | greenhouse | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.API.residencyExclusions.FIELD` | greenhouse | API | residencyExclusions | FIELD | RT | real |  |
-| `greenhouse.API.residencyRegions.FIELD` | greenhouse | API | residencyRegions | FIELD | DEF | real | S2/S3 → WP3: Multiple remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') plus a pay-scope 'residents of the United States only' sentence give a false US_REQUIRED [US]. |
-| `greenhouse.API.residencyRequirement.FIELD` | greenhouse | API | residencyRequirement | FIELD | DEF | real | S2/S3 → WP3: Multiple remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') plus a pay-scope 'residents of the United States only' sentence give a false US_REQUIRED [US]. |
-| `greenhouse.API.responsibilities.FIELD` | greenhouse | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.API.salaryMax.FIELD` | greenhouse | API | salaryMax | FIELD | RT | real |  |
-| `greenhouse.API.salaryMin.FIELD` | greenhouse | API | salaryMin | FIELD | RT | real |  |
-| `greenhouse.API.salaryText.FIELD` | greenhouse | API | salaryText | FIELD | RT | real |  |
-| `greenhouse.API.seniority.FIELD` | greenhouse | API | seniority | FIELD | RT | real |  |
-| `greenhouse.API.seniorityLabel.FIELD` | greenhouse | API | seniorityLabel | FIELD | RT | real |  |
-| `greenhouse.API.source.FIELD` | greenhouse | API | source | FIELD | RT | real |  |
-| `greenhouse.API.sourceType.FIELD` | greenhouse | API | sourceType | FIELD | RT | real |  |
-| `greenhouse.API.timeZoneRequirements.FIELD` | greenhouse | API | timeZoneRequirements | FIELD | RT | real |  |
-| `greenhouse.API.title.FIELD` | greenhouse | API | title | FIELD | RT | real |  |
-| `greenhouse.API.visaSponsorship.FIELD` | greenhouse | API | visaSponsorship | FIELD | RT | real |  |
-| `greenhouse.API.workArrangements.FIELD` | greenhouse | API | workArrangements | FIELD | RT | real |  |
-| `greenhouse.API.workAuthorizationRegions.FIELD` | greenhouse | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `greenhouse.API.workAuthorizationRequirement.FIELD` | greenhouse | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `greenhouse.EXT_A.additionalNotes.FIELD` | greenhouse | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.EXT_A.applicationUrl.FIELD` | greenhouse | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `greenhouse.EXT_A.atsPlatform.FIELD` | greenhouse | EXT_A | atsPlatform | FIELD | DEF | real | W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → UNASSIGNED (proposed WP4): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
-| `greenhouse.EXT_A.atsRequisitionId.FIELD` | greenhouse | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `greenhouse.EXT_A.benefits.FIELD` | greenhouse | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.EXT_A.bonus.FIELD` | greenhouse | EXT_A | bonus | FIELD | RT | real |  |
-| `greenhouse.EXT_A.canonicalUrl.FIELD` | greenhouse | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `greenhouse.EXT_A.closingDate.FIELD` | greenhouse | EXT_A | closingDate | FIELD | RT | real |  |
-| `greenhouse.EXT_A.companyId.FIELD` | greenhouse | EXT_A | companyId | FIELD | RT | real |  |
-| `greenhouse.EXT_A.compensationBasis.FIELD` | greenhouse | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `greenhouse.EXT_A.compensationNotes.FIELD` | greenhouse | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.EXT_A.compensationTiers.FIELD` | greenhouse | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `greenhouse.EXT_A.currency.FIELD` | greenhouse | EXT_A | currency | FIELD | RT | real |  |
-| `greenhouse.EXT_A.department.FIELD` | greenhouse | EXT_A | department | FIELD | DEF | real | W2-F3 (new WP2 finding: explicit team statement) → UNASSIGNED (proposed WP3): An explicit statement of the team the role joins is not read ('to join our rapidly growing global Customer Success team'; 'As a member of the CSM Team'). Department is compatibility-only and not user-facing. |
-| `greenhouse.EXT_A.employerOfRecordRegions.FIELD` | greenhouse | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `greenhouse.EXT_A.employmentType.FIELD` | greenhouse | EXT_A | employmentType | FIELD | RT | real |  |
-| `greenhouse.EXT_A.equity.FIELD` | greenhouse | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `greenhouse.EXT_A.externalListingId.FIELD` | greenhouse | EXT_A | externalListingId | FIELD | RT | real |  |
-| `greenhouse.EXT_A.jobDescription.FIELD` | greenhouse | EXT_A | jobDescription | FIELD | RT | real |  |
-| `greenhouse.EXT_A.location.FIELD` | greenhouse | EXT_A | location | FIELD | RT | real |  |
-| `greenhouse.EXT_A.postingDate.FIELD` | greenhouse | EXT_A | postingDate | FIELD | RT | real |  |
-| `greenhouse.EXT_A.relocationSupport.FIELD` | greenhouse | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `greenhouse.EXT_A.remoteStatus.FIELD` | greenhouse | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `greenhouse.EXT_A.requirements.FIELD` | greenhouse | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.EXT_A.residencyExclusions.FIELD` | greenhouse | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `greenhouse.EXT_A.residencyRegions.FIELD` | greenhouse | EXT_A | residencyRegions | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `greenhouse.EXT_A.residencyRequirement.FIELD` | greenhouse | EXT_A | residencyRequirement | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `greenhouse.EXT_A.responsibilities.FIELD` | greenhouse | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `greenhouse.EXT_A.salaryMax.FIELD` | greenhouse | EXT_A | salaryMax | FIELD | RT | real |  |
-| `greenhouse.EXT_A.salaryMin.FIELD` | greenhouse | EXT_A | salaryMin | FIELD | RT | real |  |
-| `greenhouse.EXT_A.salaryText.FIELD` | greenhouse | EXT_A | salaryText | FIELD | RT | real |  |
-| `greenhouse.EXT_A.seniority.FIELD` | greenhouse | EXT_A | seniority | FIELD | RT | real |  |
-| `greenhouse.EXT_A.seniorityLabel.FIELD` | greenhouse | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `greenhouse.EXT_A.source.FIELD` | greenhouse | EXT_A | source | FIELD | RT | real |  |
-| `greenhouse.EXT_A.sourceType.FIELD` | greenhouse | EXT_A | sourceType | FIELD | RT | real |  |
-| `greenhouse.EXT_A.timeZoneRequirements.FIELD` | greenhouse | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `greenhouse.EXT_A.title.FIELD` | greenhouse | EXT_A | title | FIELD | RT | real |  |
-| `greenhouse.EXT_A.visaSponsorship.FIELD` | greenhouse | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `greenhouse.EXT_A.workArrangements.FIELD` | greenhouse | EXT_A | workArrangements | FIELD | RT | real |  |
-| `greenhouse.EXT_A.workAuthorizationRegions.FIELD` | greenhouse | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `greenhouse.EXT_A.workAuthorizationRequirement.FIELD` | greenhouse | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `lever.API.additionalNotes.FIELD` | lever | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.API.applicationUrl.FIELD` | lever | API | applicationUrl | FIELD | RT | real |  |
-| `lever.API.atsPlatform.FIELD` | lever | API | atsPlatform | FIELD | RT | real |  |
-| `lever.API.atsRequisitionId.FIELD` | lever | API | atsRequisitionId | FIELD | RT | real |  |
-| `lever.API.benefits.FIELD` | lever | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.API.bonus.FIELD` | lever | API | bonus | FIELD | RT | real |  |
-| `lever.API.canonicalUrl.FIELD` | lever | API | canonicalUrl | FIELD | RT | real |  |
-| `lever.API.closingDate.FIELD` | lever | API | closingDate | FIELD | RT | real |  |
-| `lever.API.companyId.FIELD` | lever | API | companyId | FIELD | RT | real |  |
-| `lever.API.compensationBasis.FIELD` | lever | API | compensationBasis | FIELD | RT | real |  |
-| `lever.API.compensationNotes.FIELD` | lever | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.API.compensationTiers.FIELD` | lever | API | compensationTiers | FIELD | RT | real |  |
-| `lever.API.currency.FIELD` | lever | API | currency | FIELD | RT | real |  |
-| `lever.API.department.FIELD` | lever | API | department | FIELD | RT | real |  |
-| `lever.API.employerOfRecordRegions.FIELD` | lever | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `lever.API.employmentType.FIELD` | lever | API | employmentType | FIELD | RT | real |  |
-| `lever.API.equity.FIELD` | lever | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `lever.API.externalListingId.FIELD` | lever | API | externalListingId | FIELD | RT | real |  |
-| `lever.API.jobDescription.FIELD` | lever | API | jobDescription | FIELD | RT | real |  |
-| `lever.API.location.FIELD` | lever | API | location | FIELD | RT | real |  |
-| `lever.API.postingDate.FIELD` | lever | API | postingDate | FIELD | RT | real |  |
-| `lever.API.relocationSupport.FIELD` | lever | API | relocationSupport | FIELD | DEF | real | ROLE_RELOCATION_OFFER → WP6: '• Relocation assistance' in the role's benefits is not read as relocation support. |
-| `lever.API.remoteStatus.FIELD` | lever | API | remoteStatus | FIELD | RT | real |  |
-| `lever.API.requirements.FIELD` | lever | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.API.residencyExclusions.FIELD` | lever | API | residencyExclusions | FIELD | RT | real |  |
-| `lever.API.residencyRegions.FIELD` | lever | API | residencyRegions | FIELD | RT | real |  |
-| `lever.API.residencyRequirement.FIELD` | lever | API | residencyRequirement | FIELD | RT | real |  |
-| `lever.API.responsibilities.FIELD` | lever | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.API.salaryMax.FIELD` | lever | API | salaryMax | FIELD | RT | real |  |
-| `lever.API.salaryMin.FIELD` | lever | API | salaryMin | FIELD | RT | real |  |
-| `lever.API.salaryText.FIELD` | lever | API | salaryText | FIELD | RT | real |  |
-| `lever.API.seniority.FIELD` | lever | API | seniority | FIELD | RT | real |  |
-| `lever.API.seniorityLabel.FIELD` | lever | API | seniorityLabel | FIELD | RT | real |  |
-| `lever.API.source.FIELD` | lever | API | source | FIELD | RT | real |  |
-| `lever.API.sourceType.FIELD` | lever | API | sourceType | FIELD | RT | real |  |
-| `lever.API.timeZoneRequirements.FIELD` | lever | API | timeZoneRequirements | FIELD | RT | real |  |
-| `lever.API.title.FIELD` | lever | API | title | FIELD | RT | real |  |
-| `lever.API.visaSponsorship.FIELD` | lever | API | visaSponsorship | FIELD | RT | real |  |
-| `lever.API.workArrangements.FIELD` | lever | API | workArrangements | FIELD | RT | real |  |
-| `lever.API.workAuthorizationRegions.FIELD` | lever | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `lever.API.workAuthorizationRequirement.FIELD` | lever | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `lever.EXT_A.additionalNotes.FIELD` | lever | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.EXT_A.applicationUrl.FIELD` | lever | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `lever.EXT_A.atsPlatform.FIELD` | lever | EXT_A | atsPlatform | FIELD | DEF | real | W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → UNASSIGNED (proposed WP4): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
-| `lever.EXT_A.atsRequisitionId.FIELD` | lever | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `lever.EXT_A.benefits.FIELD` | lever | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.EXT_A.bonus.FIELD` | lever | EXT_A | bonus | FIELD | RT | real |  |
-| `lever.EXT_A.canonicalUrl.FIELD` | lever | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `lever.EXT_A.closingDate.FIELD` | lever | EXT_A | closingDate | FIELD | RT | real |  |
-| `lever.EXT_A.companyId.FIELD` | lever | EXT_A | companyId | FIELD | RT | real |  |
-| `lever.EXT_A.compensationBasis.FIELD` | lever | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `lever.EXT_A.compensationNotes.FIELD` | lever | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.EXT_A.compensationTiers.FIELD` | lever | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `lever.EXT_A.currency.FIELD` | lever | EXT_A | currency | FIELD | RT | real |  |
-| `lever.EXT_A.department.FIELD` | lever | EXT_A | department | FIELD | RT | real |  |
-| `lever.EXT_A.employerOfRecordRegions.FIELD` | lever | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `lever.EXT_A.employmentType.FIELD` | lever | EXT_A | employmentType | FIELD | RT | real |  |
-| `lever.EXT_A.equity.FIELD` | lever | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `lever.EXT_A.externalListingId.FIELD` | lever | EXT_A | externalListingId | FIELD | RT | real |  |
-| `lever.EXT_A.jobDescription.FIELD` | lever | EXT_A | jobDescription | FIELD | RT | real |  |
-| `lever.EXT_A.location.FIELD` | lever | EXT_A | location | FIELD | RT | real |  |
-| `lever.EXT_A.postingDate.FIELD` | lever | EXT_A | postingDate | FIELD | RT | real |  |
-| `lever.EXT_A.relocationSupport.FIELD` | lever | EXT_A | relocationSupport | FIELD | DEF | real | ROLE_RELOCATION_OFFER → WP6: '• Relocation assistance' in the role's benefits is not read as relocation support. |
-| `lever.EXT_A.remoteStatus.FIELD` | lever | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `lever.EXT_A.requirements.FIELD` | lever | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.EXT_A.residencyExclusions.FIELD` | lever | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `lever.EXT_A.residencyRegions.FIELD` | lever | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `lever.EXT_A.residencyRequirement.FIELD` | lever | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `lever.EXT_A.responsibilities.FIELD` | lever | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `lever.EXT_A.salaryMax.FIELD` | lever | EXT_A | salaryMax | FIELD | RT | real |  |
-| `lever.EXT_A.salaryMin.FIELD` | lever | EXT_A | salaryMin | FIELD | RT | real |  |
-| `lever.EXT_A.salaryText.FIELD` | lever | EXT_A | salaryText | FIELD | RT | real |  |
-| `lever.EXT_A.seniority.FIELD` | lever | EXT_A | seniority | FIELD | RT | real |  |
-| `lever.EXT_A.seniorityLabel.FIELD` | lever | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `lever.EXT_A.source.FIELD` | lever | EXT_A | source | FIELD | RT | real |  |
-| `lever.EXT_A.sourceType.FIELD` | lever | EXT_A | sourceType | FIELD | RT | real |  |
-| `lever.EXT_A.timeZoneRequirements.FIELD` | lever | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `lever.EXT_A.title.FIELD` | lever | EXT_A | title | FIELD | RT | real |  |
-| `lever.EXT_A.visaSponsorship.FIELD` | lever | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `lever.EXT_A.workArrangements.FIELD` | lever | EXT_A | workArrangements | FIELD | RT | real |  |
-| `lever.EXT_A.workAuthorizationRegions.FIELD` | lever | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `lever.EXT_A.workAuthorizationRequirement.FIELD` | lever | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `ashby.API.additionalNotes.FIELD` | ashby | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.API.applicationUrl.FIELD` | ashby | API | applicationUrl | FIELD | RT | real |  |
-| `ashby.API.atsPlatform.FIELD` | ashby | API | atsPlatform | FIELD | RT | real |  |
-| `ashby.API.atsRequisitionId.FIELD` | ashby | API | atsRequisitionId | FIELD | RT | real |  |
-| `ashby.API.benefits.FIELD` | ashby | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.API.bonus.FIELD` | ashby | API | bonus | FIELD | RT | real |  |
-| `ashby.API.canonicalUrl.FIELD` | ashby | API | canonicalUrl | FIELD | RT | real |  |
-| `ashby.API.closingDate.FIELD` | ashby | API | closingDate | FIELD | RT | real |  |
-| `ashby.API.companyId.FIELD` | ashby | API | companyId | FIELD | RT | real |  |
-| `ashby.API.compensationBasis.FIELD` | ashby | API | compensationBasis | FIELD | RT | real |  |
-| `ashby.API.compensationNotes.FIELD` | ashby | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.API.compensationTiers.FIELD` | ashby | API | compensationTiers | FIELD | DEF | real | W2-F1 (new WP2 finding: Ashby multi-tier compensation) → UNASSIGNED (proposed WP6): Ashby publishes five regional Salary tiers (AUD, SGD, JPY, KRW, PHP); the adapter keeps multi-tier compensation only as source data, so no tiers or tier salary text are normalized (Core TDD v1.24 §51: regional tiers become the salary text and tiers). |
-| `ashby.API.currency.FIELD` | ashby | API | currency | FIELD | RT | real |  |
-| `ashby.API.department.FIELD` | ashby | API | department | FIELD | RT | real |  |
-| `ashby.API.employerOfRecordRegions.FIELD` | ashby | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `ashby.API.employmentType.FIELD` | ashby | API | employmentType | FIELD | RT | real |  |
-| `ashby.API.equity.FIELD` | ashby | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `ashby.API.externalListingId.FIELD` | ashby | API | externalListingId | FIELD | RT | real |  |
-| `ashby.API.jobDescription.FIELD` | ashby | API | jobDescription | FIELD | RT | real |  |
-| `ashby.API.location.FIELD` | ashby | API | location | FIELD | RT | real |  |
-| `ashby.API.postingDate.FIELD` | ashby | API | postingDate | FIELD | RT | real |  |
-| `ashby.API.relocationSupport.FIELD` | ashby | API | relocationSupport | FIELD | RT | real |  |
-| `ashby.API.remoteStatus.FIELD` | ashby | API | remoteStatus | FIELD | RT | real |  |
-| `ashby.API.requirements.FIELD` | ashby | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.API.residencyExclusions.FIELD` | ashby | API | residencyExclusions | FIELD | RT | real |  |
-| `ashby.API.residencyRegions.FIELD` | ashby | API | residencyRegions | FIELD | RT | real |  |
-| `ashby.API.residencyRequirement.FIELD` | ashby | API | residencyRequirement | FIELD | RT | real |  |
-| `ashby.API.responsibilities.FIELD` | ashby | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.API.salaryMax.FIELD` | ashby | API | salaryMax | FIELD | RT | real |  |
-| `ashby.API.salaryMin.FIELD` | ashby | API | salaryMin | FIELD | RT | real |  |
-| `ashby.API.salaryText.FIELD` | ashby | API | salaryText | FIELD | DEF | real | W2-F1 (new WP2 finding: Ashby multi-tier compensation) → UNASSIGNED (proposed WP6): Ashby publishes five regional Salary tiers (AUD, SGD, JPY, KRW, PHP); the adapter keeps multi-tier compensation only as source data, so no tiers or tier salary text are normalized (Core TDD v1.24 §51: regional tiers become the salary text and tiers). |
-| `ashby.API.seniority.FIELD` | ashby | API | seniority | FIELD | RT | real |  |
-| `ashby.API.seniorityLabel.FIELD` | ashby | API | seniorityLabel | FIELD | RT | real |  |
-| `ashby.API.source.FIELD` | ashby | API | source | FIELD | RT | real |  |
-| `ashby.API.sourceType.FIELD` | ashby | API | sourceType | FIELD | RT | real |  |
-| `ashby.API.timeZoneRequirements.FIELD` | ashby | API | timeZoneRequirements | FIELD | RT | real |  |
-| `ashby.API.title.FIELD` | ashby | API | title | FIELD | RT | real |  |
-| `ashby.API.visaSponsorship.FIELD` | ashby | API | visaSponsorship | FIELD | RT | real |  |
-| `ashby.API.workArrangements.FIELD` | ashby | API | workArrangements | FIELD | RT | real |  |
-| `ashby.API.workAuthorizationRegions.FIELD` | ashby | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `ashby.API.workAuthorizationRequirement.FIELD` | ashby | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `ashby.EXT_A.additionalNotes.FIELD` | ashby | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.EXT_A.applicationUrl.FIELD` | ashby | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `ashby.EXT_A.atsPlatform.FIELD` | ashby | EXT_A | atsPlatform | FIELD | DEF | real | W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → UNASSIGNED (proposed WP4): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
-| `ashby.EXT_A.atsRequisitionId.FIELD` | ashby | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `ashby.EXT_A.benefits.FIELD` | ashby | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.EXT_A.bonus.FIELD` | ashby | EXT_A | bonus | FIELD | RT | real |  |
-| `ashby.EXT_A.canonicalUrl.FIELD` | ashby | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `ashby.EXT_A.closingDate.FIELD` | ashby | EXT_A | closingDate | FIELD | RT | real |  |
-| `ashby.EXT_A.companyId.FIELD` | ashby | EXT_A | companyId | FIELD | RT | real |  |
-| `ashby.EXT_A.compensationBasis.FIELD` | ashby | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `ashby.EXT_A.compensationNotes.FIELD` | ashby | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.EXT_A.compensationTiers.FIELD` | ashby | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `ashby.EXT_A.currency.FIELD` | ashby | EXT_A | currency | FIELD | RT | real |  |
-| `ashby.EXT_A.department.FIELD` | ashby | EXT_A | department | FIELD | RT | real |  |
-| `ashby.EXT_A.employerOfRecordRegions.FIELD` | ashby | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `ashby.EXT_A.employmentType.FIELD` | ashby | EXT_A | employmentType | FIELD | RT | real |  |
-| `ashby.EXT_A.equity.FIELD` | ashby | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `ashby.EXT_A.externalListingId.FIELD` | ashby | EXT_A | externalListingId | FIELD | RT | real |  |
-| `ashby.EXT_A.jobDescription.FIELD` | ashby | EXT_A | jobDescription | FIELD | RT | real |  |
-| `ashby.EXT_A.location.FIELD` | ashby | EXT_A | location | FIELD | RT | real |  |
-| `ashby.EXT_A.postingDate.FIELD` | ashby | EXT_A | postingDate | FIELD | RT | real |  |
-| `ashby.EXT_A.relocationSupport.FIELD` | ashby | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `ashby.EXT_A.remoteStatus.FIELD` | ashby | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `ashby.EXT_A.requirements.FIELD` | ashby | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.EXT_A.residencyExclusions.FIELD` | ashby | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `ashby.EXT_A.residencyRegions.FIELD` | ashby | EXT_A | residencyRegions | FIELD | DEF | real | S4 (D4) → WP6: Approved D4 country-name residency for a list of remote countries is not produced. |
-| `ashby.EXT_A.residencyRequirement.FIELD` | ashby | EXT_A | residencyRequirement | FIELD | DEF | real | S4 (D4) → WP6: Approved D4 country-name residency for a list of remote countries is not produced. |
-| `ashby.EXT_A.responsibilities.FIELD` | ashby | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `ashby.EXT_A.salaryMax.FIELD` | ashby | EXT_A | salaryMax | FIELD | RT | real |  |
-| `ashby.EXT_A.salaryMin.FIELD` | ashby | EXT_A | salaryMin | FIELD | RT | real |  |
-| `ashby.EXT_A.salaryText.FIELD` | ashby | EXT_A | salaryText | FIELD | RT | real |  |
-| `ashby.EXT_A.seniority.FIELD` | ashby | EXT_A | seniority | FIELD | RT | real |  |
-| `ashby.EXT_A.seniorityLabel.FIELD` | ashby | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `ashby.EXT_A.source.FIELD` | ashby | EXT_A | source | FIELD | RT | real |  |
-| `ashby.EXT_A.sourceType.FIELD` | ashby | EXT_A | sourceType | FIELD | RT | real |  |
-| `ashby.EXT_A.timeZoneRequirements.FIELD` | ashby | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `ashby.EXT_A.title.FIELD` | ashby | EXT_A | title | FIELD | RT | real |  |
-| `ashby.EXT_A.visaSponsorship.FIELD` | ashby | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `ashby.EXT_A.workArrangements.FIELD` | ashby | EXT_A | workArrangements | FIELD | RT | real |  |
-| `ashby.EXT_A.workAuthorizationRegions.FIELD` | ashby | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `ashby.EXT_A.workAuthorizationRequirement.FIELD` | ashby | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `smartrecruiters.API.additionalNotes.FIELD` | smartrecruiters | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.API.applicationUrl.FIELD` | smartrecruiters | API | applicationUrl | FIELD | RT | real |  |
-| `smartrecruiters.API.atsPlatform.FIELD` | smartrecruiters | API | atsPlatform | FIELD | RT | real |  |
-| `smartrecruiters.API.atsRequisitionId.FIELD` | smartrecruiters | API | atsRequisitionId | FIELD | RT | real |  |
-| `smartrecruiters.API.benefits.FIELD` | smartrecruiters | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.API.bonus.FIELD` | smartrecruiters | API | bonus | FIELD | RT | real |  |
-| `smartrecruiters.API.canonicalUrl.FIELD` | smartrecruiters | API | canonicalUrl | FIELD | RT | real |  |
-| `smartrecruiters.API.closingDate.FIELD` | smartrecruiters | API | closingDate | FIELD | RT | real |  |
-| `smartrecruiters.API.companyId.FIELD` | smartrecruiters | API | companyId | FIELD | RT | real |  |
-| `smartrecruiters.API.compensationBasis.FIELD` | smartrecruiters | API | compensationBasis | FIELD | RT | real |  |
-| `smartrecruiters.API.compensationNotes.FIELD` | smartrecruiters | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.API.compensationTiers.FIELD` | smartrecruiters | API | compensationTiers | FIELD | RT | real |  |
-| `smartrecruiters.API.currency.FIELD` | smartrecruiters | API | currency | FIELD | RT | real |  |
-| `smartrecruiters.API.department.FIELD` | smartrecruiters | API | department | FIELD | RT | real |  |
-| `smartrecruiters.API.employerOfRecordRegions.FIELD` | smartrecruiters | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `smartrecruiters.API.employmentType.FIELD` | smartrecruiters | API | employmentType | FIELD | RT | real |  |
-| `smartrecruiters.API.equity.FIELD` | smartrecruiters | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `smartrecruiters.API.externalListingId.FIELD` | smartrecruiters | API | externalListingId | FIELD | RT | real |  |
-| `smartrecruiters.API.jobDescription.FIELD` | smartrecruiters | API | jobDescription | FIELD | RT | real |  |
-| `smartrecruiters.API.location.FIELD` | smartrecruiters | API | location | FIELD | RT | real |  |
-| `smartrecruiters.API.postingDate.FIELD` | smartrecruiters | API | postingDate | FIELD | RT | real |  |
-| `smartrecruiters.API.relocationSupport.FIELD` | smartrecruiters | API | relocationSupport | FIELD | RT | real |  |
-| `smartrecruiters.API.remoteStatus.FIELD` | smartrecruiters | API | remoteStatus | FIELD | RT | real |  |
-| `smartrecruiters.API.requirements.FIELD` | smartrecruiters | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.API.residencyExclusions.FIELD` | smartrecruiters | API | residencyExclusions | FIELD | RT | real |  |
-| `smartrecruiters.API.residencyRegions.FIELD` | smartrecruiters | API | residencyRegions | FIELD | RT | real |  |
-| `smartrecruiters.API.residencyRequirement.FIELD` | smartrecruiters | API | residencyRequirement | FIELD | RT | real |  |
-| `smartrecruiters.API.responsibilities.FIELD` | smartrecruiters | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.API.salaryMax.FIELD` | smartrecruiters | API | salaryMax | FIELD | RT | real |  |
-| `smartrecruiters.API.salaryMin.FIELD` | smartrecruiters | API | salaryMin | FIELD | RT | real |  |
-| `smartrecruiters.API.salaryText.FIELD` | smartrecruiters | API | salaryText | FIELD | RT | real |  |
-| `smartrecruiters.API.seniority.FIELD` | smartrecruiters | API | seniority | FIELD | RT | real |  |
-| `smartrecruiters.API.seniorityLabel.FIELD` | smartrecruiters | API | seniorityLabel | FIELD | RT | real |  |
-| `smartrecruiters.API.source.FIELD` | smartrecruiters | API | source | FIELD | RT | real |  |
-| `smartrecruiters.API.sourceType.FIELD` | smartrecruiters | API | sourceType | FIELD | RT | real |  |
-| `smartrecruiters.API.timeZoneRequirements.FIELD` | smartrecruiters | API | timeZoneRequirements | FIELD | RT | real |  |
-| `smartrecruiters.API.title.FIELD` | smartrecruiters | API | title | FIELD | RT | real |  |
-| `smartrecruiters.API.visaSponsorship.FIELD` | smartrecruiters | API | visaSponsorship | FIELD | DEF | real | S9 (D3) → WP6: 'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read. |
-| `smartrecruiters.API.workArrangements.FIELD` | smartrecruiters | API | workArrangements | FIELD | RT | real |  |
-| `smartrecruiters.API.workAuthorizationRegions.FIELD` | smartrecruiters | API | workAuthorizationRegions | FIELD | DEF | real | S9 (D3) → WP6: 'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read. |
-| `smartrecruiters.API.workAuthorizationRequirement.FIELD` | smartrecruiters | API | workAuthorizationRequirement | FIELD | DEF | real | S9 (D3) → WP6: 'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read. |
-| `smartrecruiters.EXT_A.additionalNotes.FIELD` | smartrecruiters | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.EXT_A.applicationUrl.FIELD` | smartrecruiters | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.atsPlatform.FIELD` | smartrecruiters | EXT_A | atsPlatform | FIELD | DEF | real | W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → UNASSIGNED (proposed WP4): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
-| `smartrecruiters.EXT_A.atsRequisitionId.FIELD` | smartrecruiters | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.benefits.FIELD` | smartrecruiters | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.EXT_A.bonus.FIELD` | smartrecruiters | EXT_A | bonus | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.canonicalUrl.FIELD` | smartrecruiters | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.closingDate.FIELD` | smartrecruiters | EXT_A | closingDate | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.companyId.FIELD` | smartrecruiters | EXT_A | companyId | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.compensationBasis.FIELD` | smartrecruiters | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.compensationNotes.FIELD` | smartrecruiters | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.EXT_A.compensationTiers.FIELD` | smartrecruiters | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.currency.FIELD` | smartrecruiters | EXT_A | currency | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.department.FIELD` | smartrecruiters | EXT_A | department | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.employerOfRecordRegions.FIELD` | smartrecruiters | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.employmentType.FIELD` | smartrecruiters | EXT_A | employmentType | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.equity.FIELD` | smartrecruiters | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `smartrecruiters.EXT_A.externalListingId.FIELD` | smartrecruiters | EXT_A | externalListingId | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.jobDescription.FIELD` | smartrecruiters | EXT_A | jobDescription | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.location.FIELD` | smartrecruiters | EXT_A | location | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.postingDate.FIELD` | smartrecruiters | EXT_A | postingDate | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.relocationSupport.FIELD` | smartrecruiters | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.remoteStatus.FIELD` | smartrecruiters | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.requirements.FIELD` | smartrecruiters | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.EXT_A.residencyExclusions.FIELD` | smartrecruiters | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.residencyRegions.FIELD` | smartrecruiters | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.residencyRequirement.FIELD` | smartrecruiters | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.responsibilities.FIELD` | smartrecruiters | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `smartrecruiters.EXT_A.salaryMax.FIELD` | smartrecruiters | EXT_A | salaryMax | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.salaryMin.FIELD` | smartrecruiters | EXT_A | salaryMin | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.salaryText.FIELD` | smartrecruiters | EXT_A | salaryText | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.seniority.FIELD` | smartrecruiters | EXT_A | seniority | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.seniorityLabel.FIELD` | smartrecruiters | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.source.FIELD` | smartrecruiters | EXT_A | source | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.sourceType.FIELD` | smartrecruiters | EXT_A | sourceType | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.timeZoneRequirements.FIELD` | smartrecruiters | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.title.FIELD` | smartrecruiters | EXT_A | title | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.visaSponsorship.FIELD` | smartrecruiters | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.workArrangements.FIELD` | smartrecruiters | EXT_A | workArrangements | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.workAuthorizationRegions.FIELD` | smartrecruiters | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `smartrecruiters.EXT_A.workAuthorizationRequirement.FIELD` | smartrecruiters | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `workday.PUBLIC.additionalNotes.FIELD` | workday | PUBLIC | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.PUBLIC.applicationUrl.FIELD` | workday | PUBLIC | applicationUrl | FIELD | RT | real |  |
-| `workday.PUBLIC.atsPlatform.FIELD` | workday | PUBLIC | atsPlatform | FIELD | RT | real |  |
-| `workday.PUBLIC.atsRequisitionId.FIELD` | workday | PUBLIC | atsRequisitionId | FIELD | RT | real |  |
-| `workday.PUBLIC.benefits.FIELD` | workday | PUBLIC | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.PUBLIC.bonus.FIELD` | workday | PUBLIC | bonus | FIELD | RT | real |  |
-| `workday.PUBLIC.canonicalUrl.FIELD` | workday | PUBLIC | canonicalUrl | FIELD | RT | real |  |
-| `workday.PUBLIC.closingDate.FIELD` | workday | PUBLIC | closingDate | FIELD | DEF | real | W2-F6 (holding-branch review finding: stated deadline) → UNASSIGNED (proposed WP3): 'The application deadline … is the same as the posting end date stated as below: 11/30/2026' is not read as the closing date. |
-| `workday.PUBLIC.companyId.FIELD` | workday | PUBLIC | companyId | FIELD | RT | real |  |
-| `workday.PUBLIC.compensationBasis.FIELD` | workday | PUBLIC | compensationBasis | FIELD | DEF | real | S8 (D1) → WP6: Base salary tiers ('base pay range', 'base salary and variable commission') leave compensationBasis Unknown. |
-| `workday.PUBLIC.compensationNotes.FIELD` | workday | PUBLIC | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.PUBLIC.compensationTiers.FIELD` | workday | PUBLIC | compensationTiers | FIELD | RT | real |  |
-| `workday.PUBLIC.currency.FIELD` | workday | PUBLIC | currency | FIELD | RT | real |  |
-| `workday.PUBLIC.department.FIELD` | workday | PUBLIC | department | FIELD | RT | real |  |
-| `workday.PUBLIC.employerOfRecordRegions.FIELD` | workday | PUBLIC | employerOfRecordRegions | FIELD | RT | real |  |
-| `workday.PUBLIC.employmentType.FIELD` | workday | PUBLIC | employmentType | FIELD | RT | real |  |
-| `workday.PUBLIC.equity.FIELD` | workday | PUBLIC | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `workday.PUBLIC.externalListingId.FIELD` | workday | PUBLIC | externalListingId | FIELD | RT | real |  |
-| `workday.PUBLIC.jobDescription.FIELD` | workday | PUBLIC | jobDescription | FIELD | RT | real |  |
-| `workday.PUBLIC.location.FIELD` | workday | PUBLIC | location | FIELD | RT | real |  |
-| `workday.PUBLIC.postingDate.FIELD` | workday | PUBLIC | postingDate | FIELD | RT | real |  |
-| `workday.PUBLIC.relocationSupport.FIELD` | workday | PUBLIC | relocationSupport | FIELD | RT | real |  |
-| `workday.PUBLIC.remoteStatus.FIELD` | workday | PUBLIC | remoteStatus | FIELD | RT | real |  |
-| `workday.PUBLIC.requirements.FIELD` | workday | PUBLIC | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.PUBLIC.residencyExclusions.FIELD` | workday | PUBLIC | residencyExclusions | FIELD | RT | real |  |
-| `workday.PUBLIC.residencyRegions.FIELD` | workday | PUBLIC | residencyRegions | FIELD | RT | real |  |
-| `workday.PUBLIC.residencyRequirement.FIELD` | workday | PUBLIC | residencyRequirement | FIELD | RT | real |  |
-| `workday.PUBLIC.responsibilities.FIELD` | workday | PUBLIC | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.PUBLIC.salaryMax.FIELD` | workday | PUBLIC | salaryMax | FIELD | RT | real |  |
-| `workday.PUBLIC.salaryMin.FIELD` | workday | PUBLIC | salaryMin | FIELD | RT | real |  |
-| `workday.PUBLIC.salaryText.FIELD` | workday | PUBLIC | salaryText | FIELD | RT | real |  |
-| `workday.PUBLIC.seniority.FIELD` | workday | PUBLIC | seniority | FIELD | RT | real |  |
-| `workday.PUBLIC.seniorityLabel.FIELD` | workday | PUBLIC | seniorityLabel | FIELD | RT | real |  |
-| `workday.PUBLIC.source.FIELD` | workday | PUBLIC | source | FIELD | RT | real |  |
-| `workday.PUBLIC.sourceType.FIELD` | workday | PUBLIC | sourceType | FIELD | RT | real |  |
-| `workday.PUBLIC.timeZoneRequirements.FIELD` | workday | PUBLIC | timeZoneRequirements | FIELD | RT | real |  |
-| `workday.PUBLIC.title.FIELD` | workday | PUBLIC | title | FIELD | RT | real |  |
-| `workday.PUBLIC.visaSponsorship.FIELD` | workday | PUBLIC | visaSponsorship | FIELD | RT | real |  |
-| `workday.PUBLIC.workArrangements.FIELD` | workday | PUBLIC | workArrangements | FIELD | RT | real |  |
-| `workday.PUBLIC.workAuthorizationRegions.FIELD` | workday | PUBLIC | workAuthorizationRegions | FIELD | RT | real |  |
-| `workday.PUBLIC.workAuthorizationRequirement.FIELD` | workday | PUBLIC | workAuthorizationRequirement | FIELD | RT | real |  |
-| `workday.EXT_A.additionalNotes.FIELD` | workday | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.EXT_A.applicationUrl.FIELD` | workday | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `workday.EXT_A.atsPlatform.FIELD` | workday | EXT_A | atsPlatform | FIELD | DEF | real | W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → UNASSIGNED (proposed WP4): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
-| `workday.EXT_A.atsRequisitionId.FIELD` | workday | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `workday.EXT_A.benefits.FIELD` | workday | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.EXT_A.bonus.FIELD` | workday | EXT_A | bonus | FIELD | RT | real |  |
-| `workday.EXT_A.canonicalUrl.FIELD` | workday | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `workday.EXT_A.closingDate.FIELD` | workday | EXT_A | closingDate | FIELD | RT | real |  |
-| `workday.EXT_A.companyId.FIELD` | workday | EXT_A | companyId | FIELD | RT | real |  |
-| `workday.EXT_A.compensationBasis.FIELD` | workday | EXT_A | compensationBasis | FIELD | DEF | real | S8 (D1) → WP6: Base salary tiers ('base pay range', 'base salary and variable commission') leave compensationBasis Unknown. |
-| `workday.EXT_A.compensationNotes.FIELD` | workday | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.EXT_A.compensationTiers.FIELD` | workday | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `workday.EXT_A.currency.FIELD` | workday | EXT_A | currency | FIELD | RT | real |  |
-| `workday.EXT_A.department.FIELD` | workday | EXT_A | department | FIELD | DEF | real | W2-F3 (new WP2 finding: explicit team statement) → UNASSIGNED (proposed WP3): An explicit statement of the team the role joins is not read ('to join our rapidly growing global Customer Success team'; 'As a member of the CSM Team'). Department is compatibility-only and not user-facing. |
-| `workday.EXT_A.employerOfRecordRegions.FIELD` | workday | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `workday.EXT_A.employmentType.FIELD` | workday | EXT_A | employmentType | FIELD | RT | real |  |
-| `workday.EXT_A.equity.FIELD` | workday | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `workday.EXT_A.externalListingId.FIELD` | workday | EXT_A | externalListingId | FIELD | RT | real |  |
-| `workday.EXT_A.jobDescription.FIELD` | workday | EXT_A | jobDescription | FIELD | RT | real |  |
-| `workday.EXT_A.location.FIELD` | workday | EXT_A | location | FIELD | RT | real |  |
-| `workday.EXT_A.postingDate.FIELD` | workday | EXT_A | postingDate | FIELD | RT | real |  |
-| `workday.EXT_A.relocationSupport.FIELD` | workday | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `workday.EXT_A.remoteStatus.FIELD` | workday | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `workday.EXT_A.requirements.FIELD` | workday | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.EXT_A.residencyExclusions.FIELD` | workday | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `workday.EXT_A.residencyRegions.FIELD` | workday | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `workday.EXT_A.residencyRequirement.FIELD` | workday | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `workday.EXT_A.responsibilities.FIELD` | workday | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workday.EXT_A.salaryMax.FIELD` | workday | EXT_A | salaryMax | FIELD | RT | real |  |
-| `workday.EXT_A.salaryMin.FIELD` | workday | EXT_A | salaryMin | FIELD | RT | real |  |
-| `workday.EXT_A.salaryText.FIELD` | workday | EXT_A | salaryText | FIELD | RT | real |  |
-| `workday.EXT_A.seniority.FIELD` | workday | EXT_A | seniority | FIELD | RT | real |  |
-| `workday.EXT_A.seniorityLabel.FIELD` | workday | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `workday.EXT_A.source.FIELD` | workday | EXT_A | source | FIELD | RT | real |  |
-| `workday.EXT_A.sourceType.FIELD` | workday | EXT_A | sourceType | FIELD | RT | real |  |
-| `workday.EXT_A.timeZoneRequirements.FIELD` | workday | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `workday.EXT_A.title.FIELD` | workday | EXT_A | title | FIELD | RT | real |  |
-| `workday.EXT_A.visaSponsorship.FIELD` | workday | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `workday.EXT_A.workArrangements.FIELD` | workday | EXT_A | workArrangements | FIELD | RT | real |  |
-| `workday.EXT_A.workAuthorizationRegions.FIELD` | workday | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `workday.EXT_A.workAuthorizationRequirement.FIELD` | workday | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `workable.API.additionalNotes.FIELD` | workable | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.API.applicationUrl.FIELD` | workable | API | applicationUrl | FIELD | RT | real |  |
-| `workable.API.atsPlatform.FIELD` | workable | API | atsPlatform | FIELD | RT | real |  |
-| `workable.API.atsRequisitionId.FIELD` | workable | API | atsRequisitionId | FIELD | RT | real |  |
-| `workable.API.benefits.FIELD` | workable | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.API.bonus.FIELD` | workable | API | bonus | FIELD | RT | real |  |
-| `workable.API.canonicalUrl.FIELD` | workable | API | canonicalUrl | FIELD | RT | real |  |
-| `workable.API.closingDate.FIELD` | workable | API | closingDate | FIELD | RT | real |  |
-| `workable.API.companyId.FIELD` | workable | API | companyId | FIELD | RT | real |  |
-| `workable.API.compensationBasis.FIELD` | workable | API | compensationBasis | FIELD | RT | real |  |
-| `workable.API.compensationNotes.FIELD` | workable | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.API.compensationTiers.FIELD` | workable | API | compensationTiers | FIELD | RT | real |  |
-| `workable.API.currency.FIELD` | workable | API | currency | FIELD | RT | real |  |
-| `workable.API.department.FIELD` | workable | API | department | FIELD | RT | real |  |
-| `workable.API.employerOfRecordRegions.FIELD` | workable | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `workable.API.employmentType.FIELD` | workable | API | employmentType | FIELD | RT | real |  |
-| `workable.API.equity.FIELD` | workable | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `workable.API.externalListingId.FIELD` | workable | API | externalListingId | FIELD | RT | real |  |
-| `workable.API.jobDescription.FIELD` | workable | API | jobDescription | FIELD | RT | real |  |
-| `workable.API.location.FIELD` | workable | API | location | FIELD | RT | real |  |
-| `workable.API.postingDate.FIELD` | workable | API | postingDate | FIELD | RT | real |  |
-| `workable.API.relocationSupport.FIELD` | workable | API | relocationSupport | FIELD | RT | real |  |
-| `workable.API.remoteStatus.FIELD` | workable | API | remoteStatus | FIELD | RT | real |  |
-| `workable.API.requirements.FIELD` | workable | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.API.residencyExclusions.FIELD` | workable | API | residencyExclusions | FIELD | RT | real |  |
-| `workable.API.residencyRegions.FIELD` | workable | API | residencyRegions | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `workable.API.residencyRequirement.FIELD` | workable | API | residencyRequirement | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `workable.API.responsibilities.FIELD` | workable | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.API.salaryMax.FIELD` | workable | API | salaryMax | FIELD | RT | real |  |
-| `workable.API.salaryMin.FIELD` | workable | API | salaryMin | FIELD | RT | real |  |
-| `workable.API.salaryText.FIELD` | workable | API | salaryText | FIELD | RT | real |  |
-| `workable.API.seniority.FIELD` | workable | API | seniority | FIELD | RT | real |  |
-| `workable.API.seniorityLabel.FIELD` | workable | API | seniorityLabel | FIELD | RT | real |  |
-| `workable.API.source.FIELD` | workable | API | source | FIELD | RT | real |  |
-| `workable.API.sourceType.FIELD` | workable | API | sourceType | FIELD | RT | real |  |
-| `workable.API.timeZoneRequirements.FIELD` | workable | API | timeZoneRequirements | FIELD | RT | real |  |
-| `workable.API.title.FIELD` | workable | API | title | FIELD | RT | real |  |
-| `workable.API.visaSponsorship.FIELD` | workable | API | visaSponsorship | FIELD | RT | real |  |
-| `workable.API.workArrangements.FIELD` | workable | API | workArrangements | FIELD | RT | real |  |
-| `workable.API.workAuthorizationRegions.FIELD` | workable | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `workable.API.workAuthorizationRequirement.FIELD` | workable | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `workable.EXT_A.additionalNotes.FIELD` | workable | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.EXT_A.applicationUrl.FIELD` | workable | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `workable.EXT_A.atsPlatform.FIELD` | workable | EXT_A | atsPlatform | FIELD | RT | real |  |
-| `workable.EXT_A.atsRequisitionId.FIELD` | workable | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `workable.EXT_A.benefits.FIELD` | workable | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.EXT_A.bonus.FIELD` | workable | EXT_A | bonus | FIELD | RT | real |  |
-| `workable.EXT_A.canonicalUrl.FIELD` | workable | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `workable.EXT_A.closingDate.FIELD` | workable | EXT_A | closingDate | FIELD | RT | real |  |
-| `workable.EXT_A.companyId.FIELD` | workable | EXT_A | companyId | FIELD | RT | real |  |
-| `workable.EXT_A.compensationBasis.FIELD` | workable | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `workable.EXT_A.compensationNotes.FIELD` | workable | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.EXT_A.compensationTiers.FIELD` | workable | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `workable.EXT_A.currency.FIELD` | workable | EXT_A | currency | FIELD | RT | real |  |
-| `workable.EXT_A.department.FIELD` | workable | EXT_A | department | FIELD | RT | real |  |
-| `workable.EXT_A.employerOfRecordRegions.FIELD` | workable | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `workable.EXT_A.employmentType.FIELD` | workable | EXT_A | employmentType | FIELD | RT | real |  |
-| `workable.EXT_A.equity.FIELD` | workable | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `workable.EXT_A.externalListingId.FIELD` | workable | EXT_A | externalListingId | FIELD | RT | real |  |
-| `workable.EXT_A.jobDescription.FIELD` | workable | EXT_A | jobDescription | FIELD | RT | real |  |
-| `workable.EXT_A.location.FIELD` | workable | EXT_A | location | FIELD | RT | real |  |
-| `workable.EXT_A.postingDate.FIELD` | workable | EXT_A | postingDate | FIELD | RT | real |  |
-| `workable.EXT_A.relocationSupport.FIELD` | workable | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `workable.EXT_A.remoteStatus.FIELD` | workable | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `workable.EXT_A.requirements.FIELD` | workable | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.EXT_A.residencyExclusions.FIELD` | workable | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `workable.EXT_A.residencyRegions.FIELD` | workable | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `workable.EXT_A.residencyRequirement.FIELD` | workable | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `workable.EXT_A.responsibilities.FIELD` | workable | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `workable.EXT_A.salaryMax.FIELD` | workable | EXT_A | salaryMax | FIELD | RT | real |  |
-| `workable.EXT_A.salaryMin.FIELD` | workable | EXT_A | salaryMin | FIELD | RT | real |  |
-| `workable.EXT_A.salaryText.FIELD` | workable | EXT_A | salaryText | FIELD | RT | real |  |
-| `workable.EXT_A.seniority.FIELD` | workable | EXT_A | seniority | FIELD | RT | real |  |
-| `workable.EXT_A.seniorityLabel.FIELD` | workable | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `workable.EXT_A.source.FIELD` | workable | EXT_A | source | FIELD | RT | real |  |
-| `workable.EXT_A.sourceType.FIELD` | workable | EXT_A | sourceType | FIELD | RT | real |  |
-| `workable.EXT_A.timeZoneRequirements.FIELD` | workable | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `workable.EXT_A.title.FIELD` | workable | EXT_A | title | FIELD | RT | real |  |
-| `workable.EXT_A.visaSponsorship.FIELD` | workable | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `workable.EXT_A.workArrangements.FIELD` | workable | EXT_A | workArrangements | FIELD | RT | real |  |
-| `workable.EXT_A.workAuthorizationRegions.FIELD` | workable | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `workable.EXT_A.workAuthorizationRequirement.FIELD` | workable | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.additionalNotes.FIELD` | wellfound | EMBEDDED | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EMBEDDED.applicationUrl.FIELD` | wellfound | EMBEDDED | applicationUrl | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.atsPlatform.FIELD` | wellfound | EMBEDDED | atsPlatform | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.atsRequisitionId.FIELD` | wellfound | EMBEDDED | atsRequisitionId | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.benefits.FIELD` | wellfound | EMBEDDED | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EMBEDDED.bonus.FIELD` | wellfound | EMBEDDED | bonus | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.canonicalUrl.FIELD` | wellfound | EMBEDDED | canonicalUrl | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.closingDate.FIELD` | wellfound | EMBEDDED | closingDate | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.companyId.FIELD` | wellfound | EMBEDDED | companyId | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.compensationBasis.FIELD` | wellfound | EMBEDDED | compensationBasis | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.compensationNotes.FIELD` | wellfound | EMBEDDED | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EMBEDDED.compensationTiers.FIELD` | wellfound | EMBEDDED | compensationTiers | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.currency.FIELD` | wellfound | EMBEDDED | currency | FIELD | DEF | real | W2-F5 (new WP2 finding: rupee symbol) → UNASSIGNED (proposed WP6): The source compensation text '₹30,000 – ₹50,000' leaves currency Unknown; Core TDD v1.24 §51 reads '₹' directly as rupees on every path, including salary text a source supplies. |
-| `wellfound.EMBEDDED.department.FIELD` | wellfound | EMBEDDED | department | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.employerOfRecordRegions.FIELD` | wellfound | EMBEDDED | employerOfRecordRegions | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.employmentType.FIELD` | wellfound | EMBEDDED | employmentType | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.equity.FIELD` | wellfound | EMBEDDED | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `wellfound.EMBEDDED.externalListingId.FIELD` | wellfound | EMBEDDED | externalListingId | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.jobDescription.FIELD` | wellfound | EMBEDDED | jobDescription | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.location.FIELD` | wellfound | EMBEDDED | location | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.postingDate.FIELD` | wellfound | EMBEDDED | postingDate | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.relocationSupport.FIELD` | wellfound | EMBEDDED | relocationSupport | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.remoteStatus.FIELD` | wellfound | EMBEDDED | remoteStatus | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.requirements.FIELD` | wellfound | EMBEDDED | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EMBEDDED.residencyExclusions.FIELD` | wellfound | EMBEDDED | residencyExclusions | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.residencyRegions.FIELD` | wellfound | EMBEDDED | residencyRegions | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.residencyRequirement.FIELD` | wellfound | EMBEDDED | residencyRequirement | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.responsibilities.FIELD` | wellfound | EMBEDDED | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EMBEDDED.salaryMax.FIELD` | wellfound | EMBEDDED | salaryMax | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.salaryMin.FIELD` | wellfound | EMBEDDED | salaryMin | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.salaryText.FIELD` | wellfound | EMBEDDED | salaryText | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.seniority.FIELD` | wellfound | EMBEDDED | seniority | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.seniorityLabel.FIELD` | wellfound | EMBEDDED | seniorityLabel | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.source.FIELD` | wellfound | EMBEDDED | source | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.sourceType.FIELD` | wellfound | EMBEDDED | sourceType | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.timeZoneRequirements.FIELD` | wellfound | EMBEDDED | timeZoneRequirements | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.title.FIELD` | wellfound | EMBEDDED | title | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.visaSponsorship.FIELD` | wellfound | EMBEDDED | visaSponsorship | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.workArrangements.FIELD` | wellfound | EMBEDDED | workArrangements | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.workAuthorizationRegions.FIELD` | wellfound | EMBEDDED | workAuthorizationRegions | FIELD | RT | real |  |
-| `wellfound.EMBEDDED.workAuthorizationRequirement.FIELD` | wellfound | EMBEDDED | workAuthorizationRequirement | FIELD | RT | real |  |
-| `wellfound.EXT_A.additionalNotes.FIELD` | wellfound | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EXT_A.applicationUrl.FIELD` | wellfound | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `wellfound.EXT_A.atsPlatform.FIELD` | wellfound | EXT_A | atsPlatform | FIELD | RT | real |  |
-| `wellfound.EXT_A.atsRequisitionId.FIELD` | wellfound | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `wellfound.EXT_A.benefits.FIELD` | wellfound | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EXT_A.bonus.FIELD` | wellfound | EXT_A | bonus | FIELD | RT | real |  |
-| `wellfound.EXT_A.canonicalUrl.FIELD` | wellfound | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `wellfound.EXT_A.closingDate.FIELD` | wellfound | EXT_A | closingDate | FIELD | RT | real |  |
-| `wellfound.EXT_A.companyId.FIELD` | wellfound | EXT_A | companyId | FIELD | RT | real |  |
-| `wellfound.EXT_A.compensationBasis.FIELD` | wellfound | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `wellfound.EXT_A.compensationNotes.FIELD` | wellfound | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EXT_A.compensationTiers.FIELD` | wellfound | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `wellfound.EXT_A.currency.FIELD` | wellfound | EXT_A | currency | FIELD | RT | real |  |
-| `wellfound.EXT_A.department.FIELD` | wellfound | EXT_A | department | FIELD | RT | real |  |
-| `wellfound.EXT_A.employerOfRecordRegions.FIELD` | wellfound | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `wellfound.EXT_A.employmentType.FIELD` | wellfound | EXT_A | employmentType | FIELD | RT | real |  |
-| `wellfound.EXT_A.equity.FIELD` | wellfound | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `wellfound.EXT_A.externalListingId.FIELD` | wellfound | EXT_A | externalListingId | FIELD | RT | real |  |
-| `wellfound.EXT_A.jobDescription.FIELD` | wellfound | EXT_A | jobDescription | FIELD | RT | real |  |
-| `wellfound.EXT_A.location.FIELD` | wellfound | EXT_A | location | FIELD | RT | real |  |
-| `wellfound.EXT_A.postingDate.FIELD` | wellfound | EXT_A | postingDate | FIELD | RT | real |  |
-| `wellfound.EXT_A.relocationSupport.FIELD` | wellfound | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `wellfound.EXT_A.remoteStatus.FIELD` | wellfound | EXT_A | remoteStatus | FIELD | DEF | real | ROLE_SCOPED_ARRANGEMENT_DECLARATION → WP3: 'The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week' (with the labelled 'Remote Work Policy: In office - WFH flexibility') leaves the arrangement Unknown. |
-| `wellfound.EXT_A.requirements.FIELD` | wellfound | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EXT_A.residencyExclusions.FIELD` | wellfound | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `wellfound.EXT_A.residencyRegions.FIELD` | wellfound | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `wellfound.EXT_A.residencyRequirement.FIELD` | wellfound | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `wellfound.EXT_A.responsibilities.FIELD` | wellfound | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `wellfound.EXT_A.salaryMax.FIELD` | wellfound | EXT_A | salaryMax | FIELD | RT | real |  |
-| `wellfound.EXT_A.salaryMin.FIELD` | wellfound | EXT_A | salaryMin | FIELD | RT | real |  |
-| `wellfound.EXT_A.salaryText.FIELD` | wellfound | EXT_A | salaryText | FIELD | RT | real |  |
-| `wellfound.EXT_A.seniority.FIELD` | wellfound | EXT_A | seniority | FIELD | RT | real |  |
-| `wellfound.EXT_A.seniorityLabel.FIELD` | wellfound | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `wellfound.EXT_A.source.FIELD` | wellfound | EXT_A | source | FIELD | RT | real |  |
-| `wellfound.EXT_A.sourceType.FIELD` | wellfound | EXT_A | sourceType | FIELD | RT | real |  |
-| `wellfound.EXT_A.timeZoneRequirements.FIELD` | wellfound | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `wellfound.EXT_A.title.FIELD` | wellfound | EXT_A | title | FIELD | RT | real |  |
-| `wellfound.EXT_A.visaSponsorship.FIELD` | wellfound | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `wellfound.EXT_A.workArrangements.FIELD` | wellfound | EXT_A | workArrangements | FIELD | DEF | real | ROLE_SCOPED_ARRANGEMENT_DECLARATION → WP3: 'The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week' (with the labelled 'Remote Work Policy: In office - WFH flexibility') leaves the arrangement Unknown. |
-| `wellfound.EXT_A.workAuthorizationRegions.FIELD` | wellfound | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `wellfound.EXT_A.workAuthorizationRequirement.FIELD` | wellfound | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `remote-ok.API.additionalNotes.FIELD` | remote-ok | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.API.applicationUrl.FIELD` | remote-ok | API | applicationUrl | FIELD | RT | real |  |
-| `remote-ok.API.atsPlatform.FIELD` | remote-ok | API | atsPlatform | FIELD | RT | real |  |
-| `remote-ok.API.atsRequisitionId.FIELD` | remote-ok | API | atsRequisitionId | FIELD | RT | real |  |
-| `remote-ok.API.benefits.FIELD` | remote-ok | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.API.bonus.FIELD` | remote-ok | API | bonus | FIELD | RT | real |  |
-| `remote-ok.API.canonicalUrl.FIELD` | remote-ok | API | canonicalUrl | FIELD | RT | real |  |
-| `remote-ok.API.closingDate.FIELD` | remote-ok | API | closingDate | FIELD | RT | real |  |
-| `remote-ok.API.companyId.FIELD` | remote-ok | API | companyId | FIELD | RT | real |  |
-| `remote-ok.API.compensationBasis.FIELD` | remote-ok | API | compensationBasis | FIELD | RT | real |  |
-| `remote-ok.API.compensationNotes.FIELD` | remote-ok | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.API.compensationTiers.FIELD` | remote-ok | API | compensationTiers | FIELD | RT | real |  |
-| `remote-ok.API.currency.FIELD` | remote-ok | API | currency | FIELD | RT | real |  |
-| `remote-ok.API.department.FIELD` | remote-ok | API | department | FIELD | RT | real |  |
-| `remote-ok.API.employerOfRecordRegions.FIELD` | remote-ok | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `remote-ok.API.employmentType.FIELD` | remote-ok | API | employmentType | FIELD | RT | real |  |
-| `remote-ok.API.equity.FIELD` | remote-ok | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `remote-ok.API.externalListingId.FIELD` | remote-ok | API | externalListingId | FIELD | RT | real |  |
-| `remote-ok.API.jobDescription.FIELD` | remote-ok | API | jobDescription | FIELD | RT | real |  |
-| `remote-ok.API.location.FIELD` | remote-ok | API | location | FIELD | RT | real |  |
-| `remote-ok.API.postingDate.FIELD` | remote-ok | API | postingDate | FIELD | RT | real |  |
-| `remote-ok.API.relocationSupport.FIELD` | remote-ok | API | relocationSupport | FIELD | RT | real |  |
-| `remote-ok.API.remoteStatus.FIELD` | remote-ok | API | remoteStatus | FIELD | RT | real |  |
-| `remote-ok.API.requirements.FIELD` | remote-ok | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.API.residencyExclusions.FIELD` | remote-ok | API | residencyExclusions | FIELD | RT | real |  |
-| `remote-ok.API.residencyRegions.FIELD` | remote-ok | API | residencyRegions | FIELD | RT | real |  |
-| `remote-ok.API.residencyRequirement.FIELD` | remote-ok | API | residencyRequirement | FIELD | RT | real |  |
-| `remote-ok.API.responsibilities.FIELD` | remote-ok | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.API.salaryMax.FIELD` | remote-ok | API | salaryMax | FIELD | RT | real |  |
-| `remote-ok.API.salaryMin.FIELD` | remote-ok | API | salaryMin | FIELD | RT | real |  |
-| `remote-ok.API.salaryText.FIELD` | remote-ok | API | salaryText | FIELD | RT | real |  |
-| `remote-ok.API.seniority.FIELD` | remote-ok | API | seniority | FIELD | RT | real |  |
-| `remote-ok.API.seniorityLabel.FIELD` | remote-ok | API | seniorityLabel | FIELD | RT | real |  |
-| `remote-ok.API.source.FIELD` | remote-ok | API | source | FIELD | RT | real |  |
-| `remote-ok.API.sourceType.FIELD` | remote-ok | API | sourceType | FIELD | RT | real |  |
-| `remote-ok.API.timeZoneRequirements.FIELD` | remote-ok | API | timeZoneRequirements | FIELD | RT | real |  |
-| `remote-ok.API.title.FIELD` | remote-ok | API | title | FIELD | RT | real |  |
-| `remote-ok.API.visaSponsorship.FIELD` | remote-ok | API | visaSponsorship | FIELD | RT | real |  |
-| `remote-ok.API.workArrangements.FIELD` | remote-ok | API | workArrangements | FIELD | RT | real |  |
-| `remote-ok.API.workAuthorizationRegions.FIELD` | remote-ok | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `remote-ok.API.workAuthorizationRequirement.FIELD` | remote-ok | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `remote-ok.EXT_A.additionalNotes.FIELD` | remote-ok | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.EXT_A.applicationUrl.FIELD` | remote-ok | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `remote-ok.EXT_A.atsPlatform.FIELD` | remote-ok | EXT_A | atsPlatform | FIELD | RT | real |  |
-| `remote-ok.EXT_A.atsRequisitionId.FIELD` | remote-ok | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `remote-ok.EXT_A.benefits.FIELD` | remote-ok | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.EXT_A.bonus.FIELD` | remote-ok | EXT_A | bonus | FIELD | RT | real |  |
-| `remote-ok.EXT_A.canonicalUrl.FIELD` | remote-ok | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `remote-ok.EXT_A.closingDate.FIELD` | remote-ok | EXT_A | closingDate | FIELD | RT | real |  |
-| `remote-ok.EXT_A.companyId.FIELD` | remote-ok | EXT_A | companyId | FIELD | RT | real |  |
-| `remote-ok.EXT_A.compensationBasis.FIELD` | remote-ok | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `remote-ok.EXT_A.compensationNotes.FIELD` | remote-ok | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.EXT_A.compensationTiers.FIELD` | remote-ok | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `remote-ok.EXT_A.currency.FIELD` | remote-ok | EXT_A | currency | FIELD | RT | real |  |
-| `remote-ok.EXT_A.department.FIELD` | remote-ok | EXT_A | department | FIELD | RT | real |  |
-| `remote-ok.EXT_A.employerOfRecordRegions.FIELD` | remote-ok | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `remote-ok.EXT_A.employmentType.FIELD` | remote-ok | EXT_A | employmentType | FIELD | RT | real |  |
-| `remote-ok.EXT_A.equity.FIELD` | remote-ok | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `remote-ok.EXT_A.externalListingId.FIELD` | remote-ok | EXT_A | externalListingId | FIELD | RT | real |  |
-| `remote-ok.EXT_A.jobDescription.FIELD` | remote-ok | EXT_A | jobDescription | FIELD | RT | real |  |
-| `remote-ok.EXT_A.location.FIELD` | remote-ok | EXT_A | location | FIELD | DEF | real | S1 (page-context location line) → WP3: The board's 'Location: Austin, Austin, Texas, United States' block replaces the remote-hiring place (sourceFacts.remoteLocations 'United States') of a U.S.-based remote role; an office the source names is not a remote role's location. |
-| `remote-ok.EXT_A.postingDate.FIELD` | remote-ok | EXT_A | postingDate | FIELD | RT | real |  |
-| `remote-ok.EXT_A.relocationSupport.FIELD` | remote-ok | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `remote-ok.EXT_A.remoteStatus.FIELD` | remote-ok | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `remote-ok.EXT_A.requirements.FIELD` | remote-ok | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.EXT_A.residencyExclusions.FIELD` | remote-ok | EXT_A | residencyExclusions | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `remote-ok.EXT_A.residencyRegions.FIELD` | remote-ok | EXT_A | residencyRegions | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `remote-ok.EXT_A.residencyRequirement.FIELD` | remote-ok | EXT_A | residencyRequirement | FIELD | DEF | real | ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
-| `remote-ok.EXT_A.responsibilities.FIELD` | remote-ok | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `remote-ok.EXT_A.salaryMax.FIELD` | remote-ok | EXT_A | salaryMax | FIELD | RT | real |  |
-| `remote-ok.EXT_A.salaryMin.FIELD` | remote-ok | EXT_A | salaryMin | FIELD | RT | real |  |
-| `remote-ok.EXT_A.salaryText.FIELD` | remote-ok | EXT_A | salaryText | FIELD | RT | real |  |
-| `remote-ok.EXT_A.seniority.FIELD` | remote-ok | EXT_A | seniority | FIELD | RT | real |  |
-| `remote-ok.EXT_A.seniorityLabel.FIELD` | remote-ok | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `remote-ok.EXT_A.source.FIELD` | remote-ok | EXT_A | source | FIELD | RT | real |  |
-| `remote-ok.EXT_A.sourceType.FIELD` | remote-ok | EXT_A | sourceType | FIELD | RT | real |  |
-| `remote-ok.EXT_A.timeZoneRequirements.FIELD` | remote-ok | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `remote-ok.EXT_A.title.FIELD` | remote-ok | EXT_A | title | FIELD | RT | real |  |
-| `remote-ok.EXT_A.visaSponsorship.FIELD` | remote-ok | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `remote-ok.EXT_A.workArrangements.FIELD` | remote-ok | EXT_A | workArrangements | FIELD | RT | real |  |
-| `remote-ok.EXT_A.workAuthorizationRegions.FIELD` | remote-ok | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `remote-ok.EXT_A.workAuthorizationRequirement.FIELD` | remote-ok | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `we-work-remotely.FEED.additionalNotes.FIELD` | we-work-remotely | FEED | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.FEED.applicationUrl.FIELD` | we-work-remotely | FEED | applicationUrl | FIELD | RT | real |  |
-| `we-work-remotely.FEED.atsPlatform.FIELD` | we-work-remotely | FEED | atsPlatform | FIELD | RT | real |  |
-| `we-work-remotely.FEED.atsRequisitionId.FIELD` | we-work-remotely | FEED | atsRequisitionId | FIELD | RT | real |  |
-| `we-work-remotely.FEED.benefits.FIELD` | we-work-remotely | FEED | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.FEED.bonus.FIELD` | we-work-remotely | FEED | bonus | FIELD | RT | real |  |
-| `we-work-remotely.FEED.canonicalUrl.FIELD` | we-work-remotely | FEED | canonicalUrl | FIELD | RT | real |  |
-| `we-work-remotely.FEED.closingDate.FIELD` | we-work-remotely | FEED | closingDate | FIELD | RT | real |  |
-| `we-work-remotely.FEED.companyId.FIELD` | we-work-remotely | FEED | companyId | FIELD | RT | real |  |
-| `we-work-remotely.FEED.compensationBasis.FIELD` | we-work-remotely | FEED | compensationBasis | FIELD | RT | real |  |
-| `we-work-remotely.FEED.compensationNotes.FIELD` | we-work-remotely | FEED | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.FEED.compensationTiers.FIELD` | we-work-remotely | FEED | compensationTiers | FIELD | RT | real |  |
-| `we-work-remotely.FEED.currency.FIELD` | we-work-remotely | FEED | currency | FIELD | RT | real |  |
-| `we-work-remotely.FEED.department.FIELD` | we-work-remotely | FEED | department | FIELD | RT | real |  |
-| `we-work-remotely.FEED.employerOfRecordRegions.FIELD` | we-work-remotely | FEED | employerOfRecordRegions | FIELD | RT | real |  |
-| `we-work-remotely.FEED.employmentType.FIELD` | we-work-remotely | FEED | employmentType | FIELD | RT | real |  |
-| `we-work-remotely.FEED.equity.FIELD` | we-work-remotely | FEED | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `we-work-remotely.FEED.externalListingId.FIELD` | we-work-remotely | FEED | externalListingId | FIELD | RT | real |  |
-| `we-work-remotely.FEED.jobDescription.FIELD` | we-work-remotely | FEED | jobDescription | FIELD | RT | real |  |
-| `we-work-remotely.FEED.location.FIELD` | we-work-remotely | FEED | location | FIELD | RT | real |  |
-| `we-work-remotely.FEED.postingDate.FIELD` | we-work-remotely | FEED | postingDate | FIELD | RT | real |  |
-| `we-work-remotely.FEED.relocationSupport.FIELD` | we-work-remotely | FEED | relocationSupport | FIELD | RT | real |  |
-| `we-work-remotely.FEED.remoteStatus.FIELD` | we-work-remotely | FEED | remoteStatus | FIELD | RT | real |  |
-| `we-work-remotely.FEED.requirements.FIELD` | we-work-remotely | FEED | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.FEED.residencyExclusions.FIELD` | we-work-remotely | FEED | residencyExclusions | FIELD | RT | real |  |
-| `we-work-remotely.FEED.residencyRegions.FIELD` | we-work-remotely | FEED | residencyRegions | FIELD | DEF | real | S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
-| `we-work-remotely.FEED.residencyRequirement.FIELD` | we-work-remotely | FEED | residencyRequirement | FIELD | DEF | real | S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
-| `we-work-remotely.FEED.responsibilities.FIELD` | we-work-remotely | FEED | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.FEED.salaryMax.FIELD` | we-work-remotely | FEED | salaryMax | FIELD | RT | real |  |
-| `we-work-remotely.FEED.salaryMin.FIELD` | we-work-remotely | FEED | salaryMin | FIELD | RT | real |  |
-| `we-work-remotely.FEED.salaryText.FIELD` | we-work-remotely | FEED | salaryText | FIELD | RT | real |  |
-| `we-work-remotely.FEED.seniority.FIELD` | we-work-remotely | FEED | seniority | FIELD | RT | real |  |
-| `we-work-remotely.FEED.seniorityLabel.FIELD` | we-work-remotely | FEED | seniorityLabel | FIELD | RT | real |  |
-| `we-work-remotely.FEED.source.FIELD` | we-work-remotely | FEED | source | FIELD | RT | real |  |
-| `we-work-remotely.FEED.sourceType.FIELD` | we-work-remotely | FEED | sourceType | FIELD | RT | real |  |
-| `we-work-remotely.FEED.timeZoneRequirements.FIELD` | we-work-remotely | FEED | timeZoneRequirements | FIELD | RT | real |  |
-| `we-work-remotely.FEED.title.FIELD` | we-work-remotely | FEED | title | FIELD | RT | real |  |
-| `we-work-remotely.FEED.visaSponsorship.FIELD` | we-work-remotely | FEED | visaSponsorship | FIELD | RT | real |  |
-| `we-work-remotely.FEED.workArrangements.FIELD` | we-work-remotely | FEED | workArrangements | FIELD | RT | real |  |
-| `we-work-remotely.FEED.workAuthorizationRegions.FIELD` | we-work-remotely | FEED | workAuthorizationRegions | FIELD | RT | real |  |
-| `we-work-remotely.FEED.workAuthorizationRequirement.FIELD` | we-work-remotely | FEED | workAuthorizationRequirement | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.additionalNotes.FIELD` | we-work-remotely | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.EXT_A.applicationUrl.FIELD` | we-work-remotely | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.atsPlatform.FIELD` | we-work-remotely | EXT_A | atsPlatform | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.atsRequisitionId.FIELD` | we-work-remotely | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.benefits.FIELD` | we-work-remotely | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.EXT_A.bonus.FIELD` | we-work-remotely | EXT_A | bonus | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.canonicalUrl.FIELD` | we-work-remotely | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.closingDate.FIELD` | we-work-remotely | EXT_A | closingDate | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.companyId.FIELD` | we-work-remotely | EXT_A | companyId | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.compensationBasis.FIELD` | we-work-remotely | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.compensationNotes.FIELD` | we-work-remotely | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.EXT_A.compensationTiers.FIELD` | we-work-remotely | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.currency.FIELD` | we-work-remotely | EXT_A | currency | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.department.FIELD` | we-work-remotely | EXT_A | department | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.employerOfRecordRegions.FIELD` | we-work-remotely | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.employmentType.FIELD` | we-work-remotely | EXT_A | employmentType | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.equity.FIELD` | we-work-remotely | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `we-work-remotely.EXT_A.externalListingId.FIELD` | we-work-remotely | EXT_A | externalListingId | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.jobDescription.FIELD` | we-work-remotely | EXT_A | jobDescription | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.location.FIELD` | we-work-remotely | EXT_A | location | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.postingDate.FIELD` | we-work-remotely | EXT_A | postingDate | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.relocationSupport.FIELD` | we-work-remotely | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.remoteStatus.FIELD` | we-work-remotely | EXT_A | remoteStatus | FIELD | DEF | real | S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
-| `we-work-remotely.EXT_A.requirements.FIELD` | we-work-remotely | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.EXT_A.residencyExclusions.FIELD` | we-work-remotely | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.residencyRegions.FIELD` | we-work-remotely | EXT_A | residencyRegions | FIELD | DEF | real | S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
-| `we-work-remotely.EXT_A.residencyRequirement.FIELD` | we-work-remotely | EXT_A | residencyRequirement | FIELD | DEF | real | S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
-| `we-work-remotely.EXT_A.responsibilities.FIELD` | we-work-remotely | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `we-work-remotely.EXT_A.salaryMax.FIELD` | we-work-remotely | EXT_A | salaryMax | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.salaryMin.FIELD` | we-work-remotely | EXT_A | salaryMin | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.salaryText.FIELD` | we-work-remotely | EXT_A | salaryText | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.seniority.FIELD` | we-work-remotely | EXT_A | seniority | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.seniorityLabel.FIELD` | we-work-remotely | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.source.FIELD` | we-work-remotely | EXT_A | source | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.sourceType.FIELD` | we-work-remotely | EXT_A | sourceType | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.timeZoneRequirements.FIELD` | we-work-remotely | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.title.FIELD` | we-work-remotely | EXT_A | title | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.visaSponsorship.FIELD` | we-work-remotely | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.workArrangements.FIELD` | we-work-remotely | EXT_A | workArrangements | FIELD | DEF | real | S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
-| `we-work-remotely.EXT_A.workAuthorizationRegions.FIELD` | we-work-remotely | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `we-work-remotely.EXT_A.workAuthorizationRequirement.FIELD` | we-work-remotely | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `himalayas.API.additionalNotes.FIELD` | himalayas | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `himalayas.API.applicationUrl.FIELD` | himalayas | API | applicationUrl | FIELD | RT | real |  |
-| `himalayas.API.atsPlatform.FIELD` | himalayas | API | atsPlatform | FIELD | RT | real |  |
-| `himalayas.API.atsRequisitionId.FIELD` | himalayas | API | atsRequisitionId | FIELD | RT | real |  |
-| `himalayas.API.benefits.FIELD` | himalayas | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `himalayas.API.bonus.FIELD` | himalayas | API | bonus | FIELD | RT | real |  |
-| `himalayas.API.canonicalUrl.FIELD` | himalayas | API | canonicalUrl | FIELD | RT | real |  |
-| `himalayas.API.closingDate.FIELD` | himalayas | API | closingDate | FIELD | RT | real |  |
-| `himalayas.API.companyId.FIELD` | himalayas | API | companyId | FIELD | RT | real |  |
-| `himalayas.API.compensationBasis.FIELD` | himalayas | API | compensationBasis | FIELD | RT | real |  |
-| `himalayas.API.compensationNotes.FIELD` | himalayas | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `himalayas.API.compensationTiers.FIELD` | himalayas | API | compensationTiers | FIELD | RT | real |  |
-| `himalayas.API.currency.FIELD` | himalayas | API | currency | FIELD | RT | real |  |
-| `himalayas.API.department.FIELD` | himalayas | API | department | FIELD | RT | real |  |
-| `himalayas.API.employerOfRecordRegions.FIELD` | himalayas | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `himalayas.API.employmentType.FIELD` | himalayas | API | employmentType | FIELD | RT | real |  |
-| `himalayas.API.equity.FIELD` | himalayas | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `himalayas.API.externalListingId.FIELD` | himalayas | API | externalListingId | FIELD | RT | real |  |
-| `himalayas.API.jobDescription.FIELD` | himalayas | API | jobDescription | FIELD | RT | real |  |
-| `himalayas.API.location.FIELD` | himalayas | API | location | FIELD | RT | real |  |
-| `himalayas.API.postingDate.FIELD` | himalayas | API | postingDate | FIELD | RT | real |  |
-| `himalayas.API.relocationSupport.FIELD` | himalayas | API | relocationSupport | FIELD | RT | real |  |
-| `himalayas.API.remoteStatus.FIELD` | himalayas | API | remoteStatus | FIELD | RT | real |  |
-| `himalayas.API.requirements.FIELD` | himalayas | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `himalayas.API.residencyExclusions.FIELD` | himalayas | API | residencyExclusions | FIELD | RT | real |  |
-| `himalayas.API.residencyRegions.FIELD` | himalayas | API | residencyRegions | FIELD | RT | real |  |
-| `himalayas.API.residencyRequirement.FIELD` | himalayas | API | residencyRequirement | FIELD | RT | real |  |
-| `himalayas.API.responsibilities.FIELD` | himalayas | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `himalayas.API.salaryMax.FIELD` | himalayas | API | salaryMax | FIELD | RT | real |  |
-| `himalayas.API.salaryMin.FIELD` | himalayas | API | salaryMin | FIELD | RT | real |  |
-| `himalayas.API.salaryText.FIELD` | himalayas | API | salaryText | FIELD | RT | real |  |
-| `himalayas.API.seniority.FIELD` | himalayas | API | seniority | FIELD | RT | real |  |
-| `himalayas.API.seniorityLabel.FIELD` | himalayas | API | seniorityLabel | FIELD | RT | real |  |
-| `himalayas.API.source.FIELD` | himalayas | API | source | FIELD | RT | real |  |
-| `himalayas.API.sourceType.FIELD` | himalayas | API | sourceType | FIELD | RT | real |  |
-| `himalayas.API.timeZoneRequirements.FIELD` | himalayas | API | timeZoneRequirements | FIELD | RT | real |  |
-| `himalayas.API.title.FIELD` | himalayas | API | title | FIELD | RT | real |  |
-| `himalayas.API.visaSponsorship.FIELD` | himalayas | API | visaSponsorship | FIELD | RT | real |  |
-| `himalayas.API.workArrangements.FIELD` | himalayas | API | workArrangements | FIELD | RT | real |  |
-| `himalayas.API.workAuthorizationRegions.FIELD` | himalayas | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `himalayas.API.workAuthorizationRequirement.FIELD` | himalayas | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `working-nomads.API.additionalNotes.FIELD` | working-nomads | API | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `working-nomads.API.applicationUrl.FIELD` | working-nomads | API | applicationUrl | FIELD | RT | real |  |
-| `working-nomads.API.atsPlatform.FIELD` | working-nomads | API | atsPlatform | FIELD | RT | real |  |
-| `working-nomads.API.atsRequisitionId.FIELD` | working-nomads | API | atsRequisitionId | FIELD | RT | real |  |
-| `working-nomads.API.benefits.FIELD` | working-nomads | API | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `working-nomads.API.bonus.FIELD` | working-nomads | API | bonus | FIELD | RT | real |  |
-| `working-nomads.API.canonicalUrl.FIELD` | working-nomads | API | canonicalUrl | FIELD | RT | real |  |
-| `working-nomads.API.closingDate.FIELD` | working-nomads | API | closingDate | FIELD | RT | real |  |
-| `working-nomads.API.companyId.FIELD` | working-nomads | API | companyId | FIELD | RT | real |  |
-| `working-nomads.API.compensationBasis.FIELD` | working-nomads | API | compensationBasis | FIELD | RT | real |  |
-| `working-nomads.API.compensationNotes.FIELD` | working-nomads | API | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `working-nomads.API.compensationTiers.FIELD` | working-nomads | API | compensationTiers | FIELD | RT | real |  |
-| `working-nomads.API.currency.FIELD` | working-nomads | API | currency | FIELD | RT | real |  |
-| `working-nomads.API.department.FIELD` | working-nomads | API | department | FIELD | RT | real |  |
-| `working-nomads.API.employerOfRecordRegions.FIELD` | working-nomads | API | employerOfRecordRegions | FIELD | RT | real |  |
-| `working-nomads.API.employmentType.FIELD` | working-nomads | API | employmentType | FIELD | DEF | real | COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
-| `working-nomads.API.equity.FIELD` | working-nomads | API | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `working-nomads.API.externalListingId.FIELD` | working-nomads | API | externalListingId | FIELD | RT | real |  |
-| `working-nomads.API.jobDescription.FIELD` | working-nomads | API | jobDescription | FIELD | RT | real |  |
-| `working-nomads.API.location.FIELD` | working-nomads | API | location | FIELD | RT | real |  |
-| `working-nomads.API.postingDate.FIELD` | working-nomads | API | postingDate | FIELD | RT | real |  |
-| `working-nomads.API.relocationSupport.FIELD` | working-nomads | API | relocationSupport | FIELD | RT | real |  |
-| `working-nomads.API.remoteStatus.FIELD` | working-nomads | API | remoteStatus | FIELD | DEF | real | COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
-| `working-nomads.API.requirements.FIELD` | working-nomads | API | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `working-nomads.API.residencyExclusions.FIELD` | working-nomads | API | residencyExclusions | FIELD | RT | real |  |
-| `working-nomads.API.residencyRegions.FIELD` | working-nomads | API | residencyRegions | FIELD | DEF | real | COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
-| `working-nomads.API.residencyRequirement.FIELD` | working-nomads | API | residencyRequirement | FIELD | DEF | real | COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
-| `working-nomads.API.responsibilities.FIELD` | working-nomads | API | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `working-nomads.API.salaryMax.FIELD` | working-nomads | API | salaryMax | FIELD | RT | real |  |
-| `working-nomads.API.salaryMin.FIELD` | working-nomads | API | salaryMin | FIELD | RT | real |  |
-| `working-nomads.API.salaryText.FIELD` | working-nomads | API | salaryText | FIELD | RT | real |  |
-| `working-nomads.API.seniority.FIELD` | working-nomads | API | seniority | FIELD | RT | real |  |
-| `working-nomads.API.seniorityLabel.FIELD` | working-nomads | API | seniorityLabel | FIELD | RT | real |  |
-| `working-nomads.API.source.FIELD` | working-nomads | API | source | FIELD | RT | real |  |
-| `working-nomads.API.sourceType.FIELD` | working-nomads | API | sourceType | FIELD | RT | real |  |
-| `working-nomads.API.timeZoneRequirements.FIELD` | working-nomads | API | timeZoneRequirements | FIELD | RT | real |  |
-| `working-nomads.API.title.FIELD` | working-nomads | API | title | FIELD | RT | real |  |
-| `working-nomads.API.visaSponsorship.FIELD` | working-nomads | API | visaSponsorship | FIELD | RT | real |  |
-| `working-nomads.API.workArrangements.FIELD` | working-nomads | API | workArrangements | FIELD | DEF | real | COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
-| `working-nomads.API.workAuthorizationRegions.FIELD` | working-nomads | API | workAuthorizationRegions | FIELD | RT | real |  |
-| `working-nomads.API.workAuthorizationRequirement.FIELD` | working-nomads | API | workAuthorizationRequirement | FIELD | RT | real |  |
-| `linkedin.EXT_A.additionalNotes.FIELD` | linkedin | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_A.applicationUrl.FIELD` | linkedin | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `linkedin.EXT_A.atsPlatform.FIELD` | linkedin | EXT_A | atsPlatform | FIELD | RT | real |  |
-| `linkedin.EXT_A.atsRequisitionId.FIELD` | linkedin | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `linkedin.EXT_A.benefits.FIELD` | linkedin | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_A.bonus.FIELD` | linkedin | EXT_A | bonus | FIELD | RT | real |  |
-| `linkedin.EXT_A.canonicalUrl.FIELD` | linkedin | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `linkedin.EXT_A.closingDate.FIELD` | linkedin | EXT_A | closingDate | FIELD | RT | real |  |
-| `linkedin.EXT_A.companyId.FIELD` | linkedin | EXT_A | companyId | FIELD | RT | real |  |
-| `linkedin.EXT_A.compensationBasis.FIELD` | linkedin | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `linkedin.EXT_A.compensationNotes.FIELD` | linkedin | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_A.compensationTiers.FIELD` | linkedin | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `linkedin.EXT_A.currency.FIELD` | linkedin | EXT_A | currency | FIELD | RT | real |  |
-| `linkedin.EXT_A.department.FIELD` | linkedin | EXT_A | department | FIELD | RT | real |  |
-| `linkedin.EXT_A.employerOfRecordRegions.FIELD` | linkedin | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `linkedin.EXT_A.employmentType.FIELD` | linkedin | EXT_A | employmentType | FIELD | RT | real |  |
-| `linkedin.EXT_A.equity.FIELD` | linkedin | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `linkedin.EXT_A.externalListingId.FIELD` | linkedin | EXT_A | externalListingId | FIELD | RT | real |  |
-| `linkedin.EXT_A.jobDescription.FIELD` | linkedin | EXT_A | jobDescription | FIELD | RT | real |  |
-| `linkedin.EXT_A.location.FIELD` | linkedin | EXT_A | location | FIELD | RT | real |  |
-| `linkedin.EXT_A.postingDate.FIELD` | linkedin | EXT_A | postingDate | FIELD | RT | real |  |
-| `linkedin.EXT_A.relocationSupport.FIELD` | linkedin | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `linkedin.EXT_A.remoteStatus.FIELD` | linkedin | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `linkedin.EXT_A.requirements.FIELD` | linkedin | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_A.residencyExclusions.FIELD` | linkedin | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `linkedin.EXT_A.residencyRegions.FIELD` | linkedin | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `linkedin.EXT_A.residencyRequirement.FIELD` | linkedin | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `linkedin.EXT_A.responsibilities.FIELD` | linkedin | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_A.salaryMax.FIELD` | linkedin | EXT_A | salaryMax | FIELD | RT | real |  |
-| `linkedin.EXT_A.salaryMin.FIELD` | linkedin | EXT_A | salaryMin | FIELD | RT | real |  |
-| `linkedin.EXT_A.salaryText.FIELD` | linkedin | EXT_A | salaryText | FIELD | RT | real |  |
-| `linkedin.EXT_A.seniority.FIELD` | linkedin | EXT_A | seniority | FIELD | RT | real |  |
-| `linkedin.EXT_A.seniorityLabel.FIELD` | linkedin | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `linkedin.EXT_A.source.FIELD` | linkedin | EXT_A | source | FIELD | RT | real |  |
-| `linkedin.EXT_A.sourceType.FIELD` | linkedin | EXT_A | sourceType | FIELD | RT | real |  |
-| `linkedin.EXT_A.timeZoneRequirements.FIELD` | linkedin | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `linkedin.EXT_A.title.FIELD` | linkedin | EXT_A | title | FIELD | RT | real |  |
-| `linkedin.EXT_A.visaSponsorship.FIELD` | linkedin | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `linkedin.EXT_A.workArrangements.FIELD` | linkedin | EXT_A | workArrangements | FIELD | RT | real |  |
-| `linkedin.EXT_A.workAuthorizationRegions.FIELD` | linkedin | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `linkedin.EXT_A.workAuthorizationRequirement.FIELD` | linkedin | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `linkedin.EXT_B.additionalNotes.FIELD` | linkedin | EXT_B | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_B.applicationUrl.FIELD` | linkedin | EXT_B | applicationUrl | FIELD | RT | real |  |
-| `linkedin.EXT_B.atsPlatform.FIELD` | linkedin | EXT_B | atsPlatform | FIELD | RT | real |  |
-| `linkedin.EXT_B.atsRequisitionId.FIELD` | linkedin | EXT_B | atsRequisitionId | FIELD | RT | real |  |
-| `linkedin.EXT_B.benefits.FIELD` | linkedin | EXT_B | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_B.bonus.FIELD` | linkedin | EXT_B | bonus | FIELD | RT | real |  |
-| `linkedin.EXT_B.canonicalUrl.FIELD` | linkedin | EXT_B | canonicalUrl | FIELD | RT | real |  |
-| `linkedin.EXT_B.closingDate.FIELD` | linkedin | EXT_B | closingDate | FIELD | RT | real |  |
-| `linkedin.EXT_B.companyId.FIELD` | linkedin | EXT_B | companyId | FIELD | RT | real |  |
-| `linkedin.EXT_B.compensationBasis.FIELD` | linkedin | EXT_B | compensationBasis | FIELD | RT | real |  |
-| `linkedin.EXT_B.compensationNotes.FIELD` | linkedin | EXT_B | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_B.compensationTiers.FIELD` | linkedin | EXT_B | compensationTiers | FIELD | RT | real |  |
-| `linkedin.EXT_B.currency.FIELD` | linkedin | EXT_B | currency | FIELD | RT | real |  |
-| `linkedin.EXT_B.department.FIELD` | linkedin | EXT_B | department | FIELD | RT | real |  |
-| `linkedin.EXT_B.employerOfRecordRegions.FIELD` | linkedin | EXT_B | employerOfRecordRegions | FIELD | RT | real |  |
-| `linkedin.EXT_B.employmentType.FIELD` | linkedin | EXT_B | employmentType | FIELD | RT | real |  |
-| `linkedin.EXT_B.equity.FIELD` | linkedin | EXT_B | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `linkedin.EXT_B.externalListingId.FIELD` | linkedin | EXT_B | externalListingId | FIELD | RT | real |  |
-| `linkedin.EXT_B.jobDescription.FIELD` | linkedin | EXT_B | jobDescription | FIELD | RT | real |  |
-| `linkedin.EXT_B.location.FIELD` | linkedin | EXT_B | location | FIELD | RT | real |  |
-| `linkedin.EXT_B.postingDate.FIELD` | linkedin | EXT_B | postingDate | FIELD | RT | real |  |
-| `linkedin.EXT_B.relocationSupport.FIELD` | linkedin | EXT_B | relocationSupport | FIELD | RT | real |  |
-| `linkedin.EXT_B.remoteStatus.FIELD` | linkedin | EXT_B | remoteStatus | FIELD | RT | real |  |
-| `linkedin.EXT_B.requirements.FIELD` | linkedin | EXT_B | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_B.residencyExclusions.FIELD` | linkedin | EXT_B | residencyExclusions | FIELD | RT | real |  |
-| `linkedin.EXT_B.residencyRegions.FIELD` | linkedin | EXT_B | residencyRegions | FIELD | RT | real |  |
-| `linkedin.EXT_B.residencyRequirement.FIELD` | linkedin | EXT_B | residencyRequirement | FIELD | RT | real |  |
-| `linkedin.EXT_B.responsibilities.FIELD` | linkedin | EXT_B | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `linkedin.EXT_B.salaryMax.FIELD` | linkedin | EXT_B | salaryMax | FIELD | RT | real |  |
-| `linkedin.EXT_B.salaryMin.FIELD` | linkedin | EXT_B | salaryMin | FIELD | RT | real |  |
-| `linkedin.EXT_B.salaryText.FIELD` | linkedin | EXT_B | salaryText | FIELD | RT | real |  |
-| `linkedin.EXT_B.seniority.FIELD` | linkedin | EXT_B | seniority | FIELD | RT | real |  |
-| `linkedin.EXT_B.seniorityLabel.FIELD` | linkedin | EXT_B | seniorityLabel | FIELD | RT | real |  |
-| `linkedin.EXT_B.source.FIELD` | linkedin | EXT_B | source | FIELD | RT | real |  |
-| `linkedin.EXT_B.sourceType.FIELD` | linkedin | EXT_B | sourceType | FIELD | RT | real |  |
-| `linkedin.EXT_B.timeZoneRequirements.FIELD` | linkedin | EXT_B | timeZoneRequirements | FIELD | RT | real |  |
-| `linkedin.EXT_B.title.FIELD` | linkedin | EXT_B | title | FIELD | RT | real |  |
-| `linkedin.EXT_B.visaSponsorship.FIELD` | linkedin | EXT_B | visaSponsorship | FIELD | RT | real |  |
-| `linkedin.EXT_B.workArrangements.FIELD` | linkedin | EXT_B | workArrangements | FIELD | RT | real |  |
-| `linkedin.EXT_B.workAuthorizationRegions.FIELD` | linkedin | EXT_B | workAuthorizationRegions | FIELD | RT | real |  |
-| `linkedin.EXT_B.workAuthorizationRequirement.FIELD` | linkedin | EXT_B | workAuthorizationRequirement | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.additionalNotes.FIELD` | welcome-to-the-jungle | EXT_A | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_A.applicationUrl.FIELD` | welcome-to-the-jungle | EXT_A | applicationUrl | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.atsPlatform.FIELD` | welcome-to-the-jungle | EXT_A | atsPlatform | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.atsRequisitionId.FIELD` | welcome-to-the-jungle | EXT_A | atsRequisitionId | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.benefits.FIELD` | welcome-to-the-jungle | EXT_A | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_A.bonus.FIELD` | welcome-to-the-jungle | EXT_A | bonus | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.canonicalUrl.FIELD` | welcome-to-the-jungle | EXT_A | canonicalUrl | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.closingDate.FIELD` | welcome-to-the-jungle | EXT_A | closingDate | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.companyId.FIELD` | welcome-to-the-jungle | EXT_A | companyId | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.compensationBasis.FIELD` | welcome-to-the-jungle | EXT_A | compensationBasis | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.compensationNotes.FIELD` | welcome-to-the-jungle | EXT_A | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_A.compensationTiers.FIELD` | welcome-to-the-jungle | EXT_A | compensationTiers | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.currency.FIELD` | welcome-to-the-jungle | EXT_A | currency | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.department.FIELD` | welcome-to-the-jungle | EXT_A | department | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.employerOfRecordRegions.FIELD` | welcome-to-the-jungle | EXT_A | employerOfRecordRegions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.employmentType.FIELD` | welcome-to-the-jungle | EXT_A | employmentType | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.equity.FIELD` | welcome-to-the-jungle | EXT_A | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_A.externalListingId.FIELD` | welcome-to-the-jungle | EXT_A | externalListingId | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.jobDescription.FIELD` | welcome-to-the-jungle | EXT_A | jobDescription | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.location.FIELD` | welcome-to-the-jungle | EXT_A | location | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.postingDate.FIELD` | welcome-to-the-jungle | EXT_A | postingDate | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.relocationSupport.FIELD` | welcome-to-the-jungle | EXT_A | relocationSupport | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.remoteStatus.FIELD` | welcome-to-the-jungle | EXT_A | remoteStatus | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.requirements.FIELD` | welcome-to-the-jungle | EXT_A | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_A.residencyExclusions.FIELD` | welcome-to-the-jungle | EXT_A | residencyExclusions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.residencyRegions.FIELD` | welcome-to-the-jungle | EXT_A | residencyRegions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.residencyRequirement.FIELD` | welcome-to-the-jungle | EXT_A | residencyRequirement | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.responsibilities.FIELD` | welcome-to-the-jungle | EXT_A | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_A.salaryMax.FIELD` | welcome-to-the-jungle | EXT_A | salaryMax | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.salaryMin.FIELD` | welcome-to-the-jungle | EXT_A | salaryMin | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.salaryText.FIELD` | welcome-to-the-jungle | EXT_A | salaryText | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.seniority.FIELD` | welcome-to-the-jungle | EXT_A | seniority | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.seniorityLabel.FIELD` | welcome-to-the-jungle | EXT_A | seniorityLabel | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.source.FIELD` | welcome-to-the-jungle | EXT_A | source | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.sourceType.FIELD` | welcome-to-the-jungle | EXT_A | sourceType | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.timeZoneRequirements.FIELD` | welcome-to-the-jungle | EXT_A | timeZoneRequirements | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.title.FIELD` | welcome-to-the-jungle | EXT_A | title | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.visaSponsorship.FIELD` | welcome-to-the-jungle | EXT_A | visaSponsorship | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.workArrangements.FIELD` | welcome-to-the-jungle | EXT_A | workArrangements | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.workAuthorizationRegions.FIELD` | welcome-to-the-jungle | EXT_A | workAuthorizationRegions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_A.workAuthorizationRequirement.FIELD` | welcome-to-the-jungle | EXT_A | workAuthorizationRequirement | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.additionalNotes.FIELD` | welcome-to-the-jungle | EXT_B | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_B.applicationUrl.FIELD` | welcome-to-the-jungle | EXT_B | applicationUrl | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.atsPlatform.FIELD` | welcome-to-the-jungle | EXT_B | atsPlatform | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.atsRequisitionId.FIELD` | welcome-to-the-jungle | EXT_B | atsRequisitionId | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.benefits.FIELD` | welcome-to-the-jungle | EXT_B | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_B.bonus.FIELD` | welcome-to-the-jungle | EXT_B | bonus | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.canonicalUrl.FIELD` | welcome-to-the-jungle | EXT_B | canonicalUrl | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.closingDate.FIELD` | welcome-to-the-jungle | EXT_B | closingDate | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.companyId.FIELD` | welcome-to-the-jungle | EXT_B | companyId | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.compensationBasis.FIELD` | welcome-to-the-jungle | EXT_B | compensationBasis | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.compensationNotes.FIELD` | welcome-to-the-jungle | EXT_B | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_B.compensationTiers.FIELD` | welcome-to-the-jungle | EXT_B | compensationTiers | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.currency.FIELD` | welcome-to-the-jungle | EXT_B | currency | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.department.FIELD` | welcome-to-the-jungle | EXT_B | department | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.employerOfRecordRegions.FIELD` | welcome-to-the-jungle | EXT_B | employerOfRecordRegions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.employmentType.FIELD` | welcome-to-the-jungle | EXT_B | employmentType | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.equity.FIELD` | welcome-to-the-jungle | EXT_B | equity | FIELD | EXP | real | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_B.externalListingId.FIELD` | welcome-to-the-jungle | EXT_B | externalListingId | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.jobDescription.FIELD` | welcome-to-the-jungle | EXT_B | jobDescription | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.location.FIELD` | welcome-to-the-jungle | EXT_B | location | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.postingDate.FIELD` | welcome-to-the-jungle | EXT_B | postingDate | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.relocationSupport.FIELD` | welcome-to-the-jungle | EXT_B | relocationSupport | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.remoteStatus.FIELD` | welcome-to-the-jungle | EXT_B | remoteStatus | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.requirements.FIELD` | welcome-to-the-jungle | EXT_B | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_B.residencyExclusions.FIELD` | welcome-to-the-jungle | EXT_B | residencyExclusions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.residencyRegions.FIELD` | welcome-to-the-jungle | EXT_B | residencyRegions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.residencyRequirement.FIELD` | welcome-to-the-jungle | EXT_B | residencyRequirement | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.responsibilities.FIELD` | welcome-to-the-jungle | EXT_B | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `welcome-to-the-jungle.EXT_B.salaryMax.FIELD` | welcome-to-the-jungle | EXT_B | salaryMax | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.salaryMin.FIELD` | welcome-to-the-jungle | EXT_B | salaryMin | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.salaryText.FIELD` | welcome-to-the-jungle | EXT_B | salaryText | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.seniority.FIELD` | welcome-to-the-jungle | EXT_B | seniority | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.seniorityLabel.FIELD` | welcome-to-the-jungle | EXT_B | seniorityLabel | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.source.FIELD` | welcome-to-the-jungle | EXT_B | source | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.sourceType.FIELD` | welcome-to-the-jungle | EXT_B | sourceType | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.timeZoneRequirements.FIELD` | welcome-to-the-jungle | EXT_B | timeZoneRequirements | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.title.FIELD` | welcome-to-the-jungle | EXT_B | title | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.visaSponsorship.FIELD` | welcome-to-the-jungle | EXT_B | visaSponsorship | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.workArrangements.FIELD` | welcome-to-the-jungle | EXT_B | workArrangements | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.workAuthorizationRegions.FIELD` | welcome-to-the-jungle | EXT_B | workAuthorizationRegions | FIELD | RT | real |  |
-| `welcome-to-the-jungle.EXT_B.workAuthorizationRequirement.FIELD` | welcome-to-the-jungle | EXT_B | workAuthorizationRequirement | FIELD | RT | real |  |
-| `manual.MANUAL.additionalNotes.FIELD` | manual | MANUAL | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.MANUAL.applicationUrl.FIELD` | manual | MANUAL | applicationUrl | FIELD | RT | real |  |
-| `manual.MANUAL.atsPlatform.FIELD` | manual | MANUAL | atsPlatform | FIELD | RT | real |  |
-| `manual.MANUAL.atsRequisitionId.FIELD` | manual | MANUAL | atsRequisitionId | FIELD | RT | real |  |
-| `manual.MANUAL.benefits.FIELD` | manual | MANUAL | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.MANUAL.bonus.FIELD` | manual | MANUAL | bonus | FIELD | RT | real |  |
-| `manual.MANUAL.canonicalUrl.FIELD` | manual | MANUAL | canonicalUrl | FIELD | RT | real |  |
-| `manual.MANUAL.closingDate.FIELD` | manual | MANUAL | closingDate | FIELD | RT | real |  |
-| `manual.MANUAL.companyId.FIELD` | manual | MANUAL | companyId | FIELD | RT | real |  |
-| `manual.MANUAL.compensationBasis.FIELD` | manual | MANUAL | compensationBasis | FIELD | RT | real |  |
-| `manual.MANUAL.compensationNotes.FIELD` | manual | MANUAL | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.MANUAL.compensationTiers.FIELD` | manual | MANUAL | compensationTiers | FIELD | RT | real |  |
-| `manual.MANUAL.currency.FIELD` | manual | MANUAL | currency | FIELD | RT | real |  |
-| `manual.MANUAL.department.FIELD` | manual | MANUAL | department | FIELD | RT | real |  |
-| `manual.MANUAL.employerOfRecordRegions.FIELD` | manual | MANUAL | employerOfRecordRegions | FIELD | RT | real |  |
-| `manual.MANUAL.employmentType.FIELD` | manual | MANUAL | employmentType | FIELD | RT | real |  |
-| `manual.MANUAL.equity.FIELD` | manual | MANUAL | equity | FIELD | RT | real |  |
-| `manual.MANUAL.externalListingId.FIELD` | manual | MANUAL | externalListingId | FIELD | RT | real |  |
-| `manual.MANUAL.jobDescription.FIELD` | manual | MANUAL | jobDescription | FIELD | RT | real |  |
-| `manual.MANUAL.location.FIELD` | manual | MANUAL | location | FIELD | RT | real |  |
-| `manual.MANUAL.postingDate.FIELD` | manual | MANUAL | postingDate | FIELD | RT | real |  |
-| `manual.MANUAL.relocationSupport.FIELD` | manual | MANUAL | relocationSupport | FIELD | RT | real |  |
-| `manual.MANUAL.remoteStatus.FIELD` | manual | MANUAL | remoteStatus | FIELD | RT | real |  |
-| `manual.MANUAL.requirements.FIELD` | manual | MANUAL | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.MANUAL.residencyExclusions.FIELD` | manual | MANUAL | residencyExclusions | FIELD | RT | real |  |
-| `manual.MANUAL.residencyRegions.FIELD` | manual | MANUAL | residencyRegions | FIELD | RT | real |  |
-| `manual.MANUAL.residencyRequirement.FIELD` | manual | MANUAL | residencyRequirement | FIELD | RT | real |  |
-| `manual.MANUAL.responsibilities.FIELD` | manual | MANUAL | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.MANUAL.salaryMax.FIELD` | manual | MANUAL | salaryMax | FIELD | RT | real |  |
-| `manual.MANUAL.salaryMin.FIELD` | manual | MANUAL | salaryMin | FIELD | RT | real |  |
-| `manual.MANUAL.salaryText.FIELD` | manual | MANUAL | salaryText | FIELD | RT | real |  |
-| `manual.MANUAL.seniority.FIELD` | manual | MANUAL | seniority | FIELD | RT | real |  |
-| `manual.MANUAL.seniorityLabel.FIELD` | manual | MANUAL | seniorityLabel | FIELD | RT | real |  |
-| `manual.MANUAL.source.FIELD` | manual | MANUAL | source | FIELD | RT | real |  |
-| `manual.MANUAL.sourceType.FIELD` | manual | MANUAL | sourceType | FIELD | RT | real |  |
-| `manual.MANUAL.timeZoneRequirements.FIELD` | manual | MANUAL | timeZoneRequirements | FIELD | RT | real |  |
-| `manual.MANUAL.title.FIELD` | manual | MANUAL | title | FIELD | RT | real |  |
-| `manual.MANUAL.visaSponsorship.FIELD` | manual | MANUAL | visaSponsorship | FIELD | RT | real |  |
-| `manual.MANUAL.workArrangements.FIELD` | manual | MANUAL | workArrangements | FIELD | RT | real |  |
-| `manual.MANUAL.workAuthorizationRegions.FIELD` | manual | MANUAL | workAuthorizationRegions | FIELD | RT | real |  |
-| `manual.MANUAL.workAuthorizationRequirement.FIELD` | manual | MANUAL | workAuthorizationRequirement | FIELD | RT | real |  |
-| `manual.PASTE.additionalNotes.FIELD` | manual | PASTE | additionalNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.PASTE.applicationUrl.FIELD` | manual | PASTE | applicationUrl | FIELD | RT | real |  |
-| `manual.PASTE.atsPlatform.FIELD` | manual | PASTE | atsPlatform | FIELD | RT | real |  |
-| `manual.PASTE.atsRequisitionId.FIELD` | manual | PASTE | atsRequisitionId | FIELD | RT | real |  |
-| `manual.PASTE.benefits.FIELD` | manual | PASTE | benefits | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.PASTE.bonus.FIELD` | manual | PASTE | bonus | FIELD | RT | real |  |
-| `manual.PASTE.canonicalUrl.FIELD` | manual | PASTE | canonicalUrl | FIELD | RT | real |  |
-| `manual.PASTE.closingDate.FIELD` | manual | PASTE | closingDate | FIELD | RT | real |  |
-| `manual.PASTE.companyId.FIELD` | manual | PASTE | companyId | FIELD | RT | real |  |
-| `manual.PASTE.compensationBasis.FIELD` | manual | PASTE | compensationBasis | FIELD | RT | real |  |
-| `manual.PASTE.compensationNotes.FIELD` | manual | PASTE | compensationNotes | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.PASTE.compensationTiers.FIELD` | manual | PASTE | compensationTiers | FIELD | RT | real |  |
-| `manual.PASTE.currency.FIELD` | manual | PASTE | currency | FIELD | RT | real |  |
-| `manual.PASTE.department.FIELD` | manual | PASTE | department | FIELD | RT | real |  |
-| `manual.PASTE.employerOfRecordRegions.FIELD` | manual | PASTE | employerOfRecordRegions | FIELD | RT | real |  |
-| `manual.PASTE.employmentType.FIELD` | manual | PASTE | employmentType | FIELD | RT | real |  |
-| `manual.PASTE.equity.FIELD` | manual | PASTE | equity | FIELD | RT | real |  |
-| `manual.PASTE.externalListingId.FIELD` | manual | PASTE | externalListingId | FIELD | RT | real |  |
-| `manual.PASTE.jobDescription.FIELD` | manual | PASTE | jobDescription | FIELD | RT | real |  |
-| `manual.PASTE.location.FIELD` | manual | PASTE | location | FIELD | RT | real |  |
-| `manual.PASTE.postingDate.FIELD` | manual | PASTE | postingDate | FIELD | RT | real |  |
-| `manual.PASTE.relocationSupport.FIELD` | manual | PASTE | relocationSupport | FIELD | DEF | real | ROLE_RELOCATION_OFFER → WP6: '• Relocation assistance' in the role's benefits is not read as relocation support. |
-| `manual.PASTE.remoteStatus.FIELD` | manual | PASTE | remoteStatus | FIELD | RT | real |  |
-| `manual.PASTE.requirements.FIELD` | manual | PASTE | requirements | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.PASTE.residencyExclusions.FIELD` | manual | PASTE | residencyExclusions | FIELD | RT | real |  |
-| `manual.PASTE.residencyRegions.FIELD` | manual | PASTE | residencyRegions | FIELD | RT | real |  |
-| `manual.PASTE.residencyRequirement.FIELD` | manual | PASTE | residencyRequirement | FIELD | RT | real |  |
-| `manual.PASTE.responsibilities.FIELD` | manual | PASTE | responsibilities | FIELD | EXP | real | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
-| `manual.PASTE.salaryMax.FIELD` | manual | PASTE | salaryMax | FIELD | RT | real |  |
-| `manual.PASTE.salaryMin.FIELD` | manual | PASTE | salaryMin | FIELD | RT | real |  |
-| `manual.PASTE.salaryText.FIELD` | manual | PASTE | salaryText | FIELD | RT | real |  |
-| `manual.PASTE.seniority.FIELD` | manual | PASTE | seniority | FIELD | RT | real |  |
-| `manual.PASTE.seniorityLabel.FIELD` | manual | PASTE | seniorityLabel | FIELD | RT | real |  |
-| `manual.PASTE.source.FIELD` | manual | PASTE | source | FIELD | RT | real |  |
-| `manual.PASTE.sourceType.FIELD` | manual | PASTE | sourceType | FIELD | RT | real |  |
-| `manual.PASTE.timeZoneRequirements.FIELD` | manual | PASTE | timeZoneRequirements | FIELD | RT | real |  |
-| `manual.PASTE.title.FIELD` | manual | PASTE | title | FIELD | DEF | real | W2-F4 (holding-branch review finding: pasted title) → UNASSIGNED (proposed WP3): The pasted-posting reader shortens the leading heading 'Backend Software Engineer - Defense' to 'Backend Software Engineer' (same mechanism as the holding branch's Thomson Reuters 'Customer Success Manager - Global Trade'). |
-| `manual.PASTE.visaSponsorship.FIELD` | manual | PASTE | visaSponsorship | FIELD | RT | real |  |
-| `manual.PASTE.workArrangements.FIELD` | manual | PASTE | workArrangements | FIELD | RT | real |  |
-| `manual.PASTE.workAuthorizationRegions.FIELD` | manual | PASTE | workAuthorizationRegions | FIELD | RT | real |  |
-| `manual.PASTE.workAuthorizationRequirement.FIELD` | manual | PASTE | workAuthorizationRequirement | FIELD | RT | real |  |
-| `*.*.remoteStatus.DIRECT_ROLE_STATEMENT` | * | * | remoteStatus | DIRECT_ROLE_STATEMENT | RT | real |  |
-| `*.*.remoteStatus.WEEKLY_CADENCE_FLEXIBILITY_CUE` | * | * | remoteStatus | WEEKLY_CADENCE_FLEXIBILITY_CUE | RT | real |  |
-| `*.*.remoteStatus.LABELLED_ARRANGEMENT_OPTIONS` | * | * | remoteStatus | LABELLED_ARRANGEMENT_OPTIONS | RT | real |  |
-| `*.*.remoteStatus.PAGE_LINE_ARRANGEMENT` | * | * | remoteStatus | PAGE_LINE_ARRANGEMENT | RT | real |  |
-| `*.*.remoteStatus.EMPLOYER_LI_TAG` | * | * | remoteStatus | EMPLOYER_LI_TAG | RT | real |  |
-| `*.*.remoteStatus.COMPANY_POLICY_AS_ROLE_ARRANGEMENT` | * | * | remoteStatus | COMPANY_POLICY_AS_ROLE_ARRANGEMENT | DEF | real | WP3: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; the in-repo Workday control passes. |
-| `*.*.remoteStatus.COMPOUND_POSITION_HEADER` | * | * | remoteStatus | COMPOUND_POSITION_HEADER | DEF | real | WP3: deviations working-nomads.API.remoteStatus, working-nomads.API.employmentType (see the field cells). |
-| `*.*.remoteStatus.CONDITIONAL_ARRANGEMENT_ALTERNATIVES` | * | * | remoteStatus | CONDITIONAL_ARRANGEMENT_ALTERNATIVES | DEF | — | WP3: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
-| `*.*.remoteStatus.INCIDENTAL_OR_PART_WEEK_AS_ONSITE` | * | * | remoteStatus | INCIDENTAL_OR_PART_WEEK_AS_ONSITE | DEF | — | WP3: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
-| `*.*.remoteStatus.ROLE_SCOPED_ARRANGEMENT_DECLARATION` | * | * | remoteStatus | ROLE_SCOPED_ARRANGEMENT_DECLARATION | DEF | real | WP3: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; the in-repo Wellfound item reproduces it. Reproduced by: wellfound.EXT_A.remoteStatus. |
-| `*.*.location.COMBINED_HEADER_LINE` | * | * | location | COMBINED_HEADER_LINE | DEF | — | WP3: Plan §C S1 confirmed defect (ClearGov 44e726bd); no in-repo real item. |
-| `*.*.location.OFFICE_NOT_REMOTE_LOCATION` | * | * | location | OFFICE_NOT_REMOTE_LOCATION | DEF | real, real | WP3: deviations remote-ok.EXT_A.location (see the field cells). |
+| `greenhouse.API.additionalNotes.FIELD` | greenhouse | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.API.applicationUrl.FIELD` | greenhouse | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `greenhouse.API.atsPlatform.FIELD` | greenhouse | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `greenhouse.API.atsRequisitionId.FIELD` | greenhouse | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `greenhouse.API.benefits.FIELD` | greenhouse | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.API.bonus.FIELD` | greenhouse | API | bonus | FIELD | RT | real (historical) |  |
+| `greenhouse.API.canonicalUrl.FIELD` | greenhouse | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `greenhouse.API.closingDate.FIELD` | greenhouse | API | closingDate | FIELD | RT | real (historical) |  |
+| `greenhouse.API.companyId.FIELD` | greenhouse | API | companyId | FIELD | RT | real (historical) |  |
+| `greenhouse.API.compensationBasis.FIELD` | greenhouse | API | compensationBasis | FIELD | DEF | real (historical) | greenhouse.API.compensationBasis: S8 (D1) → WP6: GitLab states its one U.S. range ($203,200—$345,600 USD) is base salary in nearby sentences; compensationBasis is Unknown. |
+| `greenhouse.API.compensationNotes.FIELD` | greenhouse | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.API.compensationTiers.FIELD` | greenhouse | API | compensationTiers | FIELD | RT | real (historical) |  |
+| `greenhouse.API.currency.FIELD` | greenhouse | API | currency | FIELD | RT | real (historical) |  |
+| `greenhouse.API.department.FIELD` | greenhouse | API | department | FIELD | RT | real (historical) |  |
+| `greenhouse.API.employerOfRecordRegions.FIELD` | greenhouse | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `greenhouse.API.employmentType.FIELD` | greenhouse | API | employmentType | FIELD | RT | real (historical) |  |
+| `greenhouse.API.equity.FIELD` | greenhouse | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `greenhouse.API.externalListingId.FIELD` | greenhouse | API | externalListingId | FIELD | RT | real (historical) |  |
+| `greenhouse.API.jobDescription.FIELD` | greenhouse | API | jobDescription | FIELD | RT | real (historical) |  |
+| `greenhouse.API.location.FIELD` | greenhouse | API | location | FIELD | RT | real (historical) |  |
+| `greenhouse.API.postingDate.FIELD` | greenhouse | API | postingDate | FIELD | RT | real (historical) |  |
+| `greenhouse.API.relocationSupport.FIELD` | greenhouse | API | relocationSupport | FIELD | RT | real (historical) |  |
+| `greenhouse.API.remoteStatus.FIELD` | greenhouse | API | remoteStatus | FIELD | RT | real (historical) |  |
+| `greenhouse.API.requirements.FIELD` | greenhouse | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.API.residencyExclusions.FIELD` | greenhouse | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `greenhouse.API.residencyRegions.FIELD` | greenhouse | API | residencyRegions | FIELD | DEF | real (historical) | greenhouse.API.residencyRegions: S2/S3 → WP3: Multiple remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') plus a pay-scope 'residents of the United States only' sentence give a false US_REQUIRED [US]. |
+| `greenhouse.API.residencyRequirement.FIELD` | greenhouse | API | residencyRequirement | FIELD | DEF | real (historical) | greenhouse.API.residencyRequirement: S2/S3 → WP3: Multiple remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') plus a pay-scope 'residents of the United States only' sentence give a false US_REQUIRED [US]. |
+| `greenhouse.API.responsibilities.FIELD` | greenhouse | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.API.salaryMax.FIELD` | greenhouse | API | salaryMax | FIELD | RT | real (historical) |  |
+| `greenhouse.API.salaryMin.FIELD` | greenhouse | API | salaryMin | FIELD | RT | real (historical) |  |
+| `greenhouse.API.salaryText.FIELD` | greenhouse | API | salaryText | FIELD | RT | real (historical) |  |
+| `greenhouse.API.seniority.FIELD` | greenhouse | API | seniority | FIELD | RT | real (historical) |  |
+| `greenhouse.API.seniorityLabel.FIELD` | greenhouse | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `greenhouse.API.source.FIELD` | greenhouse | API | source | FIELD | RT | real (historical) |  |
+| `greenhouse.API.sourceType.FIELD` | greenhouse | API | sourceType | FIELD | RT | real (historical) |  |
+| `greenhouse.API.timeZoneRequirements.FIELD` | greenhouse | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `greenhouse.API.title.FIELD` | greenhouse | API | title | FIELD | RT | real (historical) |  |
+| `greenhouse.API.visaSponsorship.FIELD` | greenhouse | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `greenhouse.API.workArrangements.FIELD` | greenhouse | API | workArrangements | FIELD | RT | real (historical) |  |
+| `greenhouse.API.workAuthorizationRegions.FIELD` | greenhouse | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `greenhouse.API.workAuthorizationRequirement.FIELD` | greenhouse | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.additionalNotes.FIELD` | greenhouse | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.EXT_A.applicationUrl.FIELD` | greenhouse | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.atsPlatform.FIELD` | greenhouse | EXT_A | atsPlatform | FIELD | DEF | real (historical) | greenhouse.EXT_A.atsPlatform: W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
+| `greenhouse.EXT_A.atsRequisitionId.FIELD` | greenhouse | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.benefits.FIELD` | greenhouse | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.EXT_A.bonus.FIELD` | greenhouse | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.canonicalUrl.FIELD` | greenhouse | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.closingDate.FIELD` | greenhouse | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.companyId.FIELD` | greenhouse | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.compensationBasis.FIELD` | greenhouse | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.compensationNotes.FIELD` | greenhouse | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.EXT_A.compensationTiers.FIELD` | greenhouse | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.currency.FIELD` | greenhouse | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.department.FIELD` | greenhouse | EXT_A | department | FIELD | DEF | real (historical) | greenhouse.EXT_A.department: W2-F3 (new WP2 finding: explicit team statement) → WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): An explicit statement of the team the role joins is not read ('to join our rapidly growing global Customer Success team'; 'As a member of the CSM Team'). Department is compatibility-only and not user-facing. |
+| `greenhouse.EXT_A.employerOfRecordRegions.FIELD` | greenhouse | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.employmentType.FIELD` | greenhouse | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.equity.FIELD` | greenhouse | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `greenhouse.EXT_A.externalListingId.FIELD` | greenhouse | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.jobDescription.FIELD` | greenhouse | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.location.FIELD` | greenhouse | EXT_A | location | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.postingDate.FIELD` | greenhouse | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.relocationSupport.FIELD` | greenhouse | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.remoteStatus.FIELD` | greenhouse | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.requirements.FIELD` | greenhouse | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.EXT_A.residencyExclusions.FIELD` | greenhouse | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.residencyRegions.FIELD` | greenhouse | EXT_A | residencyRegions | FIELD | DEF | real (historical) | greenhouse.EXT_A.residencyRegions: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `greenhouse.EXT_A.residencyRequirement.FIELD` | greenhouse | EXT_A | residencyRequirement | FIELD | DEF | real (historical) | greenhouse.EXT_A.residencyRequirement: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `greenhouse.EXT_A.responsibilities.FIELD` | greenhouse | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `greenhouse.EXT_A.salaryMax.FIELD` | greenhouse | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.salaryMin.FIELD` | greenhouse | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.salaryText.FIELD` | greenhouse | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.seniority.FIELD` | greenhouse | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.seniorityLabel.FIELD` | greenhouse | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.source.FIELD` | greenhouse | EXT_A | source | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.sourceType.FIELD` | greenhouse | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.timeZoneRequirements.FIELD` | greenhouse | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.title.FIELD` | greenhouse | EXT_A | title | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.visaSponsorship.FIELD` | greenhouse | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.workArrangements.FIELD` | greenhouse | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.workAuthorizationRegions.FIELD` | greenhouse | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `greenhouse.EXT_A.workAuthorizationRequirement.FIELD` | greenhouse | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `lever.API.additionalNotes.FIELD` | lever | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.API.applicationUrl.FIELD` | lever | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `lever.API.atsPlatform.FIELD` | lever | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `lever.API.atsRequisitionId.FIELD` | lever | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `lever.API.benefits.FIELD` | lever | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.API.bonus.FIELD` | lever | API | bonus | FIELD | RT | real (historical) |  |
+| `lever.API.canonicalUrl.FIELD` | lever | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `lever.API.closingDate.FIELD` | lever | API | closingDate | FIELD | RT | real (historical) |  |
+| `lever.API.companyId.FIELD` | lever | API | companyId | FIELD | RT | real (historical) |  |
+| `lever.API.compensationBasis.FIELD` | lever | API | compensationBasis | FIELD | RT | real (historical) |  |
+| `lever.API.compensationNotes.FIELD` | lever | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.API.compensationTiers.FIELD` | lever | API | compensationTiers | FIELD | RT | real (historical) |  |
+| `lever.API.currency.FIELD` | lever | API | currency | FIELD | RT | real (historical) |  |
+| `lever.API.department.FIELD` | lever | API | department | FIELD | RT | real (historical) |  |
+| `lever.API.employerOfRecordRegions.FIELD` | lever | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `lever.API.employmentType.FIELD` | lever | API | employmentType | FIELD | RT | real (historical) |  |
+| `lever.API.equity.FIELD` | lever | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `lever.API.externalListingId.FIELD` | lever | API | externalListingId | FIELD | RT | real (historical) |  |
+| `lever.API.jobDescription.FIELD` | lever | API | jobDescription | FIELD | RT | real (historical) |  |
+| `lever.API.location.FIELD` | lever | API | location | FIELD | RT | real (historical) |  |
+| `lever.API.postingDate.FIELD` | lever | API | postingDate | FIELD | RT | real (historical) |  |
+| `lever.API.relocationSupport.FIELD` | lever | API | relocationSupport | FIELD | DEF | real (historical) | lever.API.relocationSupport: ROLE_RELOCATION_OFFER → WP6: '• Relocation assistance' in the role's benefits is not read as relocation support. |
+| `lever.API.remoteStatus.FIELD` | lever | API | remoteStatus | FIELD | RT | real (historical) |  |
+| `lever.API.requirements.FIELD` | lever | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.API.residencyExclusions.FIELD` | lever | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `lever.API.residencyRegions.FIELD` | lever | API | residencyRegions | FIELD | RT | real (historical) |  |
+| `lever.API.residencyRequirement.FIELD` | lever | API | residencyRequirement | FIELD | RT | real (historical) |  |
+| `lever.API.responsibilities.FIELD` | lever | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.API.salaryMax.FIELD` | lever | API | salaryMax | FIELD | RT | real (historical) |  |
+| `lever.API.salaryMin.FIELD` | lever | API | salaryMin | FIELD | RT | real (historical) |  |
+| `lever.API.salaryText.FIELD` | lever | API | salaryText | FIELD | RT | real (historical) |  |
+| `lever.API.seniority.FIELD` | lever | API | seniority | FIELD | RT | real (historical) |  |
+| `lever.API.seniorityLabel.FIELD` | lever | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `lever.API.source.FIELD` | lever | API | source | FIELD | RT | real (historical) |  |
+| `lever.API.sourceType.FIELD` | lever | API | sourceType | FIELD | RT | real (historical) |  |
+| `lever.API.timeZoneRequirements.FIELD` | lever | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `lever.API.title.FIELD` | lever | API | title | FIELD | RT | real (historical) |  |
+| `lever.API.visaSponsorship.FIELD` | lever | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `lever.API.workArrangements.FIELD` | lever | API | workArrangements | FIELD | RT | real (historical) |  |
+| `lever.API.workAuthorizationRegions.FIELD` | lever | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `lever.API.workAuthorizationRequirement.FIELD` | lever | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.additionalNotes.FIELD` | lever | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.EXT_A.applicationUrl.FIELD` | lever | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.atsPlatform.FIELD` | lever | EXT_A | atsPlatform | FIELD | DEF | real (historical) | lever.EXT_A.atsPlatform: W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
+| `lever.EXT_A.atsRequisitionId.FIELD` | lever | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.benefits.FIELD` | lever | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.EXT_A.bonus.FIELD` | lever | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.canonicalUrl.FIELD` | lever | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.closingDate.FIELD` | lever | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.companyId.FIELD` | lever | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.compensationBasis.FIELD` | lever | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.compensationNotes.FIELD` | lever | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.EXT_A.compensationTiers.FIELD` | lever | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.currency.FIELD` | lever | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.department.FIELD` | lever | EXT_A | department | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.employerOfRecordRegions.FIELD` | lever | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.employmentType.FIELD` | lever | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.equity.FIELD` | lever | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `lever.EXT_A.externalListingId.FIELD` | lever | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.jobDescription.FIELD` | lever | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.location.FIELD` | lever | EXT_A | location | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.postingDate.FIELD` | lever | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.relocationSupport.FIELD` | lever | EXT_A | relocationSupport | FIELD | DEF | real (historical) | lever.EXT_A.relocationSupport: ROLE_RELOCATION_OFFER → WP6: '• Relocation assistance' in the role's benefits is not read as relocation support. |
+| `lever.EXT_A.remoteStatus.FIELD` | lever | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.requirements.FIELD` | lever | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.EXT_A.residencyExclusions.FIELD` | lever | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.residencyRegions.FIELD` | lever | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.residencyRequirement.FIELD` | lever | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.responsibilities.FIELD` | lever | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `lever.EXT_A.salaryMax.FIELD` | lever | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.salaryMin.FIELD` | lever | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.salaryText.FIELD` | lever | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.seniority.FIELD` | lever | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.seniorityLabel.FIELD` | lever | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.source.FIELD` | lever | EXT_A | source | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.sourceType.FIELD` | lever | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.timeZoneRequirements.FIELD` | lever | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.title.FIELD` | lever | EXT_A | title | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.visaSponsorship.FIELD` | lever | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.workArrangements.FIELD` | lever | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.workAuthorizationRegions.FIELD` | lever | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `lever.EXT_A.workAuthorizationRequirement.FIELD` | lever | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `ashby.API.additionalNotes.FIELD` | ashby | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.API.applicationUrl.FIELD` | ashby | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `ashby.API.atsPlatform.FIELD` | ashby | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `ashby.API.atsRequisitionId.FIELD` | ashby | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `ashby.API.benefits.FIELD` | ashby | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.API.bonus.FIELD` | ashby | API | bonus | FIELD | RT | real (historical) |  |
+| `ashby.API.canonicalUrl.FIELD` | ashby | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `ashby.API.closingDate.FIELD` | ashby | API | closingDate | FIELD | RT | real (historical) |  |
+| `ashby.API.companyId.FIELD` | ashby | API | companyId | FIELD | RT | real (historical) |  |
+| `ashby.API.compensationBasis.FIELD` | ashby | API | compensationBasis | FIELD | RT | real (historical) |  |
+| `ashby.API.compensationNotes.FIELD` | ashby | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.API.compensationTiers.FIELD` | ashby | API | compensationTiers | FIELD | DEF | real (historical) | ashby.API.compensationTiers: W2-F1 (new WP2 finding: Ashby multi-tier compensation) → WP6 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): Ashby publishes five regional Salary tiers (AUD, SGD, JPY, KRW, PHP); the adapter keeps multi-tier compensation only as source data, so no tiers or tier salary text are normalized (Core TDD v1.24 §51: regional tiers become the salary text and tiers). |
+| `ashby.API.currency.FIELD` | ashby | API | currency | FIELD | RT | real (historical) |  |
+| `ashby.API.department.FIELD` | ashby | API | department | FIELD | RT | real (historical) |  |
+| `ashby.API.employerOfRecordRegions.FIELD` | ashby | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `ashby.API.employmentType.FIELD` | ashby | API | employmentType | FIELD | RT | real (historical) |  |
+| `ashby.API.equity.FIELD` | ashby | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `ashby.API.externalListingId.FIELD` | ashby | API | externalListingId | FIELD | RT | real (historical) |  |
+| `ashby.API.jobDescription.FIELD` | ashby | API | jobDescription | FIELD | RT | real (historical) |  |
+| `ashby.API.location.FIELD` | ashby | API | location | FIELD | DEF | real (historical) | ashby.API.location: S5 (with S4/D4 for the country list) → WP4 (after V4); D4 WP6: The secondary locations (Singapore, South Korea, Philippines, Japan) are not promoted; the same posting's page lists all five countries as applicant locations. |
+| `ashby.API.postingDate.FIELD` | ashby | API | postingDate | FIELD | RT | real (historical) |  |
+| `ashby.API.relocationSupport.FIELD` | ashby | API | relocationSupport | FIELD | RT | real (historical) |  |
+| `ashby.API.remoteStatus.FIELD` | ashby | API | remoteStatus | FIELD | RT | real (historical) |  |
+| `ashby.API.requirements.FIELD` | ashby | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.API.residencyExclusions.FIELD` | ashby | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `ashby.API.residencyRegions.FIELD` | ashby | API | residencyRegions | FIELD | DEF | real (historical) | ashby.API.residencyRegions: S5 (with S4/D4 for the country list) → WP4 (after V4); D4 WP6: The secondary locations (Singapore, South Korea, Philippines, Japan) are not promoted; the same posting's page lists all five countries as applicant locations. / ashby.API#dfc35159.residencyRegions: S5 → WP4 (after V4): Secondary location 'Remote - Canada' is not promoted; residency is read from the primary 'Remote - US' only. |
+| `ashby.API.residencyRequirement.FIELD` | ashby | API | residencyRequirement | FIELD | DEF | real (historical) | ashby.API.residencyRequirement: S5 (with S4/D4 for the country list) → WP4 (after V4); D4 WP6: The secondary locations (Singapore, South Korea, Philippines, Japan) are not promoted; the same posting's page lists all five countries as applicant locations. / ashby.API#dfc35159.residencyRequirement: S5 → WP4 (after V4): Secondary location 'Remote - Canada' is not promoted; residency is read from the primary 'Remote - US' only. |
+| `ashby.API.responsibilities.FIELD` | ashby | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.API.salaryMax.FIELD` | ashby | API | salaryMax | FIELD | RT | real (historical) |  |
+| `ashby.API.salaryMin.FIELD` | ashby | API | salaryMin | FIELD | RT | real (historical) |  |
+| `ashby.API.salaryText.FIELD` | ashby | API | salaryText | FIELD | DEF | real (historical) | ashby.API.salaryText: W2-F1 (new WP2 finding: Ashby multi-tier compensation) → WP6 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): Ashby publishes five regional Salary tiers (AUD, SGD, JPY, KRW, PHP); the adapter keeps multi-tier compensation only as source data, so no tiers or tier salary text are normalized (Core TDD v1.24 §51: regional tiers become the salary text and tiers). |
+| `ashby.API.seniority.FIELD` | ashby | API | seniority | FIELD | RT | real (historical) |  |
+| `ashby.API.seniorityLabel.FIELD` | ashby | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `ashby.API.source.FIELD` | ashby | API | source | FIELD | RT | real (historical) |  |
+| `ashby.API.sourceType.FIELD` | ashby | API | sourceType | FIELD | RT | real (historical) |  |
+| `ashby.API.timeZoneRequirements.FIELD` | ashby | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `ashby.API.title.FIELD` | ashby | API | title | FIELD | RT | real (historical) |  |
+| `ashby.API.visaSponsorship.FIELD` | ashby | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `ashby.API.workArrangements.FIELD` | ashby | API | workArrangements | FIELD | RT | real (historical) |  |
+| `ashby.API.workAuthorizationRegions.FIELD` | ashby | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `ashby.API.workAuthorizationRequirement.FIELD` | ashby | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.additionalNotes.FIELD` | ashby | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.EXT_A.applicationUrl.FIELD` | ashby | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.atsPlatform.FIELD` | ashby | EXT_A | atsPlatform | FIELD | DEF | real (historical) | ashby.EXT_A.atsPlatform: W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
+| `ashby.EXT_A.atsRequisitionId.FIELD` | ashby | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.benefits.FIELD` | ashby | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.EXT_A.bonus.FIELD` | ashby | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.canonicalUrl.FIELD` | ashby | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.closingDate.FIELD` | ashby | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.companyId.FIELD` | ashby | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.compensationBasis.FIELD` | ashby | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.compensationNotes.FIELD` | ashby | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.EXT_A.compensationTiers.FIELD` | ashby | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.currency.FIELD` | ashby | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.department.FIELD` | ashby | EXT_A | department | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.employerOfRecordRegions.FIELD` | ashby | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.employmentType.FIELD` | ashby | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.equity.FIELD` | ashby | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `ashby.EXT_A.externalListingId.FIELD` | ashby | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.jobDescription.FIELD` | ashby | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.location.FIELD` | ashby | EXT_A | location | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.postingDate.FIELD` | ashby | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.relocationSupport.FIELD` | ashby | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.remoteStatus.FIELD` | ashby | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.requirements.FIELD` | ashby | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.EXT_A.residencyExclusions.FIELD` | ashby | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.residencyRegions.FIELD` | ashby | EXT_A | residencyRegions | FIELD | DEF | real (historical) | ashby.EXT_A.residencyRegions: S4 (D4) → WP6: Approved D4 country-name residency for a list of remote countries is not produced. |
+| `ashby.EXT_A.residencyRequirement.FIELD` | ashby | EXT_A | residencyRequirement | FIELD | DEF | real (historical) | ashby.EXT_A.residencyRequirement: S4 (D4) → WP6: Approved D4 country-name residency for a list of remote countries is not produced. |
+| `ashby.EXT_A.responsibilities.FIELD` | ashby | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `ashby.EXT_A.salaryMax.FIELD` | ashby | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.salaryMin.FIELD` | ashby | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.salaryText.FIELD` | ashby | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.seniority.FIELD` | ashby | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.seniorityLabel.FIELD` | ashby | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.source.FIELD` | ashby | EXT_A | source | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.sourceType.FIELD` | ashby | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.timeZoneRequirements.FIELD` | ashby | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.title.FIELD` | ashby | EXT_A | title | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.visaSponsorship.FIELD` | ashby | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.workArrangements.FIELD` | ashby | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.workAuthorizationRegions.FIELD` | ashby | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `ashby.EXT_A.workAuthorizationRequirement.FIELD` | ashby | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `smartrecruiters.API.additionalNotes.FIELD` | smartrecruiters | API | additionalNotes | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.API.applicationUrl.FIELD` | smartrecruiters | API | applicationUrl | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.atsPlatform.FIELD` | smartrecruiters | API | atsPlatform | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.atsRequisitionId.FIELD` | smartrecruiters | API | atsRequisitionId | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.benefits.FIELD` | smartrecruiters | API | benefits | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.API.bonus.FIELD` | smartrecruiters | API | bonus | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.canonicalUrl.FIELD` | smartrecruiters | API | canonicalUrl | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.closingDate.FIELD` | smartrecruiters | API | closingDate | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.companyId.FIELD` | smartrecruiters | API | companyId | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.compensationBasis.FIELD` | smartrecruiters | API | compensationBasis | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.compensationNotes.FIELD` | smartrecruiters | API | compensationNotes | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.API.compensationTiers.FIELD` | smartrecruiters | API | compensationTiers | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.currency.FIELD` | smartrecruiters | API | currency | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.department.FIELD` | smartrecruiters | API | department | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.employerOfRecordRegions.FIELD` | smartrecruiters | API | employerOfRecordRegions | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.employmentType.FIELD` | smartrecruiters | API | employmentType | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.equity.FIELD` | smartrecruiters | API | equity | FIELD | EXP | real (historical), real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `smartrecruiters.API.externalListingId.FIELD` | smartrecruiters | API | externalListingId | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.jobDescription.FIELD` | smartrecruiters | API | jobDescription | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.location.FIELD` | smartrecruiters | API | location | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.postingDate.FIELD` | smartrecruiters | API | postingDate | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.relocationSupport.FIELD` | smartrecruiters | API | relocationSupport | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.remoteStatus.FIELD` | smartrecruiters | API | remoteStatus | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.requirements.FIELD` | smartrecruiters | API | requirements | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.API.residencyExclusions.FIELD` | smartrecruiters | API | residencyExclusions | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.residencyRegions.FIELD` | smartrecruiters | API | residencyRegions | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.residencyRequirement.FIELD` | smartrecruiters | API | residencyRequirement | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.responsibilities.FIELD` | smartrecruiters | API | responsibilities | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.API.salaryMax.FIELD` | smartrecruiters | API | salaryMax | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.salaryMin.FIELD` | smartrecruiters | API | salaryMin | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.salaryText.FIELD` | smartrecruiters | API | salaryText | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.seniority.FIELD` | smartrecruiters | API | seniority | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.seniorityLabel.FIELD` | smartrecruiters | API | seniorityLabel | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.source.FIELD` | smartrecruiters | API | source | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.sourceType.FIELD` | smartrecruiters | API | sourceType | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.timeZoneRequirements.FIELD` | smartrecruiters | API | timeZoneRequirements | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.title.FIELD` | smartrecruiters | API | title | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.visaSponsorship.FIELD` | smartrecruiters | API | visaSponsorship | FIELD | DEF | real (historical), real (historical) | smartrecruiters.API.visaSponsorship: S9 (D3) → WP6: 'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read. |
+| `smartrecruiters.API.workArrangements.FIELD` | smartrecruiters | API | workArrangements | FIELD | RT | real (historical), real (historical) |  |
+| `smartrecruiters.API.workAuthorizationRegions.FIELD` | smartrecruiters | API | workAuthorizationRegions | FIELD | DEF | real (historical), real (historical) | smartrecruiters.API.workAuthorizationRegions: S9 (D3) → WP6: 'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read. |
+| `smartrecruiters.API.workAuthorizationRequirement.FIELD` | smartrecruiters | API | workAuthorizationRequirement | FIELD | DEF | real (historical), real (historical) | smartrecruiters.API.workAuthorizationRequirement: S9 (D3) → WP6: 'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read. |
+| `smartrecruiters.EXT_A.additionalNotes.FIELD` | smartrecruiters | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.EXT_A.applicationUrl.FIELD` | smartrecruiters | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.atsPlatform.FIELD` | smartrecruiters | EXT_A | atsPlatform | FIELD | DEF | real (historical) | smartrecruiters.EXT_A.atsPlatform: W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
+| `smartrecruiters.EXT_A.atsRequisitionId.FIELD` | smartrecruiters | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.benefits.FIELD` | smartrecruiters | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.EXT_A.bonus.FIELD` | smartrecruiters | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.canonicalUrl.FIELD` | smartrecruiters | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.closingDate.FIELD` | smartrecruiters | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.companyId.FIELD` | smartrecruiters | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.compensationBasis.FIELD` | smartrecruiters | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.compensationNotes.FIELD` | smartrecruiters | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.EXT_A.compensationTiers.FIELD` | smartrecruiters | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.currency.FIELD` | smartrecruiters | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.department.FIELD` | smartrecruiters | EXT_A | department | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.employerOfRecordRegions.FIELD` | smartrecruiters | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.employmentType.FIELD` | smartrecruiters | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.equity.FIELD` | smartrecruiters | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `smartrecruiters.EXT_A.externalListingId.FIELD` | smartrecruiters | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.jobDescription.FIELD` | smartrecruiters | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.location.FIELD` | smartrecruiters | EXT_A | location | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.postingDate.FIELD` | smartrecruiters | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.relocationSupport.FIELD` | smartrecruiters | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.remoteStatus.FIELD` | smartrecruiters | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.requirements.FIELD` | smartrecruiters | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.EXT_A.residencyExclusions.FIELD` | smartrecruiters | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.residencyRegions.FIELD` | smartrecruiters | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.residencyRequirement.FIELD` | smartrecruiters | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.responsibilities.FIELD` | smartrecruiters | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `smartrecruiters.EXT_A.salaryMax.FIELD` | smartrecruiters | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.salaryMin.FIELD` | smartrecruiters | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.salaryText.FIELD` | smartrecruiters | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.seniority.FIELD` | smartrecruiters | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.seniorityLabel.FIELD` | smartrecruiters | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.source.FIELD` | smartrecruiters | EXT_A | source | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.sourceType.FIELD` | smartrecruiters | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.timeZoneRequirements.FIELD` | smartrecruiters | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.title.FIELD` | smartrecruiters | EXT_A | title | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.visaSponsorship.FIELD` | smartrecruiters | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.workArrangements.FIELD` | smartrecruiters | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.workAuthorizationRegions.FIELD` | smartrecruiters | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `smartrecruiters.EXT_A.workAuthorizationRequirement.FIELD` | smartrecruiters | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `workday.PUBLIC.additionalNotes.FIELD` | workday | PUBLIC | additionalNotes | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.PUBLIC.applicationUrl.FIELD` | workday | PUBLIC | applicationUrl | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.atsPlatform.FIELD` | workday | PUBLIC | atsPlatform | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.atsRequisitionId.FIELD` | workday | PUBLIC | atsRequisitionId | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.benefits.FIELD` | workday | PUBLIC | benefits | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.PUBLIC.bonus.FIELD` | workday | PUBLIC | bonus | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.canonicalUrl.FIELD` | workday | PUBLIC | canonicalUrl | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.closingDate.FIELD` | workday | PUBLIC | closingDate | FIELD | DEF | real (historical), real (historical) | workday.PUBLIC.closingDate: W2-F6 (holding-branch review finding: stated deadline) → WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): 'The application deadline … is the same as the posting end date stated as below: 11/30/2026' is not read as the closing date. |
+| `workday.PUBLIC.companyId.FIELD` | workday | PUBLIC | companyId | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.compensationBasis.FIELD` | workday | PUBLIC | compensationBasis | FIELD | DEF | real (historical), real (historical) | workday.PUBLIC.compensationBasis: S8 (D1) → WP6: Base salary tiers ('base pay range', 'base salary and variable commission') leave compensationBasis Unknown. |
+| `workday.PUBLIC.compensationNotes.FIELD` | workday | PUBLIC | compensationNotes | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.PUBLIC.compensationTiers.FIELD` | workday | PUBLIC | compensationTiers | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.currency.FIELD` | workday | PUBLIC | currency | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.department.FIELD` | workday | PUBLIC | department | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.employerOfRecordRegions.FIELD` | workday | PUBLIC | employerOfRecordRegions | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.employmentType.FIELD` | workday | PUBLIC | employmentType | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.equity.FIELD` | workday | PUBLIC | equity | FIELD | EXP | real (historical), real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `workday.PUBLIC.externalListingId.FIELD` | workday | PUBLIC | externalListingId | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.jobDescription.FIELD` | workday | PUBLIC | jobDescription | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.location.FIELD` | workday | PUBLIC | location | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.postingDate.FIELD` | workday | PUBLIC | postingDate | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.relocationSupport.FIELD` | workday | PUBLIC | relocationSupport | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.remoteStatus.FIELD` | workday | PUBLIC | remoteStatus | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.requirements.FIELD` | workday | PUBLIC | requirements | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.PUBLIC.residencyExclusions.FIELD` | workday | PUBLIC | residencyExclusions | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.residencyRegions.FIELD` | workday | PUBLIC | residencyRegions | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.residencyRequirement.FIELD` | workday | PUBLIC | residencyRequirement | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.responsibilities.FIELD` | workday | PUBLIC | responsibilities | FIELD | EXP | real (historical), real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.PUBLIC.salaryMax.FIELD` | workday | PUBLIC | salaryMax | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.salaryMin.FIELD` | workday | PUBLIC | salaryMin | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.salaryText.FIELD` | workday | PUBLIC | salaryText | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.seniority.FIELD` | workday | PUBLIC | seniority | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.seniorityLabel.FIELD` | workday | PUBLIC | seniorityLabel | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.source.FIELD` | workday | PUBLIC | source | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.sourceType.FIELD` | workday | PUBLIC | sourceType | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.timeZoneRequirements.FIELD` | workday | PUBLIC | timeZoneRequirements | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.title.FIELD` | workday | PUBLIC | title | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.visaSponsorship.FIELD` | workday | PUBLIC | visaSponsorship | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.workArrangements.FIELD` | workday | PUBLIC | workArrangements | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.workAuthorizationRegions.FIELD` | workday | PUBLIC | workAuthorizationRegions | FIELD | RT | real (historical), real (historical) |  |
+| `workday.PUBLIC.workAuthorizationRequirement.FIELD` | workday | PUBLIC | workAuthorizationRequirement | FIELD | RT | real (historical), real (historical) |  |
+| `workday.EXT_A.additionalNotes.FIELD` | workday | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.EXT_A.applicationUrl.FIELD` | workday | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.atsPlatform.FIELD` | workday | EXT_A | atsPlatform | FIELD | DEF | real (historical) | workday.EXT_A.atsPlatform: W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures) → WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong. |
+| `workday.EXT_A.atsRequisitionId.FIELD` | workday | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.benefits.FIELD` | workday | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.EXT_A.bonus.FIELD` | workday | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.canonicalUrl.FIELD` | workday | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.closingDate.FIELD` | workday | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.companyId.FIELD` | workday | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.compensationBasis.FIELD` | workday | EXT_A | compensationBasis | FIELD | DEF | real (historical) | workday.EXT_A.compensationBasis: S8 (D1) → WP6: Base salary tiers ('base pay range', 'base salary and variable commission') leave compensationBasis Unknown. |
+| `workday.EXT_A.compensationNotes.FIELD` | workday | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.EXT_A.compensationTiers.FIELD` | workday | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.currency.FIELD` | workday | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.department.FIELD` | workday | EXT_A | department | FIELD | DEF | real (historical) | workday.EXT_A.department: W2-F3 (new WP2 finding: explicit team statement) → WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): An explicit statement of the team the role joins is not read ('to join our rapidly growing global Customer Success team'; 'As a member of the CSM Team'). Department is compatibility-only and not user-facing. |
+| `workday.EXT_A.employerOfRecordRegions.FIELD` | workday | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.employmentType.FIELD` | workday | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.equity.FIELD` | workday | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `workday.EXT_A.externalListingId.FIELD` | workday | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.jobDescription.FIELD` | workday | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.location.FIELD` | workday | EXT_A | location | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.postingDate.FIELD` | workday | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.relocationSupport.FIELD` | workday | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.remoteStatus.FIELD` | workday | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.requirements.FIELD` | workday | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.EXT_A.residencyExclusions.FIELD` | workday | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.residencyRegions.FIELD` | workday | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.residencyRequirement.FIELD` | workday | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.responsibilities.FIELD` | workday | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workday.EXT_A.salaryMax.FIELD` | workday | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.salaryMin.FIELD` | workday | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.salaryText.FIELD` | workday | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.seniority.FIELD` | workday | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.seniorityLabel.FIELD` | workday | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.source.FIELD` | workday | EXT_A | source | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.sourceType.FIELD` | workday | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.timeZoneRequirements.FIELD` | workday | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.title.FIELD` | workday | EXT_A | title | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.visaSponsorship.FIELD` | workday | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.workArrangements.FIELD` | workday | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.workAuthorizationRegions.FIELD` | workday | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `workday.EXT_A.workAuthorizationRequirement.FIELD` | workday | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `workable.API.additionalNotes.FIELD` | workable | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.API.applicationUrl.FIELD` | workable | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `workable.API.atsPlatform.FIELD` | workable | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `workable.API.atsRequisitionId.FIELD` | workable | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `workable.API.benefits.FIELD` | workable | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.API.bonus.FIELD` | workable | API | bonus | FIELD | RT | real (historical) |  |
+| `workable.API.canonicalUrl.FIELD` | workable | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `workable.API.closingDate.FIELD` | workable | API | closingDate | FIELD | RT | real (historical) |  |
+| `workable.API.companyId.FIELD` | workable | API | companyId | FIELD | RT | real (historical) |  |
+| `workable.API.compensationBasis.FIELD` | workable | API | compensationBasis | FIELD | RT | real (historical) |  |
+| `workable.API.compensationNotes.FIELD` | workable | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.API.compensationTiers.FIELD` | workable | API | compensationTiers | FIELD | RT | real (historical) |  |
+| `workable.API.currency.FIELD` | workable | API | currency | FIELD | RT | real (historical) |  |
+| `workable.API.department.FIELD` | workable | API | department | FIELD | RT | real (historical) |  |
+| `workable.API.employerOfRecordRegions.FIELD` | workable | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `workable.API.employmentType.FIELD` | workable | API | employmentType | FIELD | RT | real (historical) |  |
+| `workable.API.equity.FIELD` | workable | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `workable.API.externalListingId.FIELD` | workable | API | externalListingId | FIELD | RT | real (historical) |  |
+| `workable.API.jobDescription.FIELD` | workable | API | jobDescription | FIELD | RT | real (historical) |  |
+| `workable.API.location.FIELD` | workable | API | location | FIELD | RT | real (historical) |  |
+| `workable.API.postingDate.FIELD` | workable | API | postingDate | FIELD | RT | real (historical) |  |
+| `workable.API.relocationSupport.FIELD` | workable | API | relocationSupport | FIELD | RT | real (historical) |  |
+| `workable.API.remoteStatus.FIELD` | workable | API | remoteStatus | FIELD | RT | real (historical) |  |
+| `workable.API.requirements.FIELD` | workable | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.API.residencyExclusions.FIELD` | workable | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `workable.API.residencyRegions.FIELD` | workable | API | residencyRegions | FIELD | DEF | real (historical) | workable.API.residencyRegions: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `workable.API.residencyRequirement.FIELD` | workable | API | residencyRequirement | FIELD | DEF | real (historical) | workable.API.residencyRequirement: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `workable.API.responsibilities.FIELD` | workable | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.API.salaryMax.FIELD` | workable | API | salaryMax | FIELD | RT | real (historical) |  |
+| `workable.API.salaryMin.FIELD` | workable | API | salaryMin | FIELD | RT | real (historical) |  |
+| `workable.API.salaryText.FIELD` | workable | API | salaryText | FIELD | RT | real (historical) |  |
+| `workable.API.seniority.FIELD` | workable | API | seniority | FIELD | RT | real (historical) |  |
+| `workable.API.seniorityLabel.FIELD` | workable | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `workable.API.source.FIELD` | workable | API | source | FIELD | RT | real (historical) |  |
+| `workable.API.sourceType.FIELD` | workable | API | sourceType | FIELD | RT | real (historical) |  |
+| `workable.API.timeZoneRequirements.FIELD` | workable | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `workable.API.title.FIELD` | workable | API | title | FIELD | RT | real (historical) |  |
+| `workable.API.visaSponsorship.FIELD` | workable | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `workable.API.workArrangements.FIELD` | workable | API | workArrangements | FIELD | RT | real (historical) |  |
+| `workable.API.workAuthorizationRegions.FIELD` | workable | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `workable.API.workAuthorizationRequirement.FIELD` | workable | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.additionalNotes.FIELD` | workable | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.EXT_A.applicationUrl.FIELD` | workable | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.atsPlatform.FIELD` | workable | EXT_A | atsPlatform | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.atsRequisitionId.FIELD` | workable | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.benefits.FIELD` | workable | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.EXT_A.bonus.FIELD` | workable | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.canonicalUrl.FIELD` | workable | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.closingDate.FIELD` | workable | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.companyId.FIELD` | workable | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.compensationBasis.FIELD` | workable | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.compensationNotes.FIELD` | workable | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.EXT_A.compensationTiers.FIELD` | workable | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.currency.FIELD` | workable | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.department.FIELD` | workable | EXT_A | department | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.employerOfRecordRegions.FIELD` | workable | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.employmentType.FIELD` | workable | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.equity.FIELD` | workable | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `workable.EXT_A.externalListingId.FIELD` | workable | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.jobDescription.FIELD` | workable | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.location.FIELD` | workable | EXT_A | location | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.postingDate.FIELD` | workable | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.relocationSupport.FIELD` | workable | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.remoteStatus.FIELD` | workable | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.requirements.FIELD` | workable | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.EXT_A.residencyExclusions.FIELD` | workable | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.residencyRegions.FIELD` | workable | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.residencyRequirement.FIELD` | workable | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.responsibilities.FIELD` | workable | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `workable.EXT_A.salaryMax.FIELD` | workable | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.salaryMin.FIELD` | workable | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.salaryText.FIELD` | workable | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.seniority.FIELD` | workable | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.seniorityLabel.FIELD` | workable | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.source.FIELD` | workable | EXT_A | source | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.sourceType.FIELD` | workable | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.timeZoneRequirements.FIELD` | workable | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.title.FIELD` | workable | EXT_A | title | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.visaSponsorship.FIELD` | workable | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.workArrangements.FIELD` | workable | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.workAuthorizationRegions.FIELD` | workable | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `workable.EXT_A.workAuthorizationRequirement.FIELD` | workable | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.additionalNotes.FIELD` | wellfound | EMBEDDED | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EMBEDDED.applicationUrl.FIELD` | wellfound | EMBEDDED | applicationUrl | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.atsPlatform.FIELD` | wellfound | EMBEDDED | atsPlatform | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.atsRequisitionId.FIELD` | wellfound | EMBEDDED | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.benefits.FIELD` | wellfound | EMBEDDED | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EMBEDDED.bonus.FIELD` | wellfound | EMBEDDED | bonus | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.canonicalUrl.FIELD` | wellfound | EMBEDDED | canonicalUrl | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.closingDate.FIELD` | wellfound | EMBEDDED | closingDate | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.companyId.FIELD` | wellfound | EMBEDDED | companyId | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.compensationBasis.FIELD` | wellfound | EMBEDDED | compensationBasis | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.compensationNotes.FIELD` | wellfound | EMBEDDED | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EMBEDDED.compensationTiers.FIELD` | wellfound | EMBEDDED | compensationTiers | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.currency.FIELD` | wellfound | EMBEDDED | currency | FIELD | DEF | real (historical) | wellfound.EMBEDDED.currency: W2-F5 (new WP2 finding: rupee symbol) → WP6 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): The source compensation text '₹30,000 – ₹50,000' leaves currency Unknown; Core TDD v1.24 §51 reads '₹' directly as rupees on every path, including salary text a source supplies. |
+| `wellfound.EMBEDDED.department.FIELD` | wellfound | EMBEDDED | department | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.employerOfRecordRegions.FIELD` | wellfound | EMBEDDED | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.employmentType.FIELD` | wellfound | EMBEDDED | employmentType | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.equity.FIELD` | wellfound | EMBEDDED | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `wellfound.EMBEDDED.externalListingId.FIELD` | wellfound | EMBEDDED | externalListingId | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.jobDescription.FIELD` | wellfound | EMBEDDED | jobDescription | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.location.FIELD` | wellfound | EMBEDDED | location | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.postingDate.FIELD` | wellfound | EMBEDDED | postingDate | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.relocationSupport.FIELD` | wellfound | EMBEDDED | relocationSupport | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.remoteStatus.FIELD` | wellfound | EMBEDDED | remoteStatus | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.requirements.FIELD` | wellfound | EMBEDDED | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EMBEDDED.residencyExclusions.FIELD` | wellfound | EMBEDDED | residencyExclusions | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.residencyRegions.FIELD` | wellfound | EMBEDDED | residencyRegions | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.residencyRequirement.FIELD` | wellfound | EMBEDDED | residencyRequirement | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.responsibilities.FIELD` | wellfound | EMBEDDED | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EMBEDDED.salaryMax.FIELD` | wellfound | EMBEDDED | salaryMax | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.salaryMin.FIELD` | wellfound | EMBEDDED | salaryMin | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.salaryText.FIELD` | wellfound | EMBEDDED | salaryText | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.seniority.FIELD` | wellfound | EMBEDDED | seniority | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.seniorityLabel.FIELD` | wellfound | EMBEDDED | seniorityLabel | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.source.FIELD` | wellfound | EMBEDDED | source | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.sourceType.FIELD` | wellfound | EMBEDDED | sourceType | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.timeZoneRequirements.FIELD` | wellfound | EMBEDDED | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.title.FIELD` | wellfound | EMBEDDED | title | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.visaSponsorship.FIELD` | wellfound | EMBEDDED | visaSponsorship | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.workArrangements.FIELD` | wellfound | EMBEDDED | workArrangements | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.workAuthorizationRegions.FIELD` | wellfound | EMBEDDED | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `wellfound.EMBEDDED.workAuthorizationRequirement.FIELD` | wellfound | EMBEDDED | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.additionalNotes.FIELD` | wellfound | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EXT_A.applicationUrl.FIELD` | wellfound | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.atsPlatform.FIELD` | wellfound | EXT_A | atsPlatform | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.atsRequisitionId.FIELD` | wellfound | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.benefits.FIELD` | wellfound | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EXT_A.bonus.FIELD` | wellfound | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.canonicalUrl.FIELD` | wellfound | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.closingDate.FIELD` | wellfound | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.companyId.FIELD` | wellfound | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.compensationBasis.FIELD` | wellfound | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.compensationNotes.FIELD` | wellfound | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EXT_A.compensationTiers.FIELD` | wellfound | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.currency.FIELD` | wellfound | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.department.FIELD` | wellfound | EXT_A | department | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.employerOfRecordRegions.FIELD` | wellfound | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.employmentType.FIELD` | wellfound | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.equity.FIELD` | wellfound | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `wellfound.EXT_A.externalListingId.FIELD` | wellfound | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.jobDescription.FIELD` | wellfound | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.location.FIELD` | wellfound | EXT_A | location | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.postingDate.FIELD` | wellfound | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.relocationSupport.FIELD` | wellfound | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.remoteStatus.FIELD` | wellfound | EXT_A | remoteStatus | FIELD | DEF | real (historical) | wellfound.EXT_A.remoteStatus: ROLE_SCOPED_ARRANGEMENT_DECLARATION → WP3: 'The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week' (with the labelled 'Remote Work Policy: In office - WFH flexibility') leaves the arrangement Unknown. |
+| `wellfound.EXT_A.requirements.FIELD` | wellfound | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EXT_A.residencyExclusions.FIELD` | wellfound | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.residencyRegions.FIELD` | wellfound | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.residencyRequirement.FIELD` | wellfound | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.responsibilities.FIELD` | wellfound | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `wellfound.EXT_A.salaryMax.FIELD` | wellfound | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.salaryMin.FIELD` | wellfound | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.salaryText.FIELD` | wellfound | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.seniority.FIELD` | wellfound | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.seniorityLabel.FIELD` | wellfound | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.source.FIELD` | wellfound | EXT_A | source | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.sourceType.FIELD` | wellfound | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.timeZoneRequirements.FIELD` | wellfound | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.title.FIELD` | wellfound | EXT_A | title | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.visaSponsorship.FIELD` | wellfound | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.workArrangements.FIELD` | wellfound | EXT_A | workArrangements | FIELD | DEF | real (historical) | wellfound.EXT_A.workArrangements: ROLE_SCOPED_ARRANGEMENT_DECLARATION → WP3: 'The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week' (with the labelled 'Remote Work Policy: In office - WFH flexibility') leaves the arrangement Unknown. |
+| `wellfound.EXT_A.workAuthorizationRegions.FIELD` | wellfound | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `wellfound.EXT_A.workAuthorizationRequirement.FIELD` | wellfound | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `remote-ok.API.additionalNotes.FIELD` | remote-ok | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.API.applicationUrl.FIELD` | remote-ok | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `remote-ok.API.atsPlatform.FIELD` | remote-ok | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `remote-ok.API.atsRequisitionId.FIELD` | remote-ok | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `remote-ok.API.benefits.FIELD` | remote-ok | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.API.bonus.FIELD` | remote-ok | API | bonus | FIELD | RT | real (historical) |  |
+| `remote-ok.API.canonicalUrl.FIELD` | remote-ok | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `remote-ok.API.closingDate.FIELD` | remote-ok | API | closingDate | FIELD | RT | real (historical) |  |
+| `remote-ok.API.companyId.FIELD` | remote-ok | API | companyId | FIELD | RT | real (historical) |  |
+| `remote-ok.API.compensationBasis.FIELD` | remote-ok | API | compensationBasis | FIELD | RT | real (historical) |  |
+| `remote-ok.API.compensationNotes.FIELD` | remote-ok | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.API.compensationTiers.FIELD` | remote-ok | API | compensationTiers | FIELD | RT | real (historical) |  |
+| `remote-ok.API.currency.FIELD` | remote-ok | API | currency | FIELD | RT | real (historical) |  |
+| `remote-ok.API.department.FIELD` | remote-ok | API | department | FIELD | RT | real (historical) |  |
+| `remote-ok.API.employerOfRecordRegions.FIELD` | remote-ok | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `remote-ok.API.employmentType.FIELD` | remote-ok | API | employmentType | FIELD | RT | real (historical) |  |
+| `remote-ok.API.equity.FIELD` | remote-ok | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `remote-ok.API.externalListingId.FIELD` | remote-ok | API | externalListingId | FIELD | RT | real (historical) |  |
+| `remote-ok.API.jobDescription.FIELD` | remote-ok | API | jobDescription | FIELD | RT | real (historical) |  |
+| `remote-ok.API.location.FIELD` | remote-ok | API | location | FIELD | RT | real (historical) |  |
+| `remote-ok.API.postingDate.FIELD` | remote-ok | API | postingDate | FIELD | RT | real (historical) |  |
+| `remote-ok.API.relocationSupport.FIELD` | remote-ok | API | relocationSupport | FIELD | RT | real (historical) |  |
+| `remote-ok.API.remoteStatus.FIELD` | remote-ok | API | remoteStatus | FIELD | RT | real (historical) |  |
+| `remote-ok.API.requirements.FIELD` | remote-ok | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.API.residencyExclusions.FIELD` | remote-ok | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `remote-ok.API.residencyRegions.FIELD` | remote-ok | API | residencyRegions | FIELD | DEF | real (historical) | remote-ok.API#harbor.residencyRegions: S2 (grouped alternatives) → WP3: 'can be located anywhere in the US or Canada' is not read. |
+| `remote-ok.API.residencyRequirement.FIELD` | remote-ok | API | residencyRequirement | FIELD | DEF | real (historical) | remote-ok.API#harbor.residencyRequirement: S2 (grouped alternatives) → WP3: 'can be located anywhere in the US or Canada' is not read. |
+| `remote-ok.API.responsibilities.FIELD` | remote-ok | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.API.salaryMax.FIELD` | remote-ok | API | salaryMax | FIELD | RT | real (historical) |  |
+| `remote-ok.API.salaryMin.FIELD` | remote-ok | API | salaryMin | FIELD | RT | real (historical) |  |
+| `remote-ok.API.salaryText.FIELD` | remote-ok | API | salaryText | FIELD | RT | real (historical) |  |
+| `remote-ok.API.seniority.FIELD` | remote-ok | API | seniority | FIELD | RT | real (historical) |  |
+| `remote-ok.API.seniorityLabel.FIELD` | remote-ok | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `remote-ok.API.source.FIELD` | remote-ok | API | source | FIELD | RT | real (historical) |  |
+| `remote-ok.API.sourceType.FIELD` | remote-ok | API | sourceType | FIELD | RT | real (historical) |  |
+| `remote-ok.API.timeZoneRequirements.FIELD` | remote-ok | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `remote-ok.API.title.FIELD` | remote-ok | API | title | FIELD | RT | real (historical) |  |
+| `remote-ok.API.visaSponsorship.FIELD` | remote-ok | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `remote-ok.API.workArrangements.FIELD` | remote-ok | API | workArrangements | FIELD | RT | real (historical) |  |
+| `remote-ok.API.workAuthorizationRegions.FIELD` | remote-ok | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `remote-ok.API.workAuthorizationRequirement.FIELD` | remote-ok | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.additionalNotes.FIELD` | remote-ok | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.EXT_A.applicationUrl.FIELD` | remote-ok | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.atsPlatform.FIELD` | remote-ok | EXT_A | atsPlatform | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.atsRequisitionId.FIELD` | remote-ok | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.benefits.FIELD` | remote-ok | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.EXT_A.bonus.FIELD` | remote-ok | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.canonicalUrl.FIELD` | remote-ok | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.closingDate.FIELD` | remote-ok | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.companyId.FIELD` | remote-ok | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.compensationBasis.FIELD` | remote-ok | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.compensationNotes.FIELD` | remote-ok | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.EXT_A.compensationTiers.FIELD` | remote-ok | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.currency.FIELD` | remote-ok | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.department.FIELD` | remote-ok | EXT_A | department | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.employerOfRecordRegions.FIELD` | remote-ok | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.employmentType.FIELD` | remote-ok | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.equity.FIELD` | remote-ok | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `remote-ok.EXT_A.externalListingId.FIELD` | remote-ok | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.jobDescription.FIELD` | remote-ok | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.location.FIELD` | remote-ok | EXT_A | location | FIELD | DEF | real (historical) | remote-ok.EXT_A.location: S1 (page-context location line) → WP3: The board's 'Location: Austin, Austin, Texas, United States' block replaces the remote-hiring place (sourceFacts.remoteLocations 'United States') of a U.S.-based remote role; an office the source names is not a remote role's location. |
+| `remote-ok.EXT_A.postingDate.FIELD` | remote-ok | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.relocationSupport.FIELD` | remote-ok | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.remoteStatus.FIELD` | remote-ok | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.requirements.FIELD` | remote-ok | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.EXT_A.residencyExclusions.FIELD` | remote-ok | EXT_A | residencyExclusions | FIELD | DEF | real (historical) | remote-ok.EXT_A.residencyExclusions: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `remote-ok.EXT_A.residencyRegions.FIELD` | remote-ok | EXT_A | residencyRegions | FIELD | DEF | real (historical) | remote-ok.EXT_A.residencyRegions: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `remote-ok.EXT_A.residencyRequirement.FIELD` | remote-ok | EXT_A | residencyRequirement | FIELD | DEF | real (historical) | remote-ok.EXT_A.residencyRequirement: ROLE_REMOTE_WITHIN_JURISDICTION → WP3: A remote role stated to be within a jurisdiction is not read as its eligible geography. |
+| `remote-ok.EXT_A.responsibilities.FIELD` | remote-ok | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `remote-ok.EXT_A.salaryMax.FIELD` | remote-ok | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.salaryMin.FIELD` | remote-ok | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.salaryText.FIELD` | remote-ok | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.seniority.FIELD` | remote-ok | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.seniorityLabel.FIELD` | remote-ok | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.source.FIELD` | remote-ok | EXT_A | source | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.sourceType.FIELD` | remote-ok | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.timeZoneRequirements.FIELD` | remote-ok | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.title.FIELD` | remote-ok | EXT_A | title | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.visaSponsorship.FIELD` | remote-ok | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.workArrangements.FIELD` | remote-ok | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.workAuthorizationRegions.FIELD` | remote-ok | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `remote-ok.EXT_A.workAuthorizationRequirement.FIELD` | remote-ok | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.additionalNotes.FIELD` | we-work-remotely | FEED | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.FEED.applicationUrl.FIELD` | we-work-remotely | FEED | applicationUrl | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.atsPlatform.FIELD` | we-work-remotely | FEED | atsPlatform | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.atsRequisitionId.FIELD` | we-work-remotely | FEED | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.benefits.FIELD` | we-work-remotely | FEED | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.FEED.bonus.FIELD` | we-work-remotely | FEED | bonus | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.canonicalUrl.FIELD` | we-work-remotely | FEED | canonicalUrl | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.closingDate.FIELD` | we-work-remotely | FEED | closingDate | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.companyId.FIELD` | we-work-remotely | FEED | companyId | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.compensationBasis.FIELD` | we-work-remotely | FEED | compensationBasis | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.compensationNotes.FIELD` | we-work-remotely | FEED | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.FEED.compensationTiers.FIELD` | we-work-remotely | FEED | compensationTiers | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.currency.FIELD` | we-work-remotely | FEED | currency | FIELD | DEF | real (historical) | we-work-remotely.FEED#growth-minded.currency: N1 (holding-branch finding: shared K suffix) → UNASSIGNED (proposed WP3): '$45–60K' with one K suffix for both bounds is not read. |
+| `we-work-remotely.FEED.department.FIELD` | we-work-remotely | FEED | department | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.employerOfRecordRegions.FIELD` | we-work-remotely | FEED | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.employmentType.FIELD` | we-work-remotely | FEED | employmentType | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.equity.FIELD` | we-work-remotely | FEED | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `we-work-remotely.FEED.externalListingId.FIELD` | we-work-remotely | FEED | externalListingId | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.jobDescription.FIELD` | we-work-remotely | FEED | jobDescription | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.location.FIELD` | we-work-remotely | FEED | location | FIELD | DEF | real (historical) | we-work-remotely.FEED.location: S6 → WP4: The RSS region is merged into the location instead of becoming the remote-hiring places (approved S6 target: location 'Remote (Anywhere in the World)'). |
+| `we-work-remotely.FEED.postingDate.FIELD` | we-work-remotely | FEED | postingDate | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.relocationSupport.FIELD` | we-work-remotely | FEED | relocationSupport | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.remoteStatus.FIELD` | we-work-remotely | FEED | remoteStatus | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.requirements.FIELD` | we-work-remotely | FEED | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.FEED.residencyExclusions.FIELD` | we-work-remotely | FEED | residencyExclusions | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.residencyRegions.FIELD` | we-work-remotely | FEED | residencyRegions | FIELD | DEF | real (historical) | we-work-remotely.FEED.residencyRegions: S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
+| `we-work-remotely.FEED.residencyRequirement.FIELD` | we-work-remotely | FEED | residencyRequirement | FIELD | DEF | real (historical) | we-work-remotely.FEED.residencyRequirement: S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
+| `we-work-remotely.FEED.responsibilities.FIELD` | we-work-remotely | FEED | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.FEED.salaryMax.FIELD` | we-work-remotely | FEED | salaryMax | FIELD | DEF | real (historical) | we-work-remotely.FEED#growth-minded.salaryMax: N1 (holding-branch finding: shared K suffix) → UNASSIGNED (proposed WP3): '$45–60K' with one K suffix for both bounds is not read. |
+| `we-work-remotely.FEED.salaryMin.FIELD` | we-work-remotely | FEED | salaryMin | FIELD | DEF | real (historical) | we-work-remotely.FEED#growth-minded.salaryMin: N1 (holding-branch finding: shared K suffix) → UNASSIGNED (proposed WP3): '$45–60K' with one K suffix for both bounds is not read. |
+| `we-work-remotely.FEED.salaryText.FIELD` | we-work-remotely | FEED | salaryText | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.seniority.FIELD` | we-work-remotely | FEED | seniority | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.seniorityLabel.FIELD` | we-work-remotely | FEED | seniorityLabel | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.source.FIELD` | we-work-remotely | FEED | source | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.sourceType.FIELD` | we-work-remotely | FEED | sourceType | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.timeZoneRequirements.FIELD` | we-work-remotely | FEED | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.title.FIELD` | we-work-remotely | FEED | title | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.visaSponsorship.FIELD` | we-work-remotely | FEED | visaSponsorship | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.workArrangements.FIELD` | we-work-remotely | FEED | workArrangements | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.workAuthorizationRegions.FIELD` | we-work-remotely | FEED | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `we-work-remotely.FEED.workAuthorizationRequirement.FIELD` | we-work-remotely | FEED | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.additionalNotes.FIELD` | we-work-remotely | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.EXT_A.applicationUrl.FIELD` | we-work-remotely | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.atsPlatform.FIELD` | we-work-remotely | EXT_A | atsPlatform | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.atsRequisitionId.FIELD` | we-work-remotely | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.benefits.FIELD` | we-work-remotely | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.EXT_A.bonus.FIELD` | we-work-remotely | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.canonicalUrl.FIELD` | we-work-remotely | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.closingDate.FIELD` | we-work-remotely | EXT_A | closingDate | FIELD | UV | real (historical) | Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date; evidence shows it is the board's 30-day listing expiry. If Alex confirms it is a listing expiry, this becomes a defect (proposed WP3, stated-deadline reading); otherwise the displayed date is the closing date and the cell is RT. |
+| `we-work-remotely.EXT_A.companyId.FIELD` | we-work-remotely | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.compensationBasis.FIELD` | we-work-remotely | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.compensationNotes.FIELD` | we-work-remotely | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.EXT_A.compensationTiers.FIELD` | we-work-remotely | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.currency.FIELD` | we-work-remotely | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.department.FIELD` | we-work-remotely | EXT_A | department | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.employerOfRecordRegions.FIELD` | we-work-remotely | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.employmentType.FIELD` | we-work-remotely | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.equity.FIELD` | we-work-remotely | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `we-work-remotely.EXT_A.externalListingId.FIELD` | we-work-remotely | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.jobDescription.FIELD` | we-work-remotely | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.location.FIELD` | we-work-remotely | EXT_A | location | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.postingDate.FIELD` | we-work-remotely | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.relocationSupport.FIELD` | we-work-remotely | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.remoteStatus.FIELD` | we-work-remotely | EXT_A | remoteStatus | FIELD | DEF | real (historical) | we-work-remotely.EXT_A.remoteStatus: S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
+| `we-work-remotely.EXT_A.requirements.FIELD` | we-work-remotely | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.EXT_A.residencyExclusions.FIELD` | we-work-remotely | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.residencyRegions.FIELD` | we-work-remotely | EXT_A | residencyRegions | FIELD | DEF | real (historical) | we-work-remotely.EXT_A.residencyRegions: S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
+| `we-work-remotely.EXT_A.residencyRequirement.FIELD` | we-work-remotely | EXT_A | residencyRequirement | FIELD | DEF | real (historical) | we-work-remotely.EXT_A.residencyRequirement: S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
+| `we-work-remotely.EXT_A.responsibilities.FIELD` | we-work-remotely | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `we-work-remotely.EXT_A.salaryMax.FIELD` | we-work-remotely | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.salaryMin.FIELD` | we-work-remotely | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.salaryText.FIELD` | we-work-remotely | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.seniority.FIELD` | we-work-remotely | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.seniorityLabel.FIELD` | we-work-remotely | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.source.FIELD` | we-work-remotely | EXT_A | source | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.sourceType.FIELD` | we-work-remotely | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.timeZoneRequirements.FIELD` | we-work-remotely | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.title.FIELD` | we-work-remotely | EXT_A | title | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.visaSponsorship.FIELD` | we-work-remotely | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.workArrangements.FIELD` | we-work-remotely | EXT_A | workArrangements | FIELD | DEF | real (historical) | we-work-remotely.EXT_A.workArrangements: S6 → WP4: We Work Remotely's hiring region is not read as remote-hiring places / eligible geography. |
+| `we-work-remotely.EXT_A.workAuthorizationRegions.FIELD` | we-work-remotely | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `we-work-remotely.EXT_A.workAuthorizationRequirement.FIELD` | we-work-remotely | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `himalayas.API.additionalNotes.FIELD` | himalayas | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `himalayas.API.applicationUrl.FIELD` | himalayas | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `himalayas.API.atsPlatform.FIELD` | himalayas | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `himalayas.API.atsRequisitionId.FIELD` | himalayas | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `himalayas.API.benefits.FIELD` | himalayas | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `himalayas.API.bonus.FIELD` | himalayas | API | bonus | FIELD | RT | real (historical) |  |
+| `himalayas.API.canonicalUrl.FIELD` | himalayas | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `himalayas.API.closingDate.FIELD` | himalayas | API | closingDate | FIELD | RT | real (historical) |  |
+| `himalayas.API.companyId.FIELD` | himalayas | API | companyId | FIELD | RT | real (historical) |  |
+| `himalayas.API.compensationBasis.FIELD` | himalayas | API | compensationBasis | FIELD | RT | real (historical) |  |
+| `himalayas.API.compensationNotes.FIELD` | himalayas | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `himalayas.API.compensationTiers.FIELD` | himalayas | API | compensationTiers | FIELD | RT | real (historical) |  |
+| `himalayas.API.currency.FIELD` | himalayas | API | currency | FIELD | RT | real (historical) |  |
+| `himalayas.API.department.FIELD` | himalayas | API | department | FIELD | RT | real (historical) |  |
+| `himalayas.API.employerOfRecordRegions.FIELD` | himalayas | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `himalayas.API.employmentType.FIELD` | himalayas | API | employmentType | FIELD | RT | real (historical) |  |
+| `himalayas.API.equity.FIELD` | himalayas | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `himalayas.API.externalListingId.FIELD` | himalayas | API | externalListingId | FIELD | RT | real (historical) |  |
+| `himalayas.API.jobDescription.FIELD` | himalayas | API | jobDescription | FIELD | RT | real (historical) |  |
+| `himalayas.API.location.FIELD` | himalayas | API | location | FIELD | RT | real (historical) |  |
+| `himalayas.API.postingDate.FIELD` | himalayas | API | postingDate | FIELD | RT | real (historical) |  |
+| `himalayas.API.relocationSupport.FIELD` | himalayas | API | relocationSupport | FIELD | RT | real (historical) |  |
+| `himalayas.API.remoteStatus.FIELD` | himalayas | API | remoteStatus | FIELD | RT | real (historical) |  |
+| `himalayas.API.requirements.FIELD` | himalayas | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `himalayas.API.residencyExclusions.FIELD` | himalayas | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `himalayas.API.residencyRegions.FIELD` | himalayas | API | residencyRegions | FIELD | DEF | real (historical), real (historical) | himalayas.API#fyul.residencyRegions: S4 (D4) → WP6: Estonia, Latvia, Lithuania, Poland and Spain are outside the 42-country geography, so the whole list is Unknown. |
+| `himalayas.API.residencyRequirement.FIELD` | himalayas | API | residencyRequirement | FIELD | DEF | real (historical), real (historical) | himalayas.API#fyul.residencyRequirement: S4 (D4) → WP6: Estonia, Latvia, Lithuania, Poland and Spain are outside the 42-country geography, so the whole list is Unknown. |
+| `himalayas.API.responsibilities.FIELD` | himalayas | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `himalayas.API.salaryMax.FIELD` | himalayas | API | salaryMax | FIELD | RT | real (historical) |  |
+| `himalayas.API.salaryMin.FIELD` | himalayas | API | salaryMin | FIELD | RT | real (historical) |  |
+| `himalayas.API.salaryText.FIELD` | himalayas | API | salaryText | FIELD | RT | real (historical) |  |
+| `himalayas.API.seniority.FIELD` | himalayas | API | seniority | FIELD | RT | real (historical) |  |
+| `himalayas.API.seniorityLabel.FIELD` | himalayas | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `himalayas.API.source.FIELD` | himalayas | API | source | FIELD | RT | real (historical) |  |
+| `himalayas.API.sourceType.FIELD` | himalayas | API | sourceType | FIELD | RT | real (historical) |  |
+| `himalayas.API.timeZoneRequirements.FIELD` | himalayas | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `himalayas.API.title.FIELD` | himalayas | API | title | FIELD | RT | real (historical) |  |
+| `himalayas.API.visaSponsorship.FIELD` | himalayas | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `himalayas.API.workArrangements.FIELD` | himalayas | API | workArrangements | FIELD | RT | real (historical) |  |
+| `himalayas.API.workAuthorizationRegions.FIELD` | himalayas | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `himalayas.API.workAuthorizationRequirement.FIELD` | himalayas | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `working-nomads.API.additionalNotes.FIELD` | working-nomads | API | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `working-nomads.API.applicationUrl.FIELD` | working-nomads | API | applicationUrl | FIELD | RT | real (historical) |  |
+| `working-nomads.API.atsPlatform.FIELD` | working-nomads | API | atsPlatform | FIELD | RT | real (historical) |  |
+| `working-nomads.API.atsRequisitionId.FIELD` | working-nomads | API | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `working-nomads.API.benefits.FIELD` | working-nomads | API | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `working-nomads.API.bonus.FIELD` | working-nomads | API | bonus | FIELD | RT | real (historical) |  |
+| `working-nomads.API.canonicalUrl.FIELD` | working-nomads | API | canonicalUrl | FIELD | RT | real (historical) |  |
+| `working-nomads.API.closingDate.FIELD` | working-nomads | API | closingDate | FIELD | RT | real (historical) |  |
+| `working-nomads.API.companyId.FIELD` | working-nomads | API | companyId | FIELD | RT | real (historical) |  |
+| `working-nomads.API.compensationBasis.FIELD` | working-nomads | API | compensationBasis | FIELD | RT | real (historical) |  |
+| `working-nomads.API.compensationNotes.FIELD` | working-nomads | API | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `working-nomads.API.compensationTiers.FIELD` | working-nomads | API | compensationTiers | FIELD | RT | real (historical) |  |
+| `working-nomads.API.currency.FIELD` | working-nomads | API | currency | FIELD | RT | real (historical) |  |
+| `working-nomads.API.department.FIELD` | working-nomads | API | department | FIELD | RT | real (historical) |  |
+| `working-nomads.API.employerOfRecordRegions.FIELD` | working-nomads | API | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `working-nomads.API.employmentType.FIELD` | working-nomads | API | employmentType | FIELD | DEF | real (historical) | working-nomads.API.employmentType: COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
+| `working-nomads.API.equity.FIELD` | working-nomads | API | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `working-nomads.API.externalListingId.FIELD` | working-nomads | API | externalListingId | FIELD | RT | real (historical) |  |
+| `working-nomads.API.jobDescription.FIELD` | working-nomads | API | jobDescription | FIELD | RT | real (historical) |  |
+| `working-nomads.API.location.FIELD` | working-nomads | API | location | FIELD | RT | real (historical) |  |
+| `working-nomads.API.postingDate.FIELD` | working-nomads | API | postingDate | FIELD | RT | real (historical) |  |
+| `working-nomads.API.relocationSupport.FIELD` | working-nomads | API | relocationSupport | FIELD | RT | real (historical) |  |
+| `working-nomads.API.remoteStatus.FIELD` | working-nomads | API | remoteStatus | FIELD | DEF | real (historical) | working-nomads.API.remoteStatus: COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
+| `working-nomads.API.requirements.FIELD` | working-nomads | API | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `working-nomads.API.residencyExclusions.FIELD` | working-nomads | API | residencyExclusions | FIELD | RT | real (historical) |  |
+| `working-nomads.API.residencyRegions.FIELD` | working-nomads | API | residencyRegions | FIELD | DEF | real (historical) | working-nomads.API.residencyRegions: COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. / working-nomads.API#marker-video.residencyRegions: S2 (grouped alternatives) → WP3: 'USA, Canada, Ireland or UK only' (Working Nomads location) is not read as the four eligible regions. |
+| `working-nomads.API.residencyRequirement.FIELD` | working-nomads | API | residencyRequirement | FIELD | DEF | real (historical) | working-nomads.API.residencyRequirement: COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. / working-nomads.API#marker-video.residencyRequirement: S2 (grouped alternatives) → WP3: 'USA, Canada, Ireland or UK only' (Working Nomads location) is not read as the four eligible regions. |
+| `working-nomads.API.responsibilities.FIELD` | working-nomads | API | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `working-nomads.API.salaryMax.FIELD` | working-nomads | API | salaryMax | FIELD | RT | real (historical) |  |
+| `working-nomads.API.salaryMin.FIELD` | working-nomads | API | salaryMin | FIELD | RT | real (historical) |  |
+| `working-nomads.API.salaryText.FIELD` | working-nomads | API | salaryText | FIELD | RT | real (historical) |  |
+| `working-nomads.API.seniority.FIELD` | working-nomads | API | seniority | FIELD | RT | real (historical) |  |
+| `working-nomads.API.seniorityLabel.FIELD` | working-nomads | API | seniorityLabel | FIELD | RT | real (historical) |  |
+| `working-nomads.API.source.FIELD` | working-nomads | API | source | FIELD | RT | real (historical) |  |
+| `working-nomads.API.sourceType.FIELD` | working-nomads | API | sourceType | FIELD | RT | real (historical) |  |
+| `working-nomads.API.timeZoneRequirements.FIELD` | working-nomads | API | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `working-nomads.API.title.FIELD` | working-nomads | API | title | FIELD | RT | real (historical) |  |
+| `working-nomads.API.visaSponsorship.FIELD` | working-nomads | API | visaSponsorship | FIELD | RT | real (historical) |  |
+| `working-nomads.API.workArrangements.FIELD` | working-nomads | API | workArrangements | FIELD | DEF | real (historical) | working-nomads.API.workArrangements: COMPOUND_POSITION_HEADER / S2 → WP3: 'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read. |
+| `working-nomads.API.workAuthorizationRegions.FIELD` | working-nomads | API | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `working-nomads.API.workAuthorizationRequirement.FIELD` | working-nomads | API | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.additionalNotes.FIELD` | linkedin | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_A.applicationUrl.FIELD` | linkedin | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.atsPlatform.FIELD` | linkedin | EXT_A | atsPlatform | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.atsRequisitionId.FIELD` | linkedin | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.benefits.FIELD` | linkedin | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_A.bonus.FIELD` | linkedin | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.canonicalUrl.FIELD` | linkedin | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.closingDate.FIELD` | linkedin | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.companyId.FIELD` | linkedin | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.compensationBasis.FIELD` | linkedin | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.compensationNotes.FIELD` | linkedin | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_A.compensationTiers.FIELD` | linkedin | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.currency.FIELD` | linkedin | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.department.FIELD` | linkedin | EXT_A | department | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.employerOfRecordRegions.FIELD` | linkedin | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.employmentType.FIELD` | linkedin | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.equity.FIELD` | linkedin | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `linkedin.EXT_A.externalListingId.FIELD` | linkedin | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.jobDescription.FIELD` | linkedin | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.location.FIELD` | linkedin | EXT_A | location | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.postingDate.FIELD` | linkedin | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.relocationSupport.FIELD` | linkedin | EXT_A | relocationSupport | FIELD | DEF | real (historical), real (historical) | linkedin.EXT_A#linkedin-tenex.relocationSupport: ROLE_RELOCATION_OFFER → WP6: 'option of a company paid relocation package' is not read. |
+| `linkedin.EXT_A.remoteStatus.FIELD` | linkedin | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.requirements.FIELD` | linkedin | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_A.residencyExclusions.FIELD` | linkedin | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.residencyRegions.FIELD` | linkedin | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.residencyRequirement.FIELD` | linkedin | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.responsibilities.FIELD` | linkedin | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_A.salaryMax.FIELD` | linkedin | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.salaryMin.FIELD` | linkedin | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.salaryText.FIELD` | linkedin | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.seniority.FIELD` | linkedin | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.seniorityLabel.FIELD` | linkedin | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.source.FIELD` | linkedin | EXT_A | source | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.sourceType.FIELD` | linkedin | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.timeZoneRequirements.FIELD` | linkedin | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.title.FIELD` | linkedin | EXT_A | title | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.visaSponsorship.FIELD` | linkedin | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.workArrangements.FIELD` | linkedin | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.workAuthorizationRegions.FIELD` | linkedin | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_A.workAuthorizationRequirement.FIELD` | linkedin | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.additionalNotes.FIELD` | linkedin | EXT_B | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_B.applicationUrl.FIELD` | linkedin | EXT_B | applicationUrl | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.atsPlatform.FIELD` | linkedin | EXT_B | atsPlatform | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.atsRequisitionId.FIELD` | linkedin | EXT_B | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.benefits.FIELD` | linkedin | EXT_B | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_B.bonus.FIELD` | linkedin | EXT_B | bonus | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.canonicalUrl.FIELD` | linkedin | EXT_B | canonicalUrl | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.closingDate.FIELD` | linkedin | EXT_B | closingDate | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.companyId.FIELD` | linkedin | EXT_B | companyId | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.compensationBasis.FIELD` | linkedin | EXT_B | compensationBasis | FIELD | DEF | real (historical) | linkedin.EXT_B#linkedin-juniper-square.compensationBasis: S8 (D1) → WP6: U.S. and Canadian base salary ranges: the basis is not recorded. |
+| `linkedin.EXT_B.compensationNotes.FIELD` | linkedin | EXT_B | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_B.compensationTiers.FIELD` | linkedin | EXT_B | compensationTiers | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.currency.FIELD` | linkedin | EXT_B | currency | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.department.FIELD` | linkedin | EXT_B | department | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.employerOfRecordRegions.FIELD` | linkedin | EXT_B | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.employmentType.FIELD` | linkedin | EXT_B | employmentType | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.equity.FIELD` | linkedin | EXT_B | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `linkedin.EXT_B.externalListingId.FIELD` | linkedin | EXT_B | externalListingId | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.jobDescription.FIELD` | linkedin | EXT_B | jobDescription | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.location.FIELD` | linkedin | EXT_B | location | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.postingDate.FIELD` | linkedin | EXT_B | postingDate | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.relocationSupport.FIELD` | linkedin | EXT_B | relocationSupport | FIELD | DEF | real (historical), real (historical) | linkedin.EXT_B#linkedin-tenex.relocationSupport: ROLE_RELOCATION_OFFER → WP6: 'Remote with an option of a company paid relocation package' is not read as relocation support. |
+| `linkedin.EXT_B.remoteStatus.FIELD` | linkedin | EXT_B | remoteStatus | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.requirements.FIELD` | linkedin | EXT_B | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_B.residencyExclusions.FIELD` | linkedin | EXT_B | residencyExclusions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.residencyRegions.FIELD` | linkedin | EXT_B | residencyRegions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.residencyRequirement.FIELD` | linkedin | EXT_B | residencyRequirement | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.responsibilities.FIELD` | linkedin | EXT_B | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `linkedin.EXT_B.salaryMax.FIELD` | linkedin | EXT_B | salaryMax | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.salaryMin.FIELD` | linkedin | EXT_B | salaryMin | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.salaryText.FIELD` | linkedin | EXT_B | salaryText | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.seniority.FIELD` | linkedin | EXT_B | seniority | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.seniorityLabel.FIELD` | linkedin | EXT_B | seniorityLabel | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.source.FIELD` | linkedin | EXT_B | source | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.sourceType.FIELD` | linkedin | EXT_B | sourceType | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.timeZoneRequirements.FIELD` | linkedin | EXT_B | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.title.FIELD` | linkedin | EXT_B | title | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.visaSponsorship.FIELD` | linkedin | EXT_B | visaSponsorship | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.workArrangements.FIELD` | linkedin | EXT_B | workArrangements | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.workAuthorizationRegions.FIELD` | linkedin | EXT_B | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `linkedin.EXT_B.workAuthorizationRequirement.FIELD` | linkedin | EXT_B | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.additionalNotes.FIELD` | welcome-to-the-jungle | EXT_A | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_A.applicationUrl.FIELD` | welcome-to-the-jungle | EXT_A | applicationUrl | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.atsPlatform.FIELD` | welcome-to-the-jungle | EXT_A | atsPlatform | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.atsRequisitionId.FIELD` | welcome-to-the-jungle | EXT_A | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.benefits.FIELD` | welcome-to-the-jungle | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_A.bonus.FIELD` | welcome-to-the-jungle | EXT_A | bonus | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.canonicalUrl.FIELD` | welcome-to-the-jungle | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.closingDate.FIELD` | welcome-to-the-jungle | EXT_A | closingDate | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.companyId.FIELD` | welcome-to-the-jungle | EXT_A | companyId | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.compensationBasis.FIELD` | welcome-to-the-jungle | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.compensationNotes.FIELD` | welcome-to-the-jungle | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_A.compensationTiers.FIELD` | welcome-to-the-jungle | EXT_A | compensationTiers | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.currency.FIELD` | welcome-to-the-jungle | EXT_A | currency | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.department.FIELD` | welcome-to-the-jungle | EXT_A | department | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.employerOfRecordRegions.FIELD` | welcome-to-the-jungle | EXT_A | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.employmentType.FIELD` | welcome-to-the-jungle | EXT_A | employmentType | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.equity.FIELD` | welcome-to-the-jungle | EXT_A | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_A.externalListingId.FIELD` | welcome-to-the-jungle | EXT_A | externalListingId | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.jobDescription.FIELD` | welcome-to-the-jungle | EXT_A | jobDescription | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.location.FIELD` | welcome-to-the-jungle | EXT_A | location | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.postingDate.FIELD` | welcome-to-the-jungle | EXT_A | postingDate | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.relocationSupport.FIELD` | welcome-to-the-jungle | EXT_A | relocationSupport | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.remoteStatus.FIELD` | welcome-to-the-jungle | EXT_A | remoteStatus | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.requirements.FIELD` | welcome-to-the-jungle | EXT_A | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_A.residencyExclusions.FIELD` | welcome-to-the-jungle | EXT_A | residencyExclusions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.residencyRegions.FIELD` | welcome-to-the-jungle | EXT_A | residencyRegions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.residencyRequirement.FIELD` | welcome-to-the-jungle | EXT_A | residencyRequirement | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.responsibilities.FIELD` | welcome-to-the-jungle | EXT_A | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_A.salaryMax.FIELD` | welcome-to-the-jungle | EXT_A | salaryMax | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.salaryMin.FIELD` | welcome-to-the-jungle | EXT_A | salaryMin | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.salaryText.FIELD` | welcome-to-the-jungle | EXT_A | salaryText | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.seniority.FIELD` | welcome-to-the-jungle | EXT_A | seniority | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.seniorityLabel.FIELD` | welcome-to-the-jungle | EXT_A | seniorityLabel | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.source.FIELD` | welcome-to-the-jungle | EXT_A | source | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.sourceType.FIELD` | welcome-to-the-jungle | EXT_A | sourceType | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.timeZoneRequirements.FIELD` | welcome-to-the-jungle | EXT_A | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.title.FIELD` | welcome-to-the-jungle | EXT_A | title | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.visaSponsorship.FIELD` | welcome-to-the-jungle | EXT_A | visaSponsorship | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.workArrangements.FIELD` | welcome-to-the-jungle | EXT_A | workArrangements | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.workAuthorizationRegions.FIELD` | welcome-to-the-jungle | EXT_A | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_A.workAuthorizationRequirement.FIELD` | welcome-to-the-jungle | EXT_A | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.additionalNotes.FIELD` | welcome-to-the-jungle | EXT_B | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_B.applicationUrl.FIELD` | welcome-to-the-jungle | EXT_B | applicationUrl | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.atsPlatform.FIELD` | welcome-to-the-jungle | EXT_B | atsPlatform | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.atsRequisitionId.FIELD` | welcome-to-the-jungle | EXT_B | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.benefits.FIELD` | welcome-to-the-jungle | EXT_B | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_B.bonus.FIELD` | welcome-to-the-jungle | EXT_B | bonus | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.canonicalUrl.FIELD` | welcome-to-the-jungle | EXT_B | canonicalUrl | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.closingDate.FIELD` | welcome-to-the-jungle | EXT_B | closingDate | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.companyId.FIELD` | welcome-to-the-jungle | EXT_B | companyId | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.compensationBasis.FIELD` | welcome-to-the-jungle | EXT_B | compensationBasis | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.compensationNotes.FIELD` | welcome-to-the-jungle | EXT_B | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_B.compensationTiers.FIELD` | welcome-to-the-jungle | EXT_B | compensationTiers | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.currency.FIELD` | welcome-to-the-jungle | EXT_B | currency | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.department.FIELD` | welcome-to-the-jungle | EXT_B | department | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.employerOfRecordRegions.FIELD` | welcome-to-the-jungle | EXT_B | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.employmentType.FIELD` | welcome-to-the-jungle | EXT_B | employmentType | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.equity.FIELD` | welcome-to-the-jungle | EXT_B | equity | FIELD | EXP | real (historical) | Equity is read only by the manual-entry pasted-posting reader; retrieval adapters and the browser extension leave it empty (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_B.externalListingId.FIELD` | welcome-to-the-jungle | EXT_B | externalListingId | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.jobDescription.FIELD` | welcome-to-the-jungle | EXT_B | jobDescription | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.location.FIELD` | welcome-to-the-jungle | EXT_B | location | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.postingDate.FIELD` | welcome-to-the-jungle | EXT_B | postingDate | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.relocationSupport.FIELD` | welcome-to-the-jungle | EXT_B | relocationSupport | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.remoteStatus.FIELD` | welcome-to-the-jungle | EXT_B | remoteStatus | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.requirements.FIELD` | welcome-to-the-jungle | EXT_B | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_B.residencyExclusions.FIELD` | welcome-to-the-jungle | EXT_B | residencyExclusions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.residencyRegions.FIELD` | welcome-to-the-jungle | EXT_B | residencyRegions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.residencyRequirement.FIELD` | welcome-to-the-jungle | EXT_B | residencyRequirement | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.responsibilities.FIELD` | welcome-to-the-jungle | EXT_B | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `welcome-to-the-jungle.EXT_B.salaryMax.FIELD` | welcome-to-the-jungle | EXT_B | salaryMax | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.salaryMin.FIELD` | welcome-to-the-jungle | EXT_B | salaryMin | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.salaryText.FIELD` | welcome-to-the-jungle | EXT_B | salaryText | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.seniority.FIELD` | welcome-to-the-jungle | EXT_B | seniority | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.seniorityLabel.FIELD` | welcome-to-the-jungle | EXT_B | seniorityLabel | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.source.FIELD` | welcome-to-the-jungle | EXT_B | source | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.sourceType.FIELD` | welcome-to-the-jungle | EXT_B | sourceType | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.timeZoneRequirements.FIELD` | welcome-to-the-jungle | EXT_B | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.title.FIELD` | welcome-to-the-jungle | EXT_B | title | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.visaSponsorship.FIELD` | welcome-to-the-jungle | EXT_B | visaSponsorship | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.workArrangements.FIELD` | welcome-to-the-jungle | EXT_B | workArrangements | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.workAuthorizationRegions.FIELD` | welcome-to-the-jungle | EXT_B | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `welcome-to-the-jungle.EXT_B.workAuthorizationRequirement.FIELD` | welcome-to-the-jungle | EXT_B | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.additionalNotes.FIELD` | manual | MANUAL | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.MANUAL.applicationUrl.FIELD` | manual | MANUAL | applicationUrl | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.atsPlatform.FIELD` | manual | MANUAL | atsPlatform | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.atsRequisitionId.FIELD` | manual | MANUAL | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.benefits.FIELD` | manual | MANUAL | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.MANUAL.bonus.FIELD` | manual | MANUAL | bonus | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.canonicalUrl.FIELD` | manual | MANUAL | canonicalUrl | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.closingDate.FIELD` | manual | MANUAL | closingDate | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.companyId.FIELD` | manual | MANUAL | companyId | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.compensationBasis.FIELD` | manual | MANUAL | compensationBasis | FIELD | DEF | real (historical) | manual.MANUAL#manual-juniper-square.compensationBasis: S8 (D1) → WP6: U.S. and Canadian base salary ranges: the basis is not recorded. |
+| `manual.MANUAL.compensationNotes.FIELD` | manual | MANUAL | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.MANUAL.compensationTiers.FIELD` | manual | MANUAL | compensationTiers | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.currency.FIELD` | manual | MANUAL | currency | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.department.FIELD` | manual | MANUAL | department | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.employerOfRecordRegions.FIELD` | manual | MANUAL | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.employmentType.FIELD` | manual | MANUAL | employmentType | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.equity.FIELD` | manual | MANUAL | equity | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.externalListingId.FIELD` | manual | MANUAL | externalListingId | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.jobDescription.FIELD` | manual | MANUAL | jobDescription | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.location.FIELD` | manual | MANUAL | location | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.postingDate.FIELD` | manual | MANUAL | postingDate | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.relocationSupport.FIELD` | manual | MANUAL | relocationSupport | FIELD | DEF | real (historical), real (historical) | manual.MANUAL#manual-tenex.relocationSupport: ROLE_RELOCATION_OFFER → WP6: 'option of a company paid relocation package' is not read. |
+| `manual.MANUAL.remoteStatus.FIELD` | manual | MANUAL | remoteStatus | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.requirements.FIELD` | manual | MANUAL | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.MANUAL.residencyExclusions.FIELD` | manual | MANUAL | residencyExclusions | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.residencyRegions.FIELD` | manual | MANUAL | residencyRegions | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.residencyRequirement.FIELD` | manual | MANUAL | residencyRequirement | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.responsibilities.FIELD` | manual | MANUAL | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.MANUAL.salaryMax.FIELD` | manual | MANUAL | salaryMax | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.salaryMin.FIELD` | manual | MANUAL | salaryMin | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.salaryText.FIELD` | manual | MANUAL | salaryText | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.seniority.FIELD` | manual | MANUAL | seniority | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.seniorityLabel.FIELD` | manual | MANUAL | seniorityLabel | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.source.FIELD` | manual | MANUAL | source | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.sourceType.FIELD` | manual | MANUAL | sourceType | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.timeZoneRequirements.FIELD` | manual | MANUAL | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.title.FIELD` | manual | MANUAL | title | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.visaSponsorship.FIELD` | manual | MANUAL | visaSponsorship | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.workArrangements.FIELD` | manual | MANUAL | workArrangements | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.workAuthorizationRegions.FIELD` | manual | MANUAL | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `manual.MANUAL.workAuthorizationRequirement.FIELD` | manual | MANUAL | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `manual.PASTE.additionalNotes.FIELD` | manual | PASTE | additionalNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.PASTE.applicationUrl.FIELD` | manual | PASTE | applicationUrl | FIELD | RT | real (historical) |  |
+| `manual.PASTE.atsPlatform.FIELD` | manual | PASTE | atsPlatform | FIELD | RT | real (historical) |  |
+| `manual.PASTE.atsRequisitionId.FIELD` | manual | PASTE | atsRequisitionId | FIELD | RT | real (historical) |  |
+| `manual.PASTE.benefits.FIELD` | manual | PASTE | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.PASTE.bonus.FIELD` | manual | PASTE | bonus | FIELD | RT | real (historical) |  |
+| `manual.PASTE.canonicalUrl.FIELD` | manual | PASTE | canonicalUrl | FIELD | RT | real (historical) |  |
+| `manual.PASTE.closingDate.FIELD` | manual | PASTE | closingDate | FIELD | RT | real (historical) |  |
+| `manual.PASTE.companyId.FIELD` | manual | PASTE | companyId | FIELD | RT | real (historical) |  |
+| `manual.PASTE.compensationBasis.FIELD` | manual | PASTE | compensationBasis | FIELD | RT | real (historical) |  |
+| `manual.PASTE.compensationNotes.FIELD` | manual | PASTE | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.PASTE.compensationTiers.FIELD` | manual | PASTE | compensationTiers | FIELD | RT | real (historical) |  |
+| `manual.PASTE.currency.FIELD` | manual | PASTE | currency | FIELD | RT | real (historical) |  |
+| `manual.PASTE.department.FIELD` | manual | PASTE | department | FIELD | RT | real (historical) |  |
+| `manual.PASTE.employerOfRecordRegions.FIELD` | manual | PASTE | employerOfRecordRegions | FIELD | RT | real (historical) |  |
+| `manual.PASTE.employmentType.FIELD` | manual | PASTE | employmentType | FIELD | RT | real (historical) |  |
+| `manual.PASTE.equity.FIELD` | manual | PASTE | equity | FIELD | RT | real (historical) |  |
+| `manual.PASTE.externalListingId.FIELD` | manual | PASTE | externalListingId | FIELD | RT | real (historical) |  |
+| `manual.PASTE.jobDescription.FIELD` | manual | PASTE | jobDescription | FIELD | RT | real (historical) |  |
+| `manual.PASTE.location.FIELD` | manual | PASTE | location | FIELD | RT | real (historical) |  |
+| `manual.PASTE.postingDate.FIELD` | manual | PASTE | postingDate | FIELD | RT | real (historical) |  |
+| `manual.PASTE.relocationSupport.FIELD` | manual | PASTE | relocationSupport | FIELD | DEF | real (historical) | manual.PASTE.relocationSupport: ROLE_RELOCATION_OFFER → WP6: '• Relocation assistance' in the role's benefits is not read as relocation support. |
+| `manual.PASTE.remoteStatus.FIELD` | manual | PASTE | remoteStatus | FIELD | RT | real (historical) |  |
+| `manual.PASTE.requirements.FIELD` | manual | PASTE | requirements | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.PASTE.residencyExclusions.FIELD` | manual | PASTE | residencyExclusions | FIELD | RT | real (historical) |  |
+| `manual.PASTE.residencyRegions.FIELD` | manual | PASTE | residencyRegions | FIELD | RT | real (historical) |  |
+| `manual.PASTE.residencyRequirement.FIELD` | manual | PASTE | residencyRequirement | FIELD | RT | real (historical) |  |
+| `manual.PASTE.responsibilities.FIELD` | manual | PASTE | responsibilities | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
+| `manual.PASTE.salaryMax.FIELD` | manual | PASTE | salaryMax | FIELD | RT | real (historical) |  |
+| `manual.PASTE.salaryMin.FIELD` | manual | PASTE | salaryMin | FIELD | RT | real (historical) |  |
+| `manual.PASTE.salaryText.FIELD` | manual | PASTE | salaryText | FIELD | RT | real (historical) |  |
+| `manual.PASTE.seniority.FIELD` | manual | PASTE | seniority | FIELD | RT | real (historical) |  |
+| `manual.PASTE.seniorityLabel.FIELD` | manual | PASTE | seniorityLabel | FIELD | RT | real (historical) |  |
+| `manual.PASTE.source.FIELD` | manual | PASTE | source | FIELD | RT | real (historical) |  |
+| `manual.PASTE.sourceType.FIELD` | manual | PASTE | sourceType | FIELD | RT | real (historical) |  |
+| `manual.PASTE.timeZoneRequirements.FIELD` | manual | PASTE | timeZoneRequirements | FIELD | RT | real (historical) |  |
+| `manual.PASTE.title.FIELD` | manual | PASTE | title | FIELD | DEF | real (historical) | manual.PASTE.title: W2-F4 (holding-branch review finding: pasted title) → WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized): The pasted-posting reader shortens the leading heading 'Backend Software Engineer - Defense' to 'Backend Software Engineer' (same mechanism as the holding branch's Thomson Reuters 'Customer Success Manager - Global Trade'). |
+| `manual.PASTE.visaSponsorship.FIELD` | manual | PASTE | visaSponsorship | FIELD | RT | real (historical) |  |
+| `manual.PASTE.workArrangements.FIELD` | manual | PASTE | workArrangements | FIELD | RT | real (historical) |  |
+| `manual.PASTE.workAuthorizationRegions.FIELD` | manual | PASTE | workAuthorizationRegions | FIELD | RT | real (historical) |  |
+| `manual.PASTE.workAuthorizationRequirement.FIELD` | manual | PASTE | workAuthorizationRequirement | FIELD | RT | real (historical) |  |
+| `*.*.remoteStatus.DIRECT_ROLE_STATEMENT` | * | * | remoteStatus | DIRECT_ROLE_STATEMENT | RT | real (historical) |  |
+| `*.*.remoteStatus.WEEKLY_CADENCE_FLEXIBILITY_CUE` | * | * | remoteStatus | WEEKLY_CADENCE_FLEXIBILITY_CUE | RT | real (historical) |  |
+| `*.*.remoteStatus.LABELLED_ARRANGEMENT_OPTIONS` | * | * | remoteStatus | LABELLED_ARRANGEMENT_OPTIONS | RT | real (historical) |  |
+| `*.*.remoteStatus.PAGE_LINE_ARRANGEMENT` | * | * | remoteStatus | PAGE_LINE_ARRANGEMENT | RT | real (historical) |  |
+| `*.*.remoteStatus.EMPLOYER_LI_TAG` | * | * | remoteStatus | EMPLOYER_LI_TAG | RT | real (historical) |  |
+| `*.*.remoteStatus.COMPANY_POLICY_AS_ROLE_ARRANGEMENT` | * | * | remoteStatus | COMPANY_POLICY_AS_ROLE_ARRANGEMENT | DEF | real (historical), real (historical) | WP3: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; the in-repo Workday control passes. |
+| `*.*.remoteStatus.COMPOUND_POSITION_HEADER` | * | * | remoteStatus | COMPOUND_POSITION_HEADER | DEF | real (historical) | WP3: defects working-nomads.API.remoteStatus, working-nomads.API.employmentType (see the field cells). |
+| `*.*.remoteStatus.CONDITIONAL_ARRANGEMENT_ALTERNATIVES` | * | * | remoteStatus | CONDITIONAL_ARRANGEMENT_ALTERNATIVES | DEF | — | WP3: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
+| `*.*.remoteStatus.INCIDENTAL_OR_PART_WEEK_AS_ONSITE` | * | * | remoteStatus | INCIDENTAL_OR_PART_WEEK_AS_ONSITE | DEF | — | WP3: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
+| `*.*.remoteStatus.ROLE_SCOPED_ARRANGEMENT_DECLARATION` | * | * | remoteStatus | ROLE_SCOPED_ARRANGEMENT_DECLARATION | DEF | real (historical) | WP3: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; the in-repo Wellfound item reproduces it. Reproduced by: wellfound.EXT_A.remoteStatus. |
+| `*.*.location.COMBINED_HEADER_LINE` | * | * | location | COMBINED_HEADER_LINE | DEF | — | WP3: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): Plan §C S1 confirmed defect (ClearGov 44e726bd); no in-repo real item. |
+| `*.*.location.OFFICE_NOT_REMOTE_LOCATION` | * | * | location | OFFICE_NOT_REMOTE_LOCATION | DEF | real (historical), real (historical) | WP3: defects remote-ok.EXT_A.location (see the field cells). |
 | `*.*.remoteStatus.HASHTAG_NON_LI` | * | * | remoteStatus | HASHTAG_NON_LI | EXP | — | Expected Unknown by rule; no separate assertion (the Wellfound item carrying '#REMOTE' is a recorded deviation for another class). |
 | `*.*.remoteStatus.NON_ENGLISH_ARRANGEMENT` | * | * | remoteStatus | NON_ENGLISH_ARRANGEMENT | EXP | — | Handled by language eligibility; not a normalization obligation. |
 | `*.*.remoteStatus.SEARCH_FILTER_NOT_VALUE` | * | * | remoteStatus | SEARCH_FILTER_NOT_VALUE | EXP | — | The filter is not read by design (plan §C, V3). |
-| `*.*.residencyRegions.REMOTE_LOCATION_FIELD` | * | * | residencyRegions | REMOTE_LOCATION_FIELD | RT | real |  |
-| `*.*.residencyRegions.GROUPED_ALTERNATIVES` | * | * | residencyRegions | GROUPED_ALTERNATIVES | DEF | real | WP3: deviations working-nomads.API.residencyRegions (see the field cells). |
-| `*.*.residencyRegions.MULTIPLE_REMOTE_OPTIONS` | * | * | residencyRegions | MULTIPLE_REMOTE_OPTIONS | DEF | real | WP3: deviations greenhouse.API.residencyRegions (see the field cells). |
-| `*.*.residencyRequirement.CANDIDATE_SUBJECT_RESTRICTION` | * | * | residencyRequirement | CANDIDATE_SUBJECT_RESTRICTION | RT | real |  |
-| `*.*.residencyRequirement.SCOPED_PLACE_ONLY` | * | * | residencyRequirement | SCOPED_PLACE_ONLY | DEF | real | WP3: deviations greenhouse.API.residencyRequirement (see the field cells). |
-| `*.*.residencyRequirement.ROLE_REMOTE_WITHIN_JURISDICTION` | * | * | residencyRequirement | ROLE_REMOTE_WITHIN_JURISDICTION | DEF | real, real | WP3: deviations workable.API.residencyRequirement, remote-ok.EXT_A.residencyRequirement, greenhouse.EXT_A.residencyRequirement (see the field cells). |
+| `*.*.residencyRegions.REMOTE_LOCATION_FIELD` | * | * | residencyRegions | REMOTE_LOCATION_FIELD | RT | real (historical) |  |
+| `*.*.residencyRegions.GROUPED_ALTERNATIVES` | * | * | residencyRegions | GROUPED_ALTERNATIVES | DEF | real (historical) | WP3: defects working-nomads.API#marker-video.residencyRegions (see the field cells). |
+| `*.*.residencyRegions.MULTIPLE_REMOTE_OPTIONS` | * | * | residencyRegions | MULTIPLE_REMOTE_OPTIONS | DEF | real (historical) | WP3: defects greenhouse.API.residencyRegions (see the field cells). |
+| `*.*.residencyRequirement.CANDIDATE_SUBJECT_RESTRICTION` | * | * | residencyRequirement | CANDIDATE_SUBJECT_RESTRICTION | RT | real (historical) |  |
+| `*.*.residencyRequirement.SCOPED_PLACE_ONLY` | * | * | residencyRequirement | SCOPED_PLACE_ONLY | DEF | real (historical) | WP3: defects greenhouse.API.residencyRequirement (see the field cells). |
+| `*.*.residencyRequirement.ROLE_REMOTE_WITHIN_JURISDICTION` | * | * | residencyRequirement | ROLE_REMOTE_WITHIN_JURISDICTION | DEF | real (historical), real (historical) | WP3: defects workable.API.residencyRequirement, remote-ok.EXT_A.residencyRequirement, greenhouse.EXT_A.residencyRequirement (see the field cells). |
 | `*.*.residencyRequirement.PROXIMITY_CONDITION` | * | * | residencyRequirement | PROXIMITY_CONDITION | UV | — | WP3: Plan §C UV (V1); real evidence (Ashby 49646d1f) is in Alex's local bundle, not in the repository. |
 | `*.*.residencyRequirement.PREFERENCE_NOT_REQUIREMENT` | * | * | residencyRequirement | PREFERENCE_NOT_REQUIREMENT | UV | — | WP3: Plan §C UV (V1); real evidence (LinkedIn d5e7382f) is in Alex's local bundle. |
-| `*.*.residencyRegions.UNKNOWN_COUNTRY_LIST` | * | * | residencyRegions | UNKNOWN_COUNTRY_LIST | DEF | real | WP6: deviations ashby.EXT_A.residencyRegions (see the field cells). |
-| `*.*.residencyExclusions.STATE_LIST` | * | * | residencyExclusions | STATE_LIST | DEF | real, real | WP3: deviations remote-ok.EXT_A.residencyExclusions (see the field cells). |
-| `*.*.employmentType.CRITERIA_STRUCTURED` | * | * | employmentType | CRITERIA_STRUCTURED | RT | real, real, real |  |
-| `*.*.compensationBasis.SINGLE_BASE_RANGE` | * | * | compensationBasis | SINGLE_BASE_RANGE | RT | real, real, real |  |
-| `*.*.compensationBasis.OTE_RANGE` | * | * | compensationBasis | OTE_RANGE | RT | real, real |  |
-| `*.*.compensationBasis.S8_DISTINCT_BASE_AND_OTE` | * | * | compensationBasis | S8_DISTINCT_BASE_AND_OTE | DEF | — | WP6: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
-| `*.*.compensationBasis.S8_PAY_COMPONENT_SCOPE` | * | * | compensationBasis | S8_PAY_COMPONENT_SCOPE | DEF | — | WP6: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
-| `*.*.compensationBasis.BASE_PAY_TIERS` | * | * | compensationBasis | BASE_PAY_TIERS | DEF | real, real, real | WP6: deviations workday.PUBLIC.compensationBasis, workday.EXT_A.compensationBasis (see the field cells). |
-| `*.*.compensationTiers.PLACE_TIERS` | * | * | compensationTiers | PLACE_TIERS | DEF | real, real, real, real | UNASSIGNED (proposed WP6): deviations ashby.API.compensationTiers (see the field cells). |
-| `*.*.compensationTiers.GEOGRAPHIC_PAY_TIER_SCOPE` | * | * | compensationTiers | GEOGRAPHIC_PAY_TIER_SCOPE | DEF | — | WP6: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item beyond the PLACE_TIERS items. |
+| `*.*.residencyRegions.UNKNOWN_COUNTRY_LIST` | * | * | residencyRegions | UNKNOWN_COUNTRY_LIST | DEF | real (historical) | WP6: defects ashby.EXT_A.residencyRegions (see the field cells). |
+| `*.*.residencyExclusions.STATE_LIST` | * | * | residencyExclusions | STATE_LIST | DEF | real (historical), real (historical) | WP3: defects remote-ok.EXT_A.residencyExclusions (see the field cells). |
+| `*.*.employmentType.CRITERIA_STRUCTURED` | * | * | employmentType | CRITERIA_STRUCTURED | RT | real (historical), real (historical), real (historical) |  |
+| `*.*.compensationBasis.SINGLE_BASE_RANGE` | * | * | compensationBasis | SINGLE_BASE_RANGE | RT | real (historical), real (historical), real (historical), real (historical) |  |
+| `*.*.compensationBasis.OTE_RANGE` | * | * | compensationBasis | OTE_RANGE | RT | real (historical), real (historical) |  |
+| `*.*.compensationBasis.S8_DISTINCT_BASE_AND_OTE` | * | * | compensationBasis | S8_DISTINCT_BASE_AND_OTE | DEF | — | WP6: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
+| `*.*.compensationBasis.S8_PAY_COMPONENT_SCOPE` | * | * | compensationBasis | S8_PAY_COMPONENT_SCOPE | DEF | — | WP6: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
+| `*.*.compensationBasis.BASE_PAY_TIERS` | * | * | compensationBasis | BASE_PAY_TIERS | DEF | real (historical), real (historical), real (historical), real (historical) | WP6: defects workday.PUBLIC.compensationBasis, workday.EXT_A.compensationBasis (see the field cells). |
+| `*.*.compensationTiers.PLACE_TIERS` | * | * | compensationTiers | PLACE_TIERS | DEF | real (historical), real (historical), real (historical), real (historical), real (historical) | WP6 (provisional): defects ashby.API.compensationTiers (see the field cells). |
+| `*.*.compensationTiers.GEOGRAPHIC_PAY_TIER_SCOPE` | * | * | compensationTiers | GEOGRAPHIC_PAY_TIER_SCOPE | DEF | — | WP6: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item beyond the PLACE_TIERS items. |
 | `*.*.compensationTiers.LEVEL_TIERS` | * | * | compensationTiers | LEVEL_TIERS | EXP | — | Unknown by rule; synthetic control only (plan §C). |
-| `*.*.workAuthorizationRequirement.REQUIREMENT_VERB_COUNTRY` | * | * | workAuthorizationRequirement | REQUIREMENT_VERB_COUNTRY | RT | real |  |
-| `*.*.workAuthorizationRequirement.S9_AUTHORIZATION_FRAME` | * | * | workAuthorizationRequirement | S9_AUTHORIZATION_FRAME | DEF | real | WP6: deviations smartrecruiters.API.workAuthorizationRequirement (see the field cells). |
-| `*.*.workAuthorizationRequirement.S9_CITIZENSHIP_REQUIREMENT` | * | * | workAuthorizationRequirement | S9_CITIZENSHIP_REQUIREMENT | DEF | — | WP6: V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
+| `*.*.workAuthorizationRequirement.REQUIREMENT_VERB_COUNTRY` | * | * | workAuthorizationRequirement | REQUIREMENT_VERB_COUNTRY | RT | real (historical) |  |
+| `*.*.workAuthorizationRequirement.S9_AUTHORIZATION_FRAME` | * | * | workAuthorizationRequirement | S9_AUTHORIZATION_FRAME | DEF | real (historical), real (historical) | WP6: defects smartrecruiters.API.workAuthorizationRequirement (see the field cells). |
+| `*.*.workAuthorizationRequirement.S9_CITIZENSHIP_REQUIREMENT` | * | * | workAuthorizationRequirement | S9_CITIZENSHIP_REQUIREMENT | DEF | — | WP6: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item. |
 | `*.*.workAuthorizationRequirement.RELATIVE_JURISDICTION` | * | * | workAuthorizationRequirement | RELATIVE_JURISDICTION | UV | — | WP6: Decision D11 (WP6); real evidence (OneStream) is in Alex's local bundle. |
-| `*.*.workAuthorizationRegions.ALTERNATIVES_VS_SIMULTANEOUS` | * | * | workAuthorizationRegions | ALTERNATIVES_VS_SIMULTANEOUS | DEF | — | WP5: Plan §C downstream defect S7; synthetic evidence only. |
-| `*.*.visaSponsorship.REFUSAL_WITH_SPONSOR` | * | * | visaSponsorship | REFUSAL_WITH_SPONSOR | RT | real |  |
-| `*.*.visaSponsorship.S9_VISA_REFUSAL_OR_CONDITION` | * | * | visaSponsorship | S9_VISA_REFUSAL_OR_CONDITION | DEF | real | WP6: deviations smartrecruiters.API.visaSponsorship (see the field cells). |
-| `*.*.relocationSupport.ROLE_RELOCATION_OFFER` | * | * | relocationSupport | ROLE_RELOCATION_OFFER | DEF | real, real, real, real, real | WP6: deviations lever.API.relocationSupport, lever.EXT_A.relocationSupport, manual.PASTE.relocationSupport, linkedin.EXT_B#linkedin-tenex.relocationSupport (see the field cells). |
-| `*.*.seniorityLabel.LABEL_VS_LEVEL` | * | * | seniorityLabel | LABEL_VS_LEVEL | RT | real, real |  |
-| `*.*.currency.SYMBOL_READ_DIRECTLY` | * | * | currency | SYMBOL_READ_DIRECTLY | DEF | real, real | UNASSIGNED (proposed WP6): deviations wellfound.EMBEDDED.currency (see the field cells). |
-| `*.*.closingDate.STATED_DEADLINE_VS_LISTING_EXPIRY` | * | * | closingDate | STATED_DEADLINE_VS_LISTING_EXPIRY | DEF | real, real, real, real | UNASSIGNED (proposed WP3): deviations workday.PUBLIC.closingDate (see the field cells). |
-| `*.*.title.PASTED_LEADING_HEADING` | * | * | title | PASTED_LEADING_HEADING | DEF | real | UNASSIGNED (proposed WP3): deviations manual.PASTE.title (see the field cells). |
+| `*.*.workAuthorizationRegions.ALTERNATIVES_VS_SIMULTANEOUS` | * | * | workAuthorizationRegions | ALTERNATIVES_VS_SIMULTANEOUS | DEF | — | WP5: Historical finding (no in-repo specimen; not a fresh WP2 reproduction): Plan §C downstream defect S7; synthetic evidence only. |
+| `*.*.visaSponsorship.REFUSAL_WITH_SPONSOR` | * | * | visaSponsorship | REFUSAL_WITH_SPONSOR | RT | real (historical) |  |
+| `*.*.visaSponsorship.S9_VISA_REFUSAL_OR_CONDITION` | * | * | visaSponsorship | S9_VISA_REFUSAL_OR_CONDITION | DEF | real (historical), real (historical) | WP6: defects smartrecruiters.API.visaSponsorship (see the field cells). |
+| `*.*.relocationSupport.ROLE_RELOCATION_OFFER` | * | * | relocationSupport | ROLE_RELOCATION_OFFER | DEF | real (historical), real (historical), real (historical), real (historical), real (historical) | WP6: defects lever.API.relocationSupport, lever.EXT_A.relocationSupport, manual.PASTE.relocationSupport, linkedin.EXT_B#linkedin-tenex.relocationSupport (see the field cells). |
+| `*.*.seniorityLabel.LABEL_VS_LEVEL` | * | * | seniorityLabel | LABEL_VS_LEVEL | RT | real (historical), real (historical), real (historical) |  |
+| `*.*.currency.SYMBOL_READ_DIRECTLY` | * | * | currency | SYMBOL_READ_DIRECTLY | DEF | real (historical), real (historical) | WP6 (provisional): defects wellfound.EMBEDDED.currency (see the field cells). |
+| `*.*.closingDate.STATED_DEADLINE_VS_LISTING_EXPIRY` | * | * | closingDate | STATED_DEADLINE_VS_LISTING_EXPIRY | DEF | real (historical), real (historical), real (historical), real (historical), real (historical) | WP3 (provisional): defects workday.PUBLIC.closingDate (see the field cells). |
+| `*.*.title.PASTED_LEADING_HEADING` | * | * | title | PASTED_LEADING_HEADING | DEF | real (historical) | WP3 (provisional): defects manual.PASTE.title (see the field cells). |
 
 ## Open problems
 
 - Structural: 0
 - Interim workstream: 0
-- Product-wide: 156
+- Product-wide: 174
 

@@ -11,7 +11,6 @@
  "items": {
   "ashby.API": {
    "label": "ashby:893cd08a-929c-4077-b39c-64bc34f347ea",
-   "evidencePath": "tests/fixtures/sources/ashby/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea/application",
@@ -63,24 +62,34 @@
     "equity": null,
     "externalListingId": "893cd08a-929c-4077-b39c-64bc34f347ea",
     "jobDescription": {
-     "$raw": "description"
+     "first": "ABOUT THIS ROLE Our Customer Success team is passionate about shaping",
+     "last": "in screening, assessing, and selecting candidates for this position.",
+     "minChars": 6648
     },
-    "location": "Australia",
+    "location": "Remote (Australia, Singapore, South Korea, Philippines, Japan)",
     "postingDate": "2026-07-21T12:38:25.967Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
     "requirements": null,
     "residencyExclusions": [],
-    "residencyRegions": [],
-    "residencyRequirement": null,
+    "residencyRegions": [
+     "AU",
+     "SG",
+     "KR",
+     "PH",
+     "JP"
+    ],
+    "residencyRequirement": "NON_US",
     "responsibilities": null,
     "salaryMax": null,
     "salaryMin": null,
-    "salaryText": {
-     "$contains": [
-      "135"
-     ]
-    },
+    "salaryText": [
+     "AUD A$135,000 – A$189,000",
+     "SGD SGD 132,000 – SGD 184,000",
+     "JPY ¥12,120,000 – ¥17,196,000",
+     "South Korea ₩122,500,000 – ₩172,720,000",
+     "PHP ₱1,805,000 – ₱2,562,000"
+    ],
     "seniority": null,
     "seniorityLabel": null,
     "source": "ashby",
@@ -98,16 +107,111 @@
     "department": "Ashby department 'Customer Success'",
     "employmentType": "Ashby 'FullTime'",
     "seniority": "'Founding' is not a seniority word",
-    "location": "Ashby location 'Australia'; secondaryLocations are not promoted before WP4 (S5)",
+    "location": "primary 'Australia' plus secondaryLocations Singapore, South Korea, Philippines, Japan; the same posting's page JobPosting data lists all five as applicantLocationRequirements, so they are remote-hiring places: 'Remote (<places>)' (§51; S5, plan §H WP4)",
     "remoteStatus": "Ashby isRemote / workplaceType Remote",
-    "residencyRequirement": "no residency statement; a location alone never sets eligible geography",
+    "residencyRequirement": "the five remote-hiring countries permit residence outside the U.S. (S5; the country list also needs the approved D4 country names)",
     "compensationTiers": "five regional Salary components (Australia AUD … Philippines PHP); TDD: pay in regional tiers has no single range",
-    "currency": "several currencies, no single one"
+    "currency": "several currencies, no single one",
+    "jobDescription": "completeness against the posting text in the cited artifact (descriptionPlain): its opening and closing text and at least 85% of its length (7822 canonical characters)",
+    "residencyRegions": "the five countries (D4 country names)"
+   },
+   "specimen": {
+    "url": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/ashby/response.json",
+      "locate": {
+       "match": {
+        "id": "893cd08a-929c-4077-b39c-64bc34f347ea"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "department": "Customer Success",
+    "employmentType": "FullTime",
+    "location": {
+     "artifact": 0,
+     "path": [
+      "secondaryLocations"
+     ]
+    },
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "applyUrl"
+     ],
+     "value": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea/application"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "publishedAt"
+     ],
+     "value": "2026-07-21T12:38:25.967+00:00"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "isRemote"
+     ],
+     "value": true
+    },
+    "salaryText": {
+     "artifact": 0,
+     "path": [
+      "compensation",
+      "compensationTiers",
+      0,
+      "tierSummary"
+     ],
+     "value": "AUD A$135,000 – A$189,000 • Offers Equity"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Founding Customer Success Manager - APAC"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "isRemote"
+     ],
+     "value": true
+    },
+    "atsPlatform": {
+     "derived": "the Ashby adapter reads the employer's own Ashby board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "companyId": {
+     "derived": "the Ashby API returns no company name; the source is configured with it ('Ashby', fixture harness configuration)"
+    },
+    "compensationTiers": {
+     "artifact": 0,
+     "path": [
+      "compensation",
+      "compensationTiers"
+     ]
+    },
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "secondaryLocations"
+     ]
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "secondaryLocations"
+     ]
+    }
    }
   },
   "ashby.EXT_A": {
    "label": "ashby-893cd08a",
-   "evidencePath": "tests/fixtures/pages/mode-a-2026-12-19/ashby-893cd08a.html.gz",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
@@ -128,31 +232,23 @@
     "equity": null,
     "externalListingId": "ashby:jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
     "jobDescription": {
-     "$raw": "description"
+     "first": "About this Role Our Customer Success team is passionate about shaping",
+     "last": "in screening, assessing, and selecting candidates for this position.",
+     "minChars": 6595
     },
-    "location": {
-     "$contains": [
-      "Singapore",
-      "South Korea",
-      "Philippines",
-      "Japan",
-      "Australia"
-     ]
-    },
+    "location": "Remote (Singapore, South Korea, Philippines, Japan, Australia)",
     "postingDate": "2026-11-19T00:00:00.000Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
     "requirements": null,
     "residencyExclusions": [],
-    "residencyRegions": {
-     "$set": [
-      "AU",
-      "JP",
-      "KR",
-      "PH",
-      "SG"
-     ]
-    },
+    "residencyRegions": [
+     "AU",
+     "JP",
+     "KR",
+     "PH",
+     "SG"
+    ],
     "residencyRequirement": "NON_US",
     "responsibilities": null,
     "salaryMax": null,
@@ -177,12 +273,39 @@
     "location": "JobPosting applicantLocationRequirements: Singapore, South Korea, Philippines, Japan, Australia -> 'Remote (<places>)' (TDD)",
     "residencyRequirement": "remote-hiring places outside the US (TDD; country names per approved D4)",
     "remoteStatus": "JobPosting telecommute / workplace REMOTE",
-    "salaryMin": "the served page has no salary in its structured data or description"
+    "salaryMin": "the served page has no salary in its structured data or description",
+    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (7759 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/pages/mode-a-2026-12-19/ashby-893cd08a.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "applicationUrl": "\"directApply\":true",
+    "atsPlatform": {
+     "derived": "the captured page is the employer's Ashby job page (specimen URL https://jobs.ashbyhq.com/ashby/893cd08a-…)"
+    },
+    "companyId": "\"hiringOrganization\":{\"@type\":\"Organization\",\"name\":\"Ashby\"",
+    "employmentType": "\"employmentType\":\"FULL_TIME\"",
+    "location": "\"applicantLocationRequirements\":[{\"@type\":\"Country\",\"name\":\"Singapore\"}",
+    "postingDate": "\"datePosted\":\"2026-11-19",
+    "remoteStatus": "\"jobLocationType\":\"TELECOMMUTE\"",
+    "residencyRegions": "\"applicantLocationRequirements\":[{\"@type\":\"Country\",\"name\":\"Singapore\"}",
+    "residencyRequirement": "\"applicantLocationRequirements\":[{\"@type\":\"Country\",\"name\":\"Singapore\"}",
+    "title": "\"title\":\"Founding Customer Success Manager - APAC\"",
+    "workArrangements": "\"jobLocationType\":\"TELECOMMUTE\""
    }
   },
   "greenhouse.API": {
    "label": "greenhouse:8716179002",
-   "evidencePath": "tests/fixtures/sources/greenhouse/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002",
@@ -193,7 +316,7 @@
     "canonicalUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002",
     "closingDate": null,
     "companyId": "GitLab",
-    "compensationBasis": null,
+    "compensationBasis": "BASE",
     "compensationNotes": null,
     "compensationTiers": [],
     "currency": "USD",
@@ -203,7 +326,9 @@
     "equity": null,
     "externalListingId": "8716179002",
     "jobDescription": {
-     "$raw": "description"
+     "first": "GitLab is the intelligent orchestration platform for DevSecOps.",
+     "last": "accommodation , please let us know during the recruiting process .",
+     "minChars": 9841
     },
     "location": "Remote, Canada; Remote, United Kingdom; Remote, United States",
     "postingDate": "2026-08-19T20:52:27.000Z",
@@ -211,23 +336,16 @@
     "remoteStatus": "REMOTE",
     "requirements": null,
     "residencyExclusions": [],
-    "residencyRegions": {
-     "$set": [
-      "CA",
-      "GB",
-      "US"
-     ]
-    },
+    "residencyRegions": [
+     "CA",
+     "GB",
+     "US"
+    ],
     "residencyRequirement": "NON_US",
     "responsibilities": null,
     "salaryMax": 345600,
     "salaryMin": 203200,
-    "salaryText": {
-     "$contains": [
-      "$203,200",
-      "$345,600"
-     ]
-    },
+    "salaryText": "$203,200—$345,600 USD",
     "seniority": null,
     "seniorityLabel": null,
     "source": "greenhouse",
@@ -248,15 +366,119 @@
     "residencyRegions": "remote location field names three remote countries (section C: multiple remote options -> regions)",
     "residencyRequirement": "US among alternatives with CA and GB: residence outside the US permitted (NON_US); 'base salary range ... for residents of the United States only' is pay scope, not residency (section C S3)",
     "salaryMin": "'United States Salary Range $203,200—$345,600 USD' (one range, one region)",
-    "compensationBasis": "the range statement itself states no base or OTE wording",
+    "compensationBasis": "'The base salary range for this role's listed level …', 'This range is intended to reflect the role's base salary rate', 'The base salary range does not include any bonuses, equity, or benefits' — the one stated range is base salary (S8/D1: the basis stated a sentence away from the range)",
     "bonus": "incentive pay is stated for sales roles only; this role is not a sales role",
     "employmentType": "'How GitLab Supports Full-Time Employees' is a benefits heading, not this role's type",
-    "equity": "retrieved paths do not read equity (TDD: equity is read by the pasted-posting reader only)"
+    "equity": "retrieved paths do not read equity (TDD: equity is read by the pasted-posting reader only)",
+    "jobDescription": "completeness against the posting text in the cited artifact (content): its opening and closing text and at least 85% of its length (11578 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/greenhouse/response.json",
+      "locate": {
+       "match": {
+        "id": 8716179002
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "6821"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "GitLab"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "AI"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Remote, Canada; Remote, United Kingdom; Remote, United States"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-08-19T16:52:27-04:00"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "AI Transformation Owner, Product & Design"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "currency": "United States Salary Range $203,200 — $345,600 USD",
+    "salaryMin": "United States Salary Range $203,200 — $345,600 USD",
+    "salaryMax": "United States Salary Range $203,200 — $345,600 USD",
+    "salaryText": "United States Salary Range $203,200 — $345,600 USD",
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "compensationBasis": "The base salary range does not include any bonuses, equity, or benefits."
    }
   },
   "greenhouse.EXT_A": {
    "label": "safebreach-default",
-   "evidencePath": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://job-boards.greenhouse.io/safebreach/jobs/4431702009",
@@ -277,13 +499,11 @@
     "equity": null,
     "externalListingId": "greenhouse:job-boards.greenhouse.io/safebreach/jobs/4431702009",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Title: Customer Success Manager",
+     "last": "but cherished.",
+     "minChars": 5020
     },
-    "location": {
-     "$contains": [
-      "United States"
-     ]
-    },
+    "location": "United States (East Coast)",
     "postingDate": null,
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
@@ -296,11 +516,7 @@
     "responsibilities": null,
     "salaryMax": 140000,
     "salaryMin": 120000,
-    "salaryText": {
-     "$contains": [
-      "$120,000-140,000"
-     ]
-    },
+    "salaryText": "Base Salary Range: $120,000-140,000",
     "seniority": null,
     "seniorityLabel": null,
     "source": "browser-extension",
@@ -325,12 +541,64 @@
     "residencyRequirement": "labelled remote location in the United States",
     "salaryMin": "'💸 Base Salary Range: $120,000-140,000'",
     "bonus": "'Competitive employee referral bonus program' is not the role's variable pay",
-    "postingDate": "the page states no date"
+    "postingDate": "the page states no date",
+    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (5907 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/safebreach/jobs/4431702009",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
+      "locate": {
+       "keyPath": [
+        "captures",
+        "safebreach-default"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "companyId": "Job Application for Customer Success Manager (CSM) at SafeBreach",
+    "department": "to join our rapidly growing global Customer Success team",
+    "location": "📍 Locations (Remote): United States (East Coast)",
+    "remoteStatus": "Locations (Remote)",
+    "salaryMin": "💸 Base Salary Range: $120,000-140,000",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "sourceUrl"
+     ],
+     "value": "https://job-boards.greenhouse.io/safebreach/jobs/4431702009"
+    },
+    "atsPlatform": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "capture",
+      "site"
+     ],
+     "value": "greenhouse"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "rawTitle"
+     ],
+     "value": "Customer Success Manager (CSM)"
+    },
+    "compensationBasis": "Base Salary Range: $120,000-140,000",
+    "currency": "Base Salary Range: $120,000-140,000",
+    "salaryMax": "Base Salary Range: $120,000-140,000",
+    "salaryText": "Base Salary Range: $120,000-140,000",
+    "residencyRegions": "Locations (Remote): United States (East Coast)",
+    "residencyRequirement": "Locations (Remote): United States (East Coast)",
+    "workArrangements": "Locations (Remote): United States (East Coast)"
    }
   },
   "himalayas.API": {
    "label": "himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us",
-   "evidencePath": "tests/fixtures/sources/himalayas/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -351,7 +619,9 @@
     "equity": null,
     "externalListingId": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Lumen is the trusted network for the AI‑powered world, connecting",
+     "last": "another company with a similar name. Originally posted on Himalayas",
+     "minChars": 6587
     },
     "location": "Remote (United States)",
     "postingDate": "2026-10-17T22:41:05.000Z",
@@ -389,12 +659,90 @@
     "salaryMin": "structured pay is hourly ($26–$46 per hour) and the JD amounts are below 10,000: no annual salary",
     "bonus": "'Learn more about Lumen's: Benefits Bonus Structure' is a link, not a variable-pay statement",
     "closingDate": "expiresAt is the listing's expiry, not an application deadline (TDD)",
-    "atsRequisitionId": "labelled line 'Requisition #: 344125' in the job text (TDD: a labelled requisition ID fills a missing source value)"
+    "atsRequisitionId": "labelled line 'Requisition #: 344125' in the job text (TDD: a labelled requisition ID fills a missing source value)",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7750 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/himalayas/response-page-2.json",
+      "locate": {
+       "match": {
+        "guid": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "atsRequisitionId": "Requisition #: 344125",
+    "employmentType": "Intern",
+    "seniority": "Entry-level",
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "companyName"
+     ],
+     "value": "CenturyLink"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "pubDate"
+     ],
+     "value": 1792276865
+    },
+    "seniorityLabel": {
+     "artifact": 0,
+     "path": [
+      "seniority",
+      0
+     ],
+     "value": "Entry-level"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Data, Analytics & Decision Science - Summer 2027 Internship Pathway (Remote, US)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ]
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ]
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ]
+    },
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ]
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ]
+    }
    }
   },
   "lever.API": {
    "label": "lever:1345438c-ebfc-4fa5-b545-30c1414f317c",
-   "evidencePath": "tests/fixtures/sources/lever/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply",
@@ -415,7 +763,9 @@
     "equity": null,
     "externalListingId": "1345438c-ebfc-4fa5-b545-30c1414f317c",
     "jobDescription": {
-     "$raw": "description"
+     "first": "A World-Changing Company Palantir builds the world’s leading software",
+     "last": "data will be processed by Palantir, please see our Privacy Policy.",
+     "minChars": 8164
     },
     "location": "Washington, D.C.",
     "postingDate": "2025-02-24T22:18:51.334Z",
@@ -428,12 +778,7 @@
     "responsibilities": null,
     "salaryMax": 200000,
     "salaryMin": 135000,
-    "salaryText": {
-     "$contains": [
-      "$135,000",
-      "$200,000"
-     ]
-    },
+    "salaryText": "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
     "seniority": null,
     "seniorityLabel": null,
     "source": "lever",
@@ -456,12 +801,91 @@
     "salaryMin": "'The estimated salary range for this position is estimated to be $135,000 - $200,000/year.'",
     "compensationBasis": "no base or OTE wording",
     "bonus": "'may also include … sign-on bonus' is indefinite",
-    "equity": "not read on retrieved paths"
+    "equity": "not read on retrieved paths",
+    "jobDescription": "completeness against the posting text in the cited artifact (lever-full): its opening and closing text and at least 85% of its length (9605 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/lever/response.json",
+      "locate": {
+       "match": {
+        "id": "1345438c-ebfc-4fa5-b545-30c1414f317c"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "employmentType": "Full-time",
+    "relocationSupport": "• Relocation assistance",
+    "salaryMin": "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "applyUrl"
+     ],
+     "value": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "categories",
+      "team"
+     ],
+     "value": "Dev"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "categories",
+      "location"
+     ],
+     "value": "Washington, D.C."
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "createdAt"
+     ],
+     "value": 1740435531334
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "workplaceType"
+     ],
+     "value": "onsite"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "text"
+     ],
+     "value": "Backend Software Engineer - Defense"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "workplaceType"
+     ],
+     "value": "onsite"
+    },
+    "atsPlatform": {
+     "derived": "the Lever adapter reads the employer's own Lever board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "companyId": {
+     "derived": "the Lever API returns no company name; the source is configured with it ('Palantir', fixture harness configuration)"
+    },
+    "currency": "estimated to be $135,000 - $200,000/year",
+    "salaryMax": "estimated to be $135,000 - $200,000/year",
+    "salaryText": "estimated to be $135,000 - $200,000/year"
    }
   },
   "lever.EXT_A": {
    "label": "lever-1345438c",
-   "evidencePath": "tests/fixtures/pages/mode-a-2026-12-19/lever-1345438c.html.gz",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply",
@@ -482,7 +906,9 @@
     "equity": null,
     "externalListingId": "lever:jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
     "jobDescription": {
-     "$raw": "description"
+     "first": "A World-Changing Company Palantir builds the world’s leading software",
+     "last": "data will be processed by Palantir, please see our Privacy Policy .",
+     "minChars": 8166
     },
     "location": "Washington, D.C.",
     "postingDate": "2025-02-24T00:00:00.000Z",
@@ -495,11 +921,7 @@
     "responsibilities": null,
     "salaryMax": 200000,
     "salaryMin": 135000,
-    "salaryText": {
-     "$contains": [
-      "$135,000 - $200,000"
-     ]
-    },
+    "salaryText": "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
     "seniority": null,
     "seniorityLabel": null,
     "source": "browser-extension",
@@ -521,12 +943,42 @@
     "remoteStatus": "Core TDD v1.24 §51 page context: Core reads a page line that is only a work arrangement; the Lever page line 'On-site' is one.",
     "relocationSupport": "'• Relocation assistance'",
     "postingDate": "JobPosting datePosted 2025-02-24",
-    "workArrangements": "As lever.EXT_A.remoteStatus."
+    "workArrangements": "As lever.EXT_A.remoteStatus.",
+    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (9608 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/pages/mode-a-2026-12-19/lever-1345438c.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "companyId": "Palantir Technologies",
+    "relocationSupport": "• Relocation assistance",
+    "remoteStatus": "On-site",
+    "applicationUrl": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c/apply",
+    "atsPlatform": {
+     "derived": "the captured page is the employer's Lever job page (specimen URL https://jobs.lever.co/palantir/1345438c-…)"
+    },
+    "employmentType": "\"employmentType\" : \"Full-time\"",
+    "location": "Washington, D.C.",
+    "postingDate": "\"datePosted\" : \"2025-02-24\"",
+    "title": "\"title\" : \"Backend Software Engineer - Defense\"",
+    "workArrangements": "On-site",
+    "currency": "estimated to be $135,000 - $200,000/year",
+    "salaryMax": "estimated to be $135,000 - $200,000/year",
+    "salaryMin": "estimated to be $135,000 - $200,000/year",
+    "salaryText": "estimated to be $135,000 - $200,000/year"
    }
   },
   "linkedin.EXT_A": {
    "label": "linkedin-salesforce",
-   "evidencePath": "tests/fixtures/real-captures/linkedin-nov28-salesforce.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://www.linkedin.com/jobs/view/4465315142",
@@ -539,22 +991,20 @@
     "companyId": "Salesforce",
     "compensationBasis": "BASE",
     "compensationNotes": null,
-    "compensationTiers": {
-     "$tiers": [
-      {
-       "label": "Other locations",
-       "minimum": 123100,
-       "maximum": 227000,
-       "currency": "USD"
-      },
-      {
-       "label": "California",
-       "minimum": 147400,
-       "maximum": 247900,
-       "currency": "USD"
-      }
-     ]
-    },
+    "compensationTiers": [
+     {
+      "label": "Other locations",
+      "minimum": 123100,
+      "maximum": 227000,
+      "currency": "USD"
+     },
+     {
+      "label": "California, New York, Boston, Chicago, Seattle, Washington DC",
+      "minimum": 147400,
+      "maximum": 247900,
+      "currency": "USD"
+     }
+    ],
     "currency": "USD",
     "department": null,
     "employerOfRecordRegions": [],
@@ -562,7 +1012,9 @@
     "equity": null,
     "externalListingId": "linkedin:4465315142",
     "jobDescription": {
-     "$raw": "description"
+     "first": "To get the best candidate experience, please consider applying for a maximum of 3 roles",
+     "last": "equity or benefits, as applicable.",
+     "minChars": 10443
     },
     "location": "Atlanta, GA",
     "postingDate": "2026-12-01T00:00:00.000Z",
@@ -575,12 +1027,10 @@
     "responsibilities": null,
     "salaryMax": 227000,
     "salaryMin": 123100,
-    "salaryText": {
-     "$contains": [
-      "$123,100",
-      "$147,400"
-     ]
-    },
+    "salaryText": [
+     "The typical base salary range for this position is $123,100 - $227,000 annually.",
+     "In California and New York, and select cities in the metropolitan areas of Boston, Chicago, Seattle, and Washington DC, the base pay range for this role in those locations is $147,400 - $247,900 per year."
+    ],
     "seniority": null,
     "seniorityLabel": "Not Applicable",
     "source": "browser-extension",
@@ -605,12 +1055,47 @@
     "salaryMax": "As linkedin.EXT_A.salaryMin.",
     "currency": "'$' is US dollars (Core TDD v1.24 §51 currency rule, Version 1.16 correction).",
     "salaryText": "The two stated ranges become the salary text (as linkedin.EXT_A.salaryMin).",
-    "compensationTiers": "As linkedin.EXT_A.salaryMin."
+    "compensationTiers": "As linkedin.EXT_A.salaryMin.",
+    "jobDescription": "completeness against the posting text in the cited artifact (html): its opening and closing text and at least 85% of its length (12286 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://www.linkedin.com/jobs/view/4465315142",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/linkedin-nov28-salesforce.json",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "compensationBasis": "The typical base salary range",
+    "postingDate": "1 week ago",
+    "remoteStatus": "in-office a minimum of three (3) days per week. This is not a remote position.",
+    "salaryMin": "typical",
+    "seniorityLabel": "Not Applicable",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "sourceUrl"
+     ],
+     "value": "https://www.linkedin.com/jobs/view/4465315142"
+    },
+    "companyId": "Salesforce hiring Customer Success Manager",
+    "employmentType": "Employment type Full-time",
+    "location": "Clouds in Atlanta, GA",
+    "title": "Customer Success Manager – Digital (Marketing & Commerce) Clouds",
+    "workArrangements": "in-office a minimum of three (3) days per week",
+    "currency": "$123,100 - $227,000 annually",
+    "salaryMax": "$123,100 - $227,000 annually",
+    "compensationTiers": "the base pay range for this role in those locations is $147,400 - $247,900 per year",
+    "salaryText": "The typical base salary range for this position is $123,100 - $227,000 annually"
    }
   },
   "linkedin.EXT_B": {
    "label": "linkedin-alertmedia",
-   "evidencePath": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://www.linkedin.com/jobs/view/4483904436",
@@ -631,36 +1116,32 @@
     "equity": null,
     "externalListingId": "linkedin:4483904436",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Do work that matters. At AlertMedia, we help organizations protect",
+     "last": "our Privacy Policy – https://www.alertmedia.com/legal/privacy-policy/",
+     "minChars": 6015
     },
-    "location": {
-     "$contains": [
-      "Austin"
-     ]
-    },
+    "location": "Austin, Texas Metropolitan Area",
     "postingDate": "2026-10-31T00:00:00.000Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
     "requirements": null,
-    "residencyExclusions": {
-     "$set": [
-      "US-AK",
-      "US-CA",
-      "US-HI",
-      "US-LA",
-      "US-MS",
-      "US-MT",
-      "US-NH",
-      "US-ND",
-      "US-OR",
-      "US-PA",
-      "US-RI",
-      "US-VT",
-      "US-WA",
-      "US-WV",
-      "US-WY"
-     ]
-    },
+    "residencyExclusions": [
+     "US-AK",
+     "US-CA",
+     "US-HI",
+     "US-LA",
+     "US-MS",
+     "US-MT",
+     "US-NH",
+     "US-ND",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-VT",
+     "US-WA",
+     "US-WV",
+     "US-WY"
+    ],
     "residencyRegions": [
      "US"
     ],
@@ -696,12 +1177,68 @@
     "salaryMin": "'Competitive base salary' has no amount",
     "bonus": "'Company-wide bonus program' has no amount",
     "postingDate": "source posted-age field '5 days ago', observed 2026-11-05: day precision",
-    "applicationUrl": "As linkedin.EXT_A.applicationUrl."
+    "applicationUrl": "As linkedin.EXT_A.applicationUrl.",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7077 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://www.linkedin.com/jobs/view/4483904436",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "alertmedia"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "location": "Austin, Texas Metropolitan Area",
+    "postingDate": "5 days ago",
+    "remoteStatus": "Location: Position is fully remote",
+    "residencyExclusions": "we currently do not hire candidates residing in the following states: Alaska,",
+    "residencyRequirement": "open to candidates in Austin, Texas or other cities in the United States",
+    "seniorityLabel": "Mid-Senior level",
+    "visaSponsorship": "This position is not eligible for visa sponsorship",
+    "workAuthorizationRequirement": "Candidates must have existing authorization to work in the U.S. without the need for sponsorship",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "sourceUrl"
+     ],
+     "value": "https://www.linkedin.com/jobs/view/4483904436"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company"
+     ],
+     "value": "AlertMedia"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "employmentType"
+     ],
+     "value": "Full-time"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Enterprise Customer Success Manager"
+    },
+    "residencyRegions": "open to candidates in Austin, Texas or other cities in the United States",
+    "workArrangements": "Position is fully remote",
+    "workAuthorizationRegions": "existing authorization to work in the U.S."
    }
   },
   "manual.MANUAL": {
    "label": "manual-alertmedia",
-   "evidencePath": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -722,32 +1259,32 @@
     "equity": null,
     "externalListingId": null,
     "jobDescription": {
-     "$raw": "description"
+     "first": "Do work that matters. At AlertMedia, we help organizations protect",
+     "last": "our Privacy Policy – https://www.alertmedia.com/legal/privacy-policy/",
+     "minChars": 6015
     },
     "location": "Austin, Texas Metropolitan Area",
     "postingDate": null,
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
     "requirements": null,
-    "residencyExclusions": {
-     "$set": [
-      "US-AK",
-      "US-CA",
-      "US-HI",
-      "US-LA",
-      "US-MS",
-      "US-MT",
-      "US-NH",
-      "US-ND",
-      "US-OR",
-      "US-PA",
-      "US-RI",
-      "US-VT",
-      "US-WA",
-      "US-WV",
-      "US-WY"
-     ]
-    },
+    "residencyExclusions": [
+     "US-AK",
+     "US-CA",
+     "US-HI",
+     "US-LA",
+     "US-MS",
+     "US-MT",
+     "US-NH",
+     "US-ND",
+     "US-OR",
+     "US-PA",
+     "US-RI",
+     "US-VT",
+     "US-WA",
+     "US-WV",
+     "US-WY"
+    ],
     "residencyRegions": [
      "US"
     ],
@@ -782,12 +1319,58 @@
     "workAuthorizationRequirement": "'must have existing authorization to work in the U.S.'",
     "visaSponsorship": "'not eligible for visa sponsorship'",
     "salaryMin": "'Competitive base salary' has no amount",
-    "equity": "no equity statement"
+    "equity": "no equity statement",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7077 canonical characters)"
+   },
+   "specimen": {
+    "url": null,
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "alertmedia"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "remoteStatus": "Location: Position is fully remote",
+    "residencyExclusions": "we currently do not hire candidates residing in the following states:",
+    "residencyRequirement": "open to candidates in",
+    "visaSponsorship": "not eligible for visa sponsorship",
+    "workAuthorizationRequirement": "must have existing authorization to work in the U.S.",
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company"
+     ],
+     "value": "AlertMedia"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location"
+     ],
+     "value": "Austin, Texas Metropolitan Area"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Enterprise Customer Success Manager"
+    },
+    "residencyRegions": "open to candidates in Austin, Texas or other cities in the United States",
+    "workArrangements": "Position is fully remote",
+    "workAuthorizationRegions": "existing authorization to work in the U.S."
    }
   },
   "manual.PASTE": {
    "label": "paste-lever-1345438c",
-   "evidencePath": "tests/fixtures/real-evidence/pastes/lever-1345438c.txt",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -805,14 +1388,12 @@
     "department": null,
     "employerOfRecordRegions": [],
     "employmentType": null,
-    "equity": {
-     "$contains": [
-      "RSU"
-     ]
-    },
+    "equity": "Restricted Stock units",
     "externalListingId": null,
     "jobDescription": {
-     "$raw": "description"
+     "first": "Backend Software Engineer - Defense",
+     "last": "please see our Privacy Policy.",
+     "minChars": 8230
     },
     "location": null,
     "postingDate": null,
@@ -825,11 +1406,7 @@
     "responsibilities": null,
     "salaryMax": 200000,
     "salaryMin": 135000,
-    "salaryText": {
-     "$contains": [
-      "$135,000"
-     ]
-    },
+    "salaryText": "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
     "seniority": null,
     "seniorityLabel": null,
     "source": "manual-input",
@@ -851,12 +1428,33 @@
     "salaryMin": "'The estimated salary range for this position is estimated to be $135,000 - $200,000/year.'",
     "currency": "Core TDD v1.24 §51 (Version 1.16 correction): a recognized symbol is read directly, '$' as US dollars, with no geography. The first draft applied the superseded Version 1.15 rule.",
     "bonus": "'may also include … sign-on bonus' is indefinite",
-    "equity": "Core TDD v1.24 §51 (manual entry): equity joined to a pay statement fills equity; 'Total compensation for this position may also include Restricted Stock units' is one. The rule has no definiteness condition (unlike bonus)."
+    "equity": "Core TDD v1.24 §51 (manual entry): equity joined to a pay statement fills equity; 'Total compensation for this position may also include Restricted Stock units' is one. The rule has no definiteness condition (unlike bonus).",
+    "jobDescription": "completeness against the posting text in the cited artifact (text): its opening and closing text and at least 85% of its length (9683 canonical characters)"
+   },
+   "specimen": {
+    "url": null,
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-evidence/pastes/lever-1345438c.txt",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "equity": "Total compensation for this position may also include Restricted Stock units",
+    "relocationSupport": "• Relocation assistance",
+    "salaryMin": "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
+    "title": "Backend Software Engineer - Defense",
+    "currency": "estimated to be $135,000 - $200,000/year",
+    "salaryMax": "estimated to be $135,000 - $200,000/year",
+    "salaryText": "estimated to be $135,000 - $200,000/year"
    }
   },
   "remote-ok.API": {
    "label": "remote-ok:1137537",
-   "evidencePath": "tests/fixtures/sources/remote-ok/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -877,7 +1475,9 @@
     "equity": null,
     "externalListingId": "1137537",
     "jobDescription": {
-     "$raw": "description"
+     "first": "We are hiring a Head of Technology for the garden3d creative",
+     "last": "these words to find applicants that read this and see they're human.",
+     "minChars": 12241
     },
     "location": null,
     "postingDate": "2026-10-16T17:55:35.000Z",
@@ -910,12 +1510,49 @@
     "remoteStatus": "only a company-wide statement ('Our company is fluent in remote work'); section C: company-wide policy -> Unknown",
     "residencyRequirement": "'we would happily hire in Europe, Singapore, Chicago, or wherever you are' is an openness, not a requirement",
     "salaryMin": "API salary_min/max carry no currency (plan B: kept as source data only); the JD pay is hourly ($110 - $175 p/hr), below the 10,000 threshold",
-    "timeZoneRequirements": "'we already work across timezones' is not a requirement"
+    "timeZoneRequirements": "'we already work across timezones' is not a requirement",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (14402 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://remoteok.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137537",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/remote-ok/response.json",
+      "locate": {
+       "match": {
+        "id": "1137537"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company"
+     ],
+     "value": "Sanctuary Computer"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "date"
+     ],
+     "value": "2026-10-16T17:55:35+00:00"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "position"
+     ],
+     "value": "Head of Technology"
+    }
    }
   },
   "remote-ok.EXT_A": {
    "label": "remoteok-innergy-default",
-   "evidencePath": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -936,22 +1573,22 @@
     "equity": null,
     "externalListingId": "remote-ok:remoteok.com/remote-jobs/remote-customer-success-manager-innergy-1134651",
     "jobDescription": {
-     "$raw": "description"
+     "first": "INNERGY is transforming the woodworking industry",
+     "last": "are not eligible for consideration.",
+     "minChars": 5301
     },
     "location": "Remote (United States)",
     "postingDate": "2026-07-09T22:30:53.000Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
     "requirements": null,
-    "residencyExclusions": {
-     "$set": [
-      "US-CA",
-      "US-CO",
-      "US-NY",
-      "US-IL",
-      "US-WA"
-     ]
-    },
+    "residencyExclusions": [
+     "US-CA",
+     "US-CO",
+     "US-NY",
+     "US-IL",
+     "US-WA"
+    ],
     "residencyRegions": [
      "US"
     ],
@@ -983,12 +1620,122 @@
     "compensationBasis": "no base/OTE wording",
     "closingDate": "Core TDD v1.24 §51: structured closing dates (JobPosting validThrough) are collected; only LinkedIn, Welcome to the Jungle and Otta validThrough are listing expiries. The first draft wrongly treated every validThrough as an expiry.",
     "postingDate": "structured datePosted",
-    "salaryText": "The page shows no salary text ('Upgrade to Premium to see salary'); the structured salary carries no text of its own."
+    "salaryText": "The page shows no salary text ('Upgrade to Premium to see salary'); the structured salary carries no text of its own.",
+    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (6237 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://remoteok.com/remote-jobs/remote-customer-success-manager-innergy-1134651",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
+      "locate": {
+       "keyPath": [
+        "captures",
+        "remoteok-innergy-default"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "location": "United States",
+    "residencyExclusions": "candidates located in California, Colorado, New York, Illinois, Washington",
+    "residencyRequirement": "This is a U.S.-based remote role",
+    "closingDate": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "sourceFacts",
+      "closingDate"
+     ],
+     "value": "2026-10-07T22:30:53+00:00"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "rawCompany"
+     ],
+     "value": "INNERGY"
+    },
+    "currency": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "structured",
+      "salaryCurrency"
+     ],
+     "value": "USD"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "rawEmploymentType"
+     ],
+     "value": "FULL_TIME"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "rawPostingDate"
+     ],
+     "value": "2026-07-09T22:30:53+00:00"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "structured",
+      "workplaceType"
+     ],
+     "value": "REMOTE"
+    },
+    "salaryMax": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "structured",
+      "salaryMax"
+     ],
+     "value": 155000
+    },
+    "salaryMin": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "structured",
+      "salaryMin"
+     ],
+     "value": 80000
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "rawTitle"
+     ],
+     "value": "Customer Success Manager"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "structured",
+      "workplaceType"
+     ],
+     "value": "REMOTE"
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "sourceFacts",
+      "remoteLocations"
+     ]
+    }
    }
   },
   "smartrecruiters.API": {
    "label": "smartrecruiters:744000156080369",
-   "evidencePath": "tests/fixtures/sources/smartrecruiters/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000156080369-senior-account-manager-semiconductors?oga=true",
@@ -1009,7 +1756,9 @@
     "equity": null,
     "externalListingId": "744000156080369",
     "jobDescription": {
-     "$raw": "description"
+     "first": "We Are Bosch. At Bosch, we shape the future by inventing high-quality",
+     "last": "position must pass both screenings before their start date. #LI-JM1",
+     "minChars": 4791
     },
     "location": "Sunnyvale, CA, United States",
     "postingDate": "2026-10-16T20:52:12.836Z",
@@ -1022,11 +1771,7 @@
     "responsibilities": null,
     "salaryMax": 205000,
     "salaryMin": 185000,
-    "salaryText": {
-     "$contains": [
-      "$185,000 - $205,000"
-     ]
-    },
+    "salaryText": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000",
     "seniority": "SENIOR",
     "seniorityLabel": "Associate",
     "source": "smartrecruiters",
@@ -1051,12 +1796,120 @@
     "visaSponsorship": "'Future sponsorship for work authorization unavailable.'",
     "salaryMin": "'a competitive base salary … with a range in US-California of $185,000 - $205,000'",
     "compensationBasis": "'base salary' in the statement",
-    "bonus": "'along with an annual corporate bonus, and a long-term incentive bonus' has no amount of its own (TDD: bonus only from a variable-pay statement with its own amount)"
+    "bonus": "'along with an annual corporate bonus, and a long-term incentive bonus' has no amount of its own (TDD: bonus only from a variable-pay statement with its own amount)",
+    "jobDescription": "completeness against the posting text in the cited artifact (jobAd): its opening and closing text and at least 85% of its length (5637 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000156080369-senior-account-manager-semiconductors",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/smartrecruiters/response.json",
+      "locate": {
+       "match": {
+        "id": "744000156080369"
+       }
+      }
+     },
+     {
+      "path": "tests/fixtures/sources/smartrecruiters/detail-744000156080369.json",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "compensationBasis": "base salary",
+    "salaryMin": "a competitive base salary",
+    "seniority": "Senior",
+    "visaSponsorship": "Future sponsorship for work authorization unavailable.",
+    "workAuthorizationRequirement": "Indefinite U.S. work authorized individuals only.",
+    "applicationUrl": {
+     "artifact": 1,
+     "path": [
+      "applyUrl"
+     ],
+     "value": "https://jobs.smartrecruiters.com/BoschGroup/744000156080369-senior-account-manager-semiconductors?oga=true"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "refNumber"
+     ],
+     "value": "REF286758X"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company",
+      "name"
+     ],
+     "value": "Bosch Group"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "typeOfEmployment",
+      "label"
+     ],
+     "value": "Full-time"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "fullLocation"
+     ],
+     "value": "Sunnyvale, CA, United States"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "releasedDate"
+     ],
+     "value": "2026-10-16T20:52:12.836Z"
+    },
+    "seniorityLabel": {
+     "artifact": 0,
+     "path": [
+      "experienceLevel",
+      "id"
+     ],
+     "value": "associate"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "name"
+     ],
+     "value": "Senior Account Manager- Semiconductors"
+    },
+    "atsPlatform": {
+     "derived": "the SmartRecruiters adapter reads the employer's own SmartRecruiters board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "hybrid"
+     ]
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "hybrid"
+     ]
+    },
+    "workAuthorizationRegions": "Indefinite U.S. work authorized individuals only",
+    "currency": "range in US-California of $185,000 - $205,000",
+    "salaryMax": "range in US-California of $185,000 - $205,000",
+    "salaryText": "range in US-California of $185,000 - $205,000"
    }
   },
   "smartrecruiters.EXT_A": {
    "label": "smartrecruiters-servicenow-default",
-   "evidencePath": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -1077,7 +1930,9 @@
     "equity": null,
     "externalListingId": "smartrecruiters:jobs.smartrecruiters.com/servicenow/744000153853519-sr-customer-success-manager-armis-veza-",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Company Description It all started when engineer Fred Luddy wrote",
+     "last": "Fortune Media IP Limited. All rights reserved. Used under license.",
+     "minChars": 5208
     },
     "location": "San Diego, CALIFORNIA, United States",
     "postingDate": "2026-10-06T20:14:25.779Z",
@@ -1090,11 +1945,7 @@
     "responsibilities": null,
     "salaryMax": 159850,
     "salaryMin": 102300,
-    "salaryText": {
-     "$contains": [
-      "$102,300 - $159,850"
-     ]
-    },
+    "salaryText": "For positions in this location, we offer a base pay of $102,300 - $159,850",
     "seniority": "SENIOR",
     "seniorityLabel": null,
     "source": "browser-extension",
@@ -1116,12 +1967,80 @@
     "remoteStatus": "'Work Persona: Flexible or Remote' is not a recognized label and states alternatives (TDD: alternatives are not statements)",
     "salaryMin": "'we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation'",
     "bonus": "variable/incentive compensation has no amount of its own",
-    "workArrangements": "Core TDD v1.24 §51: arrangements a posting offers as options are kept in workArrangements in the posting's order with remoteStatus null; 'Work Persona: Flexible or Remote' is a labelled value offering two."
+    "workArrangements": "Core TDD v1.24 §51: arrangements a posting offers as options are kept in workArrangements in the posting's order with remoteStatus null; 'Work Persona: Flexible or Remote' is a labelled value offering two.",
+    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (6128 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.smartrecruiters.com/ServiceNow/744000153853519-sr-customer-success-manager-armis-veza-",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
+      "locate": {
+       "keyPath": [
+        "captures",
+        "smartrecruiters-servicenow-default"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "salaryMin": "we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation",
+    "atsPlatform": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "capture",
+      "site"
+     ],
+     "value": "smartrecruiters"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "rawCompany"
+     ],
+     "value": "ServiceNow"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "rawEmploymentType"
+     ],
+     "value": "Full-time"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "rawLocation"
+     ],
+     "value": "San Diego, CALIFORNIA, United States"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "rawPostingDate"
+     ],
+     "value": "2026-10-06T20:14:25.779Z"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "rawTitle"
+     ],
+     "value": "Sr Customer Success Manager ( Armis/ Veza)"
+    },
+    "seniority": "Sr Customer Success Manager",
+    "workArrangements": "Work Persona: Flexible or Remote",
+    "compensationBasis": "we offer a base pay of $102,300 - $159,850",
+    "currency": "we offer a base pay of $102,300 - $159,850",
+    "salaryMax": "we offer a base pay of $102,300 - $159,850",
+    "salaryText": "we offer a base pay of $102,300 - $159,850"
    }
   },
   "we-work-remotely.EXT_A": {
    "label": "wwr-dropbox-default",
-   "evidencePath": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://weworkremotely.com/job-seekers/account/login?alert=Sign+in+to+verify+your+eligibility+for+this+geolocked+position.",
@@ -1130,7 +2049,7 @@
     "benefits": null,
     "bonus": null,
     "canonicalUrl": "https://weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
-    "closingDate": "2026-11-05T00:00:00.000Z",
+    "closingDate": null,
     "companyId": "Dropbox",
     "compensationBasis": null,
     "compensationNotes": null,
@@ -1142,13 +2061,11 @@
     "equity": null,
     "externalListingId": "we-work-remotely:weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Dropbox isn’t just a workplace",
+     "last": "Dropbox is ready for you.",
+     "minChars": 741
     },
-    "location": {
-     "$contains": [
-      "United States"
-     ]
-    },
+    "location": "United States of America",
     "postingDate": "2026-10-06T00:00:00.000Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
@@ -1161,11 +2078,7 @@
     "responsibilities": null,
     "salaryMax": null,
     "salaryMin": 100000,
-    "salaryText": {
-     "$contains": [
-      "$100,000"
-     ]
-    },
+    "salaryText": "Salary $100,000 or more USD",
     "seniority": null,
     "seniorityLabel": null,
     "source": "browser-extension",
@@ -1189,12 +2102,54 @@
     "residencyRequirement": "geolocked to the United States",
     "salaryMin": "labelled page value 'Salary $100,000 or more USD': a floor only",
     "postingDate": "labelled page line 'Posted on 23 days ago', observed 2026-10-29: day precision",
-    "closingDate": "Labelled page line 'Apply before Nov 5th, 2026' is a stated deadline (a deadline the posting states is still read). Limitation: it coincides with the board's ~30-day listing window."
+    "closingDate": "Proposed (Alex decides): 'Apply before Nov 5th, 2026' is the board's 30-day listing window, not an employer deadline. The same posting's RSS expires_at equals its page's 'Apply before' (New Law Business Model: 18 Nov 2026 on both), fresh RSS items expire exactly 30 days after pubDate, and Dropbox's date is 30 days after its stated posting age. §51 treats listing expiries (validThrough on LinkedIn/WTTJ/Otta, Himalayas expiresAt) as no closing date.",
+    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (872 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
+      "locate": {
+       "keyPath": [
+        "captures",
+        "wwr-dropbox-default"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "companyId": "Remote Scaled Customer Success Manager at Dropbox",
+    "employmentType": "Job type Full-Time",
+    "location": "Country (This job is GeoLocked) 🇺🇸 United States of America",
+    "postingDate": "Posted on 23 days ago",
+    "remoteStatus": "Remote",
+    "salaryMin": "Salary $100,000 or more USD",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "applicationUrl"
+     ],
+     "value": "https://weworkremotely.com/job-seekers/account/login?alert=Sign+in+to+verify+your+eligibility+for+this+geolocked+position."
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "rawTitle"
+     ],
+     "value": "Scaled Customer Success Manager"
+    },
+    "currency": "Salary $100,000 or more USD",
+    "salaryText": "Salary $100,000 or more USD",
+    "residencyRegions": "Country (This job is GeoLocked)",
+    "residencyRequirement": "Country (This job is GeoLocked)",
+    "workArrangements": "Country (This job is GeoLocked)"
    }
   },
   "we-work-remotely.FEED": {
    "label": "we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success",
-   "evidencePath": "tests/fixtures/sources/we-work-remotely/response.rss",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -1215,13 +2170,11 @@
     "equity": null,
     "externalListingId": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success",
     "jobDescription": {
-     "$raw": "description"
+     "first": "For over 10 years, New Law Business Model",
+     "last": "contract for services.",
+     "minChars": 5961
     },
-    "location": {
-     "$contains": [
-      "Anywhere in the World"
-     ]
-    },
+    "location": "Remote (Anywhere in the World)",
     "postingDate": "2023-02-07T20:07:41.000Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
@@ -1234,19 +2187,14 @@
     "responsibilities": null,
     "salaryMax": 95000,
     "salaryMin": 85000,
-    "salaryText": {
-     "$contains": [
-      "$85,000 – $95,000"
-     ]
-    },
+    "salaryText": "Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
     "seniority": null,
     "seniorityLabel": null,
     "source": "we-work-remotely",
     "sourceType": "API",
     "timeZoneRequirements": {
-     "$contains": [
-      "Pacific Time"
-     ]
+     "core": "overlap with Pacific Time",
+     "sentence": "Work Schedule & Compliance: Requires minimum (4) hours core schedule to overlap with Pacific Time (e.g., 9:00 AM – 1:00 PM PT)"
     },
     "title": "Solutions Engineer - Customer Success",
     "visaSponsorship": null,
@@ -1265,12 +2213,41 @@
     "timeZoneRequirements": "'Requires minimum (4) hours core schedule to overlap with Pacific Time (e.g., 9:00 AM – 1:00 PM PT)'",
     "salaryMin": "'Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)'",
     "compensationBasis": "'Base' wage",
-    "closingDate": "expiresAt is the listing expiry"
+    "closingDate": "expiresAt is the listing expiry",
+    "jobDescription": "completeness against the posting text in the cited artifact (rss): its opening and closing text and at least 85% of its length (7013 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/we-work-remotely/response.rss",
+      "locate": {
+       "rssItem": "new-law-business-model-solutions-engineer-customer-success"
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "compensationBasis": "Base",
+    "employmentType": "Full-Time",
+    "location": "Anywhere in the World",
+    "remoteStatus": "100% Remote Work",
+    "residencyRequirement": "Anywhere in the World",
+    "salaryMin": "Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
+    "timeZoneRequirements": "Requires minimum (4) hours core schedule to overlap with Pacific Time (e.g., 9:00 AM – 1:00 PM PT)",
+    "companyId": "New Law Business Model: Solutions Engineer - Customer Success",
+    "title": "New Law Business Model: Solutions Engineer - Customer Success",
+    "postingDate": "07 Feb 2023",
+    "residencyRegions": "Anywhere in the World",
+    "workArrangements": "Anywhere in the World",
+    "currency": "$40.87–$45.67 ($85,000 – $95,000 / annualized)",
+    "salaryMax": "$40.87–$45.67 ($85,000 – $95,000 / annualized)",
+    "salaryText": "$40.87–$45.67 ($85,000 – $95,000 / annualized)"
    }
   },
   "welcome-to-the-jungle.EXT_A": {
    "label": "wttj-ogury",
-   "evidencePath": "tests/fixtures/real-captures/wttj-e2-pages.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.lever.co/ogury/a5b49fe7-113a-44df-85fd-0ce57e7978fb/apply?lever-origin=applied&lever-source%5B%5D=WTTJ",
@@ -1291,13 +2268,11 @@
     "equity": null,
     "externalListingId": "welcome-to-the-jungle:welcometothejungle.com/en/companies/ogury/jobs/customer-success-manager_denver_ogury_1m6d3lp",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Ogury is a global adtech company that delivers Personified Advertising solutions",
+     "last": "existing vacancy and is open to all qualified candidates.",
+     "minChars": 6397
     },
-    "location": {
-     "$contains": [
-      "Denver"
-     ]
-    },
+    "location": "Denver, US",
     "postingDate": "2026-07-16T09:06:07.000Z",
     "relocationSupport": null,
     "remoteStatus": "HYBRID",
@@ -1330,12 +2305,52 @@
     "location": "source 'Denver, US'; prose naming other offices never replaces it",
     "salaryMin": "'Salary: Not specified'",
     "postingDate": "structured datePosted",
-    "closingDate": "The posting states 'Applications will close on October 15, 2025.' (an explicit closing-date statement the first draft missed). The date precedes the posting date; it is what the posting says."
+    "closingDate": "The posting states 'Applications will close on October 15, 2025.' (an explicit closing-date statement the first draft missed). The date precedes the posting date; it is what the posting says.",
+    "jobDescription": "completeness against the posting's JobPosting description in the cited page record (7526 canonical characters); the page's main HTML also holds company sections that are not the posting"
+   },
+   "specimen": {
+    "url": "https://www.welcometothejungle.com/en/companies/ogury/jobs/customer-success-manager_denver_OGURY_1M6D3lP",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/wttj-e2-pages.json",
+      "locate": {
+       "keyPath": [
+        "pages",
+        "ogury"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "closingDate": "Applications will close on October 15, 2025.",
+    "remoteStatus": "join us in-person at least two days per week",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "applyControls",
+      0,
+      "href"
+     ],
+     "value": "https://jobs.lever.co/ogury/a5b49fe7-113a-44df-85fd-0ce57e7978fb/apply?lever-origin=applied&lever-source%5B%5D=WTTJ"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Manager - Ogury - Permanent in Denver"
+    },
+    "companyId": "Customer Success Manager - Ogury - Permanent in Denver",
+    "employmentType": "Permanent",
+    "location": "Denver",
+    "postingDate": "2026-07-16",
+    "workArrangements": "#LI-Hybrid"
    }
   },
   "welcome-to-the-jungle.EXT_B": {
    "label": "welcome-to-the-jungle-fourkites-wttj",
-   "evidencePath": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -1356,13 +2371,11 @@
     "equity": null,
     "externalListingId": "welcome-to-the-jungle:welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3",
     "jobDescription": {
-     "$raw": "description"
+     "first": "You will provide the best customer experience by building a",
+     "last": "the driving force behind our customer’s satisfaction and retention",
+     "minChars": 1583
     },
-    "location": {
-     "$contains": [
-      "Chicago"
-     ]
-    },
+    "location": "Chicago, US",
     "postingDate": "2026-10-31T00:13:26.000Z",
     "relocationSupport": null,
     "remoteStatus": null,
@@ -1388,12 +2401,64 @@
    "basis": {
     "department": "'Customer Success Managers are integral to our Operations team' describes the function, not a join/part-of statement",
     "remoteStatus": "the PARTIAL read states no arrangement",
-    "postingDate": "structured datePosted"
+    "postingDate": "structured datePosted",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (1863 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://www.welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "fourkites-wttj"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company"
+     ],
+     "value": "FourKites"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "employmentType"
+     ],
+     "value": "FULL_TIME"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location"
+     ],
+     "value": "Chicago, US"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "postingDate"
+     ],
+     "value": "2026-10-31T00:13:26Z"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Manager"
+    }
    }
   },
   "wellfound.EMBEDDED": {
    "label": "wellfound:1716423",
-   "evidencePath": "tests/fixtures/sources/wellfound/response.html",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://wellfound.com/jobs/1716423-customer-success-specialist",
@@ -1414,7 +2479,9 @@
     "equity": null,
     "externalListingId": "1716423",
     "jobDescription": {
-     "$raw": "description"
+     "first": "### Key Result Areas of our Ideal Candidate### **First and Foremost:",
+     "last": "a longer notice period? Don’t hesitate to apply and talk to us :)*",
+     "minChars": 2061
     },
     "location": "Bengaluru",
     "postingDate": "2026-09-23T13:28:12.000Z",
@@ -1447,12 +2514,109 @@
     "salaryText": "Wellfound compensation text as stated (TDD: source compensation text becomes salary text)",
     "salaryMin": "the text states no pay period, so its amounts do not count (TDD)",
     "currency": "'₹' read directly as INR, including salary text a source supplies (TDD currency rule)",
-    "closingDate": "'deadline-driven environment' is not a date"
+    "closingDate": "'deadline-driven environment' is not a date",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2425 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://wellfound.com/jobs/1716423-customer-success-specialist",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/wellfound/response.html",
+      "locate": {
+       "embeddedMatch": {
+        "__typename": "JobListingSearchResult",
+        "id": "1716423"
+       }
+      }
+     },
+     {
+      "path": "tests/fixtures/sources/wellfound/response.html",
+      "locate": {
+       "embeddedMatch": {
+        "__typename": "StartupResult",
+        "id": "8170167"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "jobType"
+     ],
+     "value": "full-time"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "locationNames",
+      0
+     ],
+     "value": "Bengaluru"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "liveStartAt"
+     ],
+     "value": 1790170092
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "remoteConfig",
+      "kind"
+     ],
+     "value": "ONSITE"
+    },
+    "salaryText": {
+     "artifact": 0,
+     "path": [
+      "compensation"
+     ],
+     "value": "₹30,000 – ₹50,000"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Specialist"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "remoteConfig",
+      "kind"
+     ],
+     "value": "ONSITE"
+    },
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "slug"
+     ]
+    },
+    "companyId": {
+     "artifact": 1,
+     "path": [
+      "name"
+     ],
+     "value": "Pragma (formerly Logisy)"
+    },
+    "currency": {
+     "artifact": 0,
+     "path": [
+      "compensation"
+     ]
+    }
    }
   },
   "wellfound.EXT_A": {
    "label": "wellfound-5280900",
-   "evidencePath": "tests/fixtures/pages/mode-a-2026-12-19/wellfound-5280900.html.gz",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -1473,7 +2637,9 @@
     "equity": null,
     "externalListingId": "wellfound:wellfound.com/jobs/5280900-customer-success-specialist",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Piper Companies is seeking a Customer Success Specialist to support",
+     "last": "will be accepted for at least 30 days from the posting date. #REMOTE",
+     "minChars": 2141
     },
     "location": "Durham, North Carolina, United States",
     "postingDate": "2026-12-05T04:26:32.000Z",
@@ -1492,9 +2658,8 @@
     "source": "browser-extension",
     "sourceType": "BROWSER_EXTENSION",
     "timeZoneRequirements": {
-     "$contains": [
-      "EST"
-     ]
+     "core": "9-6 pm EST",
+     "sentence": "The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week and work the hours of 9-6 pm EST."
     },
     "title": "Customer Success Specialist",
     "visaSponsorship": "NOT_AVAILABLE",
@@ -1512,12 +2677,35 @@
     "visaSponsorship": "labelled page value 'Visa Sponsorship: Not Available'",
     "relocationSupport": "'Relocation: Allowed' accepts relocating candidates; it does not offer relocation support",
     "salaryMin": "'$20-$23 per hour' is below the 10,000 threshold",
-    "residencyRequirement": "an office location never sets eligible geography"
+    "residencyRequirement": "an office location never sets eligible geography",
+    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (2519 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://wellfound.com/jobs/5280900-customer-success-specialist",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/pages/mode-a-2026-12-19/wellfound-5280900.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "remoteStatus": "The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week",
+    "timeZoneRequirements": "requires you to",
+    "companyId": "Piper Companies",
+    "employmentType": "Full Time",
+    "location": "Durham",
+    "postingDate": "\"datePosted\":\"2026-12-05",
+    "title": "Customer Success Specialist",
+    "visaSponsorship": "Visa Sponsorship Not Available",
+    "workArrangements": "requires you to work hybrid in Durham, NC 3 days per week"
    }
   },
   "workable.API": {
    "label": "workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2",
-   "evidencePath": "tests/fixtures/sources/workable/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -1538,7 +2726,9 @@
     "equity": null,
     "externalListingId": "0686d816-4047-43c8-8fc9-e73eb6aa2bf2",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Lead ClickView's growth across the US market, shaping the next phase",
+     "last": "your mental health and wellbeing at the forefront of what we do 💆‍♂️",
+     "minChars": 5125
     },
     "location": "United States",
     "postingDate": "2026-09-29T05:43:28.059Z",
@@ -1574,12 +2764,90 @@
     "seniority": "title 'VP' (vice president -> EXECUTIVE)",
     "remoteStatus": "Workable workplace remote",
     "residencyRequirement": "'Permanent, full-time remote role based in the US' (TDD: explicit remote base statement sets eligible geography)",
-    "salaryMin": "no compensation statement"
+    "salaryMin": "no compensation statement",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (6030 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/workable/response.json",
+      "locate": {
+       "match": {
+        "id": "0686d816-4047-43c8-8fc9-e73eb6aa2bf2"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "department": "Sales",
+    "residencyRequirement": "Permanent, full-time remote role based in the US",
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company",
+      "title"
+     ],
+     "value": "ClickView"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "employmentType"
+     ],
+     "value": "Full-time"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "locations",
+      1
+     ],
+     "value": "United States"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "created"
+     ],
+     "value": "2026-09-29T05:43:28.059Z"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "locations",
+      0
+     ],
+     "value": "TELECOMMUTE"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "VP of Sales and Customer Success"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "locations",
+      0
+     ],
+     "value": "TELECOMMUTE"
+    },
+    "residencyRegions": "Permanent, full-time remote role based in the US",
+    "seniority": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ]
+    }
    }
   },
   "workable.EXT_A": {
    "label": "workable-clickview",
-   "evidencePath": "tests/fixtures/pages/mode-a-2026-12-19/workable-clickview.html.gz",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
@@ -1600,7 +2868,9 @@
     "equity": null,
     "externalListingId": "workable-jobs:jobs.workable.com/view/1nkdjxgovbrfqreydkmaw3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Lead ClickView's growth across the US market, shaping the next phase",
+     "last": "your mental health and wellbeing at the forefront of what we do 💆‍♂️",
+     "minChars": 5093
     },
     "location": "Remote (United States)",
     "postingDate": "2026-09-29T05:43:28.059Z",
@@ -1634,12 +2904,37 @@
     "applicationUrl": "JobPosting directApply (structured.directApply)",
     "seniority": "title 'VP'",
     "location": "JobPosting applicantLocationRequirements 'United States' -> 'Remote (United States)'",
-    "residencyRequirement": "remote-hiring place United States; also 'Permanent, full-time remote role based in the US'"
+    "residencyRequirement": "remote-hiring place United States; also 'Permanent, full-time remote role based in the US'",
+    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (5992 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/pages/mode-a-2026-12-19/workable-clickview.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "location": "United States",
+    "residencyRequirement": "Permanent, full-time remote role based in the US",
+    "applicationUrl": "\"directApply\":true",
+    "companyId": "ClickView",
+    "employmentType": "\"employmentType\":\"FULL_TIME\"",
+    "postingDate": "\"datePosted\":\"2026-09-29",
+    "remoteStatus": "\"jobLocationType\":\"TELECOMMUTE\"",
+    "workArrangements": "\"jobLocationType\":\"TELECOMMUTE\"",
+    "residencyRegions": "\"applicantLocationRequirements\"",
+    "seniority": "VP of Sales and Customer Success",
+    "title": "VP of Sales and Customer Success"
    }
   },
   "workday.EXT_A": {
    "label": "servicetitan-default",
-   "evidencePath": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1/apply",
@@ -1649,29 +2944,23 @@
     "bonus": null,
     "canonicalUrl": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1",
     "closingDate": null,
-    "companyId": {
-     "$contains": [
-      "ServiceTitan"
-     ]
-    },
+    "companyId": "LE0001 ServiceTitan, Inc.",
     "compensationBasis": "BASE",
     "compensationNotes": null,
-    "compensationTiers": {
-     "$tiers": [
-      {
-       "label": "Zone 1",
-       "minimum": 76900,
-       "maximum": 115300,
-       "currency": "USD"
-      },
-      {
-       "label": "Zone 2",
-       "minimum": 71800,
-       "maximum": 107800,
-       "currency": "USD"
-      }
-     ]
-    },
+    "compensationTiers": [
+     {
+      "label": "Zone 1",
+      "minimum": 76900,
+      "maximum": 115300,
+      "currency": "USD"
+     },
+     {
+      "label": "Zone 2",
+      "minimum": 71800,
+      "maximum": 107800,
+      "currency": "USD"
+     }
+    ],
     "currency": "USD",
     "department": "CSM",
     "employerOfRecordRegions": [],
@@ -1679,13 +2968,11 @@
     "equity": null,
     "externalListingId": "workday:servicetitan.wd1.myworkdayjobs.com/en-us/servicetitan/job/customer-success-manager_jr115657-1",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Ready to be a Titan? As a CSM Team Customer Success Manager, you play",
+     "last": "started. Click here to view our Global Applicant Privacy Notice",
+     "minChars": 8262
     },
-    "location": {
-     "$contains": [
-      "United States"
-     ]
-    },
+    "location": "US CA Remote, United States of America",
     "postingDate": "2026-10-14T00:00:00.000Z",
     "relocationSupport": null,
     "remoteStatus": "REMOTE",
@@ -1696,16 +2983,15 @@
     "responsibilities": null,
     "salaryMax": null,
     "salaryMin": null,
-    "salaryText": {
-     "$contains": [
-      "$76,900"
-     ]
-    },
+    "salaryText": "Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations.",
     "seniority": null,
     "seniorityLabel": null,
     "source": "browser-extension",
     "sourceType": "BROWSER_EXTENSION",
-    "timeZoneRequirements": "Able to work PST/MST hours",
+    "timeZoneRequirements": {
+     "core": "Able to work PST/MST hours",
+     "sentence": "Able to work PST/MST hours"
+    },
     "title": "Customer Success Manager",
     "visaSponsorship": null,
     "workArrangements": [
@@ -1728,12 +3014,77 @@
     "compensationBasis": "'good faith salary ranges … base salary and variable commission'",
     "bonus": "'eligible for a variable commission plan' has no amount of its own (same reading as workday.PUBLIC and smartrecruiters.EXT_A)",
     "postingDate": "structured datePosted 2026-10-14",
-    "timeZoneRequirements": "The requirements list states 'Able to work PST/MST hours' (missed in the first draft)."
+    "timeZoneRequirements": "The requirements list states 'Able to work PST/MST hours' (missed in the first draft).",
+    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (9721 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/feature-14b-live-round-2.json",
+      "locate": {
+       "keyPath": [
+        "captures",
+        "servicetitan-default"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "atsRequisitionId": "job requisition id",
+    "companyId": "LE0001 ServiceTitan, Inc.",
+    "compensationBasis": "good faith salary ranges",
+    "currency": "$76,900 USD",
+    "department": "As a member of the CSM Team",
+    "location": "US CA Remote, United States of America",
+    "timeZoneRequirements": "Able to work PST/MST hours",
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "applicationUrl"
+     ],
+     "value": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1/apply"
+    },
+    "atsPlatform": {
+     "artifact": 0,
+     "path": [
+      "sourceMetadata",
+      "capture",
+      "site"
+     ],
+     "value": "workday"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "rawEmploymentType"
+     ],
+     "value": "FULL_TIME"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "rawPostingDate"
+     ],
+     "value": "2026-10-14"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "rawTitle"
+     ],
+     "value": "Customer Success Manager"
+    },
+    "compensationTiers": "Zone 1: $76,900 USD - $115,300 USD",
+    "salaryText": "Zone 1: $76,900 USD - $115,300 USD",
+    "remoteStatus": "locations US Remote",
+    "workArrangements": "locations US Remote"
    }
   },
   "workday.PUBLIC": {
    "label": "workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
-   "evidencePath": "tests/fixtures/sources/workday/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
@@ -1746,28 +3097,26 @@
     "companyId": "Workday, Inc.",
     "compensationBasis": "BASE",
     "compensationNotes": null,
-    "compensationTiers": {
-     "$tiers": [
-      {
-       "label": "Primary",
-       "minimum": 184800,
-       "maximum": 277200,
-       "currency": "USD"
-      },
-      {
-       "label": "Additional",
-       "minimum": 167200,
-       "maximum": 297000,
-       "currency": "USD"
-      },
-      {
-       "label": "Colorado",
-       "minimum": 176000,
-       "maximum": 264000,
-       "currency": "USD"
-      }
-     ]
-    },
+    "compensationTiers": [
+     {
+      "label": "Primary Location",
+      "minimum": 184800,
+      "maximum": 277200,
+      "currency": "USD"
+     },
+     {
+      "label": "Additional US Location(s)",
+      "minimum": 167200,
+      "maximum": 297000,
+      "currency": "USD"
+     },
+     {
+      "label": "Colorado",
+      "minimum": 176000,
+      "maximum": 264000,
+      "currency": "USD"
+     }
+    ],
     "currency": "USD",
     "department": null,
     "employerOfRecordRegions": [],
@@ -1775,7 +3124,9 @@
     "equity": null,
     "externalListingId": "workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Your work days are brighter here. We’re obsessed with making hard",
+     "last": "or coaching services, in order to apply for a job at Workday.",
+     "minChars": 6939
     },
     "location": "USA, IL, Chicago; USA, NY, New York City; USA, UT, Salt Lake City; USA, GA, Atlanta; USA, CO, Boulder; USA, CA, Pleasanton",
     "postingDate": "2026-10-15T00:00:00.000Z",
@@ -1788,11 +3139,11 @@
     "responsibilities": null,
     "salaryMax": null,
     "salaryMin": null,
-    "salaryText": {
-     "$contains": [
-      "$184,800"
-     ]
-    },
+    "salaryText": [
+     "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+     "Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD",
+     "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD"
+    ],
     "seniority": "DIRECTOR",
     "seniorityLabel": null,
     "source": "workday",
@@ -1812,12 +3163,90 @@
     "bonus": "'may be eligible for the Workday Bonus Plan' has no amount",
     "closingDate": "Workday endDate 2026-11-30, which the posting states is the application deadline ('The application deadline for this role is the same as the posting end date')",
     "postingDate": "'Posted 3 Days Ago' dated approximately (TDD)",
-    "workArrangements": "As workday.PUBLIC.remoteStatus."
+    "workArrangements": "As workday.PUBLIC.remoteStatus.",
+    "jobDescription": "completeness against the posting text in the cited artifact (workday-detail): its opening and closing text and at least 85% of its length (8164 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/workday/response.json",
+      "locate": {
+       "match": {
+        "externalPath": "/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682"
+       }
+      }
+     },
+     {
+      "path": "tests/fixtures/sources/workday/detail-JR-0110682.json",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "closingDate": "The application deadline for this role is the same as the posting end date",
+    "compensationBasis": "Base Pay Range",
+    "compensationTiers": "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "postingDate": "Posted 3 Days Ago",
+    "seniority": "Director",
+    "applicationUrl": {
+     "artifact": 1,
+     "path": [
+      "jobPostingInfo",
+      "externalUrl"
+     ],
+     "value": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "bulletFields",
+      0
+     ],
+     "value": "JR-0110682"
+    },
+    "companyId": {
+     "artifact": 1,
+     "path": [
+      "hiringOrganization",
+      "name"
+     ],
+     "value": "Workday, Inc."
+    },
+    "employmentType": {
+     "artifact": 1,
+     "path": [
+      "jobPostingInfo",
+      "timeType"
+     ],
+     "value": "Full Time"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Revenue Operations Director for the Customer Success & Solutions COE"
+    },
+    "atsPlatform": {
+     "derived": "the Workday adapter reads the employer's own Workday board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "currency": "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "salaryText": "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "location": {
+     "artifact": 1,
+     "path": [
+      "jobPostingInfo",
+      "location"
+     ]
+    }
    }
   },
   "working-nomads.API": {
    "label": "working-nomads:1936318",
-   "evidencePath": "tests/fixtures/sources/working-nomads/response.json",
    "expected": {
     "additionalNotes": null,
     "applicationUrl": null,
@@ -1838,7 +3267,9 @@
     "equity": null,
     "externalListingId": "1936318",
     "jobDescription": {
-     "$raw": "description"
+     "first": "Set your own hours, take inbound banking card calls from home, and",
+     "last": "work remotely, and provide your own workspace and equipment.",
+     "minChars": 2513
     },
     "location": "United States",
     "postingDate": "2026-10-12T15:35:50.000Z",
@@ -1873,37 +3304,97 @@
     "remoteStatus": "'You set your own schedule, work remotely …' (role subject)",
     "residencyRequirement": "'Remote, U.S.-based, 1099 independent contractor' (explicit remote base)",
     "salaryMin": "'$15.00–$17.00 per hour' is below the 10,000 threshold",
-    "bonus": "'$300 certification bonus once you complete 200 productive hours' is a one-time incentive, not the role's variable pay (read like the sign-on and referral bonuses excluded elsewhere)."
+    "bonus": "'$300 certification bonus once you complete 200 productive hours' is a one-time incentive, not the role's variable pay (read like the sign-on and referral bonuses excluded elsewhere).",
+    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2957 canonical characters)"
+   },
+   "specimen": {
+    "url": "https://www.workingnomads.com/job/go/1936318/",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/working-nomads/response.json",
+      "locate": {
+       "match": {
+        "url": "https://www.workingnomads.com/job/go/1936318/"
+       }
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "employmentType": "This is an independent contractor (1099) opportunity.",
+    "remoteStatus": "You set your own schedule, work remotely",
+    "residencyRequirement": "Remote, U.S.-based, 1099 independent contractor",
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "ShyftOff"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location"
+     ],
+     "value": "United States"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "pub_date"
+     ],
+     "value": "2026-10-12T11:35:50-04:00"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Remote Financial Services Agent (Independent Contractor) – Inbound Card & Account Support"
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "location"
+     ]
+    },
+    "workArrangements": "U.S.-based"
    }
   }
  },
  "deviations": {
   "ashby.API.compensationTiers": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "W2-F1 (new WP2 finding: Ashby multi-tier compensation)",
-   "workPackage": "UNASSIGNED (proposed WP6)",
+   "workPackage": "WP6 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "Ashby publishes five regional Salary tiers (AUD, SGD, JPY, KRW, PHP); the adapter keeps multi-tier compensation only as source data, so no tiers or tier salary text are normalized (Core TDD v1.24 §51: regional tiers become the salary text and tiers)."
   },
   "ashby.API.salaryText": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "W2-F1 (new WP2 finding: Ashby multi-tier compensation)",
-   "workPackage": "UNASSIGNED (proposed WP6)",
+   "workPackage": "WP6 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "Ashby publishes five regional Salary tiers (AUD, SGD, JPY, KRW, PHP); the adapter keeps multi-tier compensation only as source data, so no tiers or tier salary text are normalized (Core TDD v1.24 §51: regional tiers become the salary text and tiers)."
   },
   "ashby.EXT_A.atsPlatform": {
    "observed": "browser-extension",
+   "disposition": "DEFECT",
    "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
-   "workPackage": "UNASSIGNED (proposed WP4)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong."
   },
   "ashby.EXT_A.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "S4 (D4)",
    "workPackage": "WP6",
    "explanation": "Approved D4 country-name residency for a list of remote countries is not produced."
   },
   "ashby.EXT_A.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S4 (D4)",
    "workPackage": "WP6",
    "explanation": "Approved D4 country-name residency for a list of remote countries is not produced."
@@ -1912,249 +3403,439 @@
    "observed": [
     "US"
    ],
+   "disposition": "DEFECT",
    "defect": "S2/S3",
    "workPackage": "WP3",
    "explanation": "Multiple remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') plus a pay-scope 'residents of the United States only' sentence give a false US_REQUIRED [US]."
   },
   "greenhouse.API.residencyRequirement": {
    "observed": "US_REQUIRED",
+   "disposition": "DEFECT",
    "defect": "S2/S3",
    "workPackage": "WP3",
    "explanation": "Multiple remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') plus a pay-scope 'residents of the United States only' sentence give a false US_REQUIRED [US]."
   },
   "greenhouse.EXT_A.atsPlatform": {
    "observed": "browser-extension",
+   "disposition": "DEFECT",
    "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
-   "workPackage": "UNASSIGNED (proposed WP4)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong."
   },
   "greenhouse.EXT_A.department": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "W2-F3 (new WP2 finding: explicit team statement)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
+   "workPackage": "WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "An explicit statement of the team the role joins is not read ('to join our rapidly growing global Customer Success team'; 'As a member of the CSM Team'). Department is compatibility-only and not user-facing."
   },
   "greenhouse.EXT_A.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "greenhouse.EXT_A.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "lever.API.relocationSupport": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_RELOCATION_OFFER",
    "workPackage": "WP6",
    "explanation": "'• Relocation assistance' in the role's benefits is not read as relocation support."
   },
   "lever.EXT_A.atsPlatform": {
    "observed": "browser-extension",
+   "disposition": "DEFECT",
    "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
-   "workPackage": "UNASSIGNED (proposed WP4)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong."
   },
   "lever.EXT_A.relocationSupport": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_RELOCATION_OFFER",
    "workPackage": "WP6",
    "explanation": "'• Relocation assistance' in the role's benefits is not read as relocation support."
   },
   "manual.PASTE.relocationSupport": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_RELOCATION_OFFER",
    "workPackage": "WP6",
    "explanation": "'• Relocation assistance' in the role's benefits is not read as relocation support."
   },
   "manual.PASTE.title": {
    "observed": "Backend Software Engineer",
+   "disposition": "DEFECT",
    "defect": "W2-F4 (holding-branch review finding: pasted title)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
+   "workPackage": "WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "The pasted-posting reader shortens the leading heading 'Backend Software Engineer - Defense' to 'Backend Software Engineer' (same mechanism as the holding branch's Thomson Reuters 'Customer Success Manager - Global Trade')."
   },
   "remote-ok.EXT_A.location": {
    "observed": "Austin, Austin, Texas, United States",
+   "disposition": "DEFECT",
    "defect": "S1 (page-context location line)",
    "workPackage": "WP3",
    "explanation": "The board's 'Location: Austin, Austin, Texas, United States' block replaces the remote-hiring place (sourceFacts.remoteLocations 'United States') of a U.S.-based remote role; an office the source names is not a remote role's location."
   },
   "remote-ok.EXT_A.residencyExclusions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "remote-ok.EXT_A.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "remote-ok.EXT_A.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "smartrecruiters.API.visaSponsorship": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S9 (D3)",
    "workPackage": "WP6",
    "explanation": "'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read."
   },
   "smartrecruiters.API.workAuthorizationRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "S9 (D3)",
    "workPackage": "WP6",
    "explanation": "'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read."
   },
   "smartrecruiters.API.workAuthorizationRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S9 (D3)",
    "workPackage": "WP6",
    "explanation": "'Indefinite U.S. work authorized individuals only' and 'Future sponsorship for work authorization unavailable' are not read."
   },
   "smartrecruiters.EXT_A.atsPlatform": {
    "observed": "browser-extension",
+   "disposition": "DEFECT",
    "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
-   "workPackage": "UNASSIGNED (proposed WP4)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong."
   },
   "we-work-remotely.EXT_A.remoteStatus": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S6",
    "workPackage": "WP4",
    "explanation": "We Work Remotely's hiring region is not read as remote-hiring places / eligible geography."
   },
   "we-work-remotely.EXT_A.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "S6",
    "workPackage": "WP4",
    "explanation": "We Work Remotely's hiring region is not read as remote-hiring places / eligible geography."
   },
   "we-work-remotely.EXT_A.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S6",
    "workPackage": "WP4",
    "explanation": "We Work Remotely's hiring region is not read as remote-hiring places / eligible geography."
   },
   "we-work-remotely.EXT_A.workArrangements": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "S6",
    "workPackage": "WP4",
    "explanation": "We Work Remotely's hiring region is not read as remote-hiring places / eligible geography."
   },
   "we-work-remotely.FEED.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "S6",
    "workPackage": "WP4",
    "explanation": "We Work Remotely's hiring region is not read as remote-hiring places / eligible geography."
   },
   "we-work-remotely.FEED.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S6",
    "workPackage": "WP4",
    "explanation": "We Work Remotely's hiring region is not read as remote-hiring places / eligible geography."
   },
   "wellfound.EMBEDDED.currency": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "W2-F5 (new WP2 finding: rupee symbol)",
-   "workPackage": "UNASSIGNED (proposed WP6)",
+   "workPackage": "WP6 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "The source compensation text '₹30,000 – ₹50,000' leaves currency Unknown; Core TDD v1.24 §51 reads '₹' directly as rupees on every path, including salary text a source supplies."
   },
   "wellfound.EXT_A.remoteStatus": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_SCOPED_ARRANGEMENT_DECLARATION",
    "workPackage": "WP3",
    "explanation": "'The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week' (with the labelled 'Remote Work Policy: In office - WFH flexibility') leaves the arrangement Unknown."
   },
   "wellfound.EXT_A.workArrangements": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "ROLE_SCOPED_ARRANGEMENT_DECLARATION",
    "workPackage": "WP3",
    "explanation": "'The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week' (with the labelled 'Remote Work Policy: In office - WFH flexibility') leaves the arrangement Unknown."
   },
   "workable.API.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "workable.API.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "workPackage": "WP3",
    "explanation": "A remote role stated to be within a jurisdiction is not read as its eligible geography."
   },
   "workday.EXT_A.atsPlatform": {
    "observed": "browser-extension",
+   "disposition": "DEFECT",
    "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
-   "workPackage": "UNASSIGNED (proposed WP4)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "A capture of an employer ATS page records atsPlatform 'browser-extension' (retrieved.ts: atsPlatform = source when sourceCategory is ATS) instead of the employer ATS the page belongs to. Source Intelligence's ATS view is unaffected (it prefers direct capture provenance); the stored value is wrong."
   },
   "workday.EXT_A.compensationBasis": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S8 (D1)",
    "workPackage": "WP6",
    "explanation": "Base salary tiers ('base pay range', 'base salary and variable commission') leave compensationBasis Unknown."
   },
   "workday.EXT_A.department": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "W2-F3 (new WP2 finding: explicit team statement)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
+   "workPackage": "WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "An explicit statement of the team the role joins is not read ('to join our rapidly growing global Customer Success team'; 'As a member of the CSM Team'). Department is compatibility-only and not user-facing."
   },
   "workday.PUBLIC.closingDate": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "W2-F6 (holding-branch review finding: stated deadline)",
-   "workPackage": "UNASSIGNED (proposed WP3)",
+   "workPackage": "WP3 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
    "explanation": "'The application deadline … is the same as the posting end date stated as below: 11/30/2026' is not read as the closing date."
   },
   "workday.PUBLIC.compensationBasis": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "S8 (D1)",
    "workPackage": "WP6",
    "explanation": "Base salary tiers ('base pay range', 'base salary and variable commission') leave compensationBasis Unknown."
   },
   "working-nomads.API.employmentType": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "COMPOUND_POSITION_HEADER / S2",
    "workPackage": "WP3",
    "explanation": "'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read."
   },
   "working-nomads.API.remoteStatus": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "COMPOUND_POSITION_HEADER / S2",
    "workPackage": "WP3",
    "explanation": "'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read."
   },
   "working-nomads.API.residencyRegions": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "COMPOUND_POSITION_HEADER / S2",
    "workPackage": "WP3",
    "explanation": "'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read."
   },
   "working-nomads.API.residencyRequirement": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "COMPOUND_POSITION_HEADER / S2",
    "workPackage": "WP3",
    "explanation": "'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read."
   },
   "working-nomads.API.workArrangements": {
    "observed": [],
+   "disposition": "DEFECT",
    "defect": "COMPOUND_POSITION_HEADER / S2",
    "workPackage": "WP3",
    "explanation": "'Remote, U.S.-based, 1099 independent contractor' and 'USA, Canada, Ireland or UK only' compound statements are not read."
   },
   "linkedin.EXT_B#linkedin-tenex.relocationSupport": {
    "observed": null,
+   "disposition": "DEFECT",
    "defect": "ROLE_RELOCATION_OFFER",
    "workPackage": "WP6",
    "explanation": "'Remote with an option of a company paid relocation package' is not read as relocation support."
+  },
+  "we-work-remotely.FEED.location": {
+   "observed": "Anywhere in the World",
+   "disposition": "DEFECT",
+   "defect": "S6",
+   "workPackage": "WP4",
+   "explanation": "The RSS region is merged into the location instead of becoming the remote-hiring places (approved S6 target: location 'Remote (Anywhere in the World)')."
+  },
+  "working-nomads.API#marker-video.residencyRequirement": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S2 (grouped alternatives)",
+   "workPackage": "WP3",
+   "explanation": "'USA, Canada, Ireland or UK only' (Working Nomads location) is not read as the four eligible regions."
+  },
+  "working-nomads.API#marker-video.residencyRegions": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "S2 (grouped alternatives)",
+   "workPackage": "WP3",
+   "explanation": "'USA, Canada, Ireland or UK only' (Working Nomads location) is not read as the four eligible regions."
+  },
+  "greenhouse.API.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S8 (D1)",
+   "workPackage": "WP6",
+   "explanation": "GitLab states its one U.S. range ($203,200—$345,600 USD) is base salary in nearby sentences; compensationBasis is Unknown."
+  },
+  "we-work-remotely.EXT_A.closingDate": {
+   "observed": "2026-11-05T00:00:00.000Z",
+   "disposition": "DECISION_PENDING",
+   "defect": "WWR 'Apply before' (listing window vs deadline)",
+   "workPackage": "decision for Alex",
+   "explanation": "The page's 'Apply before' date is read as the closing date; evidence shows it is the board's 30-day listing expiry. If Alex confirms it is a listing expiry, this becomes a defect (proposed WP3, stated-deadline reading); otherwise the displayed date is the closing date and the cell is RT."
+  },
+  "ashby.API.location": {
+   "observed": "Australia",
+   "disposition": "DEFECT",
+   "defect": "S5 (with S4/D4 for the country list)",
+   "workPackage": "WP4 (after V4); D4 WP6",
+   "explanation": "The secondary locations (Singapore, South Korea, Philippines, Japan) are not promoted; the same posting's page lists all five countries as applicant locations."
+  },
+  "ashby.API.residencyRegions": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "S5 (with S4/D4 for the country list)",
+   "workPackage": "WP4 (after V4); D4 WP6",
+   "explanation": "The secondary locations (Singapore, South Korea, Philippines, Japan) are not promoted; the same posting's page lists all five countries as applicant locations."
+  },
+  "ashby.API.residencyRequirement": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S5 (with S4/D4 for the country list)",
+   "workPackage": "WP4 (after V4); D4 WP6",
+   "explanation": "The secondary locations (Singapore, South Korea, Philippines, Japan) are not promoted; the same posting's page lists all five countries as applicant locations."
+  },
+  "ashby.API#dfc35159.residencyRequirement": {
+   "observed": "US_REQUIRED",
+   "disposition": "DEFECT",
+   "defect": "S5",
+   "workPackage": "WP4 (after V4)",
+   "explanation": "Secondary location 'Remote - Canada' is not promoted; residency is read from the primary 'Remote - US' only."
+  },
+  "ashby.API#dfc35159.residencyRegions": {
+   "observed": [
+    "US"
+   ],
+   "disposition": "DEFECT",
+   "defect": "S5",
+   "workPackage": "WP4 (after V4)",
+   "explanation": "Secondary location 'Remote - Canada' is not promoted; residency is read from the primary 'Remote - US' only."
+  },
+  "remote-ok.API#harbor.residencyRequirement": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S2 (grouped alternatives)",
+   "workPackage": "WP3",
+   "explanation": "'can be located anywhere in the US or Canada' is not read."
+  },
+  "remote-ok.API#harbor.residencyRegions": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "S2 (grouped alternatives)",
+   "workPackage": "WP3",
+   "explanation": "'can be located anywhere in the US or Canada' is not read."
+  },
+  "himalayas.API#fyul.residencyRequirement": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S4 (D4)",
+   "workPackage": "WP6",
+   "explanation": "Estonia, Latvia, Lithuania, Poland and Spain are outside the 42-country geography, so the whole list is Unknown."
+  },
+  "himalayas.API#fyul.residencyRegions": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "S4 (D4)",
+   "workPackage": "WP6",
+   "explanation": "Estonia, Latvia, Lithuania, Poland and Spain are outside the 42-country geography, so the whole list is Unknown."
+  },
+  "we-work-remotely.FEED#growth-minded.salaryMin": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "N1 (holding-branch finding: shared K suffix)",
+   "workPackage": "UNASSIGNED (proposed WP3)",
+   "explanation": "'$45–60K' with one K suffix for both bounds is not read."
+  },
+  "we-work-remotely.FEED#growth-minded.salaryMax": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "N1 (holding-branch finding: shared K suffix)",
+   "workPackage": "UNASSIGNED (proposed WP3)",
+   "explanation": "'$45–60K' with one K suffix for both bounds is not read."
+  },
+  "we-work-remotely.FEED#growth-minded.currency": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "N1 (holding-branch finding: shared K suffix)",
+   "workPackage": "UNASSIGNED (proposed WP3)",
+   "explanation": "'$45–60K' with one K suffix for both bounds is not read."
+  },
+  "linkedin.EXT_A#linkedin-tenex.relocationSupport": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "ROLE_RELOCATION_OFFER",
+   "workPackage": "WP6",
+   "explanation": "'option of a company paid relocation package' is not read."
+  },
+  "linkedin.EXT_B#linkedin-juniper-square.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S8 (D1)",
+   "workPackage": "WP6",
+   "explanation": "U.S. and Canadian base salary ranges: the basis is not recorded."
+  },
+  "manual.MANUAL#manual-tenex.relocationSupport": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "ROLE_RELOCATION_OFFER",
+   "workPackage": "WP6",
+   "explanation": "'option of a company paid relocation package' is not read."
+  },
+  "manual.MANUAL#manual-juniper-square.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S8 (D1)",
+   "workPackage": "WP6",
+   "explanation": "U.S. and Canadian base salary ranges: the basis is not recorded."
   }
  },
  "corrections": [
@@ -2166,7 +3847,7 @@
     ]
    },
    "corrected": null,
-   "reason": "The page shows no salary text ('Upgrade to Premium to see salary'); the structured salary carries no text of its own."
+   "reason": "Core TDD v1.24 §51 compensation: the salary text is a compensation statement's whole text (or a source's compensation text); 'Structured compensation always wins' for the amounts but carries no statement. The page hides its salary text ('Upgrade to Premium to see salary')."
   },
   {
    "cell": "remote-ok.EXT_A.closingDate",
@@ -2184,7 +3865,7 @@
    "cell": "linkedin.EXT_B.applicationUrl",
    "firstDraft": null,
    "corrected": "https://www.linkedin.com/jobs/view/4483904436",
-   "reason": "As linkedin.EXT_A.applicationUrl."
+   "reason": "Accepted November 5, 2026 LinkedIn behaviour (as linkedin.EXT_A.applicationUrl): with no employer link found, the listing is stored as 'Apply on LinkedIn (listing page)' (LISTING_PAGE_FALLBACK)."
   },
   {
    "cell": "linkedin.EXT_A.salaryMin",
@@ -2196,7 +3877,7 @@
    "cell": "linkedin.EXT_A.salaryMax",
    "firstDraft": null,
    "corrected": 227000,
-   "reason": "As linkedin.EXT_A.salaryMin."
+   "reason": "Accepted November 28, 2026 Salesforce reading (as linkedin.EXT_A.salaryMin): the applicable tier's bounds."
   },
   {
    "cell": "linkedin.EXT_A.currency",
@@ -2207,40 +3888,36 @@
   {
    "cell": "linkedin.EXT_A.salaryText",
    "firstDraft": null,
-   "corrected": {
-    "$contains": [
-     "$123,100",
-     "$147,400"
-    ]
-   },
-   "reason": "The two stated ranges become the salary text (as linkedin.EXT_A.salaryMin)."
+   "corrected": [
+    "The typical base salary range for this position is $123,100 - $227,000 annually.",
+    "In California and New York, and select cities in the metropolitan areas of Boston, Chicago, Seattle, and Washington DC, the base pay range for this role in those locations is $147,400 - $247,900 per year."
+   ],
+   "reason": "Core TDD v1.24 §51 compensation: the compensation statements become the salary text; here the two stated ranges (accepted November 28 Salesforce reading)."
   },
   {
    "cell": "linkedin.EXT_A.compensationBasis",
    "firstDraft": null,
    "corrected": "BASE",
-   "reason": "'The typical base salary range … The range represents base salary only'."
+   "reason": "Core TDD v1.24 §51 compensation: the basis records what the statement says the range is; 'The typical base salary range …' and 'The range represents base salary only' make it BASE (accepted November 28 Salesforce tier reading)."
   },
   {
    "cell": "linkedin.EXT_A.compensationTiers",
    "firstDraft": [],
-   "corrected": {
-    "$tiers": [
-     {
-      "label": "Other locations",
-      "minimum": 123100,
-      "maximum": 227000,
-      "currency": "USD"
-     },
-     {
-      "label": "California",
-      "minimum": 147400,
-      "maximum": 247900,
-      "currency": "USD"
-     }
-    ]
-   },
-   "reason": "As linkedin.EXT_A.salaryMin."
+   "corrected": [
+    {
+     "label": "Other locations",
+     "minimum": 123100,
+     "maximum": 227000,
+     "currency": "USD"
+    },
+    {
+     "label": "California, New York, Boston, Chicago, Seattle, Washington DC",
+     "minimum": 147400,
+     "maximum": 247900,
+     "currency": "USD"
+    }
+   ],
+   "reason": "Accepted November 28, 2026 Salesforce reading (as linkedin.EXT_A.salaryMin): the general range ('Other locations') and the range for the named places become tiers."
   },
   {
    "cell": "linkedin.EXT_A.seniorityLabel",
@@ -2257,11 +3934,7 @@
   {
    "cell": "manual.PASTE.equity",
    "firstDraft": null,
-   "corrected": {
-    "$contains": [
-     "RSU"
-    ]
-   },
+   "corrected": "Restricted Stock units",
    "reason": "Core TDD v1.24 §51 (manual entry): equity joined to a pay statement fills equity; 'Total compensation for this position may also include Restricted Stock units' is one. The rule has no definiteness condition (unlike bonus)."
   },
   {
@@ -2277,25 +3950,25 @@
    "cell": "welcome-to-the-jungle.EXT_A.closingDate",
    "firstDraft": null,
    "corrected": "2025-10-15T00:00:00.000Z",
-   "reason": "The posting states 'Applications will close on October 15, 2025.' (an explicit closing-date statement the first draft missed). The date precedes the posting date; it is what the posting says."
+   "reason": "Core TDD v1.24 §51: 'a deadline the posting states is still read' (an explicit closing-date statement); the posting states 'Applications will close on October 15, 2025.' The first draft missed it. The date precedes the posting date; it is what the posting says."
   },
   {
    "cell": "we-work-remotely.EXT_A.closingDate",
    "firstDraft": null,
    "corrected": "2026-11-05T00:00:00.000Z",
-   "reason": "Labelled page line 'Apply before Nov 5th, 2026' is a stated deadline (a deadline the posting states is still read). Limitation: it coincides with the board's ~30-day listing window."
+   "reason": "Labelled page line 'Apply before Nov 5th, 2026' is a stated deadline (a deadline the posting states is still read). Limitation: it coincides with the board's ~30-day listing window. Superseded in Phase 0: the date is the board's listing window (evidence in basis); the expected value now awaits Alex's decision (DECISION_PENDING)."
   },
   {
    "cell": "workday.EXT_A.timeZoneRequirements",
    "firstDraft": null,
    "corrected": "Able to work PST/MST hours",
-   "reason": "The requirements list states 'Able to work PST/MST hours' (missed in the first draft)."
+   "reason": "Core TDD v1.24 §51 job-text fallback reads 'an explicit time-zone requirement' (a requirement plus a zone); the requirements list states 'Able to work PST/MST hours'. The first draft missed it."
   },
   {
    "cell": "workday.PUBLIC.remoteStatus",
    "firstDraft": "HYBRID",
    "corrected": null,
-   "reason": "Workday remoteType 'Flex' names the employer's company-wide Flex Work model ('at least half (50%) of our time each quarter in the office'); an employer's description of its own working model and vague flexible-work wording state no arrangement for the role."
+   "reason": "Core TDD v1.24 §51: 'an employer's description of its own working model' and vague wording ('flexible work') state no arrangement for the role. Workday's remoteType 'Flex' names its company-wide Flex Work model ('at least half (50%) of our time each quarter in the office')."
   },
   {
    "cell": "workday.PUBLIC.workArrangements",
@@ -2303,7 +3976,7 @@
     "HYBRID"
    ],
    "corrected": [],
-   "reason": "As workday.PUBLIC.remoteStatus."
+   "reason": "As workday.PUBLIC.remoteStatus (Core TDD v1.24 §51 company working model)."
   },
   {
    "cell": "working-nomads.API.bonus",
@@ -2313,7 +3986,7 @@
     ]
    },
    "corrected": null,
-   "reason": "'$300 certification bonus once you complete 200 productive hours' is a one-time incentive, not the role's variable pay (read like the sign-on and referral bonuses excluded elsewhere)."
+   "reason": "Corrected rationale (Phase 0, Codex): §51 counts a compensation statement only with an amount of at least 10,000, and the shared fallback fills bonus only from such a variable-pay statement; '$300 certification bonus' and '+$50 bonus' are below it, so Unknown is expected. (The first rationale, a one-time incentive, had no approved basis.)"
   },
   {
    "cell": "lever.EXT_A.remoteStatus",
@@ -2327,31 +4000,66 @@
    "corrected": [
     "ONSITE"
    ],
-   "reason": "As lever.EXT_A.remoteStatus."
+   "reason": "Core TDD v1.24 §51 page context (as lever.EXT_A.remoteStatus): a page line that is only a work arrangement is read."
   },
   {
    "cell": "himalayas.API.atsRequisitionId",
    "firstDraft": null,
    "corrected": "344125",
-   "reason": "Corrected before the first comparison after reading the TDD rule (labelled requisition ID fills a missing source value; a 'with bonus' clause needs its own amount)."
+   "reason": "Core TDD v1.24 §51: 'a labelled requisition ID (“Job Requisition ID: JR115971”) fills a missing source value'; the job text has 'Requisition #: 344125'. Corrected before the first comparison."
   },
   {
    "cell": "workday.EXT_A.atsRequisitionId",
    "firstDraft": null,
    "corrected": "JR115657",
-   "reason": "Corrected before the first comparison after reading the TDD rule (labelled requisition ID fills a missing source value; a 'with bonus' clause needs its own amount)."
+   "reason": "Core TDD v1.24 §51: a labelled requisition ID fills a missing source value, read from labelled page context ('job requisition id' / 'JR115657'). Corrected before the first comparison."
   },
   {
    "cell": "smartrecruiters.API.bonus",
    "firstDraft": "(annual corporate bonus clause)",
    "corrected": null,
-   "reason": "Corrected before the first comparison after reading the TDD rule (labelled requisition ID fills a missing source value; a 'with bonus' clause needs its own amount)."
+   "reason": "Core TDD v1.24 §51: the fallback fills bonus only from a variable-pay statement or a 'with/plus bonus …' clause with its own amount; 'along with an annual corporate bonus, and a long-term incentive bonus' has none. Corrected before the first comparison."
+  },
+  {
+   "cell": "welcome-to-the-jungle.EXT_A.jobDescription",
+   "firstDraft": "minimum length from the page's main HTML (9,129 characters)",
+   "corrected": "minimum length from the page record's JobPosting description (7526 characters)",
+   "reason": "Phase 0 authoring correction against the cited evidence: the page's main HTML includes company sections and repeated page widgets ('Key figures', 'Meet …', apply controls) that are not the job posting; the posting text of the cited artifact is its JobPosting description (Core TDD v1.24 §51 page reader: structured data with a description is the posting's description)."
+  },
+  {
+   "cell": "greenhouse.API.compensationBasis",
+   "firstDraft": null,
+   "corrected": "BASE",
+   "reason": "Codex WP2 finding 3: the posting explicitly identifies its range as base salary; the first draft wrongly asserted Unknown, hiding the holding branch's D1 finding. Restored as a DEF (WP6)."
+  },
+  {
+   "cell": "ashby.API.location",
+   "firstDraft": "Australia",
+   "corrected": "Remote (Australia, Singapore, South Korea, Philippines, Japan)",
+   "reason": "Phase 0 B4 (Codex finding 3: displaced defect). The holding branch recorded S5 for this posting. The plan lists S5 as a confirmed defect, and the same posting's page names Australia, Singapore, South Korea, Philippines and Japan as its applicantLocationRequirements: the secondary locations are remote-hiring places for this posting (V4 evidence for 893cd08a). The first draft authored the current unpromoted mapping."
+  },
+  {
+   "cell": "ashby.API.residencyRequirement",
+   "firstDraft": null,
+   "corrected": "NON_US",
+   "reason": "Phase 0 B4 (Codex finding 3: displaced defect). The holding branch recorded S5 for this posting. The plan lists S5 as a confirmed defect, and the same posting's page names Australia, Singapore, South Korea, Philippines and Japan as its applicantLocationRequirements: the secondary locations are remote-hiring places for this posting (V4 evidence for 893cd08a). The first draft authored the current unpromoted mapping."
+  },
+  {
+   "cell": "ashby.API.residencyRegions",
+   "firstDraft": [],
+   "corrected": [
+    "AU",
+    "SG",
+    "KR",
+    "PH",
+    "JP"
+   ],
+   "reason": "Phase 0 B4 (Codex finding 3: displaced defect). The holding branch recorded S5 for this posting. The plan lists S5 as a confirmed defect, and the same posting's page names Australia, Singapore, South Korea, Philippines and Japan as its applicantLocationRequirements: the secondary locations are remote-hiring places for this posting (V4 evidence for 893cd08a). The first draft authored the current unpromoted mapping."
   }
  ],
  "classItems": {
   "linkedin.EXT_B#linkedin-dataminr": {
    "label": "linkedin-dataminr",
-   "evidencePath": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
    "expected": {
     "compensationBasis": "OTE",
     "salaryMin": 94588,
@@ -2361,11 +4069,31 @@
    "basis": {
     "compensationBasis": "'The annual on-target earnings (OTE) for this position are $94,588 - $139,412, which consists of the annual base salary and annual commission target'",
     "currency": "'$' is US dollars (Core TDD v1.24 §51)"
+   },
+   "specimen": {
+    "url": "https://www.linkedin.com/jobs/view/4477741163",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "dataminr"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "compensationBasis": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412",
+    "salaryMin": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412",
+    "salaryMax": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412",
+    "currency": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412"
    }
   },
   "we-work-remotely.FEED#fixd": {
    "label": "we-work-remotely:https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts",
-   "evidencePath": "tests/fixtures/sources/we-work-remotely/response.rss",
    "expected": {
     "compensationBasis": "OTE",
     "salaryMin": 80000,
@@ -2374,16 +4102,97 @@
    },
    "basis": {
     "compensationBasis": "'On-Target Earnings (OTE) for this role is $80,000 to $100,000'"
+   },
+   "specimen": {
+    "url": "https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/we-work-remotely/response.rss",
+      "locate": {
+       "rssItem": "fixd-automotive-client-success-manager-enterprise-accounts"
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "compensationBasis": "On-Target Earnings (OTE) for this role is $80,000 to $100,000",
+    "salaryMin": "On-Target Earnings (OTE) for this role is $80,000 to $100,000",
+    "salaryMax": "On-Target Earnings (OTE) for this role is $80,000 to $100,000",
+    "currency": "On-Target Earnings (OTE) for this role is $80,000 to $100,000"
    }
   },
   "linkedin.EXT_B#linkedin-tenex": {
    "label": "linkedin-tenex",
-   "evidencePath": "tests/fixtures/real-captures/mode-b-e5-linkedin-nov7.json",
    "expected": {
     "relocationSupport": "AVAILABLE"
    },
    "basis": {
     "relocationSupport": "'Remote with an option of a company paid relocation package to either Kansas City or Sarasota metro area' (a relocation offer)"
+   },
+   "specimen": {
+    "url": "https://www.linkedin.com/jobs/view/4372638963",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e5-linkedin-nov7.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "tenex"
+       ]
+      }
+     }
+    ]
+   },
+   "excerpts": {
+    "relocationSupport": "Remote with an option of a company paid relocation package"
+   }
+  },
+  "working-nomads.API#marker-video": {
+   "label": "working-nomads:1944774",
+   "specimen": {
+    "url": "https://www.workingnomads.com/job/go/1944774/",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/working-nomads/response.json",
+      "locate": {
+       "match": {
+        "url": "https://www.workingnomads.com/job/go/1944774/"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "residencyRequirement": "NON_US",
+    "residencyRegions": [
+     "US",
+     "CA",
+     "IE",
+     "GB"
+    ]
+   },
+   "basis": {
+    "residencyRequirement": "'USA, Canada, Ireland or UK only' permits residence outside the United States (plan §C: grouped alternatives give regions, NON_US mixed)",
+    "residencyRegions": "the four places of the grouped alternative"
+   },
+   "excerpts": {
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "location"
+     ],
+     "value": "USA, Canada, Ireland or UK only"
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "location"
+     ],
+     "value": "USA, Canada, Ireland or UK only"
+    }
    }
   }
  },
@@ -2394,8 +4203,14 @@
    "class": "DIRECT_ROLE_STATEMENT",
    "expected": "The role's own arrangement statement gives the value ('Position is fully remote').",
    "demonstratedBy": [
-    "linkedin.EXT_B.remoteStatus",
-    "manual.MANUAL.remoteStatus"
+    {
+     "ref": "linkedin.EXT_B.remoteStatus",
+     "excerpt": "Location: Position is fully remote"
+    },
+    {
+     "ref": "manual.MANUAL.remoteStatus",
+     "excerpt": "Location: Position is fully remote"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2407,7 +4222,10 @@
    "class": "WEEKLY_CADENCE_FLEXIBILITY_CUE",
    "expected": "An office cadence of one to four days with a flexibility cue is HYBRID ('office-flexible … in-office a minimum of three (3) days per week').",
    "demonstratedBy": [
-    "linkedin.EXT_A.remoteStatus"
+    {
+     "ref": "linkedin.EXT_A.remoteStatus",
+     "excerpt": "in-office a minimum of three (3) days per week. This is not a remote position."
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2419,8 +4237,14 @@
    "class": "LABELLED_ARRANGEMENT_OPTIONS",
    "expected": "A labelled value offering several arrangements keeps them as options with remoteStatus Unknown ('Work Persona: Flexible or Remote').",
    "demonstratedBy": [
-    "smartrecruiters.EXT_A.workArrangements",
-    "smartrecruiters.EXT_A.remoteStatus"
+    {
+     "ref": "smartrecruiters.EXT_A.workArrangements",
+     "excerpt": "Work Persona: Flexible or Remote"
+    },
+    {
+     "ref": "smartrecruiters.EXT_A.remoteStatus",
+     "excerpt": "Work Persona: Flexible or Remote"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2432,7 +4256,10 @@
    "class": "PAGE_LINE_ARRANGEMENT",
    "expected": "A page line that is only a work arrangement is read ('On-site' on a Lever page).",
    "demonstratedBy": [
-    "lever.EXT_A.remoteStatus"
+    {
+     "ref": "lever.EXT_A.remoteStatus",
+     "excerpt": "On-site"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2444,7 +4271,10 @@
    "class": "EMPLOYER_LI_TAG",
    "expected": "The employer's #LI-Hybrid / #LI-Remote / #LI-Onsite tag is a role-tier arrangement (Core TDD v1.24 §51). Plan §C lists 'Hashtag: not evidence' (EXP): a documentation inconsistency recorded for Alex.",
    "demonstratedBy": [
-    "welcome-to-the-jungle.EXT_A.remoteStatus"
+    {
+     "ref": "welcome-to-the-jungle.EXT_A.remoteStatus",
+     "excerpt": "#LI-Hybrid"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2456,7 +4286,10 @@
    "class": "COMPANY_POLICY_AS_ROLE_ARRANGEMENT",
    "expected": "An employer's own working model states no arrangement for the role (Workday 'Flex Work … at least half (50%) of our time each quarter in the office' stays Unknown).",
    "demonstratedBy": [
-    "workday.PUBLIC.remoteStatus"
+    {
+     "ref": "workday.PUBLIC.remoteStatus",
+     "excerpt": "With Flex Work, we’re combining the best of both worlds: in-person time and remote"
+    }
    ],
    "status": "DEF",
    "workPackage": "WP3",
@@ -2468,8 +4301,14 @@
    "class": "COMPOUND_POSITION_HEADER",
    "expected": "A compound header line ('Remote, U.S.-based, 1099 independent contractor') gives arrangement, residency and employment type.",
    "demonstratedBy": [
-    "working-nomads.API.remoteStatus",
-    "working-nomads.API.employmentType"
+    {
+     "ref": "working-nomads.API.remoteStatus",
+     "excerpt": "Remote, U.S.-based, 1099 independent contractor"
+    },
+    {
+     "ref": "working-nomads.API.employmentType",
+     "excerpt": "Remote, U.S.-based, 1099 independent contractor"
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2483,7 +4322,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP3",
-   "limitation": "V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
   },
   {
    "id": "*.*.remoteStatus.INCIDENTAL_OR_PART_WEEK_AS_ONSITE",
@@ -2493,7 +4332,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP3",
-   "limitation": "V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
   },
   {
    "id": "*.*.remoteStatus.ROLE_SCOPED_ARRANGEMENT_DECLARATION",
@@ -2501,7 +4340,10 @@
    "class": "ROLE_SCOPED_ARRANGEMENT_DECLARATION",
    "expected": "The role's own scoped declaration ('The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week') is the arrangement.",
    "demonstratedBy": [
-    "wellfound.EXT_A.remoteStatus"
+    {
+     "ref": "wellfound.EXT_A.remoteStatus",
+     "excerpt": "The Customer Success Specialist role requires you to work hybrid in Durham, NC 3 days per week"
+    }
    ],
    "status": "DEF",
    "workPackage": "WP3",
@@ -2515,7 +4357,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP3",
-   "limitation": "Plan §C S1 confirmed defect (ClearGov 44e726bd); no in-repo real item."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): Plan §C S1 confirmed defect (ClearGov 44e726bd); no in-repo real item."
   },
   {
    "id": "*.*.location.OFFICE_NOT_REMOTE_LOCATION",
@@ -2523,8 +4365,29 @@
    "class": "OFFICE_NOT_REMOTE_LOCATION",
    "expected": "A remote role's location is its remote-hiring places, never an office the source also names.",
    "demonstratedBy": [
-    "remote-ok.EXT_A.location",
-    "himalayas.API.location"
+    {
+     "ref": "remote-ok.EXT_A.location",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "sourceMetadata",
+       "sourceFacts",
+       "remoteLocations"
+      ],
+      "value": [
+       "United States"
+      ]
+     }
+    },
+    {
+     "ref": "himalayas.API.location",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "locationRestrictions"
+      ]
+     }
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2566,8 +4429,24 @@
    "class": "REMOTE_LOCATION_FIELD",
    "expected": "A source's remote-hiring places are the eligible geography ('Remote (United States)').",
    "demonstratedBy": [
-    "himalayas.API.residencyRegions",
-    "himalayas.API.residencyRequirement"
+    {
+     "ref": "himalayas.API.residencyRegions",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "locationRestrictions"
+      ]
+     }
+    },
+    {
+     "ref": "himalayas.API.residencyRequirement",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "locationRestrictions"
+      ]
+     }
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2579,7 +4458,16 @@
    "class": "GROUPED_ALTERNATIVES",
    "expected": "Grouped alternatives ('USA, Canada, Ireland or UK only') are regions (S2).",
    "demonstratedBy": [
-    "working-nomads.API.residencyRegions"
+    {
+     "ref": "working-nomads.API#marker-video.residencyRegions",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "location"
+      ],
+      "value": "USA, Canada, Ireland or UK only"
+     }
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2591,7 +4479,16 @@
    "class": "MULTIPLE_REMOTE_OPTIONS",
    "expected": "Several remote options ('Remote, Canada; Remote, United Kingdom; Remote, United States') are all regions (S2).",
    "demonstratedBy": [
-    "greenhouse.API.residencyRegions"
+    {
+     "ref": "greenhouse.API.residencyRegions",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "location",
+       "name"
+      ]
+     }
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2603,8 +4500,14 @@
    "class": "CANDIDATE_SUBJECT_RESTRICTION",
    "expected": "A candidate-subject statement ('open to candidates in … the United States') is residency.",
    "demonstratedBy": [
-    "linkedin.EXT_B.residencyRequirement",
-    "manual.MANUAL.residencyRequirement"
+    {
+     "ref": "linkedin.EXT_B.residencyRequirement",
+     "excerpt": "open to candidates in Austin, Texas or other cities in the United States"
+    },
+    {
+     "ref": "manual.MANUAL.residencyRequirement",
+     "excerpt": "open to candidates in Austin, Texas or other cities in the United States"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2616,7 +4519,10 @@
    "class": "SCOPED_PLACE_ONLY",
    "expected": "A pay- or product-scoped '<place> only' ('residents of the United States only' for the pay range) is not residency (S3).",
    "demonstratedBy": [
-    "greenhouse.API.residencyRequirement"
+    {
+     "ref": "greenhouse.API.residencyRequirement",
+     "excerpt": "is currently for residents of the United States only"
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2628,9 +4534,18 @@
    "class": "ROLE_REMOTE_WITHIN_JURISDICTION",
    "expected": "A remote role stated within a jurisdiction ('This is a U.S.-based remote role'; 'full-time remote role based in the US'; 'Locations (Remote): United States') has that eligible geography.",
    "demonstratedBy": [
-    "workable.API.residencyRequirement",
-    "remote-ok.EXT_A.residencyRequirement",
-    "greenhouse.EXT_A.residencyRequirement"
+    {
+     "ref": "workable.API.residencyRequirement",
+     "excerpt": "Permanent, full-time remote role based in the US"
+    },
+    {
+     "ref": "remote-ok.EXT_A.residencyRequirement",
+     "excerpt": "This is a U.S.-based remote role"
+    },
+    {
+     "ref": "greenhouse.EXT_A.residencyRequirement",
+     "excerpt": "Locations (Remote): United States (East Coast)"
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2662,7 +4577,10 @@
    "class": "UNKNOWN_COUNTRY_LIST",
    "expected": "A list of remote countries gives the approved D4 country regions (S4).",
    "demonstratedBy": [
-    "ashby.EXT_A.residencyRegions"
+    {
+     "ref": "ashby.EXT_A.residencyRegions",
+     "excerpt": "\"applicantLocationRequirements\":[{\"@type\":\"Country\",\"name\":\"Singapore\"}"
+    }
    ],
    "status": null,
    "workPackage": "WP6",
@@ -2674,9 +4592,18 @@
    "class": "STATE_LIST",
    "expected": "An explicit list of excluded states gives the exclusions.",
    "demonstratedBy": [
-    "linkedin.EXT_B.residencyExclusions",
-    "manual.MANUAL.residencyExclusions",
-    "remote-ok.EXT_A.residencyExclusions"
+    {
+     "ref": "linkedin.EXT_B.residencyExclusions",
+     "excerpt": "we currently do not hire candidates residing in the following states: Alaska,"
+    },
+    {
+     "ref": "manual.MANUAL.residencyExclusions",
+     "excerpt": "we currently do not hire candidates residing in the following states:"
+    },
+    {
+     "ref": "remote-ok.EXT_A.residencyExclusions",
+     "excerpt": "candidates located in California, Colorado, New York, Illinois, Washington"
+    }
    ],
    "status": null,
    "workPackage": "WP3",
@@ -2688,9 +4615,24 @@
    "class": "CRITERIA_STRUCTURED",
    "expected": "A source's criteria or structured employment type is the value.",
    "demonstratedBy": [
-    "linkedin.EXT_A.employmentType",
-    "linkedin.EXT_B.employmentType",
-    "welcome-to-the-jungle.EXT_A.employmentType"
+    {
+     "ref": "linkedin.EXT_A.employmentType",
+     "excerpt": "Employment type Full-time"
+    },
+    {
+     "ref": "linkedin.EXT_B.employmentType",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "employmentType"
+      ],
+      "value": "Full-time"
+     }
+    },
+    {
+     "ref": "welcome-to-the-jungle.EXT_A.employmentType",
+     "excerpt": "Permanent"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2702,10 +4644,22 @@
    "class": "SINGLE_BASE_RANGE",
    "expected": "One stated base range is BASE.",
    "demonstratedBy": [
-    "smartrecruiters.API.compensationBasis",
-    "greenhouse.EXT_A.compensationBasis",
-    "we-work-remotely.FEED.compensationBasis",
-    "smartrecruiters.EXT_A.compensationBasis"
+    {
+     "ref": "smartrecruiters.API.compensationBasis",
+     "excerpt": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000"
+    },
+    {
+     "ref": "greenhouse.EXT_A.compensationBasis",
+     "excerpt": "Base Salary Range: $120,000-140,000"
+    },
+    {
+     "ref": "we-work-remotely.FEED.compensationBasis",
+     "excerpt": "Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)"
+    },
+    {
+     "ref": "smartrecruiters.EXT_A.compensationBasis",
+     "excerpt": "we offer a base pay of $102,300 - $159,850"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2717,8 +4671,14 @@
    "class": "OTE_RANGE",
    "expected": "One stated OTE range is OTE.",
    "demonstratedBy": [
-    "linkedin.EXT_B#linkedin-dataminr.compensationBasis",
-    "we-work-remotely.FEED#fixd.compensationBasis"
+    {
+     "ref": "linkedin.EXT_B#linkedin-dataminr.compensationBasis",
+     "excerpt": "The annual on-target earnings (OTE) for this position are $94,588 - $139,412"
+    },
+    {
+     "ref": "we-work-remotely.FEED#fixd.compensationBasis",
+     "excerpt": "On-Target Earnings (OTE) for this role is $80,000 to $100,000"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2732,7 +4692,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP6",
-   "limitation": "V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
   },
   {
    "id": "*.*.compensationBasis.S8_PAY_COMPONENT_SCOPE",
@@ -2742,7 +4702,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP6",
-   "limitation": "V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
   },
   {
    "id": "*.*.compensationBasis.BASE_PAY_TIERS",
@@ -2750,9 +4710,18 @@
    "class": "BASE_PAY_TIERS",
    "expected": "Place or zone tiers stated as base pay ('Primary Location Base Pay Range'; 'In addition to base salary and variable commission') are BASE (S8, D1).",
    "demonstratedBy": [
-    "workday.PUBLIC.compensationBasis",
-    "workday.EXT_A.compensationBasis",
-    "linkedin.EXT_A.compensationBasis"
+    {
+     "ref": "workday.PUBLIC.compensationBasis",
+     "excerpt": "Base Pay Range"
+    },
+    {
+     "ref": "workday.EXT_A.compensationBasis",
+     "excerpt": "In addition to base salary and variable commission"
+    },
+    {
+     "ref": "linkedin.EXT_A.compensationBasis",
+     "excerpt": "The typical base salary range"
+    }
    ],
    "status": null,
    "workPackage": "WP6",
@@ -2764,13 +4733,31 @@
    "class": "PLACE_TIERS",
    "expected": "Pay stated in place- or zone-labelled ranges gives tiers (and the applicable tier when the listing's place names one).",
    "demonstratedBy": [
-    "linkedin.EXT_A.compensationTiers",
-    "workday.PUBLIC.compensationTiers",
-    "workday.EXT_A.compensationTiers",
-    "ashby.API.compensationTiers"
+    {
+     "ref": "linkedin.EXT_A.compensationTiers",
+     "excerpt": "the base pay range for this role in those locations is $147,400 - $247,900 per year"
+    },
+    {
+     "ref": "workday.PUBLIC.compensationTiers",
+     "excerpt": "Primary Location Base Pay Range: $184,800 USD - $277,200 USD"
+    },
+    {
+     "ref": "workday.EXT_A.compensationTiers",
+     "excerpt": "Zone 1: $76,900 USD - $115,300 USD"
+    },
+    {
+     "ref": "ashby.API.compensationTiers",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "compensation",
+       "compensationTiers"
+      ]
+     }
+    }
    ],
    "status": null,
-   "workPackage": "UNASSIGNED (proposed WP6)",
+   "workPackage": "WP6 (provisional)",
    "limitation": null
   },
   {
@@ -2781,7 +4768,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP6",
-   "limitation": "V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item beyond the PLACE_TIERS items."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item beyond the PLACE_TIERS items."
   },
   {
    "id": "*.*.compensationTiers.LEVEL_TIERS",
@@ -2799,8 +4786,14 @@
    "class": "REQUIREMENT_VERB_COUNTRY",
    "expected": "A requirement verb plus a country is RIGHT_TO_WORK ('must have existing authorization to work in the U.S.').",
    "demonstratedBy": [
-    "linkedin.EXT_B.workAuthorizationRequirement",
-    "manual.MANUAL.workAuthorizationRequirement"
+    {
+     "ref": "linkedin.EXT_B.workAuthorizationRequirement",
+     "excerpt": "Candidates must have existing authorization to work in the U.S. without the need for sponsorship"
+    },
+    {
+     "ref": "manual.MANUAL.workAuthorizationRequirement",
+     "excerpt": "must have existing authorization to work in the U.S."
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2812,7 +4805,10 @@
    "class": "S9_AUTHORIZATION_FRAME",
    "expected": "A restrictive eligibility frame ('Indefinite U.S. work authorized individuals only') is RIGHT_TO_WORK.",
    "demonstratedBy": [
-    "smartrecruiters.API.workAuthorizationRequirement"
+    {
+     "ref": "smartrecruiters.API.workAuthorizationRequirement",
+     "excerpt": "Indefinite U.S. work authorized individuals only."
+    }
    ],
    "status": null,
    "workPackage": "WP6",
@@ -2826,7 +4822,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP6",
-   "limitation": "V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): V1 confirmed missed class (December 8 closeout); its retained real evidence is in Alex's local verification bundle, not in the repository; no in-repo real item."
   },
   {
    "id": "*.*.workAuthorizationRequirement.RELATIVE_JURISDICTION",
@@ -2846,7 +4842,7 @@
    "demonstratedBy": [],
    "status": "DEF",
    "workPackage": "WP5",
-   "limitation": "Plan §C downstream defect S7; synthetic evidence only."
+   "limitation": "Historical finding (no in-repo specimen; not a fresh WP2 reproduction): Plan §C downstream defect S7; synthetic evidence only."
   },
   {
    "id": "*.*.visaSponsorship.REFUSAL_WITH_SPONSOR",
@@ -2854,8 +4850,14 @@
    "class": "REFUSAL_WITH_SPONSOR",
    "expected": "'This position is not eligible for visa sponsorship' is NOT_AVAILABLE.",
    "demonstratedBy": [
-    "linkedin.EXT_B.visaSponsorship",
-    "manual.MANUAL.visaSponsorship"
+    {
+     "ref": "linkedin.EXT_B.visaSponsorship",
+     "excerpt": "This position is not eligible for visa sponsorship"
+    },
+    {
+     "ref": "manual.MANUAL.visaSponsorship",
+     "excerpt": "not eligible for visa sponsorship"
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2867,7 +4869,10 @@
    "class": "S9_VISA_REFUSAL_OR_CONDITION",
    "expected": "A refusal or condition not phrased as 'not eligible for sponsorship' ('Future sponsorship for work authorization unavailable') is NOT_AVAILABLE.",
    "demonstratedBy": [
-    "smartrecruiters.API.visaSponsorship"
+    {
+     "ref": "smartrecruiters.API.visaSponsorship",
+     "excerpt": "Future sponsorship for work authorization unavailable."
+    }
    ],
    "status": null,
    "workPackage": "WP6",
@@ -2879,11 +4884,26 @@
    "class": "ROLE_RELOCATION_OFFER",
    "expected": "The role's relocation offer ('• Relocation assistance'; 'option of a company paid relocation package') is AVAILABLE; accepting relocating candidates is not an offer.",
    "demonstratedBy": [
-    "lever.API.relocationSupport",
-    "lever.EXT_A.relocationSupport",
-    "manual.PASTE.relocationSupport",
-    "linkedin.EXT_B#linkedin-tenex.relocationSupport",
-    "wellfound.EXT_A.relocationSupport"
+    {
+     "ref": "lever.API.relocationSupport",
+     "excerpt": "• Relocation assistance"
+    },
+    {
+     "ref": "lever.EXT_A.relocationSupport",
+     "excerpt": "• Relocation assistance"
+    },
+    {
+     "ref": "manual.PASTE.relocationSupport",
+     "excerpt": "• Relocation assistance"
+    },
+    {
+     "ref": "linkedin.EXT_B#linkedin-tenex.relocationSupport",
+     "excerpt": "Remote with an option of a company paid relocation package"
+    },
+    {
+     "ref": "wellfound.EXT_A.relocationSupport",
+     "excerpt": "Relocation Allowed"
+    }
    ],
    "status": null,
    "workPackage": "WP6",
@@ -2895,9 +4915,30 @@
    "class": "LABEL_VS_LEVEL",
    "expected": "The stated label is kept; the level only when it names one ('Mid-Senior level' → label kept, level Unknown).",
    "demonstratedBy": [
-    "linkedin.EXT_B.seniorityLabel",
-    "linkedin.EXT_B.seniority",
-    "smartrecruiters.API.seniorityLabel"
+    {
+     "ref": "linkedin.EXT_B.seniorityLabel",
+     "excerpt": "Mid-Senior level"
+    },
+    {
+     "ref": "linkedin.EXT_B.seniority",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "seniority"
+      ]
+     }
+    },
+    {
+     "ref": "smartrecruiters.API.seniorityLabel",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "experienceLevel",
+       "label"
+      ],
+      "value": "Associate"
+     }
+    }
    ],
    "status": null,
    "workPackage": null,
@@ -2909,11 +4950,22 @@
    "class": "SYMBOL_READ_DIRECTLY",
    "expected": "A recognized currency symbol is read directly ('$' US dollars, '₹' rupees) on every path, including source salary text.",
    "demonstratedBy": [
-    "manual.PASTE.currency",
-    "wellfound.EMBEDDED.currency"
+    {
+     "ref": "manual.PASTE.currency",
+     "excerpt": "estimated to be $135,000 - $200,000/year"
+    },
+    {
+     "ref": "wellfound.EMBEDDED.currency",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "compensation"
+      ]
+     }
+    }
    ],
    "status": null,
-   "workPackage": "UNASSIGNED (proposed WP6)",
+   "workPackage": "WP6 (provisional)",
    "limitation": null
   },
   {
@@ -2922,13 +4974,38 @@
    "class": "STATED_DEADLINE_VS_LISTING_EXPIRY",
    "expected": "A deadline the posting states is the closing date; a listing expiry is not.",
    "demonstratedBy": [
-    "welcome-to-the-jungle.EXT_A.closingDate",
-    "workday.PUBLIC.closingDate",
-    "himalayas.API.closingDate",
-    "remote-ok.EXT_A.closingDate"
+    {
+     "ref": "welcome-to-the-jungle.EXT_A.closingDate",
+     "excerpt": "Applications will close on October 15, 2025."
+    },
+    {
+     "ref": "workday.PUBLIC.closingDate",
+     "excerpt": "The application deadline for this role is the same as the posting end date"
+    },
+    {
+     "ref": "himalayas.API.closingDate",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "expiryDate"
+      ]
+     }
+    },
+    {
+     "ref": "remote-ok.EXT_A.closingDate",
+     "excerpt": {
+      "artifact": 0,
+      "path": [
+       "sourceMetadata",
+       "sourceFacts",
+       "closingDate"
+      ],
+      "value": "2026-10-07T22:30:53+00:00"
+     }
+    }
    ],
    "status": null,
-   "workPackage": "UNASSIGNED (proposed WP3)",
+   "workPackage": "WP3 (provisional)",
    "limitation": null
   },
   {
@@ -2937,11 +5014,293 @@
    "class": "PASTED_LEADING_HEADING",
    "expected": "A pasted posting's leading heading is the title, read whole ('Backend Software Engineer - Defense').",
    "demonstratedBy": [
-    "manual.PASTE.title"
+    {
+     "ref": "manual.PASTE.title",
+     "excerpt": "Backend Software Engineer - Defense"
+    }
    ],
    "status": null,
-   "workPackage": "UNASSIGNED (proposed WP3)",
+   "workPackage": "WP3 (provisional)",
    "limitation": null
   }
- ]
+ ],
+ "historicalItems": {
+  "ashby.API#dfc35159": {
+   "label": "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628",
+   "specimen": {
+    "url": "https://jobs.ashbyhq.com/ashby/dfc35159-ffe5-4d42-bea3-552b5dc17628",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/ashby/response.json",
+      "locate": {
+       "match": {
+        "id": "dfc35159-ffe5-4d42-bea3-552b5dc17628"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "residencyRequirement": "NON_US",
+    "residencyRegions": [
+     "US",
+     "CA"
+    ]
+   },
+   "basis": {
+    "residencyRequirement": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). Location 'Remote - US' with secondary location 'Remote - Canada': both are remote-hiring places, so residence in Canada is permitted (S5)",
+    "residencyRegions": "the two remote places"
+   },
+   "excerpts": {
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "secondaryLocations",
+      0,
+      "location"
+     ],
+     "value": "Remote - Canada"
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "secondaryLocations",
+      0,
+      "location"
+     ],
+     "value": "Remote - Canada"
+    }
+   }
+  },
+  "remote-ok.API#harbor": {
+   "label": "remote-ok:1136987",
+   "specimen": {
+    "url": "https://remoteok.com/remote-jobs/remote-consultant-implementation-engineer-harbor-1136987",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/remote-ok/response.json",
+      "locate": {
+       "match": {
+        "id": "1136987"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "residencyRequirement": "NON_US",
+    "residencyRegions": [
+     "US",
+     "CA"
+    ]
+   },
+   "basis": {
+    "residencyRequirement": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). 'This is a remote position that can be located anywhere in the US or Canada' (S2 grouped alternatives)",
+    "residencyRegions": "United States or Canada"
+   },
+   "excerpts": {
+    "residencyRequirement": "This is a remote position that can be located anywhere in the US or Canada",
+    "residencyRegions": "can be located anywhere in the US or Canada"
+   }
+  },
+  "himalayas.API#fyul": {
+   "label": "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
+   "specimen": {
+    "url": "https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/himalayas/response.json",
+      "locate": {
+       "match": {
+        "guid": "https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "residencyRequirement": "NON_US",
+    "residencyRegions": [
+     "EE",
+     "LV",
+     "LT",
+     "PL",
+     "ES"
+    ]
+   },
+   "basis": {
+    "residencyRequirement": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). Himalayas locationRestrictions Estonia, Latvia, Lithuania, Poland, Spain: the approved D4 country names (S4)",
+    "residencyRegions": "the five restricted countries"
+   },
+   "excerpts": {
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ],
+     "value": [
+      "Estonia",
+      "Latvia",
+      "Lithuania",
+      "Poland",
+      "Spain"
+     ]
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "locationRestrictions"
+     ],
+     "value": [
+      "Estonia",
+      "Latvia",
+      "Lithuania",
+      "Poland",
+      "Spain"
+     ]
+    }
+   }
+  },
+  "we-work-remotely.FEED#growth-minded": {
+   "label": "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+   "specimen": {
+    "url": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/sources/we-work-remotely/response.rss",
+      "locate": {
+       "rssItem": "growth-minded-senior-data-engineer"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "salaryMin": 45000,
+    "salaryMax": 60000,
+    "currency": "USD"
+   },
+   "basis": {
+    "salaryMin": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). 'Compensation: $45–60K plus revenue-share': a shared K suffix applies to both bounds (N1)",
+    "salaryMax": "60K",
+    "currency": "'$' is US dollars"
+   },
+   "excerpts": {
+    "salaryMin": "Compensation: $45–60K",
+    "salaryMax": "Compensation: $45–60K",
+    "currency": "Compensation: $45–60K"
+   }
+  },
+  "linkedin.EXT_A#linkedin-tenex": {
+   "label": "linkedin-tenex",
+   "specimen": {
+    "url": "https://www.linkedin.com/jobs/view/4372638963",
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/linkedin-nov7-job-pages.json",
+      "locate": {
+       "keyPath": [
+        "pages",
+        "tenex"
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "relocationSupport": "AVAILABLE"
+   },
+   "basis": {
+    "relocationSupport": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). 'Remote with an option of a company paid relocation package' (ROLE_RELOCATION_OFFER)"
+   },
+   "excerpts": {
+    "relocationSupport": "Remote with an option of a company paid relocation package"
+   }
+  },
+  "linkedin.EXT_B#linkedin-juniper-square": {
+   "label": "linkedin-juniper-square",
+   "specimen": {
+    "url": null,
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "juniper-square"
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "compensationBasis": "BASE"
+   },
+   "basis": {
+    "compensationBasis": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). 'The U.S. base salary range for this role is $86,000 - $95,000 USD and the Canadian base salary range is $77,000 to $85,000 CAD' (D1)"
+   },
+   "excerpts": {
+    "compensationBasis": "base salary range for this role is $86,000 - $95,000 USD and the Canadian base salary range"
+   }
+  },
+  "manual.MANUAL#manual-tenex": {
+   "label": "manual-tenex",
+   "specimen": {
+    "url": null,
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e5-linkedin-nov7.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "tenex"
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "relocationSupport": "AVAILABLE"
+   },
+   "basis": {
+    "relocationSupport": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). manual entry of the TENEX posting text (ROLE_RELOCATION_OFFER)"
+   },
+   "excerpts": {
+    "relocationSupport": "Remote with an option of a company paid relocation package"
+   }
+  },
+  "manual.MANUAL#manual-juniper-square": {
+   "label": "manual-juniper-square",
+   "specimen": {
+    "url": null,
+    "tier": "historical",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/real-captures/mode-b-e4-linkedin-nov5.json",
+      "locate": {
+       "keyPath": [
+        "listings",
+        "juniper-square"
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "compensationBasis": "BASE"
+   },
+   "basis": {
+    "compensationBasis": "Holding-branch confirmed defect (cf32ba4), retained on its original specimen as a regression (Phase 0 B4). manual entry of the Juniper Square posting text (D1)"
+   },
+   "excerpts": {
+    "compensationBasis": "base salary range for this role is $86,000 - $95,000 USD and the Canadian base salary range"
+   }
+  }
+ }
 }

@@ -1,6 +1,45 @@
 # Current Progress
 
 
+## Larger normalization WP2: Phase 0 verification-resource repair complete (December 19, 2026)
+
+- **Scope:** Alex approved the revised WP2 plan and authorized Phase 0 only: repair Codex's five WP2 blockers and apply the plan clarifications. No fresh collection, production change, merge or migration.
+- **Branch:** `claude/wp2-coverage-completion-2026-12-19`, a Phase 0 commit after `0303600`. Not accepted, not integrated.
+- **Repairs:**
+  - **B1 (evidence binding):**
+    - every specimen names its exact artifacts and location;
+    - page-2 and detail responses are cited where they supply the specimen;
+    - every stated value and class demonstration cites what states it in its own specimen, checked by test;
+    - Working Nomads grouped alternatives is rebound to Marker Video.
+  - **B2 (comparators):** comparison by field type, with material values identical; the comparator suite rejects Codex's examples.
+  - **B3 (Unknown audit):**
+    - GitLab basis restored to DEF (WP6, D1);
+    - an independent cue scan with reviewed dispositions for 157 asserted Unknowns; none hid a stated value.
+  - **B4 (displaced defects):**
+    - field cells aggregate every specimen of their source and path;
+    - 40 of the holding branch's 41 defects retained on authentic specimens and 1 reassessed (`holding-defect-trace.json`);
+    - 8 class defects labelled historical findings.
+  - **B5 (corrections):** every correction cites a §51 rule, accepted behaviour or decision, enforced by test.
+- **Clarifications applied:**
+  - the product-facing field mapping and priorities (`SOURCE_SCHEMA_INVENTORY.md`);
+  - historical/live evidence tiers and a live-acceptance report view (0 live so far);
+  - deviation dispositions (DEFECT, OUTLIER_PROPOSED, DECISION_PENDING, EXTERNAL_LIMITATION).
+- **Matrix (field cells):**
+  - RT 849 (389 stated, 460 Unknown), EXP 154, DEF 62, UV 83 (82 pending, 1 decision pending);
+  - class cells RT 13, DEF 26, UV 3, EXP 4;
+  - structural 0, interim 0.
+- **Investigations:**
+  - WWR "Apply before" is the board's 30-day listing window (same posting: page date equals RSS `expires_at`); proposed as a listing expiry, for Alex to decide;
+  - the Working Nomads certification bonus is Unknown under §51's 10,000 amount rule (proposed).
+- **Verified:**
+  - focused suites 69 pass;
+  - the mutation check fails as designed;
+  - unit 3,460 (known `gitHead` worktree failure only);
+  - typecheck and lint pass;
+  - differential 506 records, 0 changes with an empty intended list;
+  - integration and E2E not rerun (only test tooling, fixtures and docs changed).
+- **Next:** Alex reviews the Phase 0 report and the revised Phase 1 pilot plan (Greenhouse, Workday, Manual/Paste, one LinkedIn local capture, plus the Himalayas and Working Nomads checks). Phase 1 waits for approval.
+
 ## Larger normalization WP2 (coverage completion): CANDIDATE for Codex verification (December 19, 2026)
 
 - **Not accepted. Not integrated.** Candidate branch `claude/wp2-coverage-completion-2026-12-19`, from the accepted baseline `81bc330`. Test resources and documentation only: no production code, schema, migration or behaviour change.

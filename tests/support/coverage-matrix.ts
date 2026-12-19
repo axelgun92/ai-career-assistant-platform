@@ -65,7 +65,10 @@ export const cellSchema = z
     class: z.string().min(1),
     expected: z.string().min(1),
     impl: z.string(),
-    evidence: z.array(z.object({ path: z.string(), kind: z.enum(["real", "synthetic"]) }).strict()),
+    // tier (WP2, December 19, 2026): "live" evidence was confirmed published
+    // when collected and counts toward live acceptance; "historical" evidence
+    // (retained captures and fixtures, possibly expired) is regression only.
+    evidence: z.array(z.object({ path: z.string(), kind: z.enum(["real", "synthetic"]), tier: z.enum(["historical", "live"]).optional() }).strict()),
     tests: z.array(z.string().regex(/^[^:]+::.+$/)),
     status: z.enum(statuses),
     limitation: z.string().nullable(),
@@ -240,9 +243,15 @@ export function renderReport(matrix: CoverageMatrix, problems: MatrixProblems): 
       `| ${scope} | ${count(scope, () => true)} | ${count(scope, (cell) => cell.pending)} | ${count(scope, (cell) => cell.status === "RT")} | ${count(scope, (cell) => cell.status === "DEFER")} | ${count(scope, (cell) => cell.status === "SY")} | ${count(scope, (cell) => ["EXP", "EXT", "NA"].includes(cell.status))} | ${count(scope, (cell) => cell.status === "UV")} | ${count(scope, (cell) => cell.status === "DEF")} | ${count(scope, rest)} |`,
     );
   }
+  // Live acceptance (WP2): a cell counts only with an RT assertion on live
+  // evidence; historical evidence alone never completes it.
+  const liveRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && cell.evidence.some((item) => item.tier === "live"));
+  const historicalOnlyRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && !cell.evidence.some((item) => item.tier === "live"));
+  lines.push("", "## Live acceptance", "", "| Scope | RT on live evidence | RT on historical evidence only |", "|---|---|---|");
+  for (const scope of ["INTERIM_WORKSTREAM", "PRODUCT_WIDE"]) lines.push(`| ${scope} | ${liveRt(scope)} | ${historicalOnlyRt(scope)} |`);
   lines.push("", "## Workstream and non-placeholder cells", "", "| Cell | Source | Path | Field | Class | Status | Evidence | Limitation / deferral |", "|---|---|---|---|---|---|---|---|");
   for (const cell of matrix.cells.filter((item) => !(item.pending && item.class === "FIELD"))) {
-    const evidence = cell.evidence.map((item) => `${item.kind}`).join(", ") || "—";
+    const evidence = cell.evidence.map((item) => `${item.kind}${item.tier ? ` (${item.tier})` : ""}`).join(", ") || "—";
     const note = cell.deferral ? `${cell.deferral.state} (${cell.deferral.approver ?? "—"}, ${cell.deferral.date ?? "—"}): ${cell.deferral.limitation}` : (cell.limitation ?? "");
     lines.push(`| \`${cell.id}\` | ${cell.source} | ${cell.path} | ${cell.field} | ${cell.class} | ${cell.pending ? `pending (${cell.status})` : cell.status} | ${evidence} | ${note.replace(/\|/g, "/")} |`);
   }

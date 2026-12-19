@@ -29,7 +29,7 @@ Read this first after any context compaction, session interruption or usage-limi
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | **complete: accepted December 18, 2026; integrated into `integration/final-evaluator-product` at `c1a41d6`** (history below) |
 | 6 | WP0 reconcile | reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19` (from `c1a41d6`; supersedes the provisional `0f85572`); **accepted and integrated December 19, 2026** |
 | 7 | WP1 Adzuna removal | implemented December 8 (`be28cd0`), reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19`; **accepted and integrated December 19, 2026** |
-| 8 | WP2 coverage PRODUCT_WIDE | **candidate for Codex verification (December 19, 2026):** `claude/wp2-coverage-completion-2026-12-19` from `81bc330` (record below); not accepted or integrated. The holding draft `cf32ba4` stays unchanged and unaccepted |
+| 8 | WP2 coverage PRODUCT_WIDE | **Codex NOT READY; revised plan approved; Phase 0 repair complete December 19, 2026 (Phase 1 pilot awaits approval).** Earlier: candidate for Codex verification (December 19, 2026): `claude/wp2-coverage-completion-2026-12-19` from `81bc330` (record below); not accepted or integrated. The holding draft `cf32ba4` stays unchanged and unaccepted |
 | 9 | WP3 shared corrections (Codex verification) | pending |
 | 10 | WP4 source mappings (V4 gate) | pending |
 | 11 | WP5 alternatives / downstream eligibility (Codex verification) | pending |
@@ -225,4 +225,8 @@ This assignment's commits, on the language-only branch:
   - Discarded: its `field-expectations.json`, which was generated from normalizer output and so only froze unchanged output; its snapshot generator and test; its 204 unapproved PROPOSED_DEFER cells.
 - **Verification:** differential 506 records, 0 changes against the accepted runtime; full gates in CURRENT_PROGRESS.
 
-**Next action:** independent Codex verification of the WP2 candidate, then Alex's acceptance decision. WP3 does not start before that.
+**WP2 Codex review (December 19, 2026):** NOT READY. Codex found five verification-resource blockers: evidence cited that was not the evidence tested, permissive matchers, a known defect labelled RT, displaced holding-branch defects, and corrections without a supported rationale. Alex directed a revised WP2: systemic repair first (Phase 0), then a fresh live authentic corpus (pilot, then full collection), keeping historical evidence as regression only.
+
+**WP2 Phase 0 (December 19, 2026):** the five blockers are repaired at their mechanisms. Record in CURRENT_PROGRESS; report and pilot plan delivered to Alex. Field cells: RT 849, EXP 154, DEF 62, UV 83. Holding defects: 40 of 41 retained, 1 reassessed. Differential 0 changes.
+
+**Next action:** Alex's review of the Phase 0 report and the Phase 1 pilot plan; no fresh collection before approval.

@@ -381,6 +381,42 @@ Source facts established while authoring the product-wide field expectations. Ea
   - Lever 00c2c97b and 1345438c, Ashby 893cd08a, Workable ClickView, Wellfound 5280900 and 4779172, in `tests/fixtures/pages/mode-a-2026-12-19/`;
   - captured unedited with Chromium; the earlier Wellfound fixture jobs are taken down (410) and Ashby 55078a90 returns 404.
 
+## Product-facing field mapping (WP2 Phase 0, December 19, 2026)
+
+The application's Normalized Opportunity section (`apps/web/src/app/opportunities/[id]/page.tsx`) and its consumers, mapped to the normalization contract. The internal 43-field contract and its compatibility fields are unchanged. WP2 verification priority follows this mapping (`fieldPriority` in `tests/support/field-coverage.ts`):
+
+- **P1:** shown and read by triage, eligibility or the evaluator.
+- **P2:** shown, or used for identity, deduplication and the intelligence pages.
+- **P3:** compatibility-only or empty by design.
+
+| Displayed row | Contract fields | Consumers | Priority |
+|---|---|---|---|
+| Lifecycle | (Opportunity.status; not a normalization field) | lifecycle | — |
+| Domain | (configured domain; not a normalization field) | — | — |
+| Title | title | title policy, position-requirements triage, deduplication, evaluator | P1 |
+| Company | companyId (companyName at normalization) | deduplication, company intelligence | P2 |
+| Location | location | triage geography, eligibility | P1 |
+| Salary | salaryMin, salaryMax, currency, compensationBasis, compensationTiers; salaryText when no range | triage salary floor | P1 (salaryText P2) |
+| On-target earnings (as stated; base + variable) | the employer's OTE statement in the salary provenance (employer base and OTE); compensationBasis | display | P1 via compensationBasis |
+| Posting date / Closing date | postingDate, closingDate | dashboard, company and market intelligence | P2 |
+| Work arrangement | remoteStatus, workArrangements (with remote-by-exception provenance) | triage (on-site-only rejects) | P1 |
+| Work authorization | workAuthorizationRequirement, workAuthorizationRegions, visaSponsorship, relocationSupport, employerOfRecordRegions | eligibility relevance, triage | P1 |
+| Location eligibility | residencyRequirement, residencyRegions (P1, triage geography); residencyExclusions (P2, display) | triage geography | P1 / P2 |
+| Seniority (as stated) | seniorityLabel, seniority | position-requirements triage | P1 |
+| Employment type | employmentType | triage | P1 |
+| Time zone | timeZoneRequirements | evaluator hard filters (frozen) | P1 |
+| Posting language / Language requirements | jdLanguage, languageRequirements | language eligibility (accepted; INTERIM cells, regression only) | — |
+| Source URL / Application URL / Requisition ID | canonicalUrl, applicationUrl (with basis note), atsRequisitionId | links, deduplication | P2 |
+| (not shown) | source, sourceType, externalListingId | identity, deduplication | P2 |
+| (not shown) | jobDescription | evaluator input, language detection | P1 |
+| (not shown) | department, atsPlatform, bonus, equity; responsibilities, requirements, benefits, additionalNotes, compensationNotes (empty by design) | compatibility, compensation-arrangement labels, Source Intelligence fallback | P3 |
+
+**Phase 0 source findings:**
+
+- **We Work Remotely "Apply before":** the date is the board's 30-day listing window, not an employer deadline. For the same posting (New Law Business Model), the page's "Apply before Nov 18th, 2026" equals the RSS `expires_at` (18 Nov 2026). Fresh RSS items expire exactly 30 days after `pubDate`, and Dropbox's date is 30 days after its stated posting age. The page path reads it as the closing date. Treating it as a listing expiry, like §51's other expiries, is proposed for Alex's decision; the cell is UV until then.
+- **Ashby page (Mode A):** the job's pay is only in the page's embedded application data, not in its JobPosting data or visible text, which are what the extension reads. Unknown is therefore expected on that path; the API path's multi-tier pay is W2-F1.
+- **Ashby secondaryLocations (V4 evidence for 893cd08a):** the same posting's page lists all five countries as `applicantLocationRequirements`, so this posting's secondary locations are remote-hiring places. S5 stays a WP4 defect, after V4.
+
 ## Isolation and cross-source risk
 - Source differences sit in adapters, the extension site readers and the capture site rules.
 - Shared risk sits in:

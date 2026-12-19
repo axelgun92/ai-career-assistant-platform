@@ -1,0 +1,294 @@
+{
+ "note": "Phase 0 B4: every product-wide DEF field ID of the unaccepted holding branch (cf32ba4) and what became of it. RETAINED_DEF: reproduced by a recorded DEFECT on an authentic specimen (the primary, a class item, or the original specimen kept as a historical regression); REASSESSED: explicitly re-examined with the reason.",
+ "cells": {
+  "greenhouse.API.residencyRequirement": {
+   "holding": "S2/S3: GitLab 8716179002 lists three alternative remote countries; a pay-scope 'residents of the United States only' makes it US_REQUIRED (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "greenhouse.API.residencyRequirement"
+   ]
+  },
+  "greenhouse.API.residencyRegions": {
+   "holding": "S2/S3 (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "greenhouse.API.residencyRegions"
+   ]
+  },
+  "greenhouse.API.compensationBasis": {
+   "holding": "D1: 'The base salary range …' states the basis a sentence away from the range (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "greenhouse.API.compensationBasis"
+   ]
+  },
+  "smartrecruiters.API.workAuthorizationRequirement": {
+   "holding": "S9: 'Indefinite U.S. work authorized individuals only' not read (D3, WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "smartrecruiters.API.workAuthorizationRequirement"
+   ]
+  },
+  "smartrecruiters.API.workAuthorizationRegions": {
+   "holding": "S9 (D3, WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "smartrecruiters.API.workAuthorizationRegions"
+   ]
+  },
+  "smartrecruiters.API.visaSponsorship": {
+   "holding": "S9: 'Future sponsorship for work authorization unavailable' not read (D3, WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "smartrecruiters.API.visaSponsorship"
+   ]
+  },
+  "lever.API.relocationSupport": {
+   "holding": "Relocation offer: 'Relocation assistance' in the benefits list not read (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "lever.API.relocationSupport"
+   ]
+  },
+  "ashby.API.location": {
+   "holding": "S5: secondaryLocations not promoted (WP4, after V4).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "ashby.API.location"
+   ]
+  },
+  "ashby.API.residencyRequirement": {
+   "holding": "S5: 'Remote - Canada' secondary location missing; US_REQUIRED from the primary only (WP4, after V4).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "ashby.API.residencyRequirement",
+    "ashby.API#dfc35159.residencyRequirement"
+   ]
+  },
+  "ashby.API.residencyRegions": {
+   "holding": "S5 (WP4, after V4).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "ashby.API.residencyRegions",
+    "ashby.API#dfc35159.residencyRegions"
+   ]
+  },
+  "workable.API.residencyRequirement": {
+   "holding": "Remote jurisdiction: 'full-time remote role based in the US' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "workable.API.residencyRequirement"
+   ]
+  },
+  "workable.API.residencyRegions": {
+   "holding": "Remote jurisdiction (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "workable.API.residencyRegions"
+   ]
+  },
+  "remote-ok.API.residencyRequirement": {
+   "holding": "S2: 'can be located anywhere in the US or Canada' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "remote-ok.API#harbor.residencyRequirement"
+   ]
+  },
+  "remote-ok.API.residencyRegions": {
+   "holding": "S2 (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "remote-ok.API#harbor.residencyRegions"
+   ]
+  },
+  "himalayas.API.residencyRequirement": {
+   "holding": "S4: 'Estonia, Latvia, Lithuania, Poland, Spain' makes the whole list Unknown (D4, WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "himalayas.API#fyul.residencyRequirement"
+   ]
+  },
+  "himalayas.API.residencyRegions": {
+   "holding": "S4 (D4, WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "himalayas.API#fyul.residencyRegions"
+   ]
+  },
+  "working-nomads.API.remoteStatus": {
+   "holding": "Compound header: 'Remote, U.S.-based, 1099 independent contractor' and 'Remote | Independent Contractor' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "working-nomads.API.remoteStatus"
+   ]
+  },
+  "working-nomads.API.workArrangements": {
+   "holding": "Compound header (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "working-nomads.API.workArrangements"
+   ]
+  },
+  "working-nomads.API.employmentType": {
+   "holding": "N3: '1099 independent contractor' / 'Independent Contractor' statement not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "working-nomads.API.employmentType"
+   ]
+  },
+  "working-nomads.API.residencyRequirement": {
+   "holding": "S2: 'USA, Canada, Ireland or UK only' and 'U.S.-based' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "working-nomads.API.residencyRequirement",
+    "working-nomads.API#marker-video.residencyRequirement"
+   ]
+  },
+  "working-nomads.API.residencyRegions": {
+   "holding": "S2 (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "working-nomads.API.residencyRegions",
+    "working-nomads.API#marker-video.residencyRegions"
+   ]
+  },
+  "we-work-remotely.FEED.location": {
+   "holding": "S6: the RSS region is merged into location ('Anywhere in the World, Maryland') (WP4).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "we-work-remotely.FEED.location"
+   ]
+  },
+  "we-work-remotely.FEED.residencyRequirement": {
+   "holding": "S6: region 'USA Only' never read as hiring eligibility (WP4).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "we-work-remotely.FEED.residencyRequirement"
+   ]
+  },
+  "we-work-remotely.FEED.residencyRegions": {
+   "holding": "S6 (WP4).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "we-work-remotely.FEED.residencyRegions"
+   ]
+  },
+  "we-work-remotely.FEED.salaryMin": {
+   "holding": "N1: 'Compensation: $45–60K' (shared K suffix) not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "we-work-remotely.FEED#growth-minded.salaryMin"
+   ]
+  },
+  "we-work-remotely.FEED.salaryMax": {
+   "holding": "N1 (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "we-work-remotely.FEED#growth-minded.salaryMax"
+   ]
+  },
+  "we-work-remotely.FEED.currency": {
+   "holding": "N1 (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "we-work-remotely.FEED#growth-minded.currency"
+   ]
+  },
+  "workday.PUBLIC.closingDate": {
+   "holding": "N2: 'The application deadline … is the same as the posting end date stated as below: 11/30/2026' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "workday.PUBLIC.closingDate"
+   ]
+  },
+  "workday.PUBLIC.compensationBasis": {
+   "holding": "D1: 'annualized base salary ranges' with location tiers; basis not recorded (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "workday.PUBLIC.compensationBasis"
+   ]
+  },
+  "workday.EXT_A.compensationBasis": {
+   "holding": "D1: ServiceTitan tiers are base salary ('In addition to base salary and variable commission'); basis not recorded (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "workday.EXT_A.compensationBasis"
+   ]
+  },
+  "linkedin.EXT_A.relocationSupport": {
+   "holding": "Relocation offer: TENEX 'option of a company paid relocation package' not read (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "linkedin.EXT_A#linkedin-tenex.relocationSupport"
+   ]
+  },
+  "linkedin.EXT_B.relocationSupport": {
+   "holding": "Relocation offer (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "linkedin.EXT_B#linkedin-tenex.relocationSupport"
+   ]
+  },
+  "linkedin.EXT_B.compensationBasis": {
+   "holding": "D1: Juniper Square 'U.S. base salary range … Canadian base salary range' tiers; basis not recorded (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "linkedin.EXT_B#linkedin-juniper-square.compensationBasis"
+   ]
+  },
+  "manual.MANUAL.relocationSupport": {
+   "holding": "Relocation offer (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "manual.MANUAL#manual-tenex.relocationSupport"
+   ]
+  },
+  "manual.MANUAL.compensationBasis": {
+   "holding": "D1: Juniper Square base tiers (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "manual.MANUAL#manual-juniper-square.compensationBasis"
+   ]
+  },
+  "manual.PASTE.relocationSupport": {
+   "holding": "Relocation offer (WP6).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "manual.PASTE.relocationSupport"
+   ]
+  },
+  "manual.PASTE.compensationBasis": {
+   "holding": "D1: Juniper Square base tiers (WP6).",
+   "outcome": "REASSESSED",
+   "reason": "The holding branch's PASTE specimens were assembled from listing fields, not authentic pastes, so the finding cannot be retained on its specimen. The same D1 mechanism is reproduced on authentic evidence by manual.MANUAL#manual-juniper-square, linkedin.EXT_B#linkedin-juniper-square, workday.PUBLIC and workday.EXT_A; manual.PASTE's authentic specimen (Palantir) states no base wording."
+  },
+  "manual.PASTE.title": {
+   "holding": "N4: the pasted-posting reader shortens the leading line 'Customer Success Manager - Global Trade' to 'Customer Success Manager' and rejects 'Customer Success Manager, Scaled Mid-Market' (title Unknown) (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "manual.PASTE.title"
+   ]
+  },
+  "remote-ok.EXT_A.residencyRequirement": {
+   "holding": "Remote jurisdiction: INNERGY 'This is a U.S.-based remote role … only able to consider candidates residing in certain U.S. states' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "remote-ok.EXT_A.residencyRequirement"
+   ]
+  },
+  "remote-ok.EXT_A.residencyRegions": {
+   "holding": "Remote jurisdiction (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "remote-ok.EXT_A.residencyRegions"
+   ]
+  },
+  "remote-ok.EXT_A.residencyExclusions": {
+   "holding": "INNERGY 'candidates located in California, Colorado, New York, Illinois, Washington … are not eligible' not read (WP3).",
+   "outcome": "RETAINED_DEF",
+   "reproduced_by": [
+    "remote-ok.EXT_A.residencyExclusions"
+   ]
+  }
+ }
+}

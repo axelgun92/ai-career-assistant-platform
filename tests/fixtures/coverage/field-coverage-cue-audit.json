@@ -1,0 +1,1611 @@
+{
+ "note": "WP2 Phase 0 cue audit (Codex WP2 finding 3). Every asserted Unknown whose own specimen mentions the field's subject (tests/support/field-coverage.ts cueSentences, independent of normalizer output) has a reviewed disposition: UNSTATED (the cue is not about this fact for this role), NOT_A_STATEMENT (the cue exists but §51 does not read it as this fact, rule cited), AMBIGUOUS_OR_CONFLICTING (§51 leaves the fact Unknown), BY_APPROVED_DESIGN (an approved mapping or rule makes it Unknown). A cue that showed a stated value would instead change the authored value (correction) and, if the normalizer disagrees, record a deviation.",
+ "cells": {
+  "ashby.API.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'variable compensation' is a candidate preference with no amount; §51 fills bonus only from a variable-pay statement with an amount of at least 10,000",
+   "cues": [
+    "You prefer exclusively commercial account management with variable compensation.",
+    "While there are in-region Product Support Specialists and a Support Manager, you’ll be our founding CSM!\\n\\n - 👥 You may have experience as a recruiter, hiring manager, or interviewer, which helps you quickly connect Ashby’s workflows to re",
+    "- You prefer exclusively commercial account management with variable compensation."
+   ]
+  },
+  "ashby.API.closingDate": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'until you start taking it' is about vacation; no deadline is stated",
+   "cues": [
+    "Expect “Vacation?” in our one-on-one agenda until you start taking it 😅",
+    "Expect “Vacation?” in our one-on-one agenda until you start taking it 😅\\n\\n - Generous paid family leave.\\n\\n - Generous equipment, software, and office furniture budget."
+   ]
+  },
+  "ashby.API.compensationBasis": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no salary is read on this path (multi-tier pay, W2-F1), so no basis",
+   "cues": [
+    "You prefer exclusively commercial account management with variable compensation.",
+    "While there are in-region Product Support Specialists and a Support Manager, you’ll be our founding CSM!\\n\\n - 👥 You may have experience as a recruiter, hiring manager, or interviewer, which helps you quickly connect Ashby’s workflows to re",
+    "- You prefer exclusively commercial account management with variable compensation."
+   ]
+  },
+  "ashby.API.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "five regional Salary tiers in different currencies: pay stated in regional tiers has no single range (§51); '$2m in total ARR' and '$100/month education budget' are business metrics and perks",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "While there are in-region Product Support Specialists and a Support Manager, you’ll be our founding CSM!\\n\\n - 👥 You may have experience as a recruiter, hiring manager, or interviewer, which helps you quickly connect Ashby’s workflows to re",
+    "You shouldn’t feel pressure to purchase stock options if you leave Ashby —do it when you feel financially comfortable.\\n\\n - Unlimited PTO with four weeks is recommended per year."
+   ]
+  },
+  "ashby.API.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "five regional Salary tiers in different currencies: pay stated in regional tiers has no single range (§51); '$2m in total ARR' and '$100/month education budget' are business metrics and perks",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "While there are in-region Product Support Specialists and a Support Manager, you’ll be our founding CSM!\\n\\n - 👥 You may have experience as a recruiter, hiring manager, or interviewer, which helps you quickly connect Ashby’s workflows to re",
+    "You shouldn’t feel pressure to purchase stock options if you leave Ashby —do it when you feel financially comfortable.\\n\\n - Unlimited PTO with four weeks is recommended per year."
+   ]
+  },
+  "ashby.API.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "five regional Salary tiers in different currencies: pay stated in regional tiers has no single range (§51); '$2m in total ARR' and '$100/month education budget' are business metrics and perks",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "While there are in-region Product Support Specialists and a Support Manager, you’ll be our founding CSM!\\n\\n - 👥 You may have experience as a recruiter, hiring manager, or interviewer, which helps you quickly connect Ashby’s workflows to re",
+    "You shouldn’t feel pressure to purchase stock options if you leave Ashby —do it when you feel financially comfortable.\\n\\n - Unlimited PTO with four weeks is recommended per year."
+   ]
+  },
+  "ashby.API.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'senior stakeholders' describes others; the title states no level",
+   "cues": [
+    "You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization.",
+    "\\n\\n - You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization.\\n\\n - You partner closely with Sales, Product, Support, Professional Services, and",
+    "- You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization."
+   ]
+  },
+  "ashby.API.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'senior stakeholders' describes others; the title states no level",
+   "cues": [
+    "You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization.",
+    "\\n\\n - You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization.\\n\\n - You partner closely with Sales, Product, Support, Professional Services, and",
+    "- You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization."
+   ]
+  },
+  "ashby.EXT_A.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "candidate preference, no amount",
+   "cues": [
+    "You prefer exclusively commercial account management with variable compensation."
+   ]
+  },
+  "ashby.EXT_A.closingDate": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "vacation sentence, not a deadline",
+   "cues": [
+    "Expect “Vacation?” in our one-on-one agenda until you start taking it 😅"
+   ]
+  },
+  "ashby.EXT_A.compensationBasis": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no salary is read on this path",
+   "cues": [
+    "You prefer exclusively commercial account management with variable compensation."
+   ]
+  },
+  "ashby.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "the page states pay only in its embedded application data, not in its JobPosting data or visible text, which are what the extension reads (§51 page reader); 'The posted range represents …' refers to that data. Ashby multi-tier pay on the API path is W2-F1",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "We host an annual company-wide gathering, along with individual team meetups each year.",
+    "The posted range represents the typical compensation range for this role."
+   ]
+  },
+  "ashby.EXT_A.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "the page states pay only in its embedded application data, not in its JobPosting data or visible text, which are what the extension reads (§51 page reader); 'The posted range represents …' refers to that data. Ashby multi-tier pay on the API path is W2-F1",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "We host an annual company-wide gathering, along with individual team meetups each year.",
+    "The posted range represents the typical compensation range for this role."
+   ]
+  },
+  "ashby.EXT_A.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "the page states pay only in its embedded application data, not in its JobPosting data or visible text, which are what the extension reads (§51 page reader); 'The posted range represents …' refers to that data. Ashby multi-tier pay on the API path is W2-F1",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "We host an annual company-wide gathering, along with individual team meetups each year.",
+    "The posted range represents the typical compensation range for this role."
+   ]
+  },
+  "ashby.EXT_A.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "the page states pay only in its embedded application data, not in its JobPosting data or visible text, which are what the extension reads (§51 page reader); 'The posted range represents …' refers to that data. Ashby multi-tier pay on the API path is W2-F1",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "We host an annual company-wide gathering, along with individual team meetups each year.",
+    "The posted range represents the typical compensation range for this role."
+   ]
+  },
+  "ashby.EXT_A.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "the page states pay only in its embedded application data, not in its JobPosting data or visible text, which are what the extension reads (§51 page reader); 'The posted range represents …' refers to that data. Ashby multi-tier pay on the API path is W2-F1",
+   "cues": [
+    "You are excited to own a strategic book of customers in APAC and are comfortable managing a book of ~20 strategic customers, exceeding $2m in total ARR.",
+    "You prefer exclusively commercial account management with variable compensation.",
+    "Unlimited PTO with four weeks is recommended per year",
+    "$100/month education budget with more expensive items (like conferences) covered with manager approval.",
+    "We host an annual company-wide gathering, along with individual team meetups each year.",
+    "The posted range represents the typical compensation range for this role."
+   ]
+  },
+  "ashby.EXT_A.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'senior stakeholders' describes others",
+   "cues": [
+    "You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization."
+   ]
+  },
+  "ashby.EXT_A.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'senior stakeholders' describes others",
+   "cues": [
+    "You build trusted, multi-threaded relationships with senior stakeholders and act as a proactive owner of customer health, risk, and value realization."
+   ]
+  },
+  "ashby.EXT_A.timeZoneRequirements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "company-wide description of where staff are ('Americas and EMEA time zones'); no requirement word",
+   "cues": [
+    "We're a team of ~450 people globally, with a majority in the Americas and EMEA time zones.",
+    "We are a remote-first company with most team members in countries in the Americas and EMEA time zones."
+   ]
+  },
+  "greenhouse.API.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Sales roles are also eligible for incentive pay' scopes variable pay to sales roles; this role is not one; no amount",
+   "cues": [
+    "The base salary range does not include any bonuses, equity, or benefits.",
+    "Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary."
+   ]
+  },
+  "greenhouse.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one U.S. range: no tiers",
+   "cues": [
+    "The base salary range for this role’s listed level is currently for residents of the United States only.",
+    "This range is intended to reflect the role's base salary rate in locations throughout the US.",
+    "Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data, and geographic location.",
+    "The base salary range does not include any bonuses, equity, or benefits.",
+    "Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.",
+    "United States Salary Range"
+   ]
+  },
+  "greenhouse.API.employmentType": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'How GitLab Supports Full-Time Employees' is a benefits heading (§51: 'full-time employees' is vague wording)",
+   "cues": [
+    "How GitLab Supports Full-Time Employees"
+   ]
+  },
+  "greenhouse.API.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'guild lead' describes past experience; the title states no level",
+   "cues": [
+    "You've recruited and sustained volunteer contributors before, whether as a guild lead, champion program owner, or community organizer."
+   ]
+  },
+  "greenhouse.API.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'guild lead' describes past experience; the title states no level",
+   "cues": [
+    "You've recruited and sustained volunteer contributors before, whether as a guild lead, champion program owner, or community organizer."
+   ]
+  },
+  "greenhouse.API.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Executive Sponsor' is a business role, not visa sponsorship",
+   "cues": [
+    "You are the person responsible for identifying where AI can fundamentally change how your org operates, partnering with your Executive Sponsor to align on the biggest challenges, and driving measurable outcomes against them.",
+    "aligned with your Executive Sponsor and business priorities."
+   ]
+  },
+  "greenhouse.EXT_A.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "employee referral bonus program is not the role's variable pay",
+   "cues": [
+    "Competitive employee referral bonus program"
+   ]
+  },
+  "greenhouse.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one base range: no tiers",
+   "cues": [
+    "💸 Base Salary Range: $120,000-140,000",
+    "Highly competitive salary and equity grants",
+    "💸 Base Salary Range",
+    ": $120,000-140,000"
+   ]
+  },
+  "greenhouse.EXT_A.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'VP of People' names interviewers",
+   "cues": [
+    "Take a deep dive into the team dynamics, the culture and the real-world technical challenges you will face in this role.\\n\\nStep 4: The Big Picture\\n\\nDiscussions with our VP of People and CCO to ensure our values and long-term goals align ",
+    "Discussions with our VP of People and CCO to ensure our values and long-term goals align with yours."
+   ]
+  },
+  "greenhouse.EXT_A.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'VP of People' names interviewers",
+   "cues": [
+    "Take a deep dive into the team dynamics, the culture and the real-world technical challenges you will face in this role.\\n\\nStep 4: The Big Picture\\n\\nDiscussions with our VP of People and CCO to ensure our values and long-term goals align ",
+    "Discussions with our VP of People and CCO to ensure our values and long-term goals align with yours."
+   ]
+  },
+  "himalayas.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Intern pay ranges: $26–$46 per hour' has no amount of at least 10,000 (§51 compensation rule)",
+   "cues": [
+    "Compensation",
+    "Intern pay ranges: $26–$46 per hour.",
+    "Compensation is based on your academic level, role classification (technical vs.",
+    "We do not tolerate unlawful discrimination in any employment decisions, including recruiting, hiring, compensation, promotion, benefits, discipline, termination, job assignments or training."
+   ]
+  },
+  "himalayas.API.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Intern pay ranges: $26–$46 per hour' has no amount of at least 10,000 (§51 compensation rule)",
+   "cues": [
+    "Compensation",
+    "Intern pay ranges: $26–$46 per hour.",
+    "Compensation is based on your academic level, role classification (technical vs.",
+    "We do not tolerate unlawful discrimination in any employment decisions, including recruiting, hiring, compensation, promotion, benefits, discipline, termination, job assignments or training."
+   ]
+  },
+  "himalayas.API.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Intern pay ranges: $26–$46 per hour' has no amount of at least 10,000 (§51 compensation rule)",
+   "cues": [
+    "Compensation",
+    "Intern pay ranges: $26–$46 per hour.",
+    "Compensation is based on your academic level, role classification (technical vs.",
+    "We do not tolerate unlawful discrimination in any employment decisions, including recruiting, hiring, compensation, promotion, benefits, discipline, termination, job assignments or training."
+   ]
+  },
+  "himalayas.API.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Intern pay ranges: $26–$46 per hour' has no amount of at least 10,000 (§51 compensation rule)",
+   "cues": [
+    "Compensation",
+    "Intern pay ranges: $26–$46 per hour.",
+    "Compensation is based on your academic level, role classification (technical vs.",
+    "We do not tolerate unlawful discrimination in any employment decisions, including recruiting, hiring, compensation, promotion, benefits, discipline, termination, job assignments or training."
+   ]
+  },
+  "himalayas.API.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Intern pay ranges: $26–$46 per hour' has no amount of at least 10,000 (§51 compensation rule)",
+   "cues": [
+    "Compensation",
+    "Intern pay ranges: $26–$46 per hour.",
+    "Compensation is based on your academic level, role classification (technical vs.",
+    "We do not tolerate unlawful discrimination in any employment decisions, including recruiting, hiring, compensation, promotion, benefits, discipline, termination, job assignments or training."
+   ]
+  },
+  "himalayas.API.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "EEO statement listing 'citizenship' as a protected characteristic",
+   "cues": [
+    "We are committed to providing equal employment opportunities to all persons regardless of race, color, ancestry, citizenship, national origin, religion, veteran status, disability, genetic characteristic or information, age, gender, sexual "
+   ]
+  },
+  "himalayas.API.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "EEO statement listing 'citizenship' as a protected characteristic",
+   "cues": [
+    "We are committed to providing equal employment opportunities to all persons regardless of race, color, ancestry, citizenship, national origin, religion, veteran status, disability, genetic characteristic or information, age, gender, sexual "
+   ]
+  },
+  "lever.API.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'may also include … sign-on bonus' is indefinite and has no amount of its own",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.\\n\\n\\nOur benefits aim to promote health and wellbeing across all areas of Palant",
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives."
+   ]
+  },
+  "lever.API.compensationBasis": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'The estimated salary range' names neither base nor OTE; 'Total compensation … may also include' is indefinite",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors."
+   ]
+  },
+  "lever.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range: no tiers",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors.",
+    "Salary",
+    "The estimated salary range for this position is estimated to be $135,000 - $200,000/year."
+   ]
+  },
+  "lever.API.residencyExclusions": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'This estimate excludes …' is about pay components",
+   "cues": [
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.\\n\\n\\nOur benefits aim to promote health and wellbeing across all areas of Palant",
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives."
+   ]
+  },
+  "lever.API.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "'Eligibility and willingness to obtain a US Security clearance' implies but does not state a citizenship or work-authorization requirement; §51 never infers one",
+   "cues": [
+    "Eligibility and willingness to obtain a US Security clearance"
+   ]
+  },
+  "lever.API.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "'Eligibility and willingness to obtain a US Security clearance' implies but does not state a citizenship or work-authorization requirement; §51 never infers one",
+   "cues": [
+    "Eligibility and willingness to obtain a US Security clearance"
+   ]
+  },
+  "lever.EXT_A.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "indefinite sign-on bonus, no amount",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives."
+   ]
+  },
+  "lever.EXT_A.compensationBasis": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "no base/OTE wording",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors."
+   ]
+  },
+  "lever.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range: no tiers",
+   "cues": [
+    "Salary",
+    "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors."
+   ]
+  },
+  "lever.EXT_A.residencyExclusions": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "pay-components sentence",
+   "cues": [
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives."
+   ]
+  },
+  "lever.EXT_A.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "security-clearance eligibility is not a stated authorization or citizenship requirement",
+   "cues": [
+    "Eligibility and willingness to obtain a US Security clearance"
+   ]
+  },
+  "lever.EXT_A.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "security-clearance eligibility is not a stated authorization or citizenship requirement",
+   "cues": [
+    "Eligibility and willingness to obtain a US Security clearance"
+   ]
+  },
+  "linkedin.EXT_A.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Certain roles may be eligible for incentive compensation' is indefinite; the base-only range excludes bonus",
+   "cues": [
+    "Certain roles may be eligible for incentive compensation, equity, and benefits.",
+    "The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.\\n",
+    "The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable."
+   ]
+  },
+  "linkedin.EXT_A.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "LinkedIn criteria 'Seniority level' states 'Not Applicable' (kept as the label); 'lead' verbs describe duties",
+   "cues": [
+    "Forge strong multidisciplinary relationships with Sales, Engineering, and Product Management to lead and coordinate customer relationships for success and revenue opportunities.",
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.",
+    "\\n Seniority level\\n",
+    "Seniority level"
+   ]
+  },
+  "linkedin.EXT_B.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Company-wide bonus program' and 'rewards and incentives' state no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "\\n401K with generous company match \\nAmazing rewards and incentives – we love celebrating each other!",
+    "Competitive base salary + Company-wide bonus program",
+    "Amazing rewards and incentives – we love celebrating each other!"
+   ]
+  },
+  "linkedin.EXT_B.compensationBasis": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary' states no amount, so no salary and no basis",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "linkedin.EXT_B.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary + Company-wide bonus program' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "linkedin.EXT_B.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary + Company-wide bonus program' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "linkedin.EXT_B.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary + Company-wide bonus program' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "linkedin.EXT_B.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary + Company-wide bonus program' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "linkedin.EXT_B.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary + Company-wide bonus program' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "linkedin.EXT_B.seniority": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "'Mid-Senior level' names no single level: kept as the label, level Unknown (§51)",
+   "cues": [
+    "Mid-Senior level"
+   ]
+  },
+  "manual.MANUAL.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "company-wide bonus program, no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "\\n401K with generous company match \\nAmazing rewards and incentives – we love celebrating each other!",
+    "Competitive base salary + Company-wide bonus program",
+    "Amazing rewards and incentives – we love celebrating each other!"
+   ]
+  },
+  "manual.MANUAL.compensationBasis": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "no amount, no salary",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "manual.MANUAL.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "manual.MANUAL.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "manual.MANUAL.employmentType": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Full-time' appears only as the LinkedIn criteria value in the evidence record, which manual entry does not receive (the user typed only title, company and location; the pasted description states no employment type)",
+   "cues": [
+    "Full-time"
+   ]
+  },
+  "manual.MANUAL.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "manual.MANUAL.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "manual.MANUAL.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Competitive base salary' states no amount",
+   "cues": [
+    "without the need for sponsorship now or in the future.\\n\\nWhy you’ll love working at AlertMedia:\\n\\nAt AlertMedia, you won’t just build your career — you’ll be part of something meaningful, surrounded by people who genuinely care about the ",
+    "Competitive base salary + Company-wide bonus program"
+   ]
+  },
+  "manual.MANUAL.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Mid-Senior level' is the LinkedIn criteria value in the evidence record, not part of the manual entry",
+   "cues": [
+    "Mid-Senior level"
+   ]
+  },
+  "manual.MANUAL.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Mid-Senior level' is the LinkedIn criteria value in the evidence record, not part of the manual entry",
+   "cues": [
+    "Mid-Senior level"
+   ]
+  },
+  "manual.PASTE.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "indefinite sign-on bonus, no amount",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives."
+   ]
+  },
+  "manual.PASTE.compensationBasis": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "no base/OTE wording",
+   "cues": [
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors."
+   ]
+  },
+  "manual.PASTE.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range: no tiers",
+   "cues": [
+    "Salary",
+    "The estimated salary range for this position is estimated to be $135,000 - $200,000/year.",
+    "Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives.",
+    "Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors."
+   ]
+  },
+  "manual.PASTE.employmentType": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Washington, D.C.Dev /Full-Time /On-Site' is an unlabelled run-together header line (copy of Lever's category row); §51 reads labelled lines and bounded constructions only. Candidate for the WP3 compound-header class (paste form), not a WP2 defect",
+   "cues": [
+    "Washington, D.C.Dev /Full-Time /On-Site"
+   ]
+  },
+  "manual.PASTE.remoteStatus": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same run-together header; 'If the posting is specified as Onsite …' is conditional; office encouragement is company-wide",
+   "cues": [
+    "Washington, D.C.Dev /Full-Time /On-Site",
+    "In keeping consistent with Palantir’s values and culture, we believe employees are “better together” and in-person work affords the opportunity for more creative outcomes.",
+    "Many teams do offer hybrid options (WFH a day or two a week), allowing our employees to strike the right trade-off for their personal productivity.",
+    "Based on business need, there are a few roles that allow for “Remote” work on an exceptional basis.",
+    "If the posting is specified as Onsite, you are required to work from an office."
+   ]
+  },
+  "manual.PASTE.residencyExclusions": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "pay-components sentence",
+   "cues": [
+    "This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives."
+   ]
+  },
+  "manual.PASTE.workArrangements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same run-together header; 'If the posting is specified as Onsite …' is conditional; office encouragement is company-wide",
+   "cues": [
+    "Washington, D.C.Dev /Full-Time /On-Site",
+    "In keeping consistent with Palantir’s values and culture, we believe employees are “better together” and in-person work affords the opportunity for more creative outcomes.",
+    "Many teams do offer hybrid options (WFH a day or two a week), allowing our employees to strike the right trade-off for their personal productivity.",
+    "Based on business need, there are a few roles that allow for “Remote” work on an exceptional basis.",
+    "If the posting is specified as Onsite, you are required to work from an office."
+   ]
+  },
+  "manual.PASTE.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "security-clearance eligibility is not a stated authorization requirement",
+   "cues": [
+    "Eligibility and willingness to obtain a US Security clearance"
+   ]
+  },
+  "manual.PASTE.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "security-clearance eligibility is not a stated authorization requirement",
+   "cues": [
+    "Eligibility and willingness to obtain a US Security clearance"
+   ]
+  },
+  "remote-ok.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Remote OK's native salary_min/salary_max (140,000–250,000) carry no currency and are kept as source data only (approved mapping, SOURCE_SCHEMA_INVENTORY: currencyless salary excluded, EXP); the text's '$110 - $175' per hour is below the 10,000 amount rule; '$1mm - $2mm of work' is a business metric",
+   "cues": [
+    "Compensation",
+    "If this individual exceeds expectations in their first four months, we'll shape the permanent role together, with scope and compensation that grow as the studios and their revenue do.",
+    "$110 - $175",
+    "Since our founding, we've turned down somewhere between $1mm - $2mm of work that didn't meet our moral standards."
+   ]
+  },
+  "remote-ok.API.currency": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Remote OK's native salary_min/salary_max (140,000–250,000) carry no currency and are kept as source data only (approved mapping, SOURCE_SCHEMA_INVENTORY: currencyless salary excluded, EXP); the text's '$110 - $175' per hour is below the 10,000 amount rule; '$1mm - $2mm of work' is a business metric",
+   "cues": [
+    "Compensation",
+    "If this individual exceeds expectations in their first four months, we'll shape the permanent role together, with scope and compensation that grow as the studios and their revenue do.",
+    "$110 - $175",
+    "Since our founding, we've turned down somewhere between $1mm - $2mm of work that didn't meet our moral standards."
+   ]
+  },
+  "remote-ok.API.employmentType": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "'This is a permanent leadership role' and 'We start with a 4-month fraction trial contract, paid hourly' disagree (§51: candidates that disagree leave the fact Unknown)",
+   "cues": [
+    "This is a permanent leadership role.",
+    "If this individual exceeds expectations in their first four months, we'll shape the permanent role together, with scope and compensation that grow as the studios and their revenue do.",
+    "We start with a 4-month fraction trial contract, paid hourly between",
+    "We believe that thereâs a better balance between the poles of freelancing & full time, and for that reason we work differently to most shops:"
+   ]
+  },
+  "remote-ok.API.remoteStatus": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Remote Friendly: Our company is fluent in remote work' describes the company's working model (§51 company policy)",
+   "cues": [
+    "Remote Friendly:",
+    "Â Our company is fluent in remote work, making our workplace more decentralized, and democratized in the process.",
+    "Companies can search these words to find applicants that read this and see they're human.\",\"location\":\"\",\"salary_min\":140000,\"salary_max\":250000,\"apply_url\":\"https://remoteOK.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137",
+    "remote-head-of-technology-sanctuary-computer-1137537",
+    "https://remoteOK.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137537"
+   ]
+  },
+  "remote-ok.API.residencyExclusions": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'except conceits' is not a place exclusion",
+   "cues": [
+    "Theyâre flexible on anything except conceits that will lower their usually outstanding work quality."
+   ]
+  },
+  "remote-ok.API.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Remote OK's native salary_min/salary_max (140,000–250,000) carry no currency and are kept as source data only (approved mapping, SOURCE_SCHEMA_INVENTORY: currencyless salary excluded, EXP); the text's '$110 - $175' per hour is below the 10,000 amount rule; '$1mm - $2mm of work' is a business metric",
+   "cues": [
+    "Compensation",
+    "If this individual exceeds expectations in their first four months, we'll shape the permanent role together, with scope and compensation that grow as the studios and their revenue do.",
+    "$110 - $175",
+    "Since our founding, we've turned down somewhere between $1mm - $2mm of work that didn't meet our moral standards."
+   ]
+  },
+  "remote-ok.API.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Remote OK's native salary_min/salary_max (140,000–250,000) carry no currency and are kept as source data only (approved mapping, SOURCE_SCHEMA_INVENTORY: currencyless salary excluded, EXP); the text's '$110 - $175' per hour is below the 10,000 amount rule; '$1mm - $2mm of work' is a business metric",
+   "cues": [
+    "Compensation",
+    "If this individual exceeds expectations in their first four months, we'll shape the permanent role together, with scope and compensation that grow as the studios and their revenue do.",
+    "$110 - $175",
+    "Since our founding, we've turned down somewhere between $1mm - $2mm of work that didn't meet our moral standards."
+   ]
+  },
+  "remote-ok.API.salaryText": {
+   "priority": "P2",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Remote OK's native salary_min/salary_max (140,000–250,000) carry no currency and are kept as source data only (approved mapping, SOURCE_SCHEMA_INVENTORY: currencyless salary excluded, EXP); the text's '$110 - $175' per hour is below the 10,000 amount rule; '$1mm - $2mm of work' is a business metric",
+   "cues": [
+    "Compensation",
+    "If this individual exceeds expectations in their first four months, we'll shape the permanent role together, with scope and compensation that grow as the studios and their revenue do.",
+    "$110 - $175",
+    "Since our founding, we've turned down somewhere between $1mm - $2mm of work that didn't meet our moral standards."
+   ]
+  },
+  "remote-ok.API.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Head of Technology' is not in the title vocabulary (§51 title rule); 'senior developers' describes others",
+   "cues": [
+    "Head of Technology",
+    "for the garden3d creative collective, to lead engineering at Sanctuary Computer and garden3d in the era of agentic computer code.",
+    "â°ï¸ The Head of Technology Role",
+    "The garden3d Head of Technology has one mandate: everything we build works, holds up in production, and gets built the smartest way available to us.",
+    "They set what good code review looks like, keep our senior developers sharp on architecture and quality, and make sure that bar holds without slowing the team down.",
+    "The engineers they lead do the best work of their careers here, because the feedback is honest, the recognition is earned, and the craft rubs off"
+   ]
+  },
+  "remote-ok.API.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Head of Technology' is not in the title vocabulary (§51 title rule); 'senior developers' describes others",
+   "cues": [
+    "Head of Technology",
+    "for the garden3d creative collective, to lead engineering at Sanctuary Computer and garden3d in the era of agentic computer code.",
+    "â°ï¸ The Head of Technology Role",
+    "The garden3d Head of Technology has one mandate: everything we build works, holds up in production, and gets built the smartest way available to us.",
+    "They set what good code review looks like, keep our senior developers sharp on architecture and quality, and make sure that bar holds without slowing the team down.",
+    "The engineers they lead do the best work of their careers here, because the feedback is honest, the recognition is earned, and the craft rubs off"
+   ]
+  },
+  "remote-ok.API.timeZoneRequirements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'we already work across timezones and we would happily hire in Europe, Singapore, Chicago, or wherever you are' states no time-zone requirement; as residency it is an employer's openness, not one of §51's residency forms (recorded as an ambiguous outlier, Unknown)",
+   "cues": [
+    "A lot of our people are in New York and there's some gravity here, but we already work across timezones and we would happily hire in Europe, Singapore, Chicago, or wherever you are."
+   ]
+  },
+  "remote-ok.API.workArrangements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Remote Friendly: Our company is fluent in remote work' describes the company's working model (§51 company policy)",
+   "cues": [
+    "Remote Friendly:",
+    "Â Our company is fluent in remote work, making our workplace more decentralized, and democratized in the process.",
+    "Companies can search these words to find applicants that read this and see they're human.\",\"location\":\"\",\"salary_min\":140000,\"salary_max\":250000,\"apply_url\":\"https://remoteOK.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137",
+    "remote-head-of-technology-sanctuary-computer-1137537",
+    "https://remoteOK.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137537"
+   ]
+  },
+  "remote-ok.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Upgrade to Premium to see salary' hides the board's salary text; the structured salary is read (no tiers)",
+   "cues": [
+    "Salary and compensation",
+    "Upgrade to Premium to see salary and compensation for all jobs.",
+    "to see salary and compensation for all jobs."
+   ]
+  },
+  "remote-ok.EXT_A.salaryText": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'Upgrade to Premium to see salary' hides the board's salary text; the structured salary is read (no tiers)",
+   "cues": [
+    "Salary and compensation",
+    "Upgrade to Premium to see salary and compensation for all jobs.",
+    "to see salary and compensation for all jobs."
+   ]
+  },
+  "remote-ok.EXT_A.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'executive sponsors' are customer roles",
+   "cues": [
+    "Develop trusted advisor relationships with executive sponsors, administrators, engineers, and end users."
+   ]
+  },
+  "smartrecruiters.API.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'along with an annual corporate bonus, and a long-term incentive bonus' has no amount of its own (§51: a with/plus clause needs its own amount)",
+   "cues": [
+    "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000, along with an annual corporate bonus, and a long-term incentive bonus designed to reward sustained impact and contribution over time."
+   ]
+  },
+  "smartrecruiters.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range: no tiers",
+   "cues": [
+    "Global Salary Level",
+    "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000, along with an annual corporate bonus, and a long-term incentive bonus designed to reward sustained impact and contribution over time.",
+    "Within the salary range, the individual pay is determined based on several factors, including, but not limited to, work experience and job knowledge, complexity of the role, job location, etc.",
+    "We offer a competitive compensation and a benefits package designed to empower you in every area of your life."
+   ]
+  },
+  "smartrecruiters.EXT_A.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'variable/incentive compensation' has no amount; 'Sales positions generally offer … OTE' is scoped to sales roles; 'Bonus points' is a heading for nice-to-haves",
+   "cues": [
+    "Sales positions generally offer a competitive On Target Earnings (OTE) incentive compensation structure.",
+    "Bonus points",
+    "For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits.",
+    "159,850, plus equity (when applicable), variable/incentive compensation and benefits."
+   ]
+  },
+  "smartrecruiters.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one base range for 'this location': no tiers",
+   "cues": [
+    "Sales positions generally offer a competitive On Target Earnings (OTE) incentive compensation structure.",
+    "Please note that the base pay shown is a guideline, and individual total compensation will vary based on factors such as qualifications, skill level, competencies, and work location.",
+    "Compensation is based on the geographic location in which the role is located and is subject to change based on work location.\\n\\nAdditional Information\\n\\nWork Personas\\nWe approach our distributed world of work with flexibility and trust.",
+    "Compensation is based on the geographic location in which the role is located and is subject to change based on work location.\\n\\nAdditional Information\\n\\nWork Personas\\n\\nWe approach our distributed world of work with flexibility and trus",
+    "For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits.",
+    "Compensation is based on the geographic location in which the role is located and is subject to change based on work location."
+   ]
+  },
+  "smartrecruiters.EXT_A.remoteStatus": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "'Work Persona: Flexible or Remote' offers options: options are kept in workArrangements with remoteStatus Unknown (§51)",
+   "cues": [
+    "Work personas (flexible, remote, or required in office) are categories that are assigned to ServiceNow employees depending on the nature of their work and their assigned work location.",
+    "Work Persona: Flexible or Remote"
+   ]
+  },
+  "smartrecruiters.EXT_A.residencyRegions": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "distance from the nearest office qualifies a work persona; it is a proximity condition for an arrangement, not a residency requirement",
+   "cues": [
+    "To determine eligibility for a work persona, ServiceNow may confirm the distance between your primary residence and the closest ServiceNow office using a third-party service.\\nEqual Opportunity Employer\\nServiceNow is an equal opportunity e",
+    "To determine eligibility for a work persona, ServiceNow may confirm the distance between your primary residence and the closest ServiceNow office using a third-party service.\\nEqual Opportunity Employer\\n\\nServiceNow is an equal opportunity",
+    "To determine eligibility for a work persona, ServiceNow may confirm the distance between your primary residence and the closest ServiceNow office using a third-party service."
+   ]
+  },
+  "smartrecruiters.EXT_A.residencyRequirement": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "distance from the nearest office qualifies a work persona; it is a proximity condition for an arrangement, not a residency requirement",
+   "cues": [
+    "To determine eligibility for a work persona, ServiceNow may confirm the distance between your primary residence and the closest ServiceNow office using a third-party service.\\nEqual Opportunity Employer\\nServiceNow is an equal opportunity e",
+    "To determine eligibility for a work persona, ServiceNow may confirm the distance between your primary residence and the closest ServiceNow office using a third-party service.\\nEqual Opportunity Employer\\n\\nServiceNow is an equal opportunity",
+    "To determine eligibility for a work persona, ServiceNow may confirm the distance between your primary residence and the closest ServiceNow office using a third-party service."
+   ]
+  },
+  "we-work-remotely.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Salary $100,000 or more USD' is a floor: no maximum, no tiers",
+   "cues": [
+    "If you’re ready to push boundaries and challenge yourself, Dropbox is ready for you.\\n\\nApply now\\n\\nAI Auto-Apply\\nDropbox\\n\\nView company\\n\\nJobs posted: 52\\n\\nAbout the job (This job is GeoLocked)\\n\\nPosted on 23 days ago\\n\\nApply before",
+    "Salary $100,000 or more USD"
+   ]
+  },
+  "we-work-remotely.EXT_A.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Salary $100,000 or more USD' is a floor: no maximum, no tiers",
+   "cues": [
+    "If you’re ready to push boundaries and challenge yourself, Dropbox is ready for you.\\n\\nApply now\\n\\nAI Auto-Apply\\nDropbox\\n\\nView company\\n\\nJobs posted: 52\\n\\nAbout the job (This job is GeoLocked)\\n\\nPosted on 23 days ago\\n\\nApply before",
+    "Salary $100,000 or more USD"
+   ]
+  },
+  "we-work-remotely.FEED.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one statement (hourly with its annualized range): no tiers",
+   "cues": [
+    "Compensation & Benefits",
+    "Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
+    "Starting base pay is determined by factors including geographic location, applicable experience, skills, and internal equity."
+   ]
+  },
+  "we-work-remotely.FEED.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "duties text; the title states no level",
+   "cues": [
+    "Recurring issues lead to better instructions, reusable solutions, or system improvements that teammates can access and apply confidently; you identify problems early and help move members from frustration to forward momentum."
+   ]
+  },
+  "we-work-remotely.FEED.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "duties text; the title states no level",
+   "cues": [
+    "Recurring issues lead to better instructions, reusable solutions, or system improvements that teammates can access and apply confidently; you identify problems early and help move members from frustration to forward momentum."
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Salary: Not specified'; 'A competitive compensation package' states no amount",
+   "cues": [
+    "Salary: Not specified",
+    "- A competitive compensation package"
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Salary: Not specified'; 'A competitive compensation package' states no amount",
+   "cues": [
+    "Salary: Not specified",
+    "- A competitive compensation package"
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.residencyRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'based in either our Denver, Minneapolis or Bentonville office' names office locations of an office-based role; an office never sets eligible geography (§51)",
+   "cues": [
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\\\u003c/span>\\\\u003",
+    "This role reports into our Senior Director of Customer Success and is based in either our Denver, Minneapolis or Bentonville",
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\u003c/span>\\u003c/",
+    "This role reports into our Senior Director of Customer Success and is based in either our Denver, Minneapolis or Bentonville office, where we encourage team members to join us in-person at least two days per week."
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.residencyRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'based in either our Denver, Minneapolis or Bentonville office' names office locations of an office-based role; an office never sets eligible geography (§51)",
+   "cues": [
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\\\u003c/span>\\\\u003",
+    "This role reports into our Senior Director of Customer Success and is based in either our Denver, Minneapolis or Bentonville",
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\u003c/span>\\u003c/",
+    "This role reports into our Senior Director of Customer Success and is based in either our Denver, Minneapolis or Bentonville office, where we encourage team members to join us in-person at least two days per week."
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Salary: Not specified'; 'A competitive compensation package' states no amount",
+   "cues": [
+    "Salary: Not specified",
+    "- A competitive compensation package"
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Salary: Not specified'; 'A competitive compensation package' states no amount",
+   "cues": [
+    "Salary: Not specified",
+    "- A competitive compensation package"
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.salaryText": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'Salary: Not specified'; 'A competitive compensation package' states no amount",
+   "cues": [
+    "Salary: Not specified",
+    "- A competitive compensation package"
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Senior Director' is the manager; 'Lead your agency patch' is a duty; 'Sales Director' is a staff profile",
+   "cues": [
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\\\u003c/span>\\\\u003",
+    "You’ll be their go-to resource, advocate, and trusted partner\\\\u003c/li>\\\\u003cli>\\\\u003cb>Own campaign execution\\\\u003c/b> – Manage the full lifecycle of a campaign—from setup and activation to performance reporting and post-campaign analy",
+    "This role reports into our Senior Director of Customer Success and is based in either our Denver, Minneapolis or Bentonville",
+    "Lead your agency patch",
+    "Meet Amandine, Sales Director",
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\u003c/span>\\u003c/"
+   ]
+  },
+  "welcome-to-the-jungle.EXT_A.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Senior Director' is the manager; 'Lead your agency patch' is a duty; 'Sales Director' is a staff profile",
+   "cues": [
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\\\u003c/span>\\\\u003",
+    "You’ll be their go-to resource, advocate, and trusted partner\\\\u003c/li>\\\\u003cli>\\\\u003cb>Own campaign execution\\\\u003c/b> – Manage the full lifecycle of a campaign—from setup and activation to performance reporting and post-campaign analy",
+    "This role reports into our Senior Director of Customer Success and is based in either our Denver, Minneapolis or Bentonville",
+    "Lead your agency patch",
+    "Meet Amandine, Sales Director",
+    "From launch prep to performance optimization, you’ll be a trusted partner to both internal teams and external stakeholders—making sure everything runs smoothly, insights are shared, and our clients stay happy and engaged.\\u003c/span>\\u003c/"
+   ]
+  },
+  "wellfound.EMBEDDED.closingDate": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'deadline-driven environment' is not a deadline",
+   "cues": [
+    "* Comfortable working across multiple departments in a deadline-driven environment"
+   ]
+  },
+  "wellfound.EMBEDDED.compensationTiers": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Wellfound's compensation text states no pay period: its amounts don't count as a salary range (§51); kept as salary text",
+   "cues": [
+    "Don’t hesitate to apply and talk to us :)*\",\"jobType\":\"full-time\",\"liveStartAt\":1790170092,\"locationNames\":[\"Bengaluru\",\"Bengaluru\"],\"primaryRoleTitle\":\"Customer Success Manager\",\"remote\":false,\"remoteConfig\":{\"__typename\":\"JobListingRemote",
+    "* Best compensation options in the industry",
+    "₹30,000 – ₹50,000"
+   ]
+  },
+  "wellfound.EMBEDDED.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Wellfound's compensation text states no pay period: its amounts don't count as a salary range (§51); kept as salary text",
+   "cues": [
+    "Don’t hesitate to apply and talk to us :)*\",\"jobType\":\"full-time\",\"liveStartAt\":1790170092,\"locationNames\":[\"Bengaluru\",\"Bengaluru\"],\"primaryRoleTitle\":\"Customer Success Manager\",\"remote\":false,\"remoteConfig\":{\"__typename\":\"JobListingRemote",
+    "* Best compensation options in the industry",
+    "₹30,000 – ₹50,000"
+   ]
+  },
+  "wellfound.EMBEDDED.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "Wellfound's compensation text states no pay period: its amounts don't count as a salary range (§51); kept as salary text",
+   "cues": [
+    "Don’t hesitate to apply and talk to us :)*\",\"jobType\":\"full-time\",\"liveStartAt\":1790170092,\"locationNames\":[\"Bengaluru\",\"Bengaluru\"],\"primaryRoleTitle\":\"Customer Success Manager\",\"remote\":false,\"remoteConfig\":{\"__typename\":\"JobListingRemote",
+    "* Best compensation options in the industry",
+    "₹30,000 – ₹50,000"
+   ]
+  },
+  "wellfound.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$20-$23 per hour' is below the 10,000 amount rule; '$60k – $70k', '$94k – $128k' etc. belong to other jobs listed on the page",
+   "cues": [
+    "Compensation for the Customer Success Specialist:",
+    "$20-$23 per hour",
+    "In office · Morrisville · $60k – $70k",
+    "In office · McLean · $50k – $70k",
+    "In office · Morrisville · $120k – $135k",
+    "$94k – $128k"
+   ]
+  },
+  "wellfound.EXT_A.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$20-$23 per hour' is below the 10,000 amount rule; '$60k – $70k', '$94k – $128k' etc. belong to other jobs listed on the page",
+   "cues": [
+    "Compensation for the Customer Success Specialist:",
+    "$20-$23 per hour",
+    "In office · Morrisville · $60k – $70k",
+    "In office · McLean · $50k – $70k",
+    "In office · Morrisville · $120k – $135k",
+    "$94k – $128k"
+   ]
+  },
+  "wellfound.EXT_A.relocationSupport": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Relocation Allowed' accepts relocating candidates; it offers no relocation support",
+   "cues": [
+    "Relocation"
+   ]
+  },
+  "wellfound.EXT_A.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$20-$23 per hour' is below the 10,000 amount rule; '$60k – $70k', '$94k – $128k' etc. belong to other jobs listed on the page",
+   "cues": [
+    "Compensation for the Customer Success Specialist:",
+    "$20-$23 per hour",
+    "In office · Morrisville · $60k – $70k",
+    "In office · McLean · $50k – $70k",
+    "In office · Morrisville · $120k – $135k",
+    "$94k – $128k"
+   ]
+  },
+  "wellfound.EXT_A.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$20-$23 per hour' is below the 10,000 amount rule; '$60k – $70k', '$94k – $128k' etc. belong to other jobs listed on the page",
+   "cues": [
+    "Compensation for the Customer Success Specialist:",
+    "$20-$23 per hour",
+    "In office · Morrisville · $60k – $70k",
+    "In office · McLean · $50k – $70k",
+    "In office · Morrisville · $120k – $135k",
+    "$94k – $128k"
+   ]
+  },
+  "wellfound.EXT_A.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$20-$23 per hour' is below the 10,000 amount rule; '$60k – $70k', '$94k – $128k' etc. belong to other jobs listed on the page",
+   "cues": [
+    "Compensation for the Customer Success Specialist:",
+    "$20-$23 per hour",
+    "In office · Morrisville · $60k – $70k",
+    "In office · McLean · $50k – $70k",
+    "In office · Morrisville · $120k – $135k",
+    "$94k – $128k"
+   ]
+  },
+  "wellfound.EXT_A.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Junior …' and 'Senior …' are other jobs listed on the page",
+   "cues": [
+    "Junior Systems Engineer",
+    "Junior Systems Analyst/Engineer",
+    "Senior Sales Training & Digital Learning Specialist",
+    "/jobs/5375002-junior-systems-engineer",
+    "/jobs/5372944-junior-systems-analyst-engineer",
+    "/jobs/5194300-senior-sales-training-digital-learning-specialist"
+   ]
+  },
+  "wellfound.EXT_A.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Junior …' and 'Senior …' are other jobs listed on the page",
+   "cues": [
+    "Junior Systems Engineer",
+    "Junior Systems Analyst/Engineer",
+    "Senior Sales Training & Digital Learning Specialist",
+    "/jobs/5375002-junior-systems-engineer",
+    "/jobs/5372944-junior-systems-analyst-engineer",
+    "/jobs/5194300-senior-sales-training-digital-learning-specialist"
+   ]
+  },
+  "workable.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.API.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.API.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.API.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.API.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.API.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "seniority EXECUTIVE comes from the title 'VP of …'; no separate stated label",
+   "cues": [
+    "Lead ClickView's growth across the US market, shaping the next phase of expansion for a leading educational technology platform",
+    "Build and lead a high-performing Sales and Customer Success team while remaining hands-on with key opportunities, coaching, and commercial execution",
+    "The VP of Sales and Customer Success is responsible for leading the execution of ClickView's growth strategy in the United States, driving new business growth while building a disciplined, high-performing Sales and Customer Success function",
+    "As the senior sales leader on the ground, you'll combine strategic leadership with hands-on execution, coaching and developing the team, driving accountability, and personally leading key customer relationships and commercial opportunities ",
+    "Lead, coach, and hold accountable a high-performing US sales team to identify, qualify, and close new business opportunities.",
+    "Collaborate with Marketing to ensure lead generation efforts translate into qualified pipeline, sharing market feedback and conversion data to help shape campaign strategy"
+   ]
+  },
+  "workable.EXT_A.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "Paid leave - 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "100 days working from anywhere - work remotely from a different location for up to 100 calendar days per year 🌎",
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.EXT_A.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "Paid leave - 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "100 days working from anywhere - work remotely from a different location for up to 100 calendar days per year 🌎",
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.EXT_A.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "Paid leave - 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "100 days working from anywhere - work remotely from a different location for up to 100 calendar days per year 🌎",
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.EXT_A.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "Paid leave - 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "100 days working from anywhere - work remotely from a different location for up to 100 calendar days per year 🌎",
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.EXT_A.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "leave and remote-days benefits; no pay statement",
+   "cues": [
+    "Paid leave - 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "100 days working from anywhere - work remotely from a different location for up to 100 calendar days per year 🌎",
+    "- 20 days paid annual leave, paid sick leave and extra paid Wellbeing and Volunteering leave 🚴",
+    "- work remotely from a different location for up to 100 calendar days per year 🌎"
+   ]
+  },
+  "workable.EXT_A.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "level from the title; no stated label",
+   "cues": [
+    "VP of Sales and Customer Success | ClickView | Jobs by Workable",
+    "Lead ClickView's growth across the US market, shaping the next phase of expansion for a leading educational technology platform",
+    "Build and lead a high-performing Sales and Customer Success team while remaining hands-on with key opportunities, coaching, and commercial execution",
+    "The VP of Sales and Customer Success is responsible for leading the execution of ClickView's growth strategy in the United States, driving new business growth while building a disciplined, high-performing Sales and Customer Success function",
+    "As the senior sales leader on the ground, you'll combine strategic leadership with hands-on execution, coaching and developing the team, driving accountability, and personally leading key customer relationships and commercial opportunities ",
+    "Lead, coach, and hold accountable a high-performing US sales team to identify, qualify, and close new business opportunities."
+   ]
+  },
+  "workday.EXT_A.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'eligible for a variable commission plan' states no amount of at least 10,000 (§51 compensation rule applies to variable-pay statements); 'Bonusly' is a recognition tool",
+   "cues": [
+    "Great work is rewarded through Bonusly, peer-nominated awards, and more.",
+    "This role is also eligible for a variable commission plan.",
+    "In addition to base salary and variable commission, our total compensation package includes equity, and a holistic suite of benefits.",
+    "Great work is rewarded through Bonusly, peer-nominated awards, and more.\\nHolistic health and wellness benefits:\\nCompany-paid medical, dental, and vision (with 100% employer paid options and 90% coverage for dependents), FSA and HSA, 401k ",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is\\n\\nZone\\n1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA\\n\\nZone\\n2: $71,800 USD - $107,800 USD Applicable for:",
+    "role is also eligible for a variable commission plan."
+   ]
+  },
+  "workday.EXT_A.residencyRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'For candidates in the United States, the good faith salary ranges …' scopes pay; 'candidates residing outside the United States' are expressly contemplated: no residency requirement",
+   "cues": [
+    "For candidates in the United States, the good faith salary ranges estimate for this role is Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All oth",
+    "International Compensation for candidates residing outside the United States will vary by location and will be discussed during the hiring process.",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is\\n\\nZone\\n1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA\\n\\nZone\\n2: $71,800 USD - $107,800 USD Applicable for:",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is",
+    "Compensation for candidates residing outside the United States will vary by location and will be discussed during the hiring process."
+   ]
+  },
+  "workday.EXT_A.residencyRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'For candidates in the United States, the good faith salary ranges …' scopes pay; 'candidates residing outside the United States' are expressly contemplated: no residency requirement",
+   "cues": [
+    "For candidates in the United States, the good faith salary ranges estimate for this role is Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All oth",
+    "International Compensation for candidates residing outside the United States will vary by location and will be discussed during the hiring process.",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is\\n\\nZone\\n1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA\\n\\nZone\\n2: $71,800 USD - $107,800 USD Applicable for:",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is",
+    "Compensation for candidates residing outside the United States will vary by location and will be discussed during the hiring process."
+   ]
+  },
+  "workday.EXT_A.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "two zone-labelled ranges: pay stated in regional tiers has no single range (§51); '$20k in fertility services' is a benefit",
+   "cues": [
+    "Support for Titans at all stages of life: Parental leave and support, up to $20k in fertility services (i.e.",
+    "ServiceTitan is committed to fair and equitable compensation for all of our employees.",
+    "We thoughtfully consider a wide range of factors when determining individual compensation, which may change over time.",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All oth",
+    "International Compensation for candidates residing outside the United States will vary by location and will be discussed during the hiring process.",
+    "Actual compensation within a range is determined by factors including relevant experience, skill set, qualifications, and performance."
+   ]
+  },
+  "workday.EXT_A.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "two zone-labelled ranges: pay stated in regional tiers has no single range (§51); '$20k in fertility services' is a benefit",
+   "cues": [
+    "Support for Titans at all stages of life: Parental leave and support, up to $20k in fertility services (i.e.",
+    "ServiceTitan is committed to fair and equitable compensation for all of our employees.",
+    "We thoughtfully consider a wide range of factors when determining individual compensation, which may change over time.",
+    "For candidates in the United States, the good faith salary ranges estimate for this role is Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All oth",
+    "International Compensation for candidates residing outside the United States will vary by location and will be discussed during the hiring process.",
+    "Actual compensation within a range is determined by factors including relevant experience, skill set, qualifications, and performance."
+   ]
+  },
+  "workday.EXT_A.seniority": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'senior-level relationships' and 'lead' describe duties",
+   "cues": [
+    "Highly skilled in written and verbal communication Proven ability to multi-task and manage multiple projects at a time with strong attention to detail Self-starter that thrives in an entrepreneurial, fast-paced environment with the demonstr",
+    "Relationship Management: commit to exceeding customer expectations, maintain long-term, senior-level relationships with your account’s POCs, take ownership of challenging customer situations, manage them effectively, and see them through to",
+    "Self-starter that thrives in an entrepreneurial, fast-paced environment with the demonstrated capacity to lead, motivate and work well with others"
+   ]
+  },
+  "workday.EXT_A.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'senior-level relationships' and 'lead' describe duties",
+   "cues": [
+    "Highly skilled in written and verbal communication Proven ability to multi-task and manage multiple projects at a time with strong attention to detail Self-starter that thrives in an entrepreneurial, fast-paced environment with the demonstr",
+    "Relationship Management: commit to exceeding customer expectations, maintain long-term, senior-level relationships with your account’s POCs, take ownership of challenging customer situations, manage them effectively, and see them through to",
+    "Self-starter that thrives in an entrepreneurial, fast-paced environment with the demonstrated capacity to lead, motivate and work well with others"
+   ]
+  },
+  "workday.PUBLIC.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'may be eligible for the Workday Bonus Plan' is indefinite with no amount",
+   "cues": [
+    "As a part of the total compensation package, this role may be eligible for the Workday Bonus Plan or a role-specific commission/bonus, as well as annual refresh stock grants."
+   ]
+  },
+  "workday.PUBLIC.remoteStatus": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "Workday's company-wide Flex Work model (§51 company policy); 'remote \"home office\" roles' describes other roles",
+   "cues": [
+    "With Flex Work, we’re combining the best of both worlds: in-person time and remote.",
+    "We know that flexibility can take shape in many ways, so rather than a number of required days in-office each week, we simply",
+    "spend at least half (50%) of our time each quarter in the office or in the field",
+    "Those in our remote \"home office\" roles also have the opportunity to come together in our offices for important moments that matter.",
+    "/job/USA-Remote/Principal-Managing-Partner---Education---Government_JR-0108986-1"
+   ]
+  },
+  "workday.PUBLIC.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "three location-labelled ranges: regional tiers, no single range (§51)",
+   "cues": [
+    "The annualized base salary ranges for the primary location and any additional locations are listed below.",
+    "As a part of the total compensation package, this role may be eligible for the Workday Bonus Plan or a role-specific commission/bonus, as well as annual refresh stock grants.",
+    "Each candidate’s compensation offer will be based on multiple factors including, but not limited to, geography, experience, skills, job duties, and business need, among other things.",
+    "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD",
+    "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD based on min and max pay range for that role if performed in CO."
+   ]
+  },
+  "workday.PUBLIC.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "three location-labelled ranges: regional tiers, no single range (§51)",
+   "cues": [
+    "The annualized base salary ranges for the primary location and any additional locations are listed below.",
+    "As a part of the total compensation package, this role may be eligible for the Workday Bonus Plan or a role-specific commission/bonus, as well as annual refresh stock grants.",
+    "Each candidate’s compensation offer will be based on multiple factors including, but not limited to, geography, experience, skills, job duties, and business need, among other things.",
+    "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD",
+    "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD based on min and max pay range for that role if performed in CO."
+   ]
+  },
+  "workday.PUBLIC.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "level DIRECTOR from the title; no separate stated label; other titles are similar jobs on the page",
+   "cues": [
+    "Revenue Operations Director for the Customer Success & Solutions COE",
+    "/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
+    "As Revenue Operations Director for the Customer Success & Solutions COE, you will serve as the strategic operating partner for the COE which supports Customer Success, Value Management, Solution Consulting, and Enterprise Architecture.",
+    "It reports directly to the Senior Director of Revenue Operations, AI & Function Operations.",
+    "Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
+    "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682"
+   ]
+  },
+  "workday.PUBLIC.workArrangements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "Workday's company-wide Flex Work model (§51 company policy); 'remote \"home office\" roles' describes other roles",
+   "cues": [
+    "With Flex Work, we’re combining the best of both worlds: in-person time and remote.",
+    "We know that flexibility can take shape in many ways, so rather than a number of required days in-office each week, we simply",
+    "spend at least half (50%) of our time each quarter in the office or in the field",
+    "Those in our remote \"home office\" roles also have the opportunity to come together in our offices for important moments that matter.",
+    "/job/USA-Remote/Principal-Managing-Partner---Education---Government_JR-0108986-1"
+   ]
+  },
+  "working-nomads.API.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$300 certification bonus' and '+$50 bonus' are below the 10,000 amount rule that §51 applies to compensation statements, including variable pay; 'plus performance incentives' has no amount",
+   "cues": [
+    "Set your own hours, take inbound banking card calls from home, and earn up to $350 in certification bonuses.",
+    "$15.00–$17.00 per hour, plus performance incentives",
+    "$300 certification bonus once you complete 200 productive hours",
+    "+$50 bonus if you certify within 6 weeks"
+   ]
+  },
+  "working-nomads.API.compensationTiers": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$15.00–$17.00 per hour' is below the 10,000 amount rule; '$299, paid to third-party providers' is a cost to the contractor",
+   "cues": [
+    "Set your own hours, take inbound banking card calls from home, and earn up to $350 in certification bonuses.",
+    "$15.00–$17.00 per hour, plus performance incentives",
+    "$300 certification bonus once you complete 200 productive hours",
+    "+$50 bonus if you certify within 6 weeks",
+    "Total: $299, paid to third-party providers."
+   ]
+  },
+  "working-nomads.API.currency": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$15.00–$17.00 per hour' is below the 10,000 amount rule; '$299, paid to third-party providers' is a cost to the contractor",
+   "cues": [
+    "Set your own hours, take inbound banking card calls from home, and earn up to $350 in certification bonuses.",
+    "$15.00–$17.00 per hour, plus performance incentives",
+    "$300 certification bonus once you complete 200 productive hours",
+    "+$50 bonus if you certify within 6 weeks",
+    "Total: $299, paid to third-party providers."
+   ]
+  },
+  "working-nomads.API.salaryMax": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$15.00–$17.00 per hour' is below the 10,000 amount rule; '$299, paid to third-party providers' is a cost to the contractor",
+   "cues": [
+    "Set your own hours, take inbound banking card calls from home, and earn up to $350 in certification bonuses.",
+    "$15.00–$17.00 per hour, plus performance incentives",
+    "$300 certification bonus once you complete 200 productive hours",
+    "+$50 bonus if you certify within 6 weeks",
+    "Total: $299, paid to third-party providers."
+   ]
+  },
+  "working-nomads.API.salaryMin": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$15.00–$17.00 per hour' is below the 10,000 amount rule; '$299, paid to third-party providers' is a cost to the contractor",
+   "cues": [
+    "Set your own hours, take inbound banking card calls from home, and earn up to $350 in certification bonuses.",
+    "$15.00–$17.00 per hour, plus performance incentives",
+    "$300 certification bonus once you complete 200 productive hours",
+    "+$50 bonus if you certify within 6 weeks",
+    "Total: $299, paid to third-party providers."
+   ]
+  },
+  "working-nomads.API.salaryText": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'$15.00–$17.00 per hour' is below the 10,000 amount rule; '$299, paid to third-party providers' is a cost to the contractor",
+   "cues": [
+    "Set your own hours, take inbound banking card calls from home, and earn up to $350 in certification bonuses.",
+    "$15.00–$17.00 per hour, plus performance incentives",
+    "$300 certification bonus once you complete 200 productive hours",
+    "+$50 bonus if you certify within 6 weeks",
+    "Total: $299, paid to third-party providers."
+   ]
+  },
+  "working-nomads.API.timeZoneRequirements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'20,000+ hours of work available' is not a time zone",
+   "cues": [
+    "The contract has a pool of 20,000+ hours of work available every month."
+   ]
+  }
+ }
+}
