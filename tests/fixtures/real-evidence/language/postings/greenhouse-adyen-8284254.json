@@ -1,0 +1,77 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "adyen",
+ "employer": "Adyen",
+ "title": "Enterprise Account Manager",
+ "sourceUrl": "https://job-boards.greenhouse.io/adyen/jobs/8284254",
+ "sourceJobId": "8284254",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/adyen/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": null,
+ "languageWording": [
+  "- Full proficiency in Japanese and Business proficiency in English"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "ja",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+ja": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/adyen/jobs/8284254",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3583080,
+  "location": {
+   "name": "Tokyo"
+  },
+  "metadata": null,
+  "id": 8284254,
+  "updated_at": "2026-12-17T07:42:45-05:00",
+  "requisition_id": "JR_5638",
+  "title": "Enterprise Account Manager",
+  "company_name": "Adyen",
+  "first_published": "2026-11-30T02:26:34-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;strong&gt;This is Adyen&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Adyen provides payments, data, and financial products in a single solution for customers like Meta, Uber, H&amp;amp;M, and Microsoft - making us the financial technology platform of choice. At Adyen, everything we do is engineered for ambition.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;For our teams, we create an environment with opportunities for our people to succeed, backed by the culture and support to ensure they are enabled to truly own their careers. We are motivated individuals who tackle unique technical challenges at scale and solve them as a team. Together, we deliver innovative and ethical solutions that help businesses achieve their ambitions faster.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Account Manager&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As an Account Manager at Adyen, you will manage our largest enterprise merchants by building strong relationships with key merchant contacts. The ideal candidate is a born networker who thrives in a fast-paced, diverse and entrepreneurial environment. You&#39;ll be managing relationships with international merchants across multiple industries and channels, so life is never dull! You will understand the unique needs of a merchant and provide them with payments expertise and guidance to help them grow.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What you’ll do:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Own and grow a portfolio of enterprise merchants, meeting our team’s strategic and financial goals&lt;/li&gt;\n&lt;li&gt;Build strong merchant relationships and navigate their organizations to align the right external and internal stakeholders&lt;/li&gt;\n&lt;li&gt;Provide strategic and consultative advice to help influence and fulfill the global payments strategy of enterprise companies&lt;/li&gt;\n&lt;li&gt;Collaborate cross-functionally to communicate merchant needs and feedback, impacting Adyen’s product innovation and development, and delivering merchant projects&lt;/li&gt;\n&lt;li&gt;Serve as a thought leader and extensive source of knowledge for your colleagues in the account management team and other company departments&lt;/li&gt;\n&lt;li&gt;Proactively foster a positive working environment for our business and maintain good relationships with external and internal stakeholders&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Who you are:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You&#39;re a high-energy, dynamic, hands-on self-starter with a proven commercial edge and entrepreneurial drive&lt;/li&gt;\n&lt;li&gt;Enjoy engaging others, working collaboratively, and developing strong working relationships at all levels of management&lt;/li&gt;\n&lt;li&gt;Passionate about leading strategic payments conversations, presenting business reviews, and coordinating high level technical discussions&lt;/li&gt;\n&lt;li&gt;Highly skilled in leveraging your business acumen and analytical abilities to strategically assess and help reach client goals&lt;/li&gt;\n&lt;li&gt;Excited to prioritize and manage multiple projects across different departments, while motivating and collaborating with others to achieve results&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Minimum Qualifications:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Full proficiency in Japanese and Business proficiency in English&lt;/li&gt;\n&lt;li&gt;5+ years experience in account management or sales ideally within Payments, e-commerce, SaaS, or Retail&lt;/li&gt;\n&lt;li&gt;Domestic and international travel required&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Ready to meet us?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;If you are excited about this role, apply by clicking the below link. We can’t wait to meet you. You can also check out a little but more about our Japan office and team &lt;a href=&quot;https://careers.adyen.com/locations/tokyo&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Our Diversity, Equity and Inclusion commitments&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Our unique approach is a product of our diverse perspectives. This diversity of backgrounds and cultures is essential in helping us maintain our momentum. Our business and technical challenges are unique, and we need as many different voices as possible to join us in solving them - voices like yours. No matter who you are or where you’re from, we welcome you to be your true self at Adyen.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Studies show that women and members of underrepresented communities apply for jobs only if they meet 100% of the qualifications. Does this sound like you? If so, Adyen encourages you to reconsider and apply. We look forward to your application!&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What’s next?&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Ensuring a smooth and enjoyable candidate experience is critical for us. We aim to get back to you regarding your application within 5 business days. Our interview process tends to take about 4 weeks to complete, but may fluctuate depending on the role. &lt;/span&gt;&lt;a href=&quot;https://careers.adyen.com/how-we-hire&quot;&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Learn more about our hiring process here&lt;/span&gt;&lt;/a&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;. Don’t be afraid to let us know if you need more flexibility.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;This role is based out of our Tokyo office. We are an office-first company and value in-person collaboration; we do not offer remote-only roles.&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 8348,
+    "name": "Account Management",
+    "child_ids": [],
+    "parent_id": 78317
+   }
+  ],
+  "offices": [
+   {
+    "id": 60802,
+    "name": "Tokyo",
+    "location": "Tokyo",
+    "child_ids": [],
+    "parent_id": 82306
+   }
+  ],
+  "ai_disclaimer": "<p>We use Greenhouse’s AI-powered Talent Matching tool to compare your application against our job requirements.</p>",
+  "include_ai_disclaimer": true,
+  "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8284254/ai_opt_out"
+ }
+}

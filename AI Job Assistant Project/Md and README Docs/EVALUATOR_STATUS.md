@@ -1,8 +1,21 @@
 # AI Job Assistant — Evaluator Status
 
 **Domain:** Customer Success  
-**Status:** Final optimization and verification  
-**Last updated:** October 5, 2026
+**Status:** Evaluator accepted and frozen; final product integration testing is underway, including the separate source-specific normalization investigation; its final acceptance is pending.
+
+**Last updated:** December 5, 2026
+**Current:** §22 is authoritative for the accepted implementation. Earlier dated entries are historical.
+**Addendum:** §19 (October 15, 2026) records the October 10–15 evaluator state: routing lock, GPT-6 Luna outcomes, and branch-specific work. §1–18 are preserved as written for October 5, 2026.
+**Addendum:** §20 (October 16, 2026) records the evaluator-branch semantic-contract history of October 10–13. It also covers current versus superseded contracts, residual risks and outstanding verification.
+**Playbook:** the §20 rules are in Semantic Evaluation Playbook v1.3 §14 (October 16, 2026).
+**Current-state addendum (November 2, 2026):** final evaluator/product integration is complete on `integration/final-evaluator-product` at `45d5fff`. That commit is the preserved pre-triage baseline. The later pre-evaluator triage enhancement (`5ac3c9d`) is deterministic product admission logic before the evaluator; it changes no evaluator route, prompt, stage schema, input-release contract, Ghost Job Risk behavior or Final Recommendation. Final paid/live acceptance and current-contract cost measurement still require separate explicit authorization.
+**Current-state addendum (November 30, 2026):** §21 records the final evaluator corrections (C1–C5) and policy v5 (GPT-6.1 Terra for JD Reconstruction and Resume Match), verified offline; integrated live acceptance is outstanding.
+**Current-state addendum (December 1, 2026):** after the November 30 live acceptance round, Organizational Maturity moved to prompt v8 (impact evidence contained in its assessment; evaluation 17f1f97b), a pre-send spending ceiling and a text-free rejected-output diagnostic were added, and the worker diagnostics were corrected. Routing, policy v5 and every other prompt and schema are unchanged. Verified offline (uncommitted); see CURRENT_PROGRESS.
+**Current status (October 16, 2026):**
+
+- Routing is locked and the semantic contracts were repaired on `codex/evaluator-live-diagnostic`; neither is merged.
+- Final paid acceptance, current-contract cost measurement and the evaluator freeze are deferred to the final evaluator/product integration.
+- October 25, 2026: Codex completed the Milestone 4 compensation-basis correction (`cs-hard-filters-v3`, `cs-salary-policy-v3-ecb-2026-10-14`), uncommitted on the same branch; see §19, "Milestone 4 compensation-basis correction".
 
 ## Purpose
 
@@ -669,3 +682,302 @@ Evaluation:
 `437dcca0-f299-4066-b8d3-fe949c124ce3`
 
 This remains the live semantic-quality control while final model benchmarking is completed.
+
+---
+
+## 19. Status Addendum — October 10–15, 2026
+
+This addendum records evaluator work after §1–18 (October 5, 2026). Earlier sections are preserved as written. In particular, the §3 and §5 routing and the §13 cost state describe the evaluator at that time, and the GPT-6 Luna routes below did not exist then.
+
+### Model benchmarking and routing lock
+
+Following the §17 sequence, step 1 (stage-by-stage GPT model benchmarking):
+
+- **Job Evaluation:** GPT-6 Luna was **rejected**. The isolated benchmark changed Strategic Bridge Value from `HIGH` to `MODERATE` and omitted established process-development evidence. This is a classification and evidence regression, so it fails the same-or-better quality requirement. GPT-5.6 Luna remains the Job Evaluation route.
+- **Company Alignment and Burnout Risk:** routed to **GPT-6 Luna**.
+- **Remaining GPT-6 stage benchmarks:** intentionally **skipped by product decision**. The routing policy was locked rather than continuing paid experimentation.
+
+§17 step 2 is complete: **routing is locked.**
+
+| Operation | Locked execution |
+| --- | --- |
+| Hard Filters | Deterministic |
+| JD Reconstruction | GPT-5.6 Terra |
+| Job Evaluation | GPT-5.6 Luna |
+| Company Alignment | GPT-6 Luna |
+| Organizational Maturity | GPT-5.6 Luna |
+| Alex Fit | GPT-5.6 Luna |
+| Burnout Risk | GPT-6 Luna |
+| Resume Match | GPT-5.6 Terra |
+| Opportunity Priority | GPT-5.6 Luna |
+| Ghost Job Risk | Deterministic when posting-history evidence is insufficient |
+| Final Recommendation | Deterministic application logic |
+
+§17 steps 3–4 are **deferred**: the final full evaluator run, final whole-product/live acceptance, and the evaluator baseline freeze happen at the final evaluator/product integration, after all main-product features 1–18 are complete.
+
+### Branch state
+
+- The routing lock (the GPT-6 Luna routes) and the evaluator work below are on the Codex evaluator branch, `codex/evaluator-live-diagnostic`. They are **not merged** into `main` or into the main-product branch `claude/gallant-pasteur-y1ou3i`.
+- The main-product branch keeps the earlier accepted routing (GPT-5.6 Luna for Company Alignment and Burnout Risk) until final branch combination.
+
+### Evaluator records on the Codex evaluator branch (October 10–15, 2026)
+
+These records live in the Codex branches' root-level `Md and README Docs/CURRENT_PROGRESS.md`, a different path from this repository's documentation folder. They must be carried into the canonical documents at final branch combination; see `HANDOFFS.md`, October 15 annotations. Titles are as recorded there:
+
+- Organizational Maturity mixed-state stabilization — October 10, 2026
+- Resume Match evidence-partition stabilization — October 11, 2026
+- Provider-prose semantic closure — October 11, 2026 (Claude)
+- Structured requirement specialization and real-artifact replay — October 11, 2026 (Claude)
+- JD Reconstruction specialization category binding — October 12, 2026 (Claude)
+- Requirement-relative evidence relevance — October 12, 2026 (Claude, committed `f29530c`)
+- Statement groups, reconciliation and requirement-relative INDUSTRY — October 13, 2026 (Claude; recorded there as uncommitted pending review)
+- Milestone 4 salary-policy contract update — October 15, 2026 (Codex)
+
+Related evaluator-branch commits:
+
+- `ba95d76` wip: hand off current evaluator stabilization (Oct 11)
+- `04611af` fix: close evaluator prose-semantic contract gaps (Oct 11)
+- `1c09924` fix: finish evaluator semantic closure and artifact replay (Oct 11)
+- `7149563` fix: bind JD specialization flags to experience requirements (Oct 12)
+- `f29530c` fix: repair requirement-relative evidence relevance (Oct 12)
+- `067c5dc` fix: reconcile JD statement groups and requirement-relative industry evidence (Oct 13)
+- `267124f` fix(cs): align Milestone 4 salary policy with Task 7 (Oct 15)
+
+### Milestone 4 salary-policy alignment (`267124f`, Codex evaluator branch)
+
+- The Customer Success Hard Filters consume the Task 7 salary/currency/residency contract.
+- U.S.-residency-required roles use a hard `$60,000 USD-equivalent` minimum.
+- Non-U.S. roles use the Pass / Review / conditional Review / Fail bands.
+- FX policy is versioned as `cs-salary-policy-v2-ecb-2026-10-14`.
+- `salaryMin`, `salaryMax`, `currency`, `residencyRequirement` and `residencyRegions` are released to evaluator input.
+- Version identifiers: `cs-evaluation-v1.2-m9`, `customer-success-v1.2`, `cs-rules-v1.2`, `cs-hard-filters-v2`.
+- Focused offline verification passed. DB-backed integration, E2E and live acceptance are deferred to final integration.
+
+### Milestone 4 compensation-basis correction (October 25, 2026, Codex; uncommitted, not merged)
+
+Recorded from the Codex handoff of October 25, 2026. The work is on the `codex/evaluator-live-diagnostic` worktree over `267124f` and is neither committed nor merged. The `267124f` section above is preserved as written; its `cs-hard-filters-v2` and `cs-salary-policy-v2-ecb-2026-10-14` identifiers are superseded there by v3.
+
+Core preserves OTE numeric facts. Milestone 4 treats OTE-only compensation as Unknown for confirmed base-salary eligibility.
+
+- **Basis:** the evaluator consumes the Feature 14B `compensationBasis`, exactly `BASE` | `OTE` | `null`.
+  - `BASE` and `null` (an ordinary stated range, with no need for the word "base") are evaluated normally.
+  - `OTE` leaves the normalized bounds untouched, and salary eligibility is Unknown unless separate confirmed base-salary evidence exists.
+  - `compensationBasis` joins the deterministic salary evidence, so an OTE Unknown points to the OTE statement.
+- **Unchanged:**
+  - the thresholds and bands;
+  - the disclosed-minimum gate, the max-only rule and no silent annualization;
+  - Unknown for missing, ambiguous, conflicting or unsupported-currency salary.
+- **Currency and FX:** the evaluator reads the currency Core normalized and does not reproduce Core's bare-"$" geography rule. FX conversion stays evaluator-only, and no converted value is persisted.
+- **Residency and work authorization:** residency still selects the policy branch. Work-authorization facts, sponsorship, relocation, citizenship and `UserEligibility` are never used.
+- **Identifiers:** Hard Filters `cs-hard-filters-v3`; salary policy `cs-salary-policy-v3-ecb-2026-10-14`. No semantic prompt, provider model or routing change.
+- **Shape:** the evaluator branch lacks the native Core field, so the basis is read through a temporary evaluator-boundary compatibility path. At integration it is replaced by the native shared-Core field, with the v3 behavior preserved and no second copy of the Core enum.
+- **Verification (Codex):**
+  - focused Milestone 4 tests pass;
+  - changed-file ESLint, Prisma validation, workspace typecheck and `git diff --check` pass;
+  - eight broader unit failures reproduce identically on untouched `267124f`, so they are pre-existing.
+- **Main-product edge case, resolved October 25, 2026 (Feature 14B v5):**
+  - A single range stated as OTE that also mentions "base" ("$120,000 - $150,000 OTE (base + commission)") previously normalized with a `null` basis.
+  - Core now gives OTE wording precedence, and also takes `OTE` from the description's statement of the same source-stated range. That case therefore reaches the evaluator as `OTE`.
+  - No evaluator change is needed (`HANDOFFS.md`).
+
+### Lessons recorded (see Semantic Evaluation Playbook v1.2, §13)
+
+- A newer or cheaper model is not adopted when it regresses an established classification or omits established evidence.
+- Debugging and acceptance validate the whole affected contract or path, not only the latest observed symptom.
+- Settled model benchmarks are not rerun without a substantive reason.
+
+### Semantic-quality control
+
+Evaluation `437dcca0-f299-4066-b8d3-fe949c124ce3` (§18) remains the recorded accepted semantic baseline until the final integration acceptance run establishes the post-integration baseline.
+
+---
+
+## 20. Status Addendum — October 16, 2026: Evaluator-Branch Semantic Contracts
+
+This addendum records the evaluator work of October 10–13, 2026, from Git and from the evaluator branch's own `Md and README Docs/CURRENT_PROGRESS.md`. §1–19 are preserved as written. The contracts below did not exist when §1–18 were written, and §19 lists them by title only.
+
+### Where each contract runs
+
+| Item | Main-product branch `claude/gallant-pasteur-y1ou3i` | Evaluator branch `codex/evaluator-live-diagnostic` |
+| --- | --- | --- |
+| Semantic execution policy | `customer-success-semantic-policy-v3-mixed-terra-luna` | `customer-success-semantic-policy-v4-final-terra-luna-gpt6` |
+| Company Alignment, Burnout Risk | GPT-5.6 Luna | GPT-6 Luna |
+| JD Reconstruction prompt | `cs-jd-reconstruction-v3` | `cs-jd-reconstruction-v7` |
+| Resume Match prompt | `cs-resume-match-v2` | `cs-resume-match-v4` |
+| Organizational Maturity prompt | `cs-organizational-maturity-v6` | `cs-organizational-maturity-v7` |
+| Task 7 salary/residency facts | all ten fields withheld from the evaluator | five released (`267124f`) |
+
+The evaluator-branch column is the current evaluator contract. It reaches the product only at final integration. Until then, the main-product branch runs the earlier contracts.
+
+### Contract evolution (Git)
+
+| Date | Commit | Contract change |
+| --- | --- | --- |
+| Sep 26 | `266b9e7` | `cs-jd-reconstruction-v3`: compact JD Reconstruction transport. This is the JD Reconstruction Optimization #1 / State2 era (§10) and the version the main-product branch still runs |
+| Oct 11 | `ba95d76` | Work-in-progress handoff: policy `…-v4-final-terra-luna-gpt6` and `cs-organizational-maturity-v7` first appear |
+| Oct 11 | `04611af` | Provider prose made display-only; structured `gapEvidence` for Genuine Gap proof; static text-dependency guard test |
+| Oct 11 | `1c09924` | `cs-jd-reconstruction-v4`: structured specialization fields per requirement; offline replay of preserved live artifacts |
+| Oct 12 | `7149563` | `cs-jd-reconstruction-v5`: specialization fields allowed only on EXPERIENCE requirements |
+| Oct 12 | `f29530c` | `cs-jd-reconstruction-v6` and `cs-resume-match-v3`: requirement-relative experience levels; structured profile limitations as the only gap proof; `RESUME_MATCH_PREREQUISITE_OUTDATED` fail-closed gate |
+| Oct 13 | `067c5dc` | `cs-jd-reconstruction-v7` and `cs-resume-match-v4`: structured `requirementStatements`; deterministic reconciliation; requirement-relative INDUSTRY evidence; Unknown without portions |
+| Oct 15 | `267124f` | Milestone 4 salary policy consuming the Task 7 contract (§19) |
+| Oct 25 | uncommitted | Milestone 4 compensation-basis correction: `cs-hard-filters-v3`, `cs-salary-policy-v3-ecb-2026-10-14` (§19) |
+
+### Current rules on the evaluator branch
+
+- **Semantic closure.** No acceptance decision depends on provider-authored wording. Prose is display-only, and a static test pins every remaining text dependency.
+- **Structured fields are authoritative:** requirement statements, statement strengths and experience levels, and `gapEvidence`.
+- **Ambiguity is derived.** Only an AMBIGUOUS strength is ambiguous, and it may carry a display explanation.
+- **Genuine Gaps** need a structured profile limitation of the requirement's category whose level covers the requirement. Without limitations, gaps are unavailable and requirements stay Unknown.
+- **INDUSTRY matches** are requirement-relative. Any actual work-experience record (direct, related or transferable) can establish one. Skills, certifications, coursework, tools, self-study and readiness never can.
+- **Unknown** carries no supported or unsupported portion in new outputs. Stored results are not rewritten.
+- **Deterministic reconciliation.** A deterministic requirement line covered by statement quotes is represented by that statement's qualifications. Uncovered lines remain as the floor, with their deterministic strength and stated years.
+- **Legacy prerequisites.** Historical JD Reconstruction maps stay readable. A new Resume Match execution on a map without statement provenance or EXPERIENCE levels fails closed with `RESUME_MATCH_PREREQUISITE_OUTDATED`, before any provider call.
+- **Replay methodology.** Preserved live request/response pairs are replayed offline from outside Git (`LIVE_REPLAY_DIR`), with fidelity checks against the original request.
+
+These rules are not yet in Semantic Evaluation Playbook v1.2. They are planned for v1.3 after Task 9.
+
+*(Update, October 16, 2026: they are now in Semantic Evaluation Playbook v1.3 §14, created after Task 9 closed.)*
+
+### Naming: "v6" and "v7"
+
+Two different things share these labels:
+
+- **§11 and §16 "v6" and "v7"** are JD Reconstruction Optimization #2 candidates, both recorded as **rejected** in §11 (October 5, 2026). Their request IDs are `req_2f47f9c72c984724bba4d10fe1e40a95` and `req_70dd545f7a0a4bdc95d1fb6070ee0b7b`.
+- **`cs-jd-reconstruction-v6` and `cs-jd-reconstruction-v7`** are prompt-contract identifiers from October 12–13. `cs-jd-reconstruction-v7` is the current JD Reconstruction contract on the evaluator branch.
+
+The two are unrelated.
+
+### Cost
+
+§13's `$0.2026282` projected full evaluator is the accepted cost of the JD State2 and Resume Match Optimization #2 contracts. It is preserved as a historical baseline.
+
+The current evaluator-branch contracts (`cs-jd-reconstruction-v7`, `cs-resume-match-v4`, with GPT-6 Luna for Company Alignment and Burnout Risk) enlarge some provider schemas. One representative Resume Match schema grew from 36,985 to 38,078 bytes on October 11. Their cost is **unmeasured**, and measuring it needs an explicitly authorized paid run at final integration.
+
+### Residual risks (accepted on the evaluator branch, October 13)
+
+1. A provider can still under-declare a strength or qualification that it omits entirely from its structured statements. No prose parsing detects this. It must be checked during integrated live acceptance.
+2. The same-category limitation uniqueness guard may conservatively return Unknown until canonical subject keys exist.
+3. Unrelated existing issues remain outside the repair:
+   - travel normalization ("Bi-annual" read as annual);
+   - remote explicit-fact detection;
+   - startup limitations;
+   - provider/deterministic evidence-ID collisions.
+4. Genuine Gap relevance quality must be reviewed in a live diagnostic (October 11 record).
+
+### Outstanding verification
+
+- One final paid acceptance rerun of the integrated evaluator. The evaluator-branch records name it as the next gate after their October 10 and 11 repairs.
+- Corpus replay of the raw responses for evaluations `8c77e46f` and `cdb1dc32`. These did not reach the October 11 session.
+- DB-backed integration and E2E acceptance of the Task 7 → Milestone 4 contract on the combined branches, including the October 25 compensation-basis correction read from the native Core field.
+- Current-contract cost measurement.
+- The evaluator baseline freeze.
+
+All of these belong to the final evaluator/product integration, and no paid call is authorized before it. Evaluation `437dcca0-f299-4066-b8d3-fe949c124ce3` (§18) remains the recorded accepted semantic baseline until then.
+
+### Record-keeping notes
+
+- The evaluator branch records the October 13 work as "uncommitted pending review", but Git shows it committed as `067c5dc` on October 13. Git does not establish whether that review took place.
+- `7149563` appears in the evaluator-branch records as the identifier of a live run ("Live finding (Codex, `7149563`)"). It is also the hash of the October 12 commit. The records do not say which is meant.
+- The GPT-6 Luna routing code first appears in `ba95d76` (October 11). §19 records the routing-lock decision (October 15).
+- The evaluator branch's own progress file still shows GPT-5.6 Luna for Company Alignment and Burnout Risk, which predates the lock. Its records are carried into the canonical documents at final integration (`HANDOFFS.md`).
+
+
+## 21. Final Evaluator Corrections and GPT-6.1 Terra (November 30, 2026)
+
+Implemented and verified offline on top of `885890a` (uncommitted pending Alex's approval). §1–20 are preserved as written.
+
+### Routing and versions
+
+| Operation | Execution |
+| --- | --- |
+| JD Reconstruction | GPT-6.1 Terra |
+| Resume Match (including Effective Seniority) | GPT-6.1 Terra |
+| Company Alignment | GPT-6 Luna |
+| Job Evaluation | GPT-5.6 Luna |
+| Organizational Maturity | GPT-5.6 Luna |
+| Alex Fit | GPT-5.6 Luna |
+| Burnout Risk | GPT-6 Luna |
+| Opportunity Priority | GPT-5.6 Luna |
+| Ghost Job Risk | Deterministic (GJR-1 deferred to final integration) |
+| Final Recommendation | Deterministic |
+
+- Policy `customer-success-semantic-policy-v5-terra61-luna-gpt6`. The v4 label is kept as historical.
+- Pricing `openai-gpt-6.1-terra-standard-2026-11-29`: $1 input, $0.05 cached input, $1.25 prompt-cache write and $5 output per million tokens. Reported cache writes (`input_tokens_details.cache_write_tokens`) are billed at the write price. Luna pricing moved to versions `openai-gpt-5.6-luna-standard-2026-11-30` ($0.25 write) and `openai-gpt-6-luna-standard-2026-11-30` ($0.125 write); the earlier versions are kept for history.
+- Unchanged: `cs-evaluation-v1.2-m9`, `customer-success-v1.2`, `cs-m9-prompts-v1`, JD prompt v7, Resume Match prompt v4.
+- Rules `cs-rules-v1.3` and `cs-hard-filters-v4`: the country-restriction rule.
+
+### Benchmark basis (independent, provisional)
+
+- Mechanical pass rate: GPT-5.6 Terra 2/4, GPT-6.1 Terra 4/4. All four review pairs KEEP.
+- Combined JD and Resume Match cost: $0.32656100 → $0.14973950 (−54.1%). Total benchmark spend: $0.47630050.
+- Estimated full evaluation: $0.11–$0.16 (target $0.10–$0.15). It is unconfirmed until integrated acceptance.
+- Limitations: frozen profile v1, adjudicated reconstructions, hand-authored Case B context, a mid-level Case B.
+- The standalone bridge was BLOCKED (`BRIDGE_PRIOR_EVIDENCE_NOT_EXACTLY_REPRESENTABLE`), not passed. Its validation moves to integrated acceptance.
+
+### Findings disposition
+
+- A: fail-closed validation is kept (no canonicalization, no retry); monitored live.
+- B: characterized offline (`tests/unit/customer-success-alternative-qualifications.test.ts`). IDEAL alternatives keep IDEAL, carry no years threshold, and cannot be decisive. The semantic score is verified live.
+- C–E: monitored live. One versioned Resume Match prompt revision follows only if a material problem reproduces.
+
+### Outstanding
+
+- Integrated live acceptance, with the bridge cases and actual end-to-end cost.
+- The private replay run.
+- Final evaluator acceptance.
+
+### December 2, 2026: two acceptance blockers
+
+- **Work arrangement (`cs-rules-v1.4`, `cs-hard-filters-v5`):** read first with the shared job-text reader; optional or incidental office mentions are no longer On-site.
+- **Stage-save contention:** opportunity writer locks now take `FOR NO KEY UPDATE`, so a running evaluation's evidence inserts are never blocked. Details and remaining live verification are in `CURRENT_PROGRESS.md`.
+
+## 22. Final Evaluator Baseline and Acceptance (December 5, 2026)
+
+[Final Evaluator PRD/TDD Addendum](FINAL_EVALUATOR_SPEC_ADDENDUM.md) records the accepted technical and product status alongside the current Word specs.
+
+Alex approved both technical and semantic evaluator acceptance and froze this baseline on `integration/final-evaluator-product`. This is the evaluator gate, not final product acceptance. No additional evaluator acceptance runs or changes were requested.
+
+| Paid semantic operation | Frozen route |
+| --- | --- |
+| JD Reconstruction (`cs-jd-reconstruction-v7`), Resume Match (`cs-resume-match-v4`) | GPT-6.1 Terra |
+| Job Evaluation, Organizational Maturity (`cs-organizational-maturity-v8`), Alex Fit (`cs-alex-fit-v2`), Opportunity Priority (`cs-opportunity-priority-v2`) | GPT-5.6 Luna |
+| Company Alignment, Burnout Risk (`cs-burnout-risk-v3`) | GPT-6 Luna |
+
+Policy: `customer-success-semantic-policy-v5-terra61-luna-gpt6`. Resume Match uses a 240-second request timeout; the worker lease is 300 seconds. The original Job Evaluation and Company Alignment evidence-reference mechanisms remain in use. Organizational Maturity v8 contains impact citations within their assessment; Burnout Risk v3 bounds narrative, Unknown and contradiction references to the supplied evidence catalog without changing the affirmative scoring catalog. Ghost Job Risk remains deterministic Unknown with insufficient objective history; final recommendation remains deterministic. No thresholds, weights, evaluator input releases, or decision rules changed in the closeout.
+
+### Accepted technical corrections and operational limits
+
+- Bind evaluation to the admitted source version and its own available salary, currency, compensation-basis and residency facts; fail closed on an unrepresentable subject. The deterministic work-arrangement reader uses position evidence, not incidental office mentions. Required pathways remain distinguishable from ideal or preferred context and alternatives; missing evidence is not a disqualification.
+- Pin the complete operation-specific policy and call budget; preflight effective routing, attempt limits and the lease. Record a fenced, durable attempt before the send (migration 32), retain ambiguous holds, refuse automatic resends of ambiguous requests and account for cache writes and reported usage at versioned rates. The operator can resolve an attempt only with an evidence-backed, audited decision.
+- Protect stage and opportunity writes with ownership fencing. Batch evidence saves inside the transaction; compatible writer locks avoid unnecessary conflicts without weakening deletion protection, rollback or claim safety. Retain opt-in, sanitized timing and diagnostic outputs; raw provider, posting and candidate evidence remain private.
+- Individual and all-or-nothing bulk admission honor the same configured limits and reserve atomically. The permanent pre-send ceiling compares charged and held spend plus the next conservative maximum against budget. The separate, opt-in local acceptance hard cap and private benchmark carry-forward do not replace normal product budget enforcement.
+- An operator may cancel only an unclaimed evaluation with no send attempts. Cancellation and unused-budget release are atomic; original timestamps, reservation and audit rows are retained, the same request is idempotent, and cancellation does not enqueue a replacement. Use the documented `evaluator:cancel-unclaimed` command.
+
+### Acceptance and accounting
+
+| Accepted case | Mode | Completed stages / paid calls | Resume Match | Recommendation | Recorded cost (USD) |
+| --- | --- | ---: | ---: | --- | ---: |
+| Instrumentl | Individual | 9 / 8 | 70 | REVIEW | 0.130086225 |
+| Mandatory direct SaaS comparison | Individual | 9 / 8 | 48 | REVIEW | 0.085702175 |
+| Representative profile v2 | Individual | 9 / 8 | 56 | REVIEW | 0.129127575 |
+| DeepJudge | Final bulk | 9 / 8 | 72 | REVIEW | 0.133765250 |
+| JDA TSG | Final bulk | 9 / 8 | 39 | REVIEW | 0.139962400 |
+
+The final batch passed one preflight and submission, processed each job independently, preserved evidence ownership, and ended with no active tasks or reservations. Both Resume Match responses completed inside the 240-second bound. The 16 paid calls matched recorded usage and versioned rates. Private diagnostic and acceptance records remain outside Git.
+
+| Acceptance ledger | USD |
+| --- | ---: |
+| Final bulk | 0.273727650 |
+| Private comparative benchmark | 0.026275500 |
+| Confirmed cumulative expenditure, including benchmark | 1.000809175 |
+| Existing unresolved billing holds | 0.492635000 |
+| Remaining under the 3.00 cumulative authorization | 1.506555825 |
+
+Carry the private benchmark expenditure into every future cumulative acceptance ceiling check; it was not posted to the production usage ledger. Do not release historical holds without supporting billing evidence.
+
+### Benchmark, monitoring and change control
+
+Ten isolated calls completed with no validation rejection. Bounded Job Evaluation lost a supported Strategic Bridge Value conclusion; bounded Company Alignment used valid but insufficient evidence for a product classification. Both candidates were rejected and were not activated. Burnout Risk v3 retained its evidence safeguard; one paired output omitted a process-building duty that was available and was correctly cited in the accepted bulk run. Monitor material workload coverage during normal use. JDA TSG's SaaS evidence establishes the role's product exposure, not the employer's overall model; the explanation and Unknown preserve the distinction, and Alex accepted the result. These are monitoring observations, not acceptance blockers.
+
+Changes should address general weaknesses or yield material product-wide improvements, not fit an individual job description. Compare material enhancements against this baseline before adoption. Give semantic quality and evidence integrity precedence over reliability, then speed and cost; do not tune scoring on isolated disagreements. Monitor calibration patterns in normal use. Final product integration testing remains the next separate phase and is not authorized by this freeze.

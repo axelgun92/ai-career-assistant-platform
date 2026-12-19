@@ -6,6 +6,7 @@ import {
   createProductionCustomerSuccessSemanticOperations,
   createSemanticBurnoutRiskTransportSchema,
   semanticBurnoutRiskFromAffirmativeTransport,
+  semanticBurnoutRiskFromTransport,
   semanticBurnoutRiskSchema,
   type SemanticBurnoutRisk,
 } from "@ai-career/customer-success";
@@ -111,6 +112,72 @@ describe("Burnout Risk affirmative source-fact boundary", () => {
       { ...value, positiveIndicators: [{ ...value.positiveIndicators[0], factIndexes: [0, 0] }] },
     ]) expect(() => semanticBurnoutRiskFromAffirmativeTransport(invalid, facts)).toThrow();
   });
+
+  it("rejects the DeepJudge v2 free-string summary references at the v3 provider boundary", () => {
+    const bound = [evidence("r1", "Own onboarding."), evidence("q8", "Collaborate across time zones.")];
+    const valid = toBurnoutRiskProviderTransport({
+      ...domain(), scoreEvidenceReferences: ["r1"], majorContributors: [], positiveIndicators: [],
+      evidenceReferences: ["r1", "q8"],
+    }, bound);
+    const rejected: Record<string, unknown> = { ...valid, evidenceReferences: ["r1", "q8", "q11", "q12"] };
+    delete rejected.contextEvidenceIndexes;
+    expect(createSemanticBurnoutRiskTransportSchema(bound).safeParse(rejected).success).toBe(false);
+    expect(() => semanticBurnoutRiskFromTransport({
+      ...domain(), evidenceReferences: ["r1", "q8", "q11", "q12"],
+      scoreEvidenceReferences: ["r1"], majorContributors: [], positiveIndicators: [],
+    }, bound)).toThrow(expect.objectContaining({ code: "BURNOUT_RISK_EVIDENCE_INVALID" }));
+  });
+
+  it("restores every context citation in the same order without letting context-only evidence become a scoring fact", async () => {
+    const missing = evidence("unestablished", "Staffing is not established.", { evidenceLevel: "UNKNOWN" });
+    const available = [missing, ...facts];
+    const original = domain();
+    original.evidenceReferences = ["unestablished", "risk"];
+    original.unknowns[0].evidenceReferences = ["risk", "unestablished"];
+    original.contradictions = [{
+      claimA: "Hours are bounded.", claimB: "Weekend on-call is required.", interpretation: "The expectations conflict.",
+      relevantField: "workingHours", significance: "MATERIAL", evidenceReferencesA: ["bounded"], evidenceReferencesB: ["risk"],
+    }];
+    const encoded = toBurnoutRiskProviderTransport(original, available);
+    const execute = vi.fn(async () => encoded);
+    const operations = createProductionCustomerSuccessSemanticOperations({ execute } as unknown as SemanticExecutor);
+    const restored = await operations.evaluateBurnoutRisk({ availableEvidence: available } as never);
+    expect(restored).toEqual(original);
+    expect(JSON.stringify(restored)).not.toContain("contextEvidenceIndexes");
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
+      promptVersion: "cs-burnout-risk-v3",
+      trustedContext: {
+        availableEvidence: available.map((item, evidenceIndex) => ({ ...item, evidenceIndex })),
+        affirmativeFactCatalog: burnoutRiskAffirmativeFactCatalog(facts),
+      },
+    }));
+    expect(encoded.contextEvidenceIndexes).toEqual([0, 6]);
+    expect(encoded.scoreFactIndexes).toEqual([0, 5]);
+  });
+
+  it.each([["q12"], [-1], [0.5], [facts.length], [0, 0]].map(indexes => ({ indexes })))(
+    "fails closed for invalid context citations $indexes in the summary, Unknowns, and either contradiction side",
+    ({ indexes }) => {
+      const original = domain();
+      original.contradictions = [{
+        claimA: "Hours are bounded.", claimB: "Weekend on-call is required.", interpretation: "The expectations conflict.",
+        relevantField: "workingHours", significance: "MATERIAL", evidenceReferencesA: ["bounded"], evidenceReferencesB: ["risk"],
+      }];
+      const value = toBurnoutRiskProviderTransport(original, facts);
+      const duplicates = indexes.length === 2;
+      for (const invalid of [
+        { ...value, contextEvidenceIndexes: indexes },
+        { ...value, unknowns: [{ ...value.unknowns[0], contextEvidenceIndexes: indexes }] },
+        { ...value, contradictions: [{ ...value.contradictions[0], contextEvidenceIndexesA: indexes }] },
+        { ...value, contradictions: [{ ...value.contradictions[0], contextEvidenceIndexesB: indexes }] },
+      ]) {
+        expect(createSemanticBurnoutRiskTransportSchema(facts).safeParse(invalid).success).toBe(duplicates);
+        expect(() => semanticBurnoutRiskFromAffirmativeTransport(invalid, facts)).toThrow(expect.objectContaining({
+          code: duplicates ? "BURNOUT_RISK_DUPLICATE_CONTEXT_EVIDENCE" : "BURNOUT_RISK_AFFIRMATIVE_EVIDENCE_INVALID",
+        }));
+      }
+    },
+  );
 
   it("does not promote possible, inferred, conflicting, profile-only, or sourceless records to affirmative facts", () => {
     const excluded = [

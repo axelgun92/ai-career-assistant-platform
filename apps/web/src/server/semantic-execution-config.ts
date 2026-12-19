@@ -1,4 +1,5 @@
 import {
+  customerSuccessProviderCallingOperationIds,
   customerSuccessSemanticOperationIds,
   type CustomerSuccessSemanticOperationId,
 } from "@ai-career/customer-success";
@@ -12,6 +13,8 @@ import {
 import {
   readSemanticEnvironment,
   gpt56LunaPricingConfiguration,
+  gpt61TerraPricingConfiguration,
+  gpt6LunaPricingConfiguration,
   semanticPricingConfigurationsFromEnvironment,
   semanticPricingFromEnvironment,
   type SemanticEnvironment,
@@ -30,13 +33,24 @@ const approvedProductionOperationOverrides: Partial<
     Partial<SemanticOperationExecutionPolicy>
   >
 > = {
+  // Policy v5 (November 30, 2026): JD Reconstruction and Resume Match
+  // (including Effective Seniority) run on GPT-6.1 Terra. The route model
+  // and pricing are selected here; per-operation timeouts are resolved below.
+  "customer-success.jd-reconstruction": {
+    model: gpt61TerraPricingConfiguration.model,
+    pricingVersion: gpt61TerraPricingConfiguration.version,
+  },
+  "customer-success.resume-match": {
+    model: gpt61TerraPricingConfiguration.model,
+    pricingVersion: gpt61TerraPricingConfiguration.version,
+  },
   "customer-success.job-evaluation": {
     model: gpt56LunaPricingConfiguration.model,
     pricingVersion: gpt56LunaPricingConfiguration.version,
   },
   "customer-success.company-alignment": {
-    model: gpt56LunaPricingConfiguration.model,
-    pricingVersion: gpt56LunaPricingConfiguration.version,
+    model: gpt6LunaPricingConfiguration.model,
+    pricingVersion: gpt6LunaPricingConfiguration.version,
   },
   "customer-success.organizational-maturity": {
     model: gpt56LunaPricingConfiguration.model,
@@ -47,8 +61,8 @@ const approvedProductionOperationOverrides: Partial<
     pricingVersion: gpt56LunaPricingConfiguration.version,
   },
   "customer-success.burnout-risk": {
-    model: gpt56LunaPricingConfiguration.model,
-    pricingVersion: gpt56LunaPricingConfiguration.version,
+    model: gpt6LunaPricingConfiguration.model,
+    pricingVersion: gpt6LunaPricingConfiguration.version,
   },
   "customer-success.opportunity-priority": {
     model: gpt56LunaPricingConfiguration.model,
@@ -97,6 +111,14 @@ export function semanticExecutorConfigFromEnvironment(
         {
           ...defaultRoute,
           ...approvedProductionOperationOverrides[operationId],
+          // Resume Match repeatedly reached the previous deadline before headers
+          // (December 3, 2026). Other operations and explicit overrides retain
+          // their configured deadlines.
+          ...(operationId === "customer-success.resume-match" &&
+            (overrides[operationId]?.model ??
+              approvedProductionOperationOverrides[operationId]?.model) === gpt61TerraPricingConfiguration.model
+            ? { timeoutMs: 240_000 }
+            : {}),
           ...overrides[operationId],
         },
       ]),
@@ -118,4 +140,41 @@ export function semanticExecutorConfigFromEnvironment(
     executionPolicy,
     pricingConfigurations,
   };
+}
+
+// The effective routing of a configuration, as the doctor and the worker's
+// startup line report it (December 1, 2026): each provider-calling operation
+// grouped under the model it actually runs on, then the deterministic stages.
+// The default route (AI_MODEL) is reported separately; it serves only an
+// operation without an approved route of its own, and no provider-calling
+// operation uses it under policy v5.
+export function describeEffectiveRouting(config: SemanticExecutorConfig) {
+  const byModel = new Map<string, string[]>();
+  for (const [operationId, route] of Object.entries(config.executionPolicy?.operations ?? {})) {
+    if (!(customerSuccessProviderCallingOperationIds as readonly string[]).includes(operationId)) continue;
+    const name = operationId.replace(/^customer-success\./, "");
+    byModel.set(route.model, [...(byModel.get(route.model) ?? []), name]);
+  }
+  const routes = [...byModel.entries()].map(([model, operations]) => `${model}: ${operations.join(", ")}`).join("; ");
+  const defaultUsed = byModel.has(config.model);
+  return {
+    policyVersion: config.executionPolicy?.version ?? "unversioned",
+    routes,
+    deterministic: "ghost-job-risk, final-recommendation",
+    defaultRoute: `${config.model}${defaultUsed ? "" : " (used by no provider-calling operation)"}`,
+    providerCalls: customerSuccessProviderCallingOperationIds.length,
+  };
+}
+
+// How long the worker's lease must be (December 1, 2026). The lease is
+// renewed by every fenced write and by the durable record made before each
+// provider request (C4), so it needs to outlast the longest stretch without
+// one: a single provider request, bounded by its timeout, plus the
+// conversion and persistence around it. It does not need to cover a whole
+// evaluation. The margin covers that processing and database latency.
+export const workerLeaseProcessingMarginSeconds = 60;
+export function minimumWorkerLeaseSeconds(config: SemanticExecutorConfig) {
+  const timeouts = Object.values(config.executionPolicy?.operations ?? {}).map((route) => route.timeoutMs);
+  const longestRequestMs = Math.max(config.timeoutMs, ...timeouts);
+  return Math.ceil(longestRequestMs / 1000) + workerLeaseProcessingMarginSeconds;
 }

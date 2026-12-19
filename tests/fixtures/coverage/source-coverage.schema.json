@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "enforcement": {
+      "type": "object",
+      "properties": {
+        "INTERIM_WORKSTREAM": {
+          "type": "string",
+          "enum": [
+            "report",
+            "enforce"
+          ]
+        },
+        "PRODUCT_WIDE": {
+          "type": "string",
+          "enum": [
+            "report",
+            "enforce"
+          ]
+        }
+      },
+      "required": [
+        "INTERIM_WORKSTREAM",
+        "PRODUCT_WIDE"
+      ],
+      "additionalProperties": false
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9*:-]+(\\.[A-Za-z0-9*:_-]+)+$"
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "API",
+                  "FEED",
+                  "EMBEDDED",
+                  "PUBLIC",
+                  "EXT_A",
+                  "EXT_B",
+                  "MANUAL",
+                  "PASTE"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "*"
+              }
+            ]
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "additionalNotes",
+                  "applicationUrl",
+                  "atsPlatform",
+                  "atsRequisitionId",
+                  "benefits",
+                  "bonus",
+                  "canonicalUrl",
+                  "closingDate",
+                  "companyId",
+                  "compensationBasis",
+                  "compensationNotes",
+                  "compensationTiers",
+                  "currency",
+                  "department",
+                  "employerOfRecordRegions",
+                  "employmentType",
+                  "equity",
+                  "externalListingId",
+                  "jobDescription",
+                  "location",
+                  "postingDate",
+                  "relocationSupport",
+                  "remoteStatus",
+                  "requirements",
+                  "residencyExclusions",
+                  "residencyRegions",
+                  "residencyRequirement",
+                  "responsibilities",
+                  "salaryMax",
+                  "salaryMin",
+                  "salaryText",
+                  "seniority",
+                  "seniorityLabel",
+                  "source",
+                  "sourceType",
+                  "timeZoneRequirements",
+                  "title",
+                  "visaSponsorship",
+                  "workArrangements",
+                  "workAuthorizationRegions",
+                  "workAuthorizationRequirement",
+                  "jdLanguage",
+                  "languageRequirements"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "eligibility:language",
+                  "eligibility:geography",
+                  "eligibility:salary"
+                ]
+              }
+            ]
+          },
+          "class": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impl": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "real",
+                    "synthetic"
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[^:]+::.+$"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "RT",
+              "R",
+              "SY",
+              "IA",
+              "DEF",
+              "EXP",
+              "EXT",
+              "NA",
+              "UV",
+              "PROPOSED_DEFER",
+              "DEFER"
+            ]
+          },
+          "limitation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deferral": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "PROPOSED_DEFER",
+                      "DEFER"
+                    ]
+                  },
+                  "approver": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "limitation": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "state",
+                  "approver",
+                  "date",
+                  "limitation"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "INTERIM_WORKSTREAM",
+              "PRODUCT_WIDE"
+            ]
+          },
+          "pending": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "path",
+          "field",
+          "class",
+          "expected",
+          "impl",
+          "evidence",
+          "tests",
+          "status",
+          "limitation",
+          "deferral",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "enforcement",
+    "cells"
+  ],
+  "additionalProperties": false
+}

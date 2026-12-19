@@ -1,8 +1,10 @@
 import {
   createCustomerSuccessFixtureOperations,
+  toRequirementStatementTransport,
   customerSuccessTestPreferences,
   toOrganizationalMaturityProviderTransport,
   toAlexFitProviderTransport,
+  toBurnoutRiskProviderTransport,
   toOpportunityPriorityProviderTransport,
   toResumeMatchProviderTransport,
   type ResumeMatchFixtureOptions,
@@ -10,6 +12,7 @@ import {
 import type {
   SemanticReconstruction,
   SemanticAlexFit,
+  SemanticBurnoutRisk,
   SemanticOrganizationalMaturity,
   SemanticResumeMatch,
   SemanticOpportunityPriority,
@@ -126,14 +129,59 @@ function deterministicTransport(input: {
       switch (request.operationId) {
         case "customer-success.jd-reconstruction": {
           const reconstruction =
-            await fixture.semanticOperations.reconstructJobDescription({
+            (await fixture.semanticOperations.reconstructJobDescription({
               ...(trusted as never),
               untrustedJobDescription: payload.untrustedSourceContent!,
-            });
+            })) as SemanticReconstruction;
+          const gapRequested =
+            input.resumeMatch?.requirementClassifications?.[0] === "GENUINE_GAP";
+          const structured = gapRequested
+            ? {
+                ...reconstruction,
+                requirements: [
+                  ...reconstruction.requirements,
+                  {
+                    requirement: "3+ years of Customer Success experience required.",
+                    category: "EXPERIENCE" as const,
+                    strength: "REQUIRED" as const,
+                    statedYears: 3,
+                    statedYearsMaximum: null,
+                    statedYearsOpenEnded: true,
+                    experienceSpecificity: "Customer Success",
+                    minimumExperienceSpecificity:
+                      "DIRECT_CUSTOMER_SUCCESS" as const,
+                    requiresStartupExperience: false,
+                    evidenceReferences: ["semantic-cs-years"],
+                    ambiguity: { isAmbiguous: false, explanation: null },
+                    sourceStatement: {
+                      statementIndex: 0,
+                      statementStrengths: ["REQUIRED" as const],
+                      statementExperienceLevels: [
+                        "DIRECT_CUSTOMER_SUCCESS" as const,
+                      ],
+                    },
+                  },
+                ],
+                evidence: [
+                  ...reconstruction.evidence,
+                  {
+                    ...reconstruction.evidence[0]!,
+                    referenceId: "semantic-cs-years",
+                    criterionId: "jd-reconstruction",
+                    claim:
+                      "The posting requires three or more years of direct Customer Success experience.",
+                    sourceText:
+                      "3+ years of Customer Success experience required.",
+                    evidenceType: "REQUIREMENT",
+                  },
+                ],
+              }
+            : reconstruction;
+          const { requirements: _requirements, ...sections } = structured;
           output = {
-            ...reconstruction,
+            ...sections,
             responsibilityMap: {
-              areas: Object.entries(reconstruction.responsibilityMap.areas).map(
+              areas: Object.entries(structured.responsibilityMap.areas).map(
                 ([area, assessment]) =>
                   assessment.prominence === "ABSENT"
                     ? {
@@ -143,30 +191,20 @@ function deterministicTransport(input: {
                       }
                     : { area, ...assessment },
               ),
-              other: reconstruction.responsibilityMap.other,
+              other: structured.responsibilityMap.other,
             },
-            requirements: reconstruction.requirements.map((requirement) => {
-              if (requirement.evidenceReferences.length !== 1) {
-                throw new Error(
-                  "JD reconstruction fixture requirements must have one atomic evidence reference",
-                );
-              }
-              return {
-                ...requirement,
-                evidenceReferences: [requirement.evidenceReferences[0]!],
-                assessmentUnit: "INDEPENDENT_QUALIFICATION" as const,
-                compoundExplanation: null,
-              };
-            }),
+            requirementStatements: toRequirementStatementTransport(
+              structured.requirements,
+            ),
             ownershipMap: {
               functions: Object.entries(
-                reconstruction.ownershipMap.functions,
+                structured.ownershipMap.functions,
               ).map(([functionName, assessment]) => ({
                 function: functionName,
                 ...assessment,
               })),
             },
-            evidence: reconstruction.evidence.map((evidence) => ({
+            evidence: structured.evidence.map((evidence) => ({
               sourceIndex: 0,
               referenceId: evidence.referenceId,
               claim: evidence.claim,
@@ -204,10 +242,13 @@ function deterministicTransport(input: {
           } as never) as SemanticAlexFit, trusted.availableEvidenceCatalog as Parameters<typeof toAlexFitProviderTransport>[1]);
           break;
         case "customer-success.burnout-risk":
-          output = await fixture.semanticOperations.evaluateBurnoutRisk({
-            ...trusted,
-            preferences: payload.userConfiguration,
-          } as never);
+          output = toBurnoutRiskProviderTransport(
+            (await fixture.semanticOperations.evaluateBurnoutRisk({
+              ...trusted,
+              preferences: payload.userConfiguration,
+            } as never)) as SemanticBurnoutRisk,
+            trusted.availableEvidence as Parameters<typeof toBurnoutRiskProviderTransport>[1],
+          );
           break;
         case "customer-success.resume-match":
           {
@@ -395,6 +436,15 @@ async function createProductionSubject(input: {
       compensationPreferences: null,
       workPreferences: [
         { id: "work-1", statement: "Prefers strategic asynchronous work." },
+      ],
+      limitations: [
+        {
+          id: "limitation-direct-customer-success-years",
+          statement:
+            "No source verifies three years of direct Customer Success experience.",
+          category: "EXPERIENCE",
+          disclaimedExperienceSpecificity: "DIRECT_CUSTOMER_SUCCESS",
+        },
       ],
       companyPreferences: null,
       domainPreferences: {
@@ -631,6 +681,27 @@ describe("production evaluation vertical slice", () => {
     });
   });
 
+  it("rejects DeepJudge-style Burnout Risk reference strings before downstream stages without a resend", async () => {
+    const { task, response } = await runFlow({
+      retryLimit: 0,
+      transformOutput(operationId, output) {
+        if (operationId !== "customer-success.burnout-risk") return output;
+        const invalid: Record<string, unknown> = { ...(output as Record<string, unknown>), evidenceReferences: ["r1", "q11", "q12"] };
+        delete invalid.contextEvidenceIndexes;
+        return invalid;
+      },
+    });
+    expect(task).toMatchObject({ status: "FAILED", attempt: 1 });
+    expect(response.stages.slice(0, 5).every(stage => stage.status === "COMPLETED")).toBe(true);
+    expect(response.stages[5]).toMatchObject({
+      stageId: "burnout-risk", status: "FAILED", failureCode: "STRUCTURED_OUTPUT_INVALID",
+    });
+    expect(response.stages.slice(6).every(stage => stage.status === "PENDING")).toBe(true);
+    expect(response.operations.filter(attempt => attempt.operationId === "customer-success.burnout-risk")).toHaveLength(1);
+    expect(response.operations).toHaveLength(6);
+    expect(response.recommendation).toBeNull();
+  });
+
   it("does not retry or switch models for an invalid Opportunity Priority evidence index", async () => {
     const calls = new Map<string, number>();
     const selectedModels = new Map<string, string[]>();
@@ -790,11 +861,14 @@ describe("production evaluation vertical slice", () => {
         },
       },
     });
+    // Nothing was entered on the form. The job text's explicit "Salary:"
+    // line is the only fact the shared job-text fallback can read (title,
+    // company and location are not stated in it).
     expect(persistedOpportunity).toMatchObject({
       title: null,
       companyId: null,
       location: null,
-      salaryText: null,
+      salaryText: "Salary: $70,000 per year.",
     });
     expect(persistedOpportunity.jobDescription).not.toBeNull();
     expect(persistedOpportunity.sourceRecords).toHaveLength(1);
@@ -853,26 +927,35 @@ describe("production evaluation vertical slice", () => {
   });
 
   it("persists a sanitized pricing-mismatch category without database details", async () => {
+    let calls = 0;
     const { task, response } = await runFlow({
       sparseNormalizedFields: true,
       pricing: {
         ...productionSemanticPricing,
         effectiveFrom: new Date("2026-07-31T00:00:00.000Z"),
       },
+      onCall: () => {
+        calls += 1;
+      },
     });
 
+    // The mismatch is found by the durable pre-send record (November 30,
+    // 2026), so the request is never sent and no attempt exists.
+    expect(calls).toBe(0);
+    expect(response.operations).toEqual([]);
     expect(task).toMatchObject({
       status: "FAILED",
       errorCode:
-        "OPERATION_METADATA_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
+        "OPERATION_PRESEND_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
       errorMessage:
-        "Semantic operation metadata could not be persisted (PRICING_CONFIGURATION_MISMATCH)",
+        "The semantic operation could not be recorded before sending; it was not sent (PRICING_CONFIGURATION_MISMATCH)",
     });
+    expect(response.status).toBe("FAILED");
     expect(response.stages[0]).toMatchObject({
       stageId: "hard-filters",
       status: "FAILED",
       failureCode:
-        "OPERATION_METADATA_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
+        "OPERATION_PRESEND_PERSISTENCE_PRICING_CONFIGURATION_MISMATCH",
     });
     expect(JSON.stringify({ task, response })).not.toMatch(
       /SELECT|INSERT|DATABASE_URL|postgresql:\/\//i,
@@ -897,6 +980,11 @@ describe("production evaluation vertical slice", () => {
       },
     });
     expect(response.evidence.length).toBeGreaterThan(0);
+    expect(
+      response.operations.find(operation => operation.operationId === "customer-success.burnout-risk")?.promptVersion,
+    ).toBe("cs-burnout-risk-v3");
+    expect(response.result?.burnoutRisk).toMatchObject({ evaluated: true, risk: { evidenceReferences: expect.any(Array) } });
+    expect(JSON.stringify(response.result?.burnoutRisk)).not.toContain("contextEvidenceIndexes");
     expect(
       response.evidence.every((record) => record.referenceId.length > 0),
     ).toBe(true);
@@ -1026,12 +1114,15 @@ describe("production evaluation vertical slice", () => {
     expect(result.recommendation.recommendation).toMatch(/APPLY|REVIEW|SKIP/);
   });
 
+  // Requirement 1 in this JD is a preferred TOOL requirement. The Resume Match
+  // compatibility model (fe8b0d2) rejects a DIRECT_CUSTOMER_SUCCESS work match
+  // for a tool, so the non-decisive counterweight is a valid transferable match.
   it.each([
     {
       name: "materially ambiguous required gap",
       resumeMatch: {
-        requirementClassifications: ["GENUINE_GAP", "STRONG_MATCH"],
-        matchedExperienceSpecificities: ["UNSUPPORTED", "DIRECT_CUSTOMER_SUCCESS"],
+        requirementClassifications: ["GENUINE_GAP", "TRANSFERABLE_MATCH"],
+        matchedExperienceSpecificities: ["UNSUPPORTED", "TRANSFERABLE"],
         decisionImpacts: ["MATERIAL_UNCERTAINTY", "NON_DECISIVE"],
       } satisfies ResumeMatchFixtureOptions,
       impact: "MATERIAL_UNCERTAINTY",
@@ -1040,8 +1131,8 @@ describe("production evaluation vertical slice", () => {
     {
       name: "decisive required gap",
       resumeMatch: {
-        requirementClassifications: ["GENUINE_GAP", "STRONG_MATCH"],
-        matchedExperienceSpecificities: ["UNSUPPORTED", "DIRECT_CUSTOMER_SUCCESS"],
+        requirementClassifications: ["GENUINE_GAP", "TRANSFERABLE_MATCH"],
+        matchedExperienceSpecificities: ["UNSUPPORTED", "TRANSFERABLE"],
         decisionImpacts: ["DECISIVE_DISQUALIFIER", "NON_DECISIVE"],
       } satisfies ResumeMatchFixtureOptions,
       impact: "DECISIVE_DISQUALIFIER",
@@ -1050,8 +1141,8 @@ describe("production evaluation vertical slice", () => {
     {
       name: "non-decisive required gap",
       resumeMatch: {
-        requirementClassifications: ["GENUINE_GAP", "STRONG_MATCH"],
-        matchedExperienceSpecificities: ["UNSUPPORTED", "DIRECT_CUSTOMER_SUCCESS"],
+        requirementClassifications: ["GENUINE_GAP", "TRANSFERABLE_MATCH"],
+        matchedExperienceSpecificities: ["UNSUPPORTED", "TRANSFERABLE"],
         decisionImpacts: ["NON_DECISIVE", "NON_DECISIVE"],
       } satisfies ResumeMatchFixtureOptions,
       impact: "NON_DECISIVE",
@@ -1060,8 +1151,8 @@ describe("production evaluation vertical slice", () => {
     {
       name: "contradicted would-be decisive gap",
       resumeMatch: {
-        requirementClassifications: ["GENUINE_GAP", "STRONG_MATCH"],
-        matchedExperienceSpecificities: ["UNSUPPORTED", "DIRECT_CUSTOMER_SUCCESS"],
+        requirementClassifications: ["GENUINE_GAP", "TRANSFERABLE_MATCH"],
+        matchedExperienceSpecificities: ["UNSUPPORTED", "TRANSFERABLE"],
         decisionImpacts: ["DECISIVE_DISQUALIFIER", "NON_DECISIVE"],
         contradiction: "INFLATED_YEARS",
       } satisfies ResumeMatchFixtureOptions,
@@ -1069,8 +1160,11 @@ describe("production evaluation vertical slice", () => {
       expected: "REVIEW",
     },
   ])("persists a $name recommendation as $expected", async ({ resumeMatch, impact, expected }) => {
-    const { response } = await runFlow({ resumeMatch });
-    expect(response.status).toBe("COMPLETED");
+    const { response, task } = await runFlow({ resumeMatch });
+    expect(
+      response.status,
+      JSON.stringify({ task, stages: response.stages.filter((stage) => stage.status !== "COMPLETED"), operations: response.operations.filter((operation) => operation.status !== "SUCCESS") }),
+    ).toBe("COMPLETED");
     expect(response.recommendation?.decision).toBe(expected);
     const result = response.result as {
       resumeMatch: {
@@ -1198,6 +1292,14 @@ describe("production evaluation vertical slice", () => {
       jobMaxAttempts: 2,
     });
     const first = await service.requestEvaluation(opportunity.opportunity.id, { userProfileId: profile.id });
+    // A second request while the first is still queued is refused (no
+    // duplicate paid evaluation); finish the first task through the queue API.
+    await expect(
+      service.requestEvaluation(opportunity.opportunity.id, { userProfileId: profile.id }),
+    ).rejects.toMatchObject({ code: "EVALUATION_ALREADY_ACTIVE" });
+    const claimed = await tasks.claimNext({ leaseSeconds: 60 });
+    expect(claimed?.evaluationId).toBe(first.evaluationId);
+    await tasks.complete(claimed!.id);
     const second = await service.requestEvaluation(opportunity.opportunity.id, { userProfileId: profile.id });
     expect(second.evaluationId).not.toBe(first.evaluationId);
     expect(await database.evaluation.count({ where: { opportunityId: opportunity.opportunity.id } })).toBe(2);

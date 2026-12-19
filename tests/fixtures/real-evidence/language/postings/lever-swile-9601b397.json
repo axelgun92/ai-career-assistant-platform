@@ -1,0 +1,75 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "lever",
+ "board": "swile",
+ "employer": "Swile",
+ "title": "Advogado Senior - Foco em contratos",
+ "sourceUrl": "https://jobs.lever.co/swile/9601b397-67e5-4c88-a8c0-b07dc8bb5c4d",
+ "sourceJobId": "9601b397-67e5-4c88-a8c0-b07dc8bb5c4d",
+ "apiUrl": "https://api.lever.co/v0/postings/swile?mode=json",
+ "captured": "2026-12-17",
+ "note": "Complete Portuguese posting stating 'Fluência em inglês.' Approved: not interpreted in an accepted non-English posting, so Review.",
+ "languageWording": [
+  "- Fluência em inglês.",
+  "- Aulas de Inglês"
+ ],
+ "expected": {
+  "postingLanguage": "pt",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "uninterpreted": [
+   "en"
+  ],
+  "outcomes": {
+   "en": "REJECT",
+   "en+pt": "REVIEW"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "additionalPlain": "Nós abraçamos e incentivamos a diversidade e inclusão no nosso time, então, sinta-se livre para ser quem você é junto à nós 🌈\n",
+  "additional": "<div>Nós abraçamos e incentivamos a diversidade e inclusão no nosso time, então, sinta-se livre para ser quem você é junto à nós <span style=\"font-size: 1em;\">🌈</span></div>",
+  "categories": {
+   "commitment": "Permanent",
+   "department": "Finance",
+   "location": "São Paulo, Brazil",
+   "team": "Legal-Corporate-Mngt",
+   "allLocations": [
+    "São Paulo, Brazil"
+   ]
+  },
+  "createdAt": 1792603674741,
+  "descriptionPlain": "Sobre nós ✨\n \n \nA Swile é uma empresa global de WorkTech, fundada na França em 2018. Chegamos ao Brasil em 2021, por meio da aquisição da Vee, pioneira em benefícios flexíveis, incluindo benefícios de alimentação, mobilidade, saúde, incentivos, recompensas e muito mais.\n\nHoje, a Swile ajuda as empresas a simplificar o dia a dia do trabalho, reunindo em um só lugar experiências relacionadas às despesas e benefícios corporativos. No Brasil, nossa operação inclui três entidades legais, entre elas uma Instituição de Pagamento autorizada pelo Banco Central do Brasil.\n\nEstamos em busca de um novo integrante para nosso time de Contratos 🚀\n \nSobre a posição 🔥\n \nNós buscamos por uma pessoa Advogada com experiência profissional em consultivo relacionado à jurídico contratual . A posição tem como missão garantir a segurança jurídica da empresa em suas contratações, bem como prestar consultoria geral sobre assuntos da empresa em todas as áreas do Direito (exceto tributário e ambiental). E será responsável por:\n \nAnálise e negociação de contratos com clientes, acordos de confidencialidade e demais documentos relacionados à prestação de serviços, incluindo participação ativa em reuniões sempre que necessário;\nAnálise e negociação de contratos com fornecedores, acordos de confidencialidade, campanhas comerciais e demais documentos relacionados à relação com terceiros, incluindo participação ativa em reuniões sempre que necessário;\nElaboração, revisão e gestão de contratos, aditivos, anexos e demais documentos jurídicos relacionados às operações da empresa;\nPrestação de consultoria jurídica às áreas internas em temas relacionados a clientes e fornecedores, rescisões contratuais, aplicação de multas, documentos recebidos de terceiros e outras questões do dia a dia do negócio;\nConsultoria jurídica no geral, com foco em temas cíveis e consumidor.\n \nLocalidade: São Paulo - SP - modelo híbrido\n \nEm conjunto com o time, você irá ajudar a alavancar resultados e crescimento da Swile Brasil para o nível máximo.  \nAqui, você terá autonomia para identificar oportunidades e executar as estratégias adequadas com o momento e desafios que temos aqui!!\n",
+  "description": "<div><strong style=\"font-size: 18px;\">Sobre nós ✨</strong></div>\n<div>&nbsp;</div>\n<div>&nbsp;</div>\n<div>A <strong>Swile</strong> é uma empresa global de WorkTech, fundada na França em 2018. Chegamos ao Brasil em 2021, por meio da aquisição da Vee, pioneira em benefícios flexíveis, incluindo benefícios de alimentação, mobilidade, saúde, incentivos, recompensas e muito mais.<br><br>Hoje, a Swile ajuda as empresas a simplificar o dia a dia do trabalho, reunindo em um só lugar experiências relacionadas às despesas e benefícios corporativos. No Brasil, nossa operação inclui três entidades legais, entre elas uma Instituição de Pagamento autorizada pelo Banco Central do Brasil.<br><br>Estamos em busca de um novo integrante para nosso time de Contratos 🚀</div>\n<div>&nbsp;</div>\n<div><strong style=\"font-size: 18px;\">Sobre a posição 🔥</strong></div>\n<div>&nbsp;</div>\n<div>Nós buscamos por uma pessoa Advogada com experiência profissional em consultivo relacionado à jurídico contratual . A posição tem como missão garantir a segurança jurídica da empresa em suas contratações, bem como prestar consultoria geral sobre assuntos da empresa em todas as áreas do Direito (exceto tributário e ambiental).&nbsp;E será responsável por:</div>\n<div>&nbsp;</div>\n<ul>\n<li>Análise e negociação de contratos com clientes, acordos de confidencialidade e demais documentos relacionados à prestação de serviços, incluindo participação ativa em reuniões sempre que necessário;</li>\n<li>Análise e negociação de contratos com fornecedores, acordos de confidencialidade, campanhas comerciais e demais documentos relacionados à relação com terceiros, incluindo participação ativa em reuniões sempre que necessário;</li>\n<li>Elaboração, revisão e gestão de contratos, aditivos, anexos e demais documentos jurídicos relacionados às operações da empresa;</li>\n<li>Prestação de consultoria jurídica às áreas internas em temas relacionados a clientes e fornecedores, rescisões contratuais, aplicação de multas, documentos recebidos de terceiros e outras questões do dia a dia do negócio;</li>\n<li>Consultoria jurídica no geral, com foco em temas cíveis e consumidor.</li>\n</ul>\n<div>&nbsp;</div>\n<div>Localidade: São Paulo - SP - modelo híbrido</div>\n<div>&nbsp;</div>\n<div>Em conjunto com o time, você irá ajudar a alavancar resultados e crescimento da Swile Brasil para o nível máximo.&nbsp;&nbsp;</div>\n<div>Aqui, você terá autonomia para identificar oportunidades e executar as estratégias adequadas com o momento e desafios que temos aqui!!</div>",
+  "id": "9601b397-67e5-4c88-a8c0-b07dc8bb5c4d",
+  "lists": [
+   {
+    "text": "Requisitos",
+    "content": "\n<li>Experiência em consultivo e contratos em jurídico interno de empresas;</li>\n<li>Inscrição ativa na OAB;</li>\n<li>7 ou mais anos de experiência profissional;</li>\n<li>Atenção aos detalhes e precisão na execução das tarefas;</li>\n<li>Excelentes habilidades de negociação;</li>\n<li>Excelente conhecimento em direito civil e do consumidor;</li>\n<li>Fluência em inglês.</li>\n"
+   },
+   {
+    "text": "Sobre você",
+    "content": "\n<li>Atua como uma verdadeira referência dentro da equipe nas negociações de acordos com clientes e fornecedores;</li>\n<li>É capaz de gerenciar simultaneamente diversos acordos de complexidade moderada;</li>\n<li>Consegue tomar decisões de forma independente na maioria das situações, seguindo as diretrizes locais e globais para a negociação;</li>\n<li>É capaz de redigir documentos relativamente complexos de forma autônoma;</li>\n<li>Possui excelente capacidade de analisar e mensurar riscos versus impacto no negócio na maioria dos assuntos relacionados à sua área de especialização;</li>\n<li>Capacidade de adaptar-se rapidamente a mudanças;</li>\n<li>Conseguir se comunicar de forma fácil, curta e direta e</li>\n<li>Gostar de um ambiente de trabalho dinâmico em que as regras/métricas/processos estão ainda em construção</li>\n"
+   },
+   {
+    "text": "Sobre nossos valores",
+    "content": "\n<li>💜 <strong>We are team players:</strong> We succeed as a team! Learning, growing and taking off together is what drives us on a daily basis :)</li>\n<li>🏋 <strong>We are doers:</strong> Being creative, curious, and wanting to build things with a test and learn mindset, this is who we are!</li>\n<li>🏄 <strong>We move fast:</strong> The ability to be organized, adaptable and innovative to keep up with technological advancements in the market!</li>\n<li>📣 <strong>We are ambassadors:</strong> Our ambition has no limit, and this requires humility, questioning, and the will to always set the bar higher!</li>\n<li>🍔 <strong>We stay hungry:</strong> As we are the first and daily users of our product, speaking about Swile gives us pride!</li>\n<li>🥰 <strong>We cherish our values :</strong> Very committed, Swilers are passionate about maintaining our culture.</li>\n"
+   },
+   {
+    "text": "O que oferecemos",
+    "content": "\n<li>Pacote de benefícios flexíveis super atraentes para você usar como quiser (flexfood, mobilidade, cultura, educação, etc) dentro do cartão Swile</li>\n<li>Plano de Saúde e Plano Odontológico</li>\n<li>Seguro de Vida</li>\n<li>TotalPass ou Gympass (acesso às melhores academias e estúdios)</li>\n<li>Acesso a plataforma Unico de estudos (cursos livres, graduacao, pos-graduacao e mentorias)</li>\n<li>Saúde emocional (sessões de terapia gratuitas com um de nossos parceiros)</li>\n<li>Swile Shop&nbsp;</li>\n<li>Férias de 15 dias após 6 meses da contatação</li>\n<li>Aulas de Inglês</li>\n<li>Day off de aniversário</li>\n<li>Acesso ao Sesc</li>\n"
+   }
+  ],
+  "text": "Advogado Senior - Foco em contratos",
+  "country": "BR",
+  "workplaceType": "hybrid",
+  "opening": "",
+  "openingPlain": "",
+  "descriptionBody": "<div><strong style=\"font-size: 18px;\">Sobre n&oacute;s ✨</strong></div>\n<div>&nbsp;</div>\n<div>&nbsp;</div>\n<div>A <strong>Swile</strong> &eacute; uma empresa global de WorkTech, fundada na Fran&ccedil;a em 2018. Chegamos ao Brasil em 2021, por meio da aquisi&ccedil;&atilde;o da Vee, pioneira em benef&iacute;cios flex&iacute;veis, incluindo benef&iacute;cios de alimenta&ccedil;&atilde;o, mobilidade, sa&uacute;de, incentivos, recompensas e muito mais.<br><br>Hoje, a Swile ajuda as empresas a simplificar o dia a dia do trabalho, reunindo em um s&oacute; lugar experi&ecirc;ncias relacionadas &agrave;s despesas e benef&iacute;cios corporativos. No Brasil, nossa opera&ccedil;&atilde;o inclui tr&ecirc;s entidades legais, entre elas uma Institui&ccedil;&atilde;o de Pagamento autorizada pelo Banco Central do Brasil.<br><br>Estamos em busca de um novo integrante para nosso time de Contratos 🚀</div>\n<div>&nbsp;</div>\n<div><strong style=\"font-size: 18px;\">Sobre a posi&ccedil;&atilde;o 🔥</strong></div>\n<div>&nbsp;</div>\n<div>N&oacute;s buscamos por uma pessoa Advogada com experi&ecirc;ncia profissional em consultivo relacionado &agrave; jur&iacute;dico contratual . A posi&ccedil;&atilde;o tem como miss&atilde;o garantir a seguran&ccedil;a jur&iacute;dica da empresa em suas contrata&ccedil;&otilde;es, bem como prestar consultoria geral sobre assuntos da empresa em todas as &aacute;reas do Direito (exceto tribut&aacute;rio e ambiental).&nbsp;E ser&aacute; respons&aacute;vel por:</div>\n<div>&nbsp;</div>\n<ul>\n<li>An&aacute;lise e negocia&ccedil;&atilde;o de contratos com clientes, acordos de confidencialidade e demais documentos relacionados &agrave; presta&ccedil;&atilde;o de servi&ccedil;os, incluindo participa&ccedil;&atilde;o ativa em reuni&otilde;es sempre que necess&aacute;rio;</li>\n<li>An&aacute;lise e negocia&ccedil;&atilde;o de contratos com fornecedores, acordos de confidencialidade, campanhas comerciais e demais documentos relacionados &agrave; rela&ccedil;&atilde;o com terceiros, incluindo participa&ccedil;&atilde;o ativa em reuni&otilde;es sempre que necess&aacute;rio;</li>\n<li>Elabora&ccedil;&atilde;o, revis&atilde;o e gest&atilde;o de contratos, aditivos, anexos e demais documentos jur&iacute;dicos relacionados &agrave;s opera&ccedil;&otilde;es da empresa;</li>\n<li>Presta&ccedil;&atilde;o de consultoria jur&iacute;dica &agrave;s &aacute;reas internas em temas relacionados a clientes e fornecedores, rescis&otilde;es contratuais, aplica&ccedil;&atilde;o de multas, documentos recebidos de terceiros e outras quest&otilde;es do dia a dia do neg&oacute;cio;</li>\n<li>Consultoria jur&iacute;dica no geral, com foco em temas c&iacute;veis e consumidor.</li>\n</ul>\n<div>&nbsp;</div>\n<div>Localidade: S&atilde;o Paulo - SP - modelo h&iacute;brido</div>\n<div>&nbsp;</div>\n<div>Em conjunto com o time, voc&ecirc; ir&aacute; ajudar a alavancar resultados e crescimento da Swile Brasil para o n&iacute;vel m&aacute;ximo.&nbsp;&nbsp;</div>\n<div>Aqui, voc&ecirc; ter&aacute; autonomia para identificar oportunidades e executar as estrat&eacute;gias adequadas com o momento e desafios que temos aqui!!</div>",
+  "descriptionBodyPlain": "Sobre nós ✨\n \n \nA Swile é uma empresa global de WorkTech, fundada na França em 2018. Chegamos ao Brasil em 2021, por meio da aquisição da Vee, pioneira em benefícios flexíveis, incluindo benefícios de alimentação, mobilidade, saúde, incentivos, recompensas e muito mais.\n\nHoje, a Swile ajuda as empresas a simplificar o dia a dia do trabalho, reunindo em um só lugar experiências relacionadas às despesas e benefícios corporativos. No Brasil, nossa operação inclui três entidades legais, entre elas uma Instituição de Pagamento autorizada pelo Banco Central do Brasil.\n\nEstamos em busca de um novo integrante para nosso time de Contratos 🚀\n \nSobre a posição 🔥\n \nNós buscamos por uma pessoa Advogada com experiência profissional em consultivo relacionado à jurídico contratual . A posição tem como missão garantir a segurança jurídica da empresa em suas contratações, bem como prestar consultoria geral sobre assuntos da empresa em todas as áreas do Direito (exceto tributário e ambiental). E será responsável por:\n \nAnálise e negociação de contratos com clientes, acordos de confidencialidade e demais documentos relacionados à prestação de serviços, incluindo participação ativa em reuniões sempre que necessário;\nAnálise e negociação de contratos com fornecedores, acordos de confidencialidade, campanhas comerciais e demais documentos relacionados à relação com terceiros, incluindo participação ativa em reuniões sempre que necessário;\nElaboração, revisão e gestão de contratos, aditivos, anexos e demais documentos jurídicos relacionados às operações da empresa;\nPrestação de consultoria jurídica às áreas internas em temas relacionados a clientes e fornecedores, rescisões contratuais, aplicação de multas, documentos recebidos de terceiros e outras questões do dia a dia do negócio;\nConsultoria jurídica no geral, com foco em temas cíveis e consumidor.\n \nLocalidade: São Paulo - SP - modelo híbrido\n \nEm conjunto com o time, você irá ajudar a alavancar resultados e crescimento da Swile Brasil para o nível máximo.  \nAqui, você terá autonomia para identificar oportunidades e executar as estratégias adequadas com o momento e desafios que temos aqui!!\n",
+  "hostedUrl": "https://jobs.lever.co/swile/9601b397-67e5-4c88-a8c0-b07dc8bb5c4d",
+  "applyUrl": "https://jobs.lever.co/swile/9601b397-67e5-4c88-a8c0-b07dc8bb5c4d/apply"
+ }
+}

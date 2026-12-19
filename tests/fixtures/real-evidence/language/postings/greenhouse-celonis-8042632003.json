@@ -1,0 +1,120 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "celonis",
+ "employer": "Celonis",
+ "title": "Account Executive - Cross Industries",
+ "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8042632003?gh_jid=8042632003",
+ "sourceJobId": "8042632003",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Excellent communication and presentation skills in German (fluent) and English'. German-speaking Switzerland is a region.",
+ "languageWording": [
+  "● Excellent communication and presentation skills in German (fluent) and English",
+  "Zurich area location preferred; candidates based elsewhere in Switzerland must be available for weekly in-person presence and customer visits (primarily in German-speaking Switzerland)."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "de",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/8042632003?gh_jid=8042632003",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 5906915003,
+  "location": {
+   "name": "Zürich, Switzerland"
+  },
+  "metadata": [
+   {
+    "id": 4008575003,
+    "name": "Employment Type",
+    "value": "Regular - Unlimited",
+    "value_type": "single_select"
+   },
+   {
+    "id": 13879587003,
+    "name": "Type",
+    "value": "Professional Hire",
+    "value_type": "single_select"
+   },
+   {
+    "id": 5699689003,
+    "name": "Company",
+    "value": "Celonis",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4072205003,
+    "name": "Language",
+    "value": "English",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4080290003,
+    "name": "Recruiter",
+    "value": {
+     "name": "Susanne Sassenfeld",
+     "email": "s.sassenfeld@celonis.com",
+     "user_id": 4614629003,
+     "employee_id": "03812"
+    },
+    "value_type": "user"
+   },
+   {
+    "id": 9155214003,
+    "name": "Job Function",
+    "value": "N/A",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8042632003,
+  "updated_at": "2026-12-08T06:08:05-05:00",
+  "requisition_id": "R15632",
+  "title": "Account Executive - Cross Industries",
+  "company_name": "Celonis",
+  "first_published": "2026-11-18T06:28:56-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI&#39;s operational blind spots into operational clarity. World&#39;s leading companies trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. We believe there&#39;s a massive opportunity to unlock global productivity and sustainability by giving AI the context to understand how every business process really works. Join our mission to make processes work for people, companies, and the planet.&lt;/p&gt;&lt;/div&gt;&lt;h4&gt;&lt;strong&gt;The Team:&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;You will join our high-performing Swiss sales team. We help leading enterprise organizations in Switzerland optimize their end-to-end processes, increase operational efficiency through our Process Intelligence platform, and provide the contextual layer to industrialize Enterprise AI.&lt;br&gt;&lt;br&gt;&lt;/p&gt;\n&lt;h4&gt;&lt;strong&gt;The Role:&lt;/strong&gt;&lt;/h4&gt;\n&lt;p&gt;Applying a value-driven consultative sales approach, you will build and grow relationships to drive sales cycles from discovery to value realization. You will be responsible for a portfolio of enterprise accounts headquartered in Switzerland, combining existing customers, where you will expand our footprint, with new / greenfield accounts, where you will win new logos for Celonis. Navigating complex organizations from operational leaders up to the C-suite, you will collaborate cross-functionally to understand your accounts&#39; needs and drive the end-to-end sales cycle to a successful close.&lt;br&gt;&lt;br&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The work you&#39;ll do:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;● &amp;nbsp; &amp;nbsp;Manage a balanced portfolio of existing customers (land-and-expand) and new / greenfield accounts (new logo acquisition)&lt;br&gt;● &amp;nbsp; &amp;nbsp;Build pipeline in greenfield accounts through targeted prospecting and account planning&lt;br&gt;● &amp;nbsp; &amp;nbsp;Engage stakeholders across lines of business, from operational leaders up to C-level&lt;br&gt;● &amp;nbsp; &amp;nbsp;Drive Celonis Process Intelligence sales motions across the core enterprise value chain, translating business challenges into compelling, AI-enabled use cases that deliver measurable execution capacity&lt;br&gt;● &amp;nbsp; &amp;nbsp;Hold an individual revenue target for closing six-figure+ deals within your accounts&lt;br&gt;● &amp;nbsp; &amp;nbsp;Engage closely with partners e.g., consulting firms and SaaS vendors&lt;br&gt;● &amp;nbsp; &amp;nbsp;Drive sales cycles through orchestrating virtual teams including business development representatives, marketing managers, partner managers, sales engineers / pre-sales, customer success managers, professional services, implementation partners...&lt;br&gt;● &amp;nbsp; &amp;nbsp;Grow your skills through structured enablement, coaching and close collaboration with experienced Strategic Account Executives and your Sales Manager&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The qualifications you need:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;●&amp;nbsp; &amp;nbsp; 3+ years of relevant experience in either one - or ideally both - of the following domains:&lt;br&gt;○&amp;nbsp; &amp;nbsp;SaaS Sales: Track record of applying a consultative sales approach to sell complex B2B software solutions to enterprise accounts, ideally with experience in both expanding existing customers and winning new logos.&lt;br&gt;○ &amp;nbsp; &amp;nbsp;AI / Management Consulting: Experience in a (boutique) consultancy, delivering AI or digital transformation projects with exposure to account management, client relationships, and business development.&lt;br&gt;● &amp;nbsp; &amp;nbsp;A track record of meeting or exceeding targets, commitment, and successful career progression with your previous companies&lt;br&gt;● &amp;nbsp; &amp;nbsp;A hunter mentality: proven ability to prospect, open doors and build pipeline in new accounts&lt;br&gt;● &amp;nbsp; &amp;nbsp;Strong business acumen and a solid understanding of core processes and KPIs across the enterprise value chain (e.g., Finance, Procurement, Supply Chain)&lt;br&gt;● &amp;nbsp; &amp;nbsp;Curiosity and the ability to quickly understand different industries and business models&lt;br&gt;● &amp;nbsp; &amp;nbsp;Ability to build trusted relationships with Business and IT stakeholders and the confidence to engage up to the C-level&lt;br&gt;● &amp;nbsp; &amp;nbsp;Grit, a hands-on mindset, strong discovery skills and a structured approach to running sales processes&lt;br&gt;● &amp;nbsp; &amp;nbsp;Excellent communication and presentation skills in German (fluent) and English&lt;br&gt;● &amp;nbsp; &amp;nbsp;Eagerness to learn and develop, open to feedback and coaching&lt;br&gt;● &amp;nbsp; &amp;nbsp;Ability to adapt to a fast moving, ever changing, high growth environment and approach challenges with positivity, creative thinking, and a growth mindset&lt;br&gt;● &amp;nbsp; &amp;nbsp;Willingness to be collaborative, inclusive, to embrace diversity and to have strong interpersonal skills #differentmakesusbetter&lt;br&gt;● &amp;nbsp; &amp;nbsp;Ability to leverage internal resources and work as a team #bestteamwins&lt;br&gt;&lt;br&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif;&quot;&gt;&lt;strong&gt;Zurich area location preferred&lt;/strong&gt;; candidates based elsewhere in Switzerland must be available for &lt;strong data-path-to-node=&quot;6,0&quot; data-index-in-node=&quot;97&quot;&gt;weekly in-person presence&lt;/strong&gt; and customer visits (primarily in &lt;strong&gt;German-speaking Switzerland&lt;/strong&gt;).&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(236, 240, 241);&quot;&gt;#LI-SS6&lt;/span&gt;&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;What Celonis can offer you:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Pioneer Innovation:&lt;/span&gt; Work with the global leader in Process Mining and the Process Intelligence Graph to shape the future of AI-driven business operations.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Ownership from Day 1:&lt;/span&gt; Every full-time &quot;Celonaut&quot; is an owner, receiving Restricted Stock Units (RSUs) and merit-based refresh grants.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Unrivaled Family Support:&lt;/span&gt; Benefit from our inclusive parental leave policy—24 weeks of fully paid leave for primary carers and 12 weeks for supporting carers, available from your first day of employment.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Work-Life Integration:&lt;/span&gt; Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Continuous Growth:&lt;/span&gt; Elevate your skills through our 70-20-10 learning framework, mentorship programs, and access to a dedicated learning platform.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Holistic Well-being:&lt;/span&gt; Prioritize your health with subsidized Wellhub memberships, mental health counseling, and dedicated &quot;Wellness Weeks&quot; that prioritize work/life balance.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Drive Sustainability:&lt;/span&gt; Participate in annual Impact Days, where you receive paid time off to volunteer for community and environmental causes with your local office, or virtually.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Global Inclusion &amp;amp; Belonging:&lt;/span&gt; Find community through our Inclusion Think Tank and participate in our annual Inclusion Days, ensuring every voice is heard and valued.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Value-Driven Impact:&lt;/span&gt; Join a mission-led organization where our core values—Live for Customer Value, The Best Team Wins, We Own It, and Earth Is Our Future—drive every decision.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;About Us:&lt;/strong&gt;&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1264&quot;&gt;Celonis is the trusted platform to industrialize Enterprise AI, empowering organizations to analyze, design, and operate AI-driven processes. The Celonis Platform is powered by the Celonis Context Model, which combines process data, business knowledge, and intelligence to create a living digital twin of the enterprise that AI can understand — turning AI’s operational blind spots into operational clarity. Industry-leading companies around the world trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. Celonis is headquartered in Munich, Germany, and New York City, USA, with more than 20 offices worldwide.&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1982&quot;&gt;Get familiar with the Celonis Process Intelligence Platform by watching this &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _ect4ttxp _2rkolb4i _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;https://www.youtube.com/watch?v=YR5oRJGhJYg&amp;amp;list=PLuVor-ZUD4pnM6G33C5D0tjXUvlTPYBRe&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;video&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Celonis Inclusion Statement:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Celonis, we believe our people make us who we are and that “The Best Team Wins”. We know that the best teams are made up of people who bring different perspectives to the table. And when everyone feels included, able to speak up and knows their voice is heard - that&#39;s when creativity and innovation happen.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your Privacy:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Any information you submit to Celonis as part of your application will be processed in accordance with Celonis’ &lt;a href=&quot;https://www.celonis.com/careers/candidate-notices&quot;&gt;Accessibility and Candidate Notices&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;By submitting this application, you confirm that you agree to the storing and processing of your personal data by Celonis as described in our &lt;a href=&quot;https://www.celonis.com/careers/privacy-notice/&quot;&gt;Privacy Notice for the Application and Hiring Process&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Use of Artificial Intelligence Tools&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We rely on an artificial intelligence tool to match the information from your resume to the relevant Celonis job descriptions. This processing is limited to the information provided in your resume or in your candidate profile. The tool produces a match score per candidate for a role, suggests preliminary ranking, and provides recommendations.&lt;br&gt;&lt;br&gt;The tool is only used for support in parts of the job application process, including to facilitate the identification of the relevant Celonis Jobs for candidates and recruiters. All final decisions are made by hiring managers and the Celonis talent acquisition team. Hiring managers and HR specialists use this tool responsibly, are aware of the risk of potential bias, and are equipped to mitigate it.&lt;/p&gt;\n&lt;p&gt;Please be aware of common job offer scams, impersonators and frauds. Learn more &lt;a href=&quot;https://www.celonis.com/careers/fraud-alert/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4002186003,
+    "name": "Sales",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4030142003,
+    "name": "Zürich, Switzerland",
+    "location": null,
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

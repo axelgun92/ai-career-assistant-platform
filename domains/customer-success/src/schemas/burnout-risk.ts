@@ -38,13 +38,15 @@ export const semanticBurnoutRiskSchema = z
 
 // Retain the historical domain/string-reference reader. Production uses the
 // affirmative-fact transport below; no persisted result migration is needed.
-export const customerSuccessBurnoutRiskPromptVersion = "cs-burnout-risk-v2";
+export const customerSuccessBurnoutRiskPromptVersion = "cs-burnout-risk-v3";
 
 export const burnoutRiskSemanticInstructions = [
   "Assess workload and burnout risk from evidenced role design, ownership, travel, and prior validated results. Broad collaboration alone is not scope creep.",
   "Higher scores mean greater burnout risk. Keep the existing holistic 0-100 assessment: no weights, additive points, keyword counts, or new thresholds.",
   "Missing evidence is neutral on BOTH sides of the assessment: not a risk, not protection, and not a reason to increase or decrease the score. NOT_ESTABLISHED is not SUPPORTED_ABSENT.",
   "Only affirmativeFactCatalog facts may support majorContributors, positiveIndicators, or scoreFactIndexes. This catalog establishes source facts, NOT their risk direction: interpret their relevance cautiously. Never infer an unmentioned condition from a different fact sharing its evidence record.",
+  "For contextEvidenceIndexes (overall summary support and Unknowns) and contextEvidenceIndexesA/B (the two sides of a contradiction), use only evidenceIndex values from availableEvidence. These context indexes are separate from affirmativeFactCatalog factIndex values and cannot support scoring or risk direction. If no evidence supports an Unknown, use an empty context list.",
+  "Evidence identifiers found in upstream results and prose are not citation values. Use the indicated catalog index for every citation; never invent or copy a raw identifier or repeat an index in the same list.",
   "SUPPORTED_PRESENT requires affirmative evidence of the stated condition. SUPPORTED_ABSENT requires affirmative evidence explicitly excluding or limiting it. Silence, a missing mention, an unresolved boundary, or no evidence of a problem NEVER establishes its absence.",
   "A positiveIndicator must be SUPPORTED_MITIGATION with affirmative support for reduced burden, such as explicit limits, workload boundaries, staffing coverage, or ownership by another team. A majorContributor must be SUPPORTED_RISK with affirmative support for burden. Cite distinct underlying facts without compounding repeated references.",
   "Apply these rules to hours, after-hours/on-call, customer volume, account load, meetings, travel, time-zone burden, implementation, renewals, support, staffing/capacity, handoffs, role boundaries, multiple-job scope, and technical work, as well as any other workload dimension.",
@@ -76,19 +78,28 @@ export function burnoutRiskAffirmativeFactCatalog(availableEvidence: EvidenceRec
   }));
 }
 
-function burnoutRiskProviderSchema(maximumFactIndex?: number) {
-  const index = z.number().int().min(0);
-  const indexes = z.array(maximumFactIndex === undefined ? index : index.max(maximumFactIndex)).min(1);
+function burnoutRiskProviderSchema(maximumFactIndex?: number, maximumContextIndex?: number) {
+  const indexes = (maximum?: number) => {
+    const index = z.number().int().min(0);
+    return z.array(maximum === undefined ? index : index.max(maximum));
+  };
+  const factIndexes = indexes(maximumFactIndex).min(1);
+  const contextIndexes = indexes(maximumContextIndex);
   const finding = (effect: "SUPPORTED_RISK" | "SUPPORTED_MITIGATION") => z.object({
     finding: requiredText,
     effect: z.literal(effect),
     evidenceState: z.enum(["SUPPORTED_PRESENT", "SUPPORTED_ABSENT"]),
-    factIndexes: indexes,
+    factIndexes,
   }).strict();
-  return semanticBurnoutRiskSchema.omit({ scoreEvidenceReferences: true }).extend({
-    scoreFactIndexes: indexes,
+  return semanticBurnoutRiskSchema.omit({ scoreEvidenceReferences: true, evidenceReferences: true }).extend({
+    scoreFactIndexes: factIndexes,
     majorContributors: z.array(finding("SUPPORTED_RISK")),
     positiveIndicators: z.array(finding("SUPPORTED_MITIGATION")),
+    contextEvidenceIndexes: contextIndexes.min(1),
+    unknowns: z.array(companyAlignmentUnknownSchema.omit({ evidenceReferences: true })
+      .extend({ contextEvidenceIndexes: contextIndexes })),
+    contradictions: z.array(contradictionDraftSchema.omit({ evidenceReferencesA: true, evidenceReferencesB: true })
+      .extend({ contextEvidenceIndexesA: contextIndexes.min(1), contextEvidenceIndexesB: contextIndexes.min(1) })),
   }).strict();
 }
 
@@ -101,7 +112,7 @@ export function createSemanticBurnoutRiskTransportSchema(availableEvidence: Evid
     // spend a call, invent zero risk, or permit an Unknown-only score instead.
     semanticContractViolation("BURNOUT_RISK_FACT_CATALOG_EMPTY", "Burnout Risk lacks affirmative source facts for a supported assessment");
   }
-  return burnoutRiskProviderSchema(catalog.length - 1);
+  return burnoutRiskProviderSchema(catalog.length - 1, availableEvidence.length - 1);
 }
 
 export function semanticBurnoutRiskFromAffirmativeTransport(value: unknown, availableEvidence: EvidenceRecordDraft[]) {
@@ -120,12 +131,27 @@ export function semanticBurnoutRiskFromAffirmativeTransport(value: unknown, avai
   const restoreFinding = (item: { finding: string; factIndexes: number[] }) => ({
     finding: item.finding, evidenceReferences: restore(item.factIndexes),
   });
-  const { scoreFactIndexes, ...rest } = transport;
+  const restoreContext = (indexes: number[]) => {
+    if (new Set(indexes).size !== indexes.length) {
+      semanticContractViolation("BURNOUT_RISK_DUPLICATE_CONTEXT_EVIDENCE", "Burnout Risk repeated a context citation within one list");
+    }
+    return indexes.map(index => availableEvidence[index].referenceId);
+  };
+  const { scoreFactIndexes, contextEvidenceIndexes, majorContributors, positiveIndicators, unknowns, contradictions, ...rest } = transport;
   return semanticBurnoutRiskFromTransport({
     ...rest,
     scoreEvidenceReferences: restore(scoreFactIndexes),
-    majorContributors: transport.majorContributors.map(restoreFinding),
-    positiveIndicators: transport.positiveIndicators.map(restoreFinding),
+    majorContributors: majorContributors.map(restoreFinding),
+    positiveIndicators: positiveIndicators.map(restoreFinding),
+    evidenceReferences: restoreContext(contextEvidenceIndexes),
+    unknowns: unknowns.map(({ contextEvidenceIndexes: indexes, ...unknown }) => ({
+      ...unknown, evidenceReferences: restoreContext(indexes),
+    })),
+    contradictions: contradictions.map(({ contextEvidenceIndexesA, contextEvidenceIndexesB, ...contradiction }) => ({
+      ...contradiction,
+      evidenceReferencesA: restoreContext(contextEvidenceIndexesA),
+      evidenceReferencesB: restoreContext(contextEvidenceIndexesB),
+    })),
   }, availableEvidence);
 }
 

@@ -1,0 +1,111 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "[HELLOCONNECT] Purchasing Team Leader",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8333099?gh_jid=8333099",
+ "sourceJobId": "8333099",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Language: English, other European languages considered a plus (German, ...)': English required (labelled line), the listed languages preferred.",
+ "languageWording": [
+  "- Language: English, other European languages considered a plus (German, Dutch, French, Spanish, Italian)"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [
+   "de",
+   "nl",
+   "fr",
+   "es",
+   "it"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+de": "COMPATIBLE",
+   "en+it": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8333099?gh_jid=8333099",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3601979,
+  "location": {
+   "name": "Manila, Manila, Philippines"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Philippines"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "04 - Mid Level",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8333099,
+  "updated_at": "2026-12-01T04:49:07-05:00",
+  "requisition_id": "17238",
+  "title": "[HELLOCONNECT] Purchasing Team Leader",
+  "company_name": "HelloFresh",
+  "first_published": "2026-10-29T01:51:44-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;The Role&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;At HelloConnect, you will be part of a dynamic team that embraces innovation and leverages advanced technology to create exceptional experiences. Our culture is built on collaboration, continuous learning, and a commitment to excellence. You’ll have the opportunity to work on impactful projects, develop your skills, and grow within a supportive environment that values diverse perspectives and experiences.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;As a Purchasing Team Leader, you will take on a key responsibility in leading a team of Purchasing Coordinators within our NA Supply Chain Enablement function, contributing to our ongoing efforts to drive business success and enhance customer satisfaction.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;We’re looking for passionate individuals who can bring their unique skills and ideas to the table. Even if you don&#39;t meet every requirement but believe you’d excel in this role, we’d love to hear from you!&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Lead a team of Purchasing Coordinators to accurately and efficiently carry out purchasing activities&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Partner closely with local HelloFresh supply chain cluster teams to execute daily operations through ruthless prioritization, clear governance and alignment on strategic initiatives. &lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Ensure data accuracy and correct flow of information to relevant stakeholders involved in the daily activities.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Drive team performance and accountability across core metrics, ensuring On Time, In Full (OTIF) delivery, maintaining zero past-due invoices, and securing accurate, timely execution of coordinator responsibilities.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Ownership of the inbound supply chain operations involving operational supplier management, purchasing, delivery tracking and KPI management for your category area.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Define a governance and reporting framework to escalate and manage risks &amp;nbsp;throughout the NA supply chain.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Establish and drive consistency across all regions and assign workload in the team accordingly to ensure team objectives are met. Regularly review team capacity to reallocate resources effectively and strengthen the service capabilities. &lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Generate documentation in the form of &amp;nbsp;SOPs to ensure efficient onboarding and BAU operations of your team.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Build a continuous improvement culture to harmonize and automate the purchasing process. Compile tooling requests and recommendations.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Set up measures to report on performance of the Purchasing services, present to key stakeholders and provide actionable insights.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Provide guidance, support and feedback to ensure that all team members meet their performance goals and deadlines. Motivate your team to go above and beyond. &lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Serve as the subject matter expert of the team, role modeling problem solving behaviours &lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Remain flexible and responsive to changing business needs, supporting on day to day tasks as needed and covering absences when required&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;What you’ll bring&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;At least a four-year college graduate preferably with a strong background in Supply Chain Operations, Management or any Business-related course.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;At least three years experience working within procurement, supply chain and/or as a data entry clerk. At least one year of people management experience is required.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Working knowledge of office equipment and computer hardware and peripheral devices&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Experience managing or reporting on KPIs&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Experience using Microsoft Office &amp;amp; Google suite programs (ERP/MRP systems is a plus)&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;Language: English, other European languages considered a plus (German, Dutch, French, Spanish, Italian)&lt;br&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;What we offer&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Competitive Compensation&lt;/strong&gt;: Beyond the standard package, we offer perks like Long Service Benefits (anniversary bonus) to recognize and celebrate your dedication&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Wellness &amp;amp; Perks&lt;/strong&gt;: We prioritize your well-being by offering mental health support, HMO medical coverage, generous leave benefits plus life insurance for both you and your family&#39;s peace of mind&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Growth Opportunities&lt;/strong&gt;: Invest in your personal development with an annual learning &amp;amp; development budget, plus access to the 360 Learning platform&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Dynamic Environment&lt;/strong&gt;: Join a rapidly growing global Business Process Outsourcing company, where you&#39;ll collaborate with a diverse community spanning across multiple continents and cultures&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Work-Life Balance&lt;/strong&gt;: Enjoy a healthy balance between your professional and personal life, with a supportive environment that prioritizes your well-being and personal time&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Are you up for the challenge?&lt;/strong&gt;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;The first step to your new role starts here. Send in your application, along with your salary expectations and preferred start date. Our dedicated team will thoroughly review your details. We are excited to connect with you soon!&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;#helloconnect&lt;br&gt;#LI-Remote&lt;/span&gt;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 14422,
+    "name": "Procurement",
+    "child_ids": [],
+    "parent_id": 7044
+   }
+  ],
+  "offices": [
+   {
+    "id": 65745,
+    "name": "Philippines",
+    "location": null,
+    "child_ids": [
+     302868,
+     302869,
+     302870,
+     302871,
+     302872,
+     302873
+    ],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

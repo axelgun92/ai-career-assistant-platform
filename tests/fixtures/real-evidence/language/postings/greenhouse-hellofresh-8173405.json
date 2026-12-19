@@ -1,0 +1,117 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Principal Engineer, Growth Mega Alliance (all genders)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8173405?gh_jid=8173405",
+ "sourceJobId": "8173405",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Fluent English.' stands under 'Ways of Working' with no stated strength (approved: unknown section, no strength -> uncertain); English speakers are unaffected.",
+ "languageWording": [
+  "- Fluent English.",
+  "German is a bonus."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [
+   "de"
+  ],
+  "ambiguous": [
+   "en"
+  ],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8173405?gh_jid=8173405",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3537404,
+  "location": {
+   "name": "Berlin, Berlin, Germany"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Germany"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "08 - Director",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8173405,
+  "updated_at": "2026-12-08T14:35:41-05:00",
+  "requisition_id": "JR106415",
+  "title": "Principal Engineer, Growth Mega Alliance (all genders)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-09-18T05:31:59-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;strong&gt;The Role&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;The Growth Mega Alliance (GMA) builds the platforms that power how HelloFresh acquires, converts, and retains customers across 18 markets and multiple brands, across five pillars: AdTech, Conversions, Payments, Communications, and Customer Value Optimization (CVO).&lt;/p&gt;\n&lt;p&gt;As Principal Engineer, you are the technical visionary for these platforms. You define architectural direction across all five pillars, lead the most consequential cross-cutting initiatives, and raise the technical bar for the entire organization. This is a hands-on leadership role - you code, review, and design alongside the senior and staff engineers who look to you as the technical lead.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What You&#39;ll Do&lt;/strong&gt;&lt;/h2&gt;\n&lt;h3&gt;&lt;strong&gt;GenAI &amp;amp; Agentic Engineering Leadership&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Own GMA&#39;s GenAI strategy: identify the highest-leverage opportunities across all five pillars where AI/ML unlocks step-change outcomes, for both engineering productivity and customer-facing capabilities.&lt;/li&gt;\n&lt;li&gt;Establish agentic development workflows — where specs drive AI-assisted code generation — and scale them from early adopters to standard practice. Build the guardrails and reference architectures that enable squads to work AI-natively.&lt;/li&gt;\n&lt;li&gt;Develop and articulate a clear point of view on how engineering teams need to evolve in skills, process, and culture to realize the gains that agentic tools make possible.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Growth Platform Architecture&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Own the long-term technical architecture across GMA&#39;s five pillars: real-time personalization, experimentation at scale, AI/ML-driven automation, and cross-pillar data integrity.&lt;/li&gt;\n&lt;li&gt;Lead the most complex architectural decisions (shared identity schemas, experiment assignment, AdTech-to-Conversions signal loops, payment authorization flows) and drive migrations with large impact.&lt;/li&gt;\n&lt;li&gt;Ensure GMA platforms integrate cleanly with internal infrastructure and meet reliability, latency, and observability requirements at a global scale.&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Experimentation &amp;amp; Personalization&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Define GMA&#39;s experimentation strategy and execution framework to optimize experimentation-based decision-making at scale.&lt;/li&gt;\n&lt;li&gt;Own the data path from customer event to business decision: instrumentation standards, identity resolution, attribution windows, and signal quality.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Technical Strategy &amp;amp; Cross-Alliance Collaboration&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Define GMA&#39;s multi-year technical vision and communicate it with the precision engineers need and the clarity executives can act on. Represent GMA in company-wide programs.&lt;/li&gt;\n&lt;li&gt;Partner with Intelligent Platforms, Consumer, and Operations Mega Alliances to drive shared architectural standards and prevent fragmentation.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Mentorship &amp;amp; Engineering Culture&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Coach and grow Staff and Senior Engineers across all five pillars. Foster engineering excellence through rigorous design review, strong observability practice, and honest post-incident learning.&lt;/li&gt;\n&lt;li&gt;Champion AI-native development workflows, TDD, DDD, and DevSecOps. Set the written communication standard through your design docs and architectural decision records.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What You&#39;ll Bring&lt;/strong&gt;&lt;/h2&gt;\n&lt;h3&gt;&lt;strong&gt;GenAI &amp;amp; Agentic Engineering&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Practical, hands-on experience with AI coding agents (e.g., Claude Code, Cursor, GitHub Copilot, OpenCode) in production or near-production environments — not just experimentation.&lt;/li&gt;\n&lt;li&gt;Experience integrating GenAI into customer-facing products or internal business processes at scale, with a clear point of view on the team and cultural changes required to realize the productivity gains.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Growth Domain Expertise&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Deep familiarity with at least two of: AdTech / paid media infrastructure, funnel optimization, payment orchestration, CRM and lifecycle communications, or pricing and incentive optimization.&lt;/li&gt;\n&lt;li&gt;Fluent in growth domain constraints: PSP behavior, consent and privacy requirements across markets, deliverability limits, attribution windows, and incrementality measurement. Experience in a multi-market subscription or e-commerce business preferred.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Technical Depth&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;~10+ years in software engineering, with ~5+ years at principal level in a high-growth, cloud-native environment.&lt;/li&gt;\n&lt;li&gt;Expert in distributed systems, microservices, and event-driven patterns (Kafka). Deep AWS experience. Strong proficiency in Go, Kotlin, Python, or TypeScript.&lt;/li&gt;\n&lt;li&gt;Track record of designing and operating large-scale, multi-region systems. Comfortable doing hands-on architectural reviews and solving critical bottlenecks directly.&lt;/li&gt;\n&lt;li&gt;Working knowledge of experimentation design and analysis; able to work directly with data (SQL, BI tooling) and trace the full signal chain from instrumentation to business metric.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Ways of Working&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Exceptional written communication — your documents make complexity smaller, not larger.&lt;/li&gt;\n&lt;li&gt;Able to influence without authority; direct, low-ego, and comfortable disagreeing with senior stakeholders while keeping the relationship intact.&lt;/li&gt;\n&lt;li&gt;Fluent English. German is a bonus.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What Success Looks Like&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;strong&gt;3 months — &lt;/strong&gt;You have mapped GMA&#39;s critical architectural dependencies and GenAI opportunities, conducted design reviews across multiple pillars, and established a point of view on the highest-leverage technical bets for the year.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;6 months — &lt;/strong&gt;Your architectural direction is reflected in roadmaps. GMA&#39;s first AI-native workflows are in production. At least one cross-pillar initiative is running under your technical ownership with clear instrumentation.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;12 months — &lt;/strong&gt;GMA&#39;s platforms are measurably more scalable, observable, and AI-capable. Engineering standards are set and followed. You are the person leaders across HelloTech bring their hardest growth-engineering problems to.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;Why Work With Us&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Make an Impact: &lt;/strong&gt;GMA&#39;s platforms touch every customer HelloFresh acquires and every euro it collects. Your decisions move top-line numbers at a company that has changed the way millions of people eat.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Real Scope: &lt;/strong&gt;You own technical direction, make consequential architectural calls, and ship things that matter — at a scale that makes the problems genuinely hard.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;AI at the Frontier: &lt;/strong&gt;You will have the mandate, resources, and organizational support to lead AI-native engineering transformation — not advocate for it from the sidelines.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Direct Access: &lt;/strong&gt;You work daily with engineering, product, and business leadership, with the visibility and accountability that implies.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Learn &amp;amp; Grow: &lt;/strong&gt;Annual learning budget, HelloFresh Academy, and internal mobility across a large, technically ambitious engineering organization.&lt;/li&gt;\n&lt;/ul&gt;",
+  "departments": [
+   {
+    "id": 7082,
+    "name": "Tech",
+    "child_ids": [
+     70759,
+     71207,
+     70760,
+     70758,
+     70762,
+     70763,
+     70541,
+     70545,
+     70542,
+     71208,
+     61191,
+     70757,
+     70761,
+     70543,
+     59729,
+     35700
+    ],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4469,
+    "name": "Berlin, Germany",
+    "location": "Berlin, Berlin, Germany",
+    "child_ids": [],
+    "parent_id": 74901
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

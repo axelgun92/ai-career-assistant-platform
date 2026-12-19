@@ -1,0 +1,108 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "hellofresh",
+ "employer": "HelloFresh",
+ "title": "Senior Director, HR - Field Operations (Europe)",
+ "sourceUrl": "https://careers.hellofresh.com/global/en/job/8411264?gh_jid=8411264",
+ "sourceJobId": "8411264",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'proficiency in an additional European language (e.g., German, Dutch, French) is highly preferred'.",
+ "languageWording": [
+  "In this critical leadership role, you will serve as the principal HR Business Partner to the SVP of Europe Operations while providing strategic direction and mentorship to a distributed team of Site HR professionals across our European fulfillment centers.",
+  "The ideal candidate thrives in a fast-paced, complex logistics or manufacturing environment, deeply understands European labor dynamics, and possesses the executive presence to challenge, coach, and partner with senior supply chain leaders.",
+  "- Drive organizational design, workforce planning, and change management initiatives across the European operations network to ensure scalable, efficient, and agile structures.",
+  "- Lead, mentor, and develop a high-performing team of Site HR Managers, Directors, and HRBPs embedded within our local fulfillment centers across multiple European countries (e.g., Germany, UK, Netherlands, France, Sweden, and Norway).",
+  "- Navigate complex European labor laws, partnering with local HR and legal teams to manage relationships with representation wherever applicable.",
+  "- Standardize and optimize core HR processes across European sites while respecting local nuances and compliance requirements.",
+  "- Pan-European Expertise: Deep understanding of European labor laws, compliance standards, and significant experience negotiating and collaborating with Works Councils and trade unions.",
+  "- Languages: Business fluency in English is required; proficiency in an additional European language (e.g., German, Dutch, French) is highly preferred."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en"
+  ],
+  "preferred": [
+   "de",
+   "nl",
+   "fr"
+  ],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://careers.hellofresh.com/global/en/job/8411264?gh_jid=8411264",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3629795,
+  "location": {
+   "name": "Amsterdam, North Holland, Netherlands; Berlin, Berlin, Germany; London, England, United Kingdom; Paris, Paris, France"
+  },
+  "metadata": [
+   {
+    "id": 38030,
+    "name": "Country [WD]",
+    "value": [
+     "Germany"
+    ],
+    "value_type": "multi_select"
+   },
+   {
+    "id": 470798,
+    "name": "Pay Rate Type [WD]",
+    "value": "Salary",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4726577,
+    "name": "Management Level [WD]",
+    "value": "09 - Senior Director",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8411264,
+  "updated_at": "2026-12-01T04:49:07-05:00",
+  "requisition_id": "JR107105",
+  "title": "Senior Director, HR - Field Operations (Europe)",
+  "company_name": "HelloFresh",
+  "first_published": "2026-11-25T08:23:29-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;About the role: What&#39;s in the Box&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;We are seeking a highly strategic, operational, and empathetic &lt;strong&gt;Senior Director, Human Resources – Field Operations (Europe)&lt;/strong&gt;. In this critical leadership role, you will serve as the principal HR Business Partner to the SVP of Europe Operations while providing strategic direction and mentorship to a distributed team of Site HR professionals across our European fulfillment centers.&lt;/p&gt;\n&lt;p&gt;You will bridge the gap between high-level operational strategy and on-the-ground employee experience. The ideal candidate thrives in a fast-paced, complex logistics or manufacturing environment, deeply understands European labor dynamics, and possesses the executive presence to challenge, coach, and partner with senior supply chain leaders.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll do: The Recipe&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;strong&gt;Strategic Business Partnering&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Act as the dedicated HR Business Partner and trusted advisor to the SVP, Europe Operations, aligning human capital strategy with broader business and operational goals.&lt;/li&gt;\n&lt;li&gt;Drive organizational design, workforce planning, and change management initiatives across the European operations network to ensure scalable, efficient, and agile structures.&lt;/li&gt;\n&lt;li&gt;Coach and guide senior operational leadership on talent density, performance management, succession planning, and inclusive leadership.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Field HR Leadership &amp;amp; Team Management&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead, mentor, and develop a high-performing team of Site HR Managers, Directors, and HRBPs embedded within our local fulfillment centers across multiple European countries (e.g., Germany, UK, Netherlands, France, Sweden, and Norway).&lt;/li&gt;\n&lt;li&gt;Foster a cohesive, collaborative HR community across the region, ensuring best-in-class HR service delivery, consistency in policy application, and a unified company culture.&lt;/li&gt;\n&lt;li&gt;Establish clear KPIs and metrics for the Field HR team, utilizing data to track retention, engagement, and operational efficiency.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Labor Relations, Works Council &amp;amp; Employee Experience&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Architect a proactive employee relations strategy tailored to a blue-collar, high-volume operational workforce.&lt;/li&gt;\n&lt;li&gt;Navigate complex European labor laws, partnering with local HR and legal teams to manage relationships with representation wherever applicable.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Spearhead engagement and retention initiatives for frontline workers, ensuring a safe, inclusive, and rewarding workplace environment in our fulfillment centers.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Operational HR Excellence&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Partner with Centers of Excellence (Talent Acquisition, Total Rewards, Shared Service) to build customized programs for Field Operations, including competitive hourly wage structures, peak-season hiring strategies, and frontline leadership training.&lt;/li&gt;\n&lt;li&gt;Standardize and optimize core HR processes across European sites while respecting local nuances and compliance requirements.&lt;/li&gt;\n&lt;li&gt;Champion HelloFresh’s data-driven culture by analyzing employee feedback, turnover data, and absenteeism trends to implement targeted interventions.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll bring: The Ingredients &lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Experience:&lt;/strong&gt; 12+ years of progressive HR leadership experience, with a minimum of 5 years leading HR functions in high-volume, multi-site Supply Chain, Fulfillment, Manufacturing, or Logistics environments.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Executive Partnering:&lt;/strong&gt; Proven track record of operating as a strategic HRBP to C-suite or SVP-level operations leaders, with the ability to influence without authority and drive systemic change.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Pan-European Expertise:&lt;/strong&gt; Deep understanding of European labor laws, compliance standards, and significant experience negotiating and collaborating with Works Councils and trade unions.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Leadership:&lt;/strong&gt; Exceptional team leadership skills with experience managing, scaling, and empowering remote/distributed HR teams.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Analytical Acumen:&lt;/strong&gt; A heavily data-driven approach to HR. You rely on metrics and analytics to identify root causes, build business cases, and measure the success of people initiatives.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Agility &amp;amp; Resilience:&lt;/strong&gt; Ability to thrive in a fast-paced, and dynamic environment where ambiguity is common and speed is critical.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Languages:&lt;/strong&gt; Business fluency in English is required; proficiency in an additional European language (e.g., German, Dutch, French) is highly preferred.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What we offer: The Toppings&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Shape the future of food:&lt;/strong&gt; Play a key role in transforming how millions of people eat as we grow into a global food solutions company.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Drive transformational change:&lt;/strong&gt; Your decisions will have a direct and immediate impact, helping to shape strategy, scale teams, and redefine leadership in a rapidly evolving business.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Build a global brand:&lt;/strong&gt; Create deeper, more sustainable connections with our customers, putting them at the heart of every decision.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Benefit from long-term wealth creation:&lt;/strong&gt; Your compensation is heavily weighted toward equity, directly aligning your personal success with the company&#39;s future through our Virtual Stock Option (VSO) and Restricted Stock Unit (RSU) plans.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Thrive in a high-performance environment:&lt;/strong&gt; Work with ambitious, intellectually curious peers on a global scale, enjoying an environment built for empowerment and speed.&lt;/li&gt;\n&lt;/ul&gt;",
+  "departments": [
+   {
+    "id": 7475,
+    "name": "People",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4469,
+    "name": "Berlin, Germany",
+    "location": "Berlin, Berlin, Germany",
+    "child_ids": [],
+    "parent_id": 74901
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

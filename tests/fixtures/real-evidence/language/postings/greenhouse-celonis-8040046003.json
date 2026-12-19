@@ -1,0 +1,121 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "celonis",
+ "employer": "Celonis",
+ "title": "Account Executive - Public Sector Germany - Defense (Bundeswehr)",
+ "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8040046003?gh_jid=8040046003",
+ "sourceJobId": "8040046003",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Excellent communication and presentation skills in German (native or fluent) and English.' The German public sector is incidental.",
+ "languageWording": [
+  "To make this happen, Celonis is investing heavily through 2029 in its German public sector business.",
+  "- Excellent communication and presentation skills in German (native or fluent) and English.",
+  "- Based in Munich (at our headquarters) or working remotely - ideally from a major German city no more than ~4 hours away from Munich - with regular travel to our HQ"
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "de",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/8040046003?gh_jid=8040046003",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 5894338003,
+  "location": {
+   "name": "Munich, Germany"
+  },
+  "metadata": [
+   {
+    "id": 4008575003,
+    "name": "Employment Type",
+    "value": "Regular - Unlimited",
+    "value_type": "single_select"
+   },
+   {
+    "id": 13879587003,
+    "name": "Type",
+    "value": "Professional Hire",
+    "value_type": "single_select"
+   },
+   {
+    "id": 5699689003,
+    "name": "Company",
+    "value": "Celonis",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4072205003,
+    "name": "Language",
+    "value": "English",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4080290003,
+    "name": "Recruiter",
+    "value": {
+     "name": "Greenhouse Customer Success Admin",
+     "email": "scrubbed_email_vbt3cdfge9v1p3epujnlja@example.com",
+     "user_id": 4004076003,
+     "employee_id": null
+    },
+    "value_type": "user"
+   },
+   {
+    "id": 9155214003,
+    "name": "Job Function",
+    "value": "N/A",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8040046003,
+  "updated_at": "2026-12-08T06:08:05-05:00",
+  "requisition_id": "R15498",
+  "title": "Account Executive - Public Sector Germany - Defense (Bundeswehr)",
+  "company_name": "Celonis",
+  "first_published": "2026-10-21T10:11:31-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI&#39;s operational blind spots into operational clarity. World&#39;s leading companies trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. We believe there&#39;s a massive opportunity to unlock global productivity and sustainability by giving AI the context to understand how every business process really works. Join our mission to make processes work for people, companies, and the planet.&lt;/p&gt;&lt;/div&gt;&lt;h4&gt;The Team:&lt;/h4&gt;\n&lt;p&gt;Celonis grew up with the private sector: Deutsche Telekom, Mercedes-Benz, Uniper and three quarters of the DAX companies rely on Celonis Process Intelligence. Now we are taking the next big step in Germany: scaling our business with the public sector. To make this happen, Celonis is investing heavily through 2029 in its German public sector business.&lt;/p&gt;\n&lt;p&gt;Over the past year, we have built our Public Sector team from the ground up. Today, a strong go-to-market core team of Account Executives and Value Engineers is in place, working with federal and state-level institutions.&lt;/p&gt;\n&lt;p&gt;The Bundeswehr is one of our primary target organizations in the public sector. With our &lt;strong&gt;Celonis for Defense &amp;amp; Security&lt;/strong&gt; initiative, presented at the Munich Security Conference 2026, we offer a sovereign and trusted platform that integrates data across systems and optimizes military processes along the entire value chain. This means &lt;strong&gt;higher&lt;/strong&gt; &lt;strong&gt;operational readiness&lt;/strong&gt; through optimized logistics and faster maintenance, repair and overhaul (MRO) cycles, greater resilience through end-to-end supply chain transparency, and faster IT modernization by connecting existing systems with modern AI applications. Building on our &lt;strong&gt;data analysis solution Metropolis&lt;/strong&gt;, we also help connect information from a wide range of sources into a &lt;strong&gt;comprehensive situational picture&lt;/strong&gt;, enabling faster and better-informed decisions &lt;strong&gt;during the actual mission&lt;/strong&gt;.&lt;/p&gt;\n&lt;p&gt;To drive this forward, we are now complementing our existing Public Sector team with a highly specialized Account Executive who brings first-hand experience from inside the organization we serve: the &lt;strong&gt;Bundeswehr&lt;/strong&gt;.&lt;/p&gt;\n&lt;h4&gt;The Role:&lt;/h4&gt;\n&lt;p&gt;This is not a typical Account Executive role. You bring the perspective of someone who knows the Bundeswehr from the inside: how its structures work, how processes in logistics, maintenance or procurement really run, and how decisions are made and budgets are approved. You will use this credibility to build trusted relationships across the Bundeswehr and the defense ecosystem, and to position Celonis as a long-term partner for its digital transformation.&lt;/p&gt;\n&lt;p&gt;Working closely with our Public Sector AEs, Value Engineers and product experts, you will translate the operational reality of the armed forces into compelling use cases, contribute to the creation of solution blueprints, drive opportunities from first conversation to signed contract, and help shape how Celonis enters and grows in this market.&lt;/p&gt;\n&lt;h4&gt;The Work you&#39;ll do:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Build and own relationships across the Bundeswehr – Army (Heer), Navy (Marine), Air Force (Luftwaffe) and Cyber and Information Domain Service (CIR) – and its ecosystem, e.g. the Federal Ministry of Defence (BMVg), the Federal Office of Bundeswehr Equipment, Information Technology and In-Service Support (BAAINBw) and BWI GmbH.&lt;/li&gt;\n&lt;li&gt;Engage with decision-makers from leadership, logistics, procurement, IT and digitalization.&lt;/li&gt;\n&lt;li&gt;Translate operational challenges into concrete, AI-enabled use cases with measurable impact, e.g. in logistics and supply, MRO and materiel readiness, supply chain resilience, procurement and IT modernization.&lt;/li&gt;\n&lt;li&gt;Bring the voice of the Bundeswehr into Celonis: share insights with our product, marketing and value engineering teams to sharpen our offering.&lt;/li&gt;\n&lt;li&gt;Own an individual revenue target and drive complex, long sales cycles to a successful close.&lt;/li&gt;\n&lt;li&gt;Navigate defense procurement and tender processes (e.g. VSVgV, framework agreements) together with our partners and internal experts.&lt;/li&gt;\n&lt;li&gt;Work closely with partners such as consulting firms, system integrators and defense IT providers.&lt;/li&gt;\n&lt;li&gt;Represent Celonis at public sector and defense events and conferences.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;strong&gt;The Qualifications you need:&lt;/strong&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;A unique blend of &lt;strong data-path-to-node=&quot;7,0&quot; data-index-in-node=&quot;19&quot;&gt;2+ years in B2B/enterprise sales&lt;/strong&gt; (software, tech, or management consulting) and, prior to that,&amp;nbsp; &lt;strong data-path-to-node=&quot;7,0&quot; data-index-in-node=&quot;88&quot;&gt;several years of experience in the Bundeswehr&lt;/strong&gt; (military officer or civilian), ideally with a background in leadership, procurement, logistics, IT/digitalization, or organizational developme&lt;/li&gt;\n&lt;li&gt;A solid network within the Bundeswehr and a deep understanding of its organization, decision-making and budget and planning processes (e.g. the procurement process CPM).&lt;/li&gt;\n&lt;li&gt;First-hand understanding of the process and data challenges in areas such as logistics, materiel readiness, maintenance or procurement.&lt;/li&gt;\n&lt;li&gt;Strong affinity for technology, data and AI, and the ability to explain complex topics in a simple and convincing way.&lt;/li&gt;\n&lt;li&gt;Degree in Technology &amp;amp; Management, Industrial/Business Engineering, Business Informatics, Computer Science, Mathematics, Economics or a comparable degree program&lt;/li&gt;\n&lt;li&gt;Grit, a hands-on mindset, and the drive to build something new.&lt;/li&gt;\n&lt;li&gt;Excellent communication and presentation skills in German (native or fluent) and English.&lt;/li&gt;\n&lt;li&gt;Familiarity with defense procurement processes is a strong plus.&lt;/li&gt;\n&lt;li&gt;Willingness and eligibility to undergo a security clearance (Sicherheitsüberprüfung) if required by our customers.&lt;/li&gt;\n&lt;li&gt;Based in Munich (at our headquarters) or working remotely - ideally from a major German city no more than ~4 hours away from Munich - with regular travel to our HQ&lt;/li&gt;\n&lt;li&gt;Ability to adapt to a fast-moving, high-growth environment and approach challenges with positivity, creative thinking and a growth mindset.&lt;/li&gt;\n&lt;li&gt;Willingness to be collaborative and inclusive, to embrace diversity, and strong interpersonal skills #differentmakesusbetter&lt;/li&gt;\n&lt;li&gt;Ability to leverage internal resources and work as a team #bestteamwins&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;#LI-SS6&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;What Celonis can offer you:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Pioneer Innovation:&lt;/span&gt; Work with the global leader in Process Mining and the Process Intelligence Graph to shape the future of AI-driven business operations.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Ownership from Day 1:&lt;/span&gt; Every full-time &quot;Celonaut&quot; is an owner, receiving Restricted Stock Units (RSUs) and merit-based refresh grants.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Unrivaled Family Support:&lt;/span&gt; Benefit from our inclusive parental leave policy—24 weeks of fully paid leave for primary carers and 12 weeks for supporting carers, available from your first day of employment.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Work-Life Integration:&lt;/span&gt; Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Continuous Growth:&lt;/span&gt; Elevate your skills through our 70-20-10 learning framework, mentorship programs, and access to a dedicated learning platform.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Holistic Well-being:&lt;/span&gt; Prioritize your health with subsidized Wellhub memberships, mental health counseling, and dedicated &quot;Wellness Weeks&quot; that prioritize work/life balance.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Drive Sustainability:&lt;/span&gt; Participate in annual Impact Days, where you receive paid time off to volunteer for community and environmental causes with your local office, or virtually.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Global Inclusion &amp;amp; Belonging:&lt;/span&gt; Find community through our Inclusion Think Tank and participate in our annual Inclusion Days, ensuring every voice is heard and valued.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Value-Driven Impact:&lt;/span&gt; Join a mission-led organization where our core values—Live for Customer Value, The Best Team Wins, We Own It, and Earth Is Our Future—drive every decision.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;About Us:&lt;/strong&gt;&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1264&quot;&gt;Celonis is the trusted platform to industrialize Enterprise AI, empowering organizations to analyze, design, and operate AI-driven processes. The Celonis Platform is powered by the Celonis Context Model, which combines process data, business knowledge, and intelligence to create a living digital twin of the enterprise that AI can understand — turning AI’s operational blind spots into operational clarity. Industry-leading companies around the world trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. Celonis is headquartered in Munich, Germany, and New York City, USA, with more than 20 offices worldwide.&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1982&quot;&gt;Get familiar with the Celonis Process Intelligence Platform by watching this &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _ect4ttxp _2rkolb4i _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;https://www.youtube.com/watch?v=YR5oRJGhJYg&amp;amp;list=PLuVor-ZUD4pnM6G33C5D0tjXUvlTPYBRe&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;video&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Celonis Inclusion Statement:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Celonis, we believe our people make us who we are and that “The Best Team Wins”. We know that the best teams are made up of people who bring different perspectives to the table. And when everyone feels included, able to speak up and knows their voice is heard - that&#39;s when creativity and innovation happen.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your Privacy:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Any information you submit to Celonis as part of your application will be processed in accordance with Celonis’ &lt;a href=&quot;https://www.celonis.com/careers/candidate-notices&quot;&gt;Accessibility and Candidate Notices&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;By submitting this application, you confirm that you agree to the storing and processing of your personal data by Celonis as described in our &lt;a href=&quot;https://www.celonis.com/careers/privacy-notice/&quot;&gt;Privacy Notice for the Application and Hiring Process&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Use of Artificial Intelligence Tools&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We rely on an artificial intelligence tool to match the information from your resume to the relevant Celonis job descriptions. This processing is limited to the information provided in your resume or in your candidate profile. The tool produces a match score per candidate for a role, suggests preliminary ranking, and provides recommendations.&lt;br&gt;&lt;br&gt;The tool is only used for support in parts of the job application process, including to facilitate the identification of the relevant Celonis Jobs for candidates and recruiters. All final decisions are made by hiring managers and the Celonis talent acquisition team. Hiring managers and HR specialists use this tool responsibly, are aware of the risk of potential bias, and are equipped to mitigate it.&lt;/p&gt;\n&lt;p&gt;Please be aware of common job offer scams, impersonators and frauds. Learn more &lt;a href=&quot;https://www.celonis.com/careers/fraud-alert/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4002186003,
+    "name": "Sales",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4001034003,
+    "name": "Munich, Germany",
+    "location": null,
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

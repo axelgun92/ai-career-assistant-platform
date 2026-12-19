@@ -7,3 +7,4 @@ export * from "./semantic-execution-policy";
 export * from "./semantic-pricing";
 export * from "./workflow-contracts";
 export * from "./worker";
+export * from "./rejected-output-diagnostic";

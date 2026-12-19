@@ -1,0 +1,120 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "celonis",
+ "employer": "Celonis",
+ "title": "Associate (AI) Solution Consultant - Orbit Program",
+ "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8199108003?gh_jid=8199108003",
+ "sourceJobId": "8199108003",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Excellent communication skills and business fluency in German and English (must).'",
+ "languageWording": [
+  "- Excellent communication skills and business fluency in German and English (must)."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "de",
+   "en"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/8199108003?gh_jid=8199108003",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "education": "education_required",
+  "internal_job_id": 5882230003,
+  "location": {
+   "name": "Madrid, Spain"
+  },
+  "metadata": [
+   {
+    "id": 4008575003,
+    "name": "Employment Type",
+    "value": "Regular - Unlimited",
+    "value_type": "single_select"
+   },
+   {
+    "id": 13879587003,
+    "name": "Type",
+    "value": "Early Professional Hire",
+    "value_type": "single_select"
+   },
+   {
+    "id": 5699689003,
+    "name": "Company",
+    "value": "Celonis",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4072205003,
+    "name": "Language",
+    "value": "English",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4080290003,
+    "name": "Recruiter",
+    "value": {
+     "name": "Kathrin Waldenmaier",
+     "email": "k.waldenmaier@celonis.com",
+     "user_id": 4709213003,
+     "employee_id": "04693"
+    },
+    "value_type": "user"
+   },
+   {
+    "id": 9155214003,
+    "name": "Job Function",
+    "value": "Orbit",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8199108003,
+  "updated_at": "2026-12-08T06:08:05-05:00",
+  "requisition_id": "R15146",
+  "title": "Associate (AI) Solution Consultant - Orbit Program",
+  "company_name": "Celonis",
+  "first_published": "2026-11-09T11:18:34-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI&#39;s operational blind spots into operational clarity. World&#39;s leading companies trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. We believe there&#39;s a massive opportunity to unlock global productivity and sustainability by giving AI the context to understand how every business process really works. Join our mission to make processes work for people, companies, and the planet.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Location: Madrid for an onboarding period of 2 years and a possible relocation to Munich after. Customer base will be in Germany/DACH area, involving travel to meet clients in person.&lt;/strong&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Role Description&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;As an Associate (AI) Solution Consultant you are pushing the envelope in solving business-critical problems for our customers. You are part of our Value Engineering team and are the trusted advisor for customers working on the intersection of technology and business. You will be working with our most strategic customers, understanding their objectives and key challenges, and building Celonis solutions using the world’s leading Process Intelligence (PI) platform in combination with the largest AI and ML technology partners, such as Microsoft, OpenAI and Databricks. With Celonis’ Process Intelligence (PI) platform we feed operational context to AI so it understands our customers’ business and enables them to industrialize AI unlocking real ROI on AI deployments and at scale. There is no AI without PI. You will prototype these solutions, demonstrate their value to Executives and ensure successful implementation, adoption and value realization in order to increase the footprint of Celonis at those customers.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Launch Your Enterprise Software Career - Orbit Graduate program&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Kickstart your career in enterprise software through our immersive 12-month Orbit Program.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;During the Orbit Graduate program, you will be joining the Global VE Center of Excellence which is an international, diverse, and dynamic organization at the core of the Celonis Value Engineering team supporting our local field teams. As a team, we enjoy working in a fast-paced environment and share a sense of belonging to an international community that wants to learn and grow together. The team culture is one based on building trust, continuous development, and improvement through coaching &amp;amp; mentoring.&lt;/p&gt;\n&lt;p&gt;This program offers a unique blend of client engagements, dedicated mentorship, and a strong team culture where collaboration and shared success are paramount. You&#39;ll leverage your technical background to develop essential skills, build lasting client relationships, and establish yourself as a trusted advisor, paving the way for significant career growth within Celonis.&lt;/p&gt;\n&lt;p&gt;Your journey begins with comprehensive onboarding and enablement, followed by hands-on experience in customer engagements and targeted training. You will gain expertise in:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Discovery &amp;amp; AI Solutioning&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Building and coding within the Celonis platform (SQL, PQL and Python)&lt;/li&gt;\n&lt;li&gt;Scoping business and technical requirements&lt;/li&gt;\n&lt;li&gt;Effectively handling objections&lt;/li&gt;\n&lt;li&gt;Developing industry domain knowledge&lt;/li&gt;\n&lt;li&gt;Delivering impactful presentations and demos&lt;/li&gt;\n&lt;li&gt;Understanding value selling and realization&lt;/li&gt;\n&lt;li&gt;Managing customer accounts&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;What You&#39;ll Do:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;AI Discovery &amp;amp; Solutioning:&lt;/strong&gt; Understand customers AI strategy and business critical challenges. As Celonis product &amp;amp; domain expert, find the best problem-solution fit and translate customer requirements into innovative solutions that move the needle&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Hackathons &amp;amp; Prototyping:&lt;/strong&gt; Think out of the box, have a “can-do“ attitude and don’t shy away from complex problems. Leverage cutting edge AI technologies to rapidly build creative prototypes in customer hackathons solving business critical problems&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Agentic Process Transformation:&lt;/strong&gt; Support our customers in achieving real ROI out of AI deployments at scale enabling a fundamental shift in business operations from traditional, rule-based automation to the use of autonomous AI agents empowered by our Celonis Process Intelligence Platform&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Proof Projects: &lt;/strong&gt;End-to-end execution of business-critical Proof-of-Value projects showcasing the value of Celonis Process Intelligence tailored to customers and align our solutions with their AI strategy.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Specialize in Domains or Industries:&lt;/strong&gt; To scale knowledge across the organization specialize in domains (e.g. supply chain) and industries&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Business Impact Presentations:&lt;/strong&gt; Articulate and quantify strategic business value for customers, delivering impactful presentations to senior executives to ensure successful value realization for customers.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Ensure Successful Project Outcome:&amp;nbsp;&lt;/strong&gt;AI Solution Consultants stay involved with projects until agreed value &amp;amp; adoption thresholds are reached&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Best Practice Modeling:&lt;/strong&gt; Contribute to the Global Value Engineering Center of Excellence by creating reusable collateral, best practices, and tools.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;What You Need:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Degree in Engineering, Data Analytics/Science, Computer Science, Mathematics, or a related STEM field.&lt;/li&gt;\n&lt;li&gt;Excellent academic performance&lt;/li&gt;\n&lt;li&gt;Extensive internship experience or 1-2 years of full-time work experience. Ideally at the intersection of business and technology.&lt;/li&gt;\n&lt;li&gt;Understanding of generative AI techniques like RAG, few shot learning, prompt/context engineering, multi-agent orchestration, multimodal understanding, or fine-tuning that are used to build high-impact use cases like intelligent chatbots and automated text processors.&lt;/li&gt;\n&lt;li&gt;Good knowledge of Python and common ML libraries (such as LangChain, pandas, pydantic, sklearn, PyTorch) as well as data engineering tools and technologies.&lt;/li&gt;\n&lt;li&gt;Excellent analytical and creative problem-solving skills, with the ability to apply technology to business challenges.&lt;/li&gt;\n&lt;li&gt;A customer-centric mindset with a focus on delivering value.&lt;/li&gt;\n&lt;li&gt;Confidence in presenting to diverse audiences.&lt;/li&gt;\n&lt;li&gt;A proactive approach to problem-solving, with a willingness to learn from mistakes.&lt;/li&gt;\n&lt;li&gt;Curiosity, self-motivation, a commitment to continuous learning, and the desire to thrive in a fast-paced, high-growth environment.&lt;/li&gt;\n&lt;li&gt;Strong organizational skills with the ability to prioritize and execute on deadlines.&lt;/li&gt;\n&lt;li&gt;Excellent communication skills and &lt;strong&gt;business fluency in &lt;span style=&quot;text-decoration: underline;&quot;&gt;German and Englis&lt;/span&gt;h (must).&amp;nbsp;&lt;/strong&gt;&lt;/li&gt;\n&lt;li&gt;Foundational business acumen and domain understanding, e.g. in areas such as Supply Chain.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Bonus Points:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Degrees combining technical (e.g., Computer Science, Data Science) and business (e.g., Economics, Marketing) skills.&lt;/li&gt;\n&lt;li&gt;Customer-facing, customer success/service, or sales experience.&lt;/li&gt;\n&lt;li&gt;Hands-on experience with technical Proof of Concept projects&lt;/li&gt;\n&lt;li&gt;Hands-on experience building agentic systems using LLM orchestration, RAG, function calling, and prompt engineering&lt;/li&gt;\n&lt;li&gt;Working knowledge of tools in the LLM ecosystem such as LangChain, LlamaIndex, or other OSS packages.&lt;/li&gt;\n&lt;li&gt;Supply Chain process experience (Procurement, Order Management, Inventory Management, Production).&lt;/li&gt;\n&lt;li&gt;Experience modeling ROI and TCO for business case justification.&lt;/li&gt;\n&lt;li&gt;Experience with ERPs such as SAP and/or Oracle&lt;/li&gt;\n&lt;/ul&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;What Celonis can offer you:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Pioneer Innovation:&lt;/span&gt; Work with the global leader in Process Mining and the Process Intelligence Graph to shape the future of AI-driven business operations.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Ownership from Day 1:&lt;/span&gt; Every full-time &quot;Celonaut&quot; is an owner, receiving Restricted Stock Units (RSUs) and merit-based refresh grants.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Unrivaled Family Support:&lt;/span&gt; Benefit from our inclusive parental leave policy—24 weeks of fully paid leave for primary carers and 12 weeks for supporting carers, available from your first day of employment.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Work-Life Integration:&lt;/span&gt; Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Continuous Growth:&lt;/span&gt; Elevate your skills through our 70-20-10 learning framework, mentorship programs, and access to a dedicated learning platform.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Holistic Well-being:&lt;/span&gt; Prioritize your health with subsidized Wellhub memberships, mental health counseling, and dedicated &quot;Wellness Weeks&quot; that prioritize work/life balance.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Drive Sustainability:&lt;/span&gt; Participate in annual Impact Days, where you receive paid time off to volunteer for community and environmental causes with your local office, or virtually.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Global Inclusion &amp;amp; Belonging:&lt;/span&gt; Find community through our Inclusion Think Tank and participate in our annual Inclusion Days, ensuring every voice is heard and valued.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Value-Driven Impact:&lt;/span&gt; Join a mission-led organization where our core values—Live for Customer Value, The Best Team Wins, We Own It, and Earth Is Our Future—drive every decision.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;About Us:&lt;/strong&gt;&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1264&quot;&gt;Celonis is the trusted platform to industrialize Enterprise AI, empowering organizations to analyze, design, and operate AI-driven processes. The Celonis Platform is powered by the Celonis Context Model, which combines process data, business knowledge, and intelligence to create a living digital twin of the enterprise that AI can understand — turning AI’s operational blind spots into operational clarity. Industry-leading companies around the world trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. Celonis is headquartered in Munich, Germany, and New York City, USA, with more than 20 offices worldwide.&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1982&quot;&gt;Get familiar with the Celonis Process Intelligence Platform by watching this &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _ect4ttxp _2rkolb4i _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;https://www.youtube.com/watch?v=YR5oRJGhJYg&amp;amp;list=PLuVor-ZUD4pnM6G33C5D0tjXUvlTPYBRe&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;video&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Celonis Inclusion Statement:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Celonis, we believe our people make us who we are and that “The Best Team Wins”. We know that the best teams are made up of people who bring different perspectives to the table. And when everyone feels included, able to speak up and knows their voice is heard - that&#39;s when creativity and innovation happen.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your Privacy:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Any information you submit to Celonis as part of your application will be processed in accordance with Celonis’ &lt;a href=&quot;https://www.celonis.com/careers/candidate-notices&quot;&gt;Accessibility and Candidate Notices&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;By submitting this application, you confirm that you agree to the storing and processing of your personal data by Celonis as described in our &lt;a href=&quot;https://www.celonis.com/careers/privacy-notice/&quot;&gt;Privacy Notice for the Application and Hiring Process&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Use of Artificial Intelligence Tools&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We rely on an artificial intelligence tool to match the information from your resume to the relevant Celonis job descriptions. This processing is limited to the information provided in your resume or in your candidate profile. The tool produces a match score per candidate for a role, suggests preliminary ranking, and provides recommendations.&lt;br&gt;&lt;br&gt;The tool is only used for support in parts of the job application process, including to facilitate the identification of the relevant Celonis Jobs for candidates and recruiters. All final decisions are made by hiring managers and the Celonis talent acquisition team. Hiring managers and HR specialists use this tool responsibly, are aware of the risk of potential bias, and are equipped to mitigate it.&lt;/p&gt;\n&lt;p&gt;Please be aware of common job offer scams, impersonators and frauds. Learn more &lt;a href=&quot;https://www.celonis.com/careers/fraud-alert/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4057030003,
+    "name": "Value Engineering",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4007281003,
+    "name": "Madrid, Spain",
+    "location": null,
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

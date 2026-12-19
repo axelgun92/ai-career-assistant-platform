@@ -1,0 +1,78 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "energyexemplarllc",
+ "employer": "Energy Exemplar ",
+ "title": "Senior Customer Success Manager",
+ "sourceUrl": "https://job-boards.greenhouse.io/energyexemplarllc/jobs/5512432008",
+ "sourceJobId": "5512432008",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/energyexemplarllc/jobs?content=true",
+ "captured": "2026-12-18",
+ "note": "'Exceptional communication and presentation skills in English and German (fluency required).' under 'Candidate Requirements & Qualifications': the parenthetical level is shared by the list, so English and German are both required and fluent (formerly English 'excellent' from the preceding wording).",
+ "languageWording": [
+  "- Exceptional communication and presentation skills in English and German (fluency required)."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en",
+   "de"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/energyexemplarllc/jobs/5512432008",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": true,
+    "requires_processing_consent": false,
+    "requires_retention_consent": true,
+    "retention_period": 365,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "education": "education_optional",
+  "internal_job_id": 4590220008,
+  "location": {
+   "name": "Germany - Remote"
+  },
+  "metadata": null,
+  "id": 5512432008,
+  "updated_at": "2026-12-16T08:05:59-05:00",
+  "requisition_id": "236",
+  "title": "Senior Customer Success Manager",
+  "company_name": "Energy Exemplar ",
+  "first_published": "2026-12-16T08:05:59-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;strong&gt;About Energy Exemplar&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;In an era where the world is rapidly advancing towards a cleaner future through decarbonization, Energy Exemplar’s mission lies in ‘Empowering Transformative Energy Decisions’. Founded in 1999 in Adelaide, Australia, our award-winning software portfolio encompassing the modeling and simulation platform PLEXOS®, Aurora, and Adapt2, is trusted by innovative organizations across the globe. Through our technology and people, we strive to enable stakeholders from across the entire energy value chain to revolutionize the energy ecosystem and to collaboratively plan and execute for a sustainable energy future with unprecedented clarity, speed, and innovation.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Our impact is global and is being recognized across the industry. Some of our recent accolades include:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;em&gt;SaaS Company of the Year (2025) – Global Business Tech Awards.&lt;/em&gt;&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Environmental Impact Award (2025) – E+E Leaders Awards.&lt;/em&gt;&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;IPPAI (Independent Power Producers Association of India) Power Awards (2025) - Winners&lt;/em&gt;&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Finalist: Platts Global Energy Awards (2024) – Grid Edge category&lt;/em&gt;&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Finalist: Reuters Global Energy Transition Awards (2024) – Technologies of Change&lt;/em&gt;&lt;/li&gt;\n&lt;li&gt;&lt;em&gt;Top 50 Marketing Team (2024) – Voted by the public at the ICON Awards.&lt;/em&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;How We Work&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Energy Exemplar is growing fast and that growth is driven by how we work. We trust our team to deliver great results from wherever they work best, whether that’s at home, in the office, or on the move.&lt;/p&gt;\n&lt;p&gt;We’re a global team that values ownership, integrity, and innovation. You’ll be supported to balance work and life in a way that works for you, and empowered to take initiative, solve problems, and make an impact, regardless of your background, location, or role.&lt;/p&gt;\n&lt;p&gt;Our four core values, Customer Success, One Global Team, Integrity &amp;amp; Ownership, and Innovation Excellence aren’t just words. They show up in how we collaborate, how we solve, and how we grow together.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;About the Position&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;The Senior Customer Success Manager (CSM) for the DACH region, you will act as the primary advocate and trusted advisor for Energy Exemplar’s enterprise customers. This role is pivotal in driving successful adoption, engagement, and retention of Energy Exemplar’s&amp;nbsp; software across the region.&lt;/p&gt;\n&lt;p&gt;As a senior member of the Customer Success team, you will play a strategic role in fostering long-term relationships, aligning customer objectives with Energy Exemplar’s solutions, and ensuring customers derive maximum value from their investment. You will partner closely with regional Sales and Solutions teams to deliver an exceptional customer experience and ensure continued expansion within key accounts.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Key Responsibilities&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Own the full post-sales lifecycle of a portfolio of strategic customers within the DACH region, ensuring adoption, value realization, retention, and growth.&lt;/li&gt;\n&lt;li&gt;Identify renewal and churn risks early, collaborating cross-functionally to develop and execute mitigation strategies.&lt;/li&gt;\n&lt;li&gt;Build and maintain strategic customer relationships alongside the Account Executive, elevating Energy Exemplar’s presence and influence across all levels of the customer organization.&lt;/li&gt;\n&lt;li&gt;Conduct regular customer communications to share insights, promote webinars and user group meetings, communicate product updates, and address escalations.&lt;/li&gt;\n&lt;li&gt;Coordinate and lead executive-level success reviews with internal leadership, Solutions, and Sales teams to ensure alignment and satisfaction.&lt;/li&gt;\n&lt;li&gt;Drive smooth and timely renewals through proactive engagement and a deep understanding of each customer’s goals, objectives, and business drivers.&lt;/li&gt;\n&lt;li&gt;Maintain comprehensive customer profiles within Salesforce, capturing sentiment, license footprint, financial metrics, use cases, and organizational details.&lt;/li&gt;\n&lt;li&gt;Leverage HubSpot and Salesforce to monitor engagement throughout each lifecycle stage and ensure accurate tracking of renewals and success metrics.&lt;/li&gt;\n&lt;li&gt;Represent the voice of the customer internally, influencing product development, process improvements, and go-to-market strategies for the DACH region.&lt;/li&gt;\n&lt;li&gt;Mentor and support junior CSMs where appropriate, fostering a culture of excellence and collaboration within the Customer Success organization.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Candidate Requirements &amp;amp; Qualifications&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Bachelor’s degree in Business Management, Economics, Engineering, or a related discipline.&lt;/li&gt;\n&lt;li&gt;5+ years of experience in Customer Success or Account Management roles, preferably in enterprise software or SaaS environments.&lt;/li&gt;\n&lt;li&gt;Proven track record of driving adoption and growth within large, complex customer accounts.&lt;/li&gt;\n&lt;li&gt;Demonstrated experience in executive-level stakeholder management and strategic account planning.&lt;/li&gt;\n&lt;li&gt;Working knowledge of CRM systems such as Salesforce and HubSpot.&lt;/li&gt;\n&lt;li&gt;Exceptional communication and presentation skills in English and German (fluency required).&lt;/li&gt;\n&lt;li&gt;Strong organizational and analytical skills with the ability to manage multiple high-value customers simultaneously.&lt;/li&gt;\n&lt;li&gt;Experience working with energy sector clients or simulation software (desirable but not essential).&lt;/li&gt;\n&lt;li&gt;Based in or familiar with the DACH market, with a strong understanding of regional business culture and practices.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;Energy Exemplar is proud to be an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all team members. We welcome applications from people of all backgrounds, experiences, identities, and abilities. Please let us know if you require accommodations at any stage of the recruitment process—we&#39;re here to support you in showcasing your full potential.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;Energy Exemplar respects your privacy and is committed to protecting the personal data you share during the recruitment process. This Candidate &lt;a&gt;Privacy Notice&lt;/a&gt; explains how we collect, use, and protect your personal information when you apply for a role with us.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4053163008,
+    "name": "Customer Success",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4025143008,
+    "name": "Germany - Remote",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 4025128008
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

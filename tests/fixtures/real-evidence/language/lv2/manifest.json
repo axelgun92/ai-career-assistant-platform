@@ -1,0 +1,1035 @@
+{
+  "evidence": "real",
+  "recovered": "2026-12-09 from the Claude session scratchpad lv2/ (created 2026-12-07 for L-V2). The corpus file is byte-identical to the original corpus/docs.json, and the recovered original builder (research/build-corpus.py) regenerates it byte-for-byte from the Codex bundle evidence/ directory plus this repository.",
+  "sha256OfCorpus": "3fdf77fc1148680e4711f6a95139356f4f1e2578e246390030098a027373cd06",
+  "documents": [
+    {
+      "id": "acc:49646d1f",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "ea2afce85d2e81ab63a6df99ae5e561e31080e7273035eec31710e7496a4e871",
+      "characters": 5288,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Ashby/49646d1f-5892-4243-9c06-f678350ec68d.json",
+        "sourceRecord": "49646d1f-5892-4243-9c06-f678350ec68d",
+        "source": "Ashby",
+        "captureMethod": "single",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:92916fe4",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "5fcb7eb54ce68c74df73e47137ac5455852b338f619e1235ecd7bda27cdbb63b",
+      "characters": 5617,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Ashby/92916fe4-a74b-48de-a72e-f9ac67a89e8d.json",
+        "sourceRecord": "92916fe4-a74b-48de-a72e-f9ac67a89e8d",
+        "source": "Ashby",
+        "captureMethod": "single",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:e658ab85",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "13487aad6a802e11e355efccdfba276e0423c12032c89a95a344b32a6b0e123d",
+      "characters": 8695,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Ashby/e658ab85-d8a9-4d50-a56d-ed056ec305f0.json",
+        "sourceRecord": "e658ab85-d8a9-4d50-a56d-ed056ec305f0",
+        "source": "Ashby",
+        "captureMethod": "single",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:16768071",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "d73a451e058e32386914233cd0553c2a8a5eebc327ed8ee6f6137771c4ec2eb8",
+      "characters": 9329,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Greenhouse/16768071-2f37-4bcd-ad84-524ce9e86bd9.json",
+        "sourceRecord": "16768071-2f37-4bcd-ad84-524ce9e86bd9",
+        "source": "Greenhouse",
+        "captureMethod": "single",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:44e726bd",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "ac2c786e6dde86e2faf0abc4dd90684da846a4be40836c1323693928990acbfa",
+      "characters": 7767,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Greenhouse/44e726bd-3ca6-47f8-92ae-e7b5f5b306cc.json",
+        "sourceRecord": "44e726bd-3ca6-47f8-92ae-e7b5f5b306cc",
+        "source": "Greenhouse",
+        "captureMethod": "single",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:5413de5d",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "d06f1b45386d8a09240a60586a98266242a7664e02d303c2a51cfdf9170654cb",
+      "characters": 9397,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Greenhouse/5413de5d-f23e-46f9-883c-d8e5440ac9b9.json",
+        "sourceRecord": "5413de5d-f23e-46f9-883c-d8e5440ac9b9",
+        "source": "Greenhouse",
+        "captureMethod": "single",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:417e6738",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "b5b6fa9a9b7ec13fb8ee6c7f9c7a7a9266b2046cb72558d51154e75095a6398c",
+      "characters": 3288,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/417e6738-7a1e-44be-9251-a8bcfac49ad0.json",
+        "sourceRecord": "417e6738-7a1e-44be-9251-a8bcfac49ad0",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:4614bdbf",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "3837dec91ca235a258af6561e3334ce77c8e1afa983e51ebabd0259f44f63b3a",
+      "characters": 7599,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/4614bdbf-ddf1-45f5-bf63-ca4a947f22e9.json",
+        "sourceRecord": "4614bdbf-ddf1-45f5-bf63-ca4a947f22e9",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:5df7d3e9",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "092c287d9786f2a75822c99d9081559207f1b72278b43518eda2390f48f160f8",
+      "characters": 8526,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/5df7d3e9-add8-4928-808c-f90319572bb4.json",
+        "sourceRecord": "5df7d3e9-add8-4928-808c-f90319572bb4",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:921fe08d",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "876da3131268e040ab28edcda336a7270c19b9f7a16b7958b88ece4206edf026",
+      "characters": 5896,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/921fe08d-a98d-4cea-ae96-fd4f7dac02cb.json",
+        "sourceRecord": "921fe08d-a98d-4cea-ae96-fd4f7dac02cb",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:bea790b7",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "ecbf39ea04e58ee3a97e51ab02b9bc32a89b5ea37c8e52967551631a076d8252",
+      "characters": 6874,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/bea790b7-c644-4f66-9184-d6fd36eb7eb2.json",
+        "sourceRecord": "bea790b7-c644-4f66-9184-d6fd36eb7eb2",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:c4ce68ec",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "25dca0bf3aacdfb999e9a2b859d223e2bcc86ea71f12d3f426c34705bdc33a5b",
+      "characters": 5558,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/c4ce68ec-9d59-4a3b-9551-b049a2e10032.json",
+        "sourceRecord": "c4ce68ec-9d59-4a3b-9551-b049a2e10032",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:c7e7ee84",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "876da3131268e040ab28edcda336a7270c19b9f7a16b7958b88ece4206edf026",
+      "characters": 5896,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/c7e7ee84-9d6b-47f3-a312-2600ec6d7b64.json",
+        "sourceRecord": "c7e7ee84-9d6b-47f3-a312-2600ec6d7b64",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:d5e7382f",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "a9fb5ebe50ac6ac79a2048280d7176dfe159ab20f40bd6c4525a071f9fe09f7b",
+      "characters": 9493,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/d5e7382f-900f-4443-b6bf-6e7baa45d3fd.json",
+        "sourceRecord": "d5e7382f-900f-4443-b6bf-6e7baa45d3fd",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:f07d723f",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "8f5a5f0da43748ce197c687ee7423820f224425ef6087beff55d0bba92e1b6f8",
+      "characters": 7191,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/LinkedIn/f07d723f-0799-469c-b1ad-108b542cfd23.json",
+        "sourceRecord": "f07d723f-0799-469c-b1ad-108b542cfd23",
+        "source": "LinkedIn",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:09f6fdde",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "75a2d3c3a01a22c2400b91f126d2c1a85a4c1b297b90b1b4ccc534c48942cf11",
+      "characters": 5045,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Manual-pasted/09f6fdde-022c-4c15-8329-fb536043d39b.json",
+        "sourceRecord": "09f6fdde-022c-4c15-8329-fb536043d39b",
+        "source": "Manual/pasted",
+        "captureMethod": null,
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:0a2611a6",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "e385e43f5b2e1b658de2d17b8424f7e9c2d7aa9dc1f76248dc336f18de87dc01",
+      "characters": 670,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/Manual-pasted/0a2611a6-b603-485a-b19a-63e805c18366.json",
+        "sourceRecord": "0a2611a6-b603-485a-b19a-63e805c18366",
+        "source": "Manual/pasted",
+        "captureMethod": null,
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:1c491864",
+      "kind": "real-acceptance",
+      "expectedLanguage": "fra",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "79f0ee3cbde3fde40f3aa93f37f6a3dc93f50a081c183d22395a2108e536e731",
+      "characters": 2692,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/1c491864-471d-4f0b-b828-c2a80565a9ef.json",
+        "sourceRecord": "1c491864-471d-4f0b-b828-c2a80565a9ef",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:84d432df",
+      "kind": "real-acceptance",
+      "expectedLanguage": "fra",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "1612934292fd7211f6c67cafe86d23f81ff1adad1da325e8f26fae68e0ae5e52",
+      "characters": 4324,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/84d432df-8592-4359-926b-7b11ff5ee959.json",
+        "sourceRecord": "84d432df-8592-4359-926b-7b11ff5ee959",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:8793a9f3",
+      "kind": "real-acceptance",
+      "expectedLanguage": "fra",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "ae9c6f27b92274642686ed4539a00987a2cd856868f27ea4c78cf925f20d25b7",
+      "characters": 2027,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/8793a9f3-2c1c-45b0-a440-27f66b2c16c2.json",
+        "sourceRecord": "8793a9f3-2c1c-45b0-a440-27f66b2c16c2",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:93cde265",
+      "kind": "real-acceptance",
+      "expectedLanguage": "fra",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "0657d8ba95f9b5993871eb5045e086dc0c1bd23ba975b56294a2227f5f775781",
+      "characters": 5543,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/93cde265-af53-4a45-aab4-9894a8f9deeb.json",
+        "sourceRecord": "93cde265-af53-4a45-aab4-9894a8f9deeb",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:9bc89ca1",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "2ef98b0e4518d39ccc88a6962592b2aa9c22c40c9cbbdb840098bbb5a12dc1d9",
+      "characters": 3060,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/9bc89ca1-2516-4590-a04b-65154a313ad4.json",
+        "sourceRecord": "9bc89ca1-2516-4590-a04b-65154a313ad4",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:a84a569f",
+      "kind": "real-acceptance",
+      "expectedLanguage": "fra",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "b85fe07b56a0c593835f0ba6b21ce63887ee67be74ba7e5c9f292549f16c4bcf",
+      "characters": 3143,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/a84a569f-4915-4c1d-bf64-95b8da716026.json",
+        "sourceRecord": "a84a569f-4915-4c1d-bf64-95b8da716026",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:af286464",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "c85018ebaac28b704b7eef721fc2d96ab04ffe8822867bfa077f72f4f4d3fcd8",
+      "characters": 2046,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/af286464-e2af-484c-9685-84685d840e1a.json",
+        "sourceRecord": "af286464-e2af-484c-9685-84685d840e1a",
+        "source": "WTTJ/Otta",
+        "captureMethod": null,
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:ba063b3f",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "bfd7ffe847e714c0170c53bec9fd6540ff82d29d0277a31f1abffa5d2cbf9fdf",
+      "characters": 3599,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/ba063b3f-90ba-45c0-a582-2ba8ad5fe2ac.json",
+        "sourceRecord": "ba063b3f-90ba-45c0-a582-2ba8ad5fe2ac",
+        "source": "WTTJ/Otta",
+        "captureMethod": "batch",
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "acc:f16a869c",
+      "kind": "real-acceptance",
+      "expectedLanguage": "eng",
+      "labelBasis": "truth recorded in the original L-V2 corpus",
+      "sha256": "09e3d717d90155868be027e2e34778d4a0a98682758bf79e204323e85152fdab",
+      "characters": 2689,
+      "provenance": {
+        "origin": "Codex audit bundle normalized-opportunity-audit-2026-12-07.zip, evidence/acceptance/WTTJ-Otta/f16a869c-72d5-4c47-8121-eccabfae0b2b.json",
+        "sourceRecord": "f16a869c-72d5-4c47-8121-eccabfae0b2b",
+        "source": "WTTJ/Otta",
+        "captureMethod": null,
+        "field": "rawDescription (verbatim, byte-identical)"
+      }
+    },
+    {
+      "id": "fx:greenhouse:8877426002",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "588e6e22b236718b7da20f94da064225f11d366d1ccdb086d0692178a04c5193",
+      "characters": 9902,
+      "provenance": {
+        "origin": "tests/fixtures/sources/greenhouse/response.json",
+        "field": "jobs[].content (HTML-escaped in the API, so strip() left the markup in place after unescaping: these 3 texts contain HTML tags)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:greenhouse:8860302002",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "2d3173877616fbf6a583c18aa56bbc5da511acd7683898a8153e3ebcabb378cd",
+      "characters": 9076,
+      "provenance": {
+        "origin": "tests/fixtures/sources/greenhouse/response.json",
+        "field": "jobs[].content (HTML-escaped in the API, so strip() left the markup in place after unescaping: these 3 texts contain HTML tags)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:greenhouse:8716179002",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "892179c9a7681301612918e8a79221d2a6c830ad2b9868dda1c92de868cdcda8",
+      "characters": 15240,
+      "provenance": {
+        "origin": "tests/fixtures/sources/greenhouse/response.json",
+        "field": "jobs[].content (HTML-escaped in the API, so strip() left the markup in place after unescaping: these 3 texts contain HTML tags)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:lever:00c2c97b",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "5861bab376901e543c7ed69b276a999752b5b1eeed9a55b420686c7a138fee33",
+      "characters": 2071,
+      "provenance": {
+        "origin": "tests/fixtures/sources/lever/response.json",
+        "field": "[].descriptionPlain (verbatim; spaces/tabs collapsed)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:lever:6ed76ce8",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "495754f3b0b1f2f2f0c4efc7de7d21dfd099bb77e2c479222c425fed0c77fb57",
+      "characters": 1228,
+      "provenance": {
+        "origin": "tests/fixtures/sources/lever/response.json",
+        "field": "[].descriptionPlain (verbatim; spaces/tabs collapsed)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:lever:1345438c",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "b90614b2b5becfcb93f561a7be64995b248b889f39678aa997957a3f6f4dc121",
+      "characters": 2579,
+      "provenance": {
+        "origin": "tests/fixtures/sources/lever/response.json",
+        "field": "[].descriptionPlain (verbatim; spaces/tabs collapsed)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:ashby:893cd08a",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "57b813e4fb2730d2b1aed1559ba260642a694c61cd6e93d2a61444545265a856",
+      "characters": 7926,
+      "provenance": {
+        "origin": "tests/fixtures/sources/ashby/response.json",
+        "field": "jobs[].descriptionPlain (verbatim; spaces/tabs collapsed)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:ashby:55078a90",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "c948cfbdf7828684c737767828184e39049338aba55a6b965ecdea42a1e72935",
+      "characters": 7278,
+      "provenance": {
+        "origin": "tests/fixtures/sources/ashby/response.json",
+        "field": "jobs[].descriptionPlain (verbatim; spaces/tabs collapsed)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:ashby:dfc35159",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "6dd2702f86ef5c2294dbf19233fd9d5f5ff31e3c8100ad7e989ff2fd0e5dc69f",
+      "characters": 7234,
+      "provenance": {
+        "origin": "tests/fixtures/sources/ashby/response.json",
+        "field": "jobs[].descriptionPlain (verbatim; spaces/tabs collapsed)",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:himalayas:-d-270749859",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "960b0fe32190c5df0decfa0e86e5a97d824763865e6dd52f16a5b48f95dbeefc",
+      "characters": 2061,
+      "provenance": {
+        "origin": "tests/fixtures/sources/himalayas/response.json and response-page-2.json",
+        "field": "jobs[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:himalayas:l-leadership",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "d50baae89494b90888e13ae2a399aee067b666e742d43cf9cc1082c1da27b2f2",
+      "characters": 1596,
+      "provenance": {
+        "origin": "tests/fixtures/sources/himalayas/response.json and response-page-2.json",
+        "field": "jobs[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:himalayas:frastructure",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "1ad84d4019cff5b9cd0d4196cc31c64a343d8c85f671c9ee7a420e9b80a0c8f7",
+      "characters": 6850,
+      "provenance": {
+        "origin": "tests/fixtures/sources/himalayas/response.json and response-page-2.json",
+        "field": "jobs[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:himalayas:ance-actuary",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "58c15e6746da4a1dd60ff8d3ab084172e881949c97aa2ab0eaad92e42e248580",
+      "characters": 4204,
+      "provenance": {
+        "origin": "tests/fixtures/sources/himalayas/response.json and response-page-2.json",
+        "field": "jobs[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:himalayas:d-4549241642",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "e0759570d5b0b2955248e17e0ee5f4b63ed7d2563453c0d563e53a2d82be3b75",
+      "characters": 2069,
+      "provenance": {
+        "origin": "tests/fixtures/sources/himalayas/response.json and response-page-2.json",
+        "field": "jobs[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:himalayas:ay-remote-us",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "a9c5ba71025c014990e0f46245cdea6298c4f0d4d015619d830c07e46d608231",
+      "characters": 7938,
+      "provenance": {
+        "origin": "tests/fixtures/sources/himalayas/response.json and response-page-2.json",
+        "field": "jobs[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:working-nomads:1936318/",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "da243b8a2ddc1762b6274a5dca1e32693d57a16d19f26b59508140d3b86766e1",
+      "characters": 3189,
+      "provenance": {
+        "origin": "tests/fixtures/sources/working-nomads/response.json",
+        "field": "[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:working-nomads:1944774/",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "4e0b5b9181b06b0b49a7b11db372fcc64f92761bf202f05208428bd2a451aedd",
+      "characters": 1865,
+      "provenance": {
+        "origin": "tests/fixtures/sources/working-nomads/response.json",
+        "field": "[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:working-nomads:1939844/",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "7e6df21aab3f69bd84381abc7ce099c28dddebc4d6579c29293df7e44dc75ab8",
+      "characters": 656,
+      "provenance": {
+        "origin": "tests/fixtures/sources/working-nomads/response.json",
+        "field": "[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:remote-ok:1137529",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "3595703945a2de4270a258e3f1a793cd32e6a8efc92173b83e62b199672e369e",
+      "characters": 1291,
+      "provenance": {
+        "origin": "tests/fixtures/sources/remote-ok/response.json",
+        "field": "[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:remote-ok:1137537",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "97ec45d16c8b4b6e62400720e85f0176ad6907f07807ead3a8b92ec95e39625b",
+      "characters": 14537,
+      "provenance": {
+        "origin": "tests/fixtures/sources/remote-ok/response.json",
+        "field": "[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:remote-ok:1136987",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "662d8dd7c9b208742098e79c718fc692e07ec8ecc658e99f438bf5174eb62704",
+      "characters": 1382,
+      "provenance": {
+        "origin": "tests/fixtures/sources/remote-ok/response.json",
+        "field": "[].description; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:workable:1671f9c9",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "01439d5a9a29197e826e3e00c837002a0ad52368ee80d8d80723213fe1d245f8",
+      "characters": 6539,
+      "provenance": {
+        "origin": "tests/fixtures/sources/workable/response.json",
+        "field": "jobs[].description + requirementsSection; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:workable:0686d816",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "4507700556b241a0d7d9f61cd190b01975ec0263c2f2e7c8d747965717a06ade",
+      "characters": 6080,
+      "provenance": {
+        "origin": "tests/fixtures/sources/workable/response.json",
+        "field": "jobs[].description + requirementsSection; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:workable:87fe7050",
+      "kind": "real-fixture",
+      "expectedLanguage": "rus",
+      "labelBasis": "original L-V2 run3.mjs label (Russian posting); confirmed by reading the text",
+      "sha256": "903b76b2021d2cb7346f61b0637b7b6ed3806b401486724db62de9cd22a6ce92",
+      "characters": 2573,
+      "provenance": {
+        "origin": "tests/fixtures/sources/workable/response.json",
+        "field": "jobs[].description + requirementsSection; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:smartrecruiters:744",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "f129cf33080ef0960aae3e05bbeaa419195a23d45e008bc3ce46a5c2d75bfdb2",
+      "characters": 5709,
+      "provenance": {
+        "origin": "tests/fixtures/sources/smartrecruiters/detail-744000156080369.json",
+        "field": "jobAd.sections.*.text joined; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:workday:JR",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "23b538186ad671db9875b65f77cb7c09038666ed1d4eab0bf4a45bbf15af0350",
+      "characters": 8309,
+      "provenance": {
+        "origin": "tests/fixtures/sources/workday/detail-JR-0110682.json",
+        "field": "jobPostingInfo.jobDescription; build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wwr:0",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "179ae6687a18973ca00d90dc8112caba268e2c0bb6e506e98f00d4c9fb869985",
+      "characters": 2526,
+      "provenance": {
+        "origin": "tests/fixtures/sources/we-work-remotely/response.rss",
+        "field": "item <description> (CDATA, unescaped); build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wwr:1",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "e446c5b6c254d0df9e76a35110e2672ce2e50fc0e2962028ee6858c7318a424c",
+      "characters": 2501,
+      "provenance": {
+        "origin": "tests/fixtures/sources/we-work-remotely/response.rss",
+        "field": "item <description> (CDATA, unescaped); build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wwr:2",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "fc973a615b98112ce447ee7a4ba48a1fda166dcfb81ecb94d62526612af240a1",
+      "characters": 7518,
+      "provenance": {
+        "origin": "tests/fixtures/sources/we-work-remotely/response.rss",
+        "field": "item <description> (CDATA, unescaped); build-corpus.py strip(): tags removed (block ends -> newline), HTML entities unescaped, runs of spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:0",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "4559470e1f93a3f55e78b548f72bb05fb19933d73081ade4c0df3783de20451d",
+      "characters": 5246,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:1",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "d3508b18f7d5429968124cc60ecc273879011f526b1355708e46f2ee134f3197",
+      "characters": 1342,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:2",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "6637eee762c3accf4d66f976aecf63712347d7b303da76cd4e10c13672557d4a",
+      "characters": 1863,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:3",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "57601dd6c8c42583a8e0375bad3c85d9c71aa99e3f19aea5b9f9a947e7a9bab6",
+      "characters": 2124,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:4",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "65cbce9ad721ba734fa5971094b37a9ce97bff32d7fa46fcfc4207a3b1ba9c16",
+      "characters": 2128,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:5",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "97fe5039fbf38beb4945dc7d11d8ec3aead1195a9c36e4fe399a8551602f6842",
+      "characters": 2619,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:6",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "00a9cc30c7a209d18b2a9b9b1950872645b1f53667f5585cd0978a127c749292",
+      "characters": 3943,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:7",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "621e80f8143311bb450df1e13cf43e4527b93828a372f9f6d199f5056fee9850",
+      "characters": 2946,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:8",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "85fb78fe7bc1fbdbe2d4ab623ee2372c007a3319b7fecb5b75d098b501e2ef47",
+      "characters": 7534,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:9",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "c85018ebaac28b704b7eef721fc2d96ab04ffe8822867bfa077f72f4f4d3fcd8",
+      "characters": 2046,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:10",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "70ffd007271145a5728f9a258f4434e542430ad5ac256f6e0d44877b53231a5e",
+      "characters": 1802,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:11",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "a2b4f0d311befea397fcd6ff3fd470da806dbc490e9cc98bfeb5484a063ff287",
+      "characters": 4619,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:12",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "362dd4a6de7601fc17f2e3c9e98ce4de6ecbc65ac4fa4fdac8eb74bb6ad20f94",
+      "characters": 2321,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:13",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "f15a4e53d689a84c65297d03468f93804301e2c2cf6bdfd2eec45ae57d5e167a",
+      "characters": 1444,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:14",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "09e3d717d90155868be027e2e34778d4a0a98682758bf79e204323e85152fdab",
+      "characters": 2689,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:15",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "353f3155e78a3f7f5be64c87ec6abb958fc5fc86781962bce6484f574a5136dc",
+      "characters": 6534,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:16",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "ec7d9035b2bb632fb19f57a55615a16ea9057928d454b7d85bdf2df45ab2336f",
+      "characters": 1781,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:17",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "ec7d9035b2bb632fb19f57a55615a16ea9057928d454b7d85bdf2df45ab2336f",
+      "characters": 1781,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:18",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "6230044e9e60f1349e265d17bdd0c795bd701083d485000a75b5b44d51df1a17",
+      "characters": 2829,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    },
+    {
+      "id": "fx:wttj-e1:19",
+      "kind": "real-fixture",
+      "expectedLanguage": "eng",
+      "labelBasis": "original L-V2 run3.mjs default label for unlabelled fixtures (eng); confirmed by reading the text",
+      "sha256": "373f006d3100c7ce3e88306df1dd286dec02dc8525738a894e4d9745386278f3",
+      "characters": 1609,
+      "provenance": {
+        "origin": "tests/fixtures/real-captures/wttj-acceptance-e1.json",
+        "field": "records[].capturedFields.description, else records[].pageText; spaces/tabs collapsed",
+        "builder": "research/build-corpus.py (recovered original)"
+      }
+    }
+  ],
+  "regenerate": "python3 -I research/build-corpus.py <out-dir> <bundle>/evidence <repo-root>"
+}

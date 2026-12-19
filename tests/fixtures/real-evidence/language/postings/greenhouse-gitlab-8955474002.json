@@ -1,0 +1,81 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "gitlab",
+ "employer": "GitLab",
+ "title": "Associate Backend Engineer",
+ "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8955474002",
+ "sourceJobId": "8955474002",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'at least one language' refers to programming languages.",
+ "languageWording": [
+  "- Experience building or changing backend software in at least one language.",
+  "Your fundamentals matter more than which language you learned them in."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8955474002",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 6589393002,
+  "location": {
+   "name": "Remote, United Kingdom"
+  },
+  "metadata": [
+   {
+    "id": 4595831002,
+    "name": "Quota Coverage Type",
+    "value": "n/a",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8955474002,
+  "updated_at": "2026-12-14T05:55:51-05:00",
+  "requisition_id": "7468",
+  "title": "Associate Backend Engineer",
+  "company_name": "GitLab",
+  "first_published": "2026-12-08T19:03:42-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.&lt;/p&gt;\n&lt;p&gt;The same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our values&amp;nbsp;and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems. &lt;a href=&quot;https://www.youtube.com/watch?v=OuZIb5zszQI&quot;&gt;Co-create the future with us&lt;/a&gt; as we build technology that transforms how the world develops software.&lt;/p&gt;\n&lt;p&gt;*&lt;em&gt;Fortune 500® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.&lt;/em&gt;&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;&lt;strong&gt;An overview of this role&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;As an Associate Backend Engineer at GitLab, you&#39;ll ship small backend features, fixes, and improvements to production early in the role, contributing to a platform that millions of developers use to build and deliver secure software. You&#39;ll start with well-defined tasks and hands-on guidance, building practical experience with backend architecture, databases, testing, and how software runs in production. As you get to know the codebase, you&#39;ll take on more of the work yourself and build toward owning features independently.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Take well-defined changes, such as a bug fix, an endpoint, a background job, or a small data change, from implementation through production with guidance.&lt;/li&gt;\n&lt;li&gt;Follow established patterns for modules, services, application programming interfaces (APIs), and databases. Keep schema and query changes small, get them reviewed, and ask for guidance when a change spans parts of the system.&lt;/li&gt;\n&lt;li&gt;Write secure, maintainable code and add automated tests. Explain your changes in code review and apply the feedback to your next change.&lt;/li&gt;\n&lt;li&gt;Investigate bugs and other prioritized issues involving errors, retries, timeouts, permissions, or performance. Share progress in writing, flag risks early, and ask for help when you&#39;re blocked.&lt;/li&gt;\n&lt;li&gt;Use artificial intelligence (AI) tools to explore the codebase, write and test changes, and draft documentation. Verify what they produce before relying on it.&lt;/li&gt;\n&lt;li&gt;Take part in on-call or operational support where your team&#39;s ownership model requires it.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What you’ll bring&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience building or changing backend software in at least one language. A job, internship, substantial project, or similar experience counts. Your fundamentals matter more than which language you learned them in.&lt;/li&gt;\n&lt;li&gt;A foundation in data structures, APIs, and databases, and an understanding of what makes an interface clear.&lt;/li&gt;\n&lt;li&gt;Practice writing automated tests and debugging backend code.&lt;/li&gt;\n&lt;li&gt;Comfort using Git in a shared codebase, explaining your code, and applying feedback.&lt;/li&gt;\n&lt;li&gt;Clear written communication and a willingness to ask questions, share progress, and raise blockers in an asynchronous team.&lt;/li&gt;\n&lt;li&gt;Experience trying AI tools or a willingness to learn to use them.&lt;/li&gt;\n&lt;li&gt;Helpful but not required: experience with backend infrastructure (such as PostgreSQL, Redis, message queues, or deployment tools), logs and metrics, secure coding, GitLab or open source projects, or working across time zones.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;About the team&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;At GitLab, we work remotely and asynchronously. Across product areas, we partner with team members in frontend, infrastructure, and security and work with product managers and designers to shape requirements. That collaboration helps you understand the user problem behind each task, not just what to build. We share progress in writing, and our experienced engineers will answer your questions, explain why the codebase works the way it does, and help you apply review feedback to your next change. We encourage you to try AI tools to learn and solve problems.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;h4&gt;&lt;strong&gt;How GitLab Supports Full-Time Employees&lt;/strong&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/&quot;&gt;Benefits to support your health, finances, and well-being&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/#flexible-paid-time-off-pto&quot;&gt;Flexible Paid Time Off&amp;nbsp;&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/company/culture/inclusion/tmrg-tmag/&quot;&gt;Team Member Resource Groups&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/total-rewards/stock-options/&quot;&gt;Equity Compensation &amp;amp; Employee Stock Purchase Plan&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://handbook.gitlab.com/handbook/people-group/learning-and-development/growth-and-development/&quot;&gt;Growth and Development Fund&lt;/a&gt;&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/#parental-leave&quot;&gt;Parental Leave&lt;/a&gt;&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Please note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement. Additionally, studies have shown that people from &lt;a href=&quot;https://about.gitlab.com/company/culture/inclusion/#examples-of-select-underrepresented-groups&quot;&gt;underrepresented groups&lt;/a&gt; are less likely to apply to a job unless they meet every single qualification. If you&#39;re excited about this role, please apply and allow our recruiters to assess your application.&lt;/p&gt;\n&lt;hr&gt;\n&lt;p&gt;&lt;strong&gt;Country Hiring Guidelines: &lt;/strong&gt;GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process.&amp;nbsp;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Privacy Policy: &lt;/strong&gt;Please review our &lt;a href=&quot;https://handbook.gitlab.com/handbook/hiring/candidate-faq/recruitment-privacy-policy/&quot; target=&quot;_blank&quot;&gt;Recruitment Privacy Policy.&lt;/a&gt; Your privacy is important to us.&lt;/p&gt;\n&lt;p&gt;GitLab is proud to be an equal opportunity workplace and is an affirmative action employer. GitLab’s policies and practices relating to recruitment, employment, career development and advancement, promotion, and retirement are based solely on merit, regardless of race, color, religion, ancestry, sex (including pregnancy, lactation, sexual orientation, gender identity, or gender expression), national origin, age, citizenship, marital status, mental or physical disability, genetic information (including family medical history), discharge status from the military, protected veteran status (which includes disabled veterans, recently separated veterans, active duty wartime or campaign badge veterans, and Armed Forces service medal veterans), or any other basis protected by law. GitLab will not tolerate discrimination or harassment based on any of these characteristics. See also&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/people-policies/inc-usa/#equal-employment-opportunity-policy&quot; target=&quot;_blank&quot;&gt;GitLab’s EEO Policy&lt;/a&gt;&amp;nbsp;and&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/labor-and-employment-notices/#eeoc-us-equal-employment-opportunity-commission-notices&quot; target=&quot;_blank&quot;&gt;EEO is the Law&lt;/a&gt;. If you have a disability or special need that requires&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/people-policies/inc-usa/#reasonable-accommodation&quot; target=&quot;_blank&quot;&gt;accommodation&lt;/a&gt;, please let us know during the&amp;nbsp;&lt;a href=&quot;https://about.gitlab.com/handbook/hiring/interviewing/#adjustments-to-our-interview-process&quot; target=&quot;_blank&quot;&gt;recruiting process&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4144737002,
+    "name": "Engineering - Generalist",
+    "child_ids": [],
+    "parent_id": 4011044002
+   }
+  ],
+  "offices": [
+   {
+    "id": 4040908002,
+    "name": "United Kingdom",
+    "location": null,
+    "child_ids": [],
+    "parent_id": 4019553002
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

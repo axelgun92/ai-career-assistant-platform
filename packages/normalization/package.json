@@ -8,6 +8,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-career/core": "workspace:*"
+    "@ai-career/core": "workspace:*",
+    "franc": "6.2.0",
+    "trigram-utils": "2.0.1"
   }
 }

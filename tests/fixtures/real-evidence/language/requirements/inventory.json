@@ -1,0 +1,1111 @@
+{
+ "built": "2026-12-09",
+ "method": "every retained real description (LV2 corpus 75, Codex bundle acceptance 26, differential real entries 119, real-captures, pages, manual-postings) deduplicated by word 8-gram overlap > 0.6 of the shorter text; posting language from the production detector",
+ "records": 283,
+ "uniquePostings": 87,
+ "postings": [
+  {
+   "posting": "P001",
+   "evidence": "real",
+   "primarySource": "Ashby",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:49646d1f",
+    "bundle:Ashby/49646d1f-5892-4243-9c06-f678350ec68d.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P002",
+   "evidence": "real",
+   "primarySource": "Ashby",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:92916fe4",
+    "bundle:Ashby/92916fe4-a74b-48de-a72e-f9ac67a89e8d.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P003",
+   "evidence": "real",
+   "primarySource": "Ashby",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:e658ab85",
+    "bundle:Ashby/e658ab85-d8a9-4d50-a56d-ed056ec305f0.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P004",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:16768071",
+    "bundle:Greenhouse/16768071-2f37-4bcd-ad84-524ce9e86bd9.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P005",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:44e726bd",
+    "bundle:Greenhouse/44e726bd-3ca6-47f8-92ae-e7b5f5b306cc.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P006",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:5413de5d",
+    "bundle:Greenhouse/5413de5d-f23e-46f9-883c-d8e5440ac9b9.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P007",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:417e6738",
+    "bundle:LinkedIn/417e6738-7a1e-44be-9251-a8bcfac49ad0.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P008",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:acc:4614bdbf",
+    "bundle:LinkedIn/4614bdbf-ddf1-45f5-bf63-ca4a947f22e9.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P009",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:5df7d3e9",
+    "bundle:LinkedIn/5df7d3e9-add8-4928-808c-f90319572bb4.json",
+    "diff:9ca9df69c08b1de1",
+    "rc:mode-b-e4-linkedin-nov5.json:critical-start"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P010",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:921fe08d",
+    "lv2:acc:c7e7ee84",
+    "bundle:LinkedIn/c7e7ee84-9d6b-47f3-a312-2600ec6d7b64.json",
+    "bundle:LinkedIn/921fe08d-a98d-4cea-ae96-fd4f7dac02cb.json",
+    "diff:2920ebe2db7d7271",
+    "diff:36894105333b29c8",
+    "rc:mode-b-e4-linkedin-nov5.json:juniper-square"
+   ],
+   "statements": [
+    "RN06"
+   ]
+  },
+  {
+   "posting": "P011",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:bea790b7",
+    "bundle:LinkedIn/bea790b7-c644-4f66-9184-d6fd36eb7eb2.json",
+    "diff:f4b86891441398a1",
+    "rc:mode-b-e4-linkedin-nov5.json:dataminr"
+   ],
+   "statements": [
+    "RN01"
+   ]
+  },
+  {
+   "posting": "P012",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:acc:c4ce68ec",
+    "bundle:LinkedIn/c4ce68ec-9d59-4a3b-9551-b049a2e10032.json",
+    "diff:af5f673b880b27aa",
+    "rc:mode-b-e5-linkedin-nov7.json:tenex",
+    "rc:nov7pages:tenex"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P013",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:d5e7382f",
+    "bundle:LinkedIn/d5e7382f-900f-4443-b6bf-6e7baa45d3fd.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P014",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:f07d723f",
+    "bundle:LinkedIn/f07d723f-0799-469c-b1ad-108b542cfd23.json",
+    "diff:23c1d6ebb7ac22df",
+    "rc:mode-b-e4-linkedin-nov5.json:alertmedia"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P015",
+   "evidence": "real",
+   "primarySource": "manual/paste (acceptance)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:acc:09f6fdde",
+    "bundle:Manual-pasted/09f6fdde-022c-4c15-8329-fb536043d39b.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P016",
+   "evidence": "real",
+   "primarySource": "manual/paste (acceptance)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:acc:0a2611a6",
+    "bundle:Manual-pasted/0a2611a6-b603-485a-b19a-63e805c18366.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P017",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT fr:COMPLETE",
+   "records": [
+    "lv2:acc:1c491864",
+    "bundle:WTTJ-Otta/1c491864-471d-4f0b-b828-c2a80565a9ef.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P018",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT fr:COMPLETE,en:INCIDENTAL",
+   "records": [
+    "lv2:acc:84d432df",
+    "bundle:WTTJ-Otta/84d432df-8592-4359-926b-7b11ff5ee959.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P019",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT fr:COMPLETE",
+   "records": [
+    "lv2:acc:8793a9f3",
+    "bundle:WTTJ-Otta/8793a9f3-2c1c-45b0-a440-27f66b2c16c2.json"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P020",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT fr:COMPLETE",
+   "records": [
+    "lv2:acc:93cde265",
+    "bundle:WTTJ-Otta/93cde265-af53-4a45-aab4-9894a8f9deeb.json"
+   ],
+   "statements": [
+    "RS10"
+   ]
+  },
+  {
+   "posting": "P021",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,da:INCIDENTAL",
+   "records": [
+    "lv2:acc:9bc89ca1",
+    "lv2:acc:af286464",
+    "lv2:fx:wttj-e1:9",
+    "bundle:WTTJ-Otta/9bc89ca1-2516-4590-a04b-65154a313ad4.json",
+    "bundle:WTTJ-Otta/af286464-e2af-484c-9685-84685d840e1a.json",
+    "diff:c819f6250d3ddf00",
+    "rc:wttj-e1:9"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P022",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT fr:COMPLETE",
+   "records": [
+    "lv2:acc:a84a569f",
+    "bundle:WTTJ-Otta/a84a569f-4915-4c1d-bf64-95b8da716026.json"
+   ],
+   "statements": [
+    "RS11"
+   ]
+  },
+  {
+   "posting": "P023",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,nn:INCIDENTAL",
+   "records": [
+    "lv2:acc:ba063b3f",
+    "lv2:acc:f16a869c",
+    "lv2:fx:wttj-e1:14",
+    "bundle:WTTJ-Otta/f16a869c-72d5-4c47-8121-eccabfae0b2b.json",
+    "bundle:WTTJ-Otta/ba063b3f-90ba-45c0-a582-2ba8ad5fe2ac.json",
+    "diff:84e43f159325bded",
+    "diff:eb9b79bd3e60a3be",
+    "rc:wttj-e1:14",
+    "rc:wttj-e2:standard-metrics"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P024",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL",
+   "records": [
+    "lv2:fx:greenhouse:8877426002",
+    "diff:67dc88fea1679f06",
+    "diff:7dad2490eeae41a3"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P025",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:greenhouse:8860302002",
+    "diff:628a6771a9cf575e"
+   ],
+   "statements": [
+    "RS01"
+   ]
+  },
+  {
+   "posting": "P026",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:greenhouse:8716179002",
+    "diff:85b2a69f28eaa725"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P027",
+   "evidence": "real",
+   "primarySource": "Lever",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:lever:00c2c97b"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P028",
+   "evidence": "real",
+   "primarySource": "Lever",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:lever:6ed76ce8",
+    "diff:e918c63cb5e152b0"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P029",
+   "evidence": "real",
+   "primarySource": "Lever",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:lever:1345438c"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P030",
+   "evidence": "real",
+   "primarySource": "Ashby",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:ashby:893cd08a",
+    "diff:8e2bb521279110b5"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P031",
+   "evidence": "real",
+   "primarySource": "Ashby",
+   "postingLanguage": "CONFIDENT en:COMPLETE,pt:INCIDENTAL",
+   "records": [
+    "lv2:fx:ashby:55078a90",
+    "diff:8a918c538e887367"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P032",
+   "evidence": "real",
+   "primarySource": "Ashby",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL",
+   "records": [
+    "lv2:fx:ashby:dfc35159",
+    "diff:9710d3df82dc7431"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P033",
+   "evidence": "real",
+   "primarySource": "Himalayas",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:himalayas:-d-270749859",
+    "lv2:fx:himalayas:d-4549241642",
+    "diff:91dde4effb4297d7",
+    "diff:b6ea8ec2e4253534"
+   ],
+   "statements": [
+    "RS02"
+   ]
+  },
+  {
+   "posting": "P034",
+   "evidence": "real",
+   "primarySource": "Himalayas",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:himalayas:l-leadership",
+    "diff:bb35ef8508afba08"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P035",
+   "evidence": "real",
+   "primarySource": "Himalayas",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:himalayas:frastructure",
+    "diff:0c5419528d211a7f"
+   ],
+   "statements": [
+    "RS03"
+   ]
+  },
+  {
+   "posting": "P036",
+   "evidence": "real",
+   "primarySource": "Himalayas",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:himalayas:ance-actuary",
+    "diff:53df52e465a2546f"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P037",
+   "evidence": "real",
+   "primarySource": "Himalayas",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:himalayas:ay-remote-us",
+    "diff:34d24369d1d04c97"
+   ],
+   "statements": [
+    "RN08"
+   ]
+  },
+  {
+   "posting": "P038",
+   "evidence": "real",
+   "primarySource": "Working Nomads",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL",
+   "records": [
+    "lv2:fx:working-nomads:1936318/",
+    "diff:40f98e02580d7fc7"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P039",
+   "evidence": "real",
+   "primarySource": "Working Nomads",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:working-nomads:1944774/",
+    "diff:b98a3527c86dbe89"
+   ],
+   "statements": [
+    "RS04"
+   ]
+  },
+  {
+   "posting": "P040",
+   "evidence": "real",
+   "primarySource": "Working Nomads",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:working-nomads:1939844/",
+    "diff:aa6beda18e009992"
+   ],
+   "statements": [
+    "RS05"
+   ]
+  },
+  {
+   "posting": "P041",
+   "evidence": "real",
+   "primarySource": "Remote OK",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:remote-ok:1137529",
+    "diff:3fe957562c75d203"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P042",
+   "evidence": "real",
+   "primarySource": "Remote OK",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:remote-ok:1137537",
+    "diff:08d19661410e61ff"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P043",
+   "evidence": "real",
+   "primarySource": "Remote OK",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:remote-ok:1136987",
+    "diff:b28e8b2046fb6ad1"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P044",
+   "evidence": "real",
+   "primarySource": "Workable",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:workable:1671f9c9",
+    "diff:72d9114255e48835",
+    "diff:d307233cb3806522"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P045",
+   "evidence": "real",
+   "primarySource": "Workable",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:workable:0686d816",
+    "diff:0ef58dbdcd016333",
+    "diff:67d36c482cc63ee6"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P046",
+   "evidence": "real",
+   "primarySource": "Workable",
+   "postingLanguage": "CONFIDENT ru:COMPLETE",
+   "records": [
+    "lv2:fx:workable:87fe7050",
+    "diff:bc90866cd10308d0"
+   ],
+   "statements": [
+    "RN04"
+   ]
+  },
+  {
+   "posting": "P047",
+   "evidence": "real",
+   "primarySource": "SmartRecruiters",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:smartrecruiters:744",
+    "diff:ce047611189b681d"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P048",
+   "evidence": "real",
+   "primarySource": "Workday",
+   "postingLanguage": "CONFIDENT en:COMPLETE,da:INCIDENTAL,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:workday:JR",
+    "diff:d2dfd712858649b2",
+    "diff:ee14a5c8f6a732e6",
+    "diff:ffb05864bca82de0"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P049",
+   "evidence": "real",
+   "primarySource": "We Work Remotely",
+   "postingLanguage": "CONFIDENT en:COMPLETE,ca:INCIDENTAL",
+   "records": [
+    "lv2:fx:wwr:0",
+    "diff:1086ec41f4cac159"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P050",
+   "evidence": "real",
+   "primarySource": "We Work Remotely",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wwr:1",
+    "diff:7dadb25f76c46919"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P051",
+   "evidence": "real",
+   "primarySource": "We Work Remotely",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL,af:INCIDENTAL,und:INCIDENTAL,und:INCIDENTAL,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:wwr:2",
+    "diff:3d28c9aa43eb0a52",
+    "diff:45dcd8e19133d47c",
+    "diff:67240e296d47b9c3",
+    "diff:771d2eb0c459288a",
+    "diff:c728682705a514bf",
+    "rc:14b:wwr-nlbm-default",
+    "rc:14b:wwr-nlbm-highlighted",
+    "page:we-work-remotely-nlbm.html"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P052",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:0",
+    "diff:3790cd61dcae7023",
+    "diff:762ae2190bf56ffa",
+    "diff:e209193e9c5bab4f",
+    "rc:wttj-e1:0",
+    "rc:wttj-e2:beam"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P053",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,gl:INCIDENTAL",
+   "records": [
+    "lv2:fx:wttj-e1:1",
+    "diff:9d97843c22528003",
+    "rc:wttj-e1:1"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P054",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:2",
+    "diff:0dec1bb1a1b37436",
+    "diff:208797da4866c341",
+    "diff:bcd70f1606ce966b",
+    "rc:mode-b-e4-linkedin-nov5.json:fourkites",
+    "rc:mode-b-e4-linkedin-nov5.json:fourkites-wttj",
+    "rc:wttj-e1:2",
+    "rc:wttj-e2:fourkites"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P055",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:3",
+    "diff:1b97c54bb01984b5",
+    "diff:8afefa2cc6ba6897",
+    "rc:wttj-e1:3",
+    "rc:wttj-e2:hack-the-box"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P056",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:4",
+    "rc:wttj-e1:4"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P057",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:5",
+    "rc:wttj-e1:5"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P058",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:6",
+    "diff:40b0e3aa48a85335",
+    "diff:6cb14d50ad2ec3de",
+    "rc:wttj-e1:6",
+    "rc:wttj-e2:mintlify"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P059",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:7",
+    "diff:9104d84e3359933a",
+    "rc:wttj-e1:7"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P060",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,lv:INCIDENTAL,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:wttj-e1:8",
+    "diff:0e70ef9e5d9af96b",
+    "diff:9b14debfce5beeda",
+    "rc:wttj-e1:8",
+    "rc:wttj-e2:ogury"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P061",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL",
+   "records": [
+    "lv2:fx:wttj-e1:10",
+    "rc:wttj-e1:10"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P062",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "UNCERTAIN en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:11",
+    "diff:92a629487779411a",
+    "diff:9f55d1166bf10816",
+    "diff:e42b186eb0249bce",
+    "diff:e7321c8e73f39229",
+    "diff:f669e92efa957b93",
+    "rc:14b:servicetitan-default",
+    "rc:14b:servicetitan-highlighted",
+    "rc:wttj-e1:11",
+    "rc:wttj-e2:servicetitan"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P063",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:12",
+    "rc:wttj-e1:12"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P064",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:13",
+    "diff:ddc4020e1c24610a",
+    "rc:wttj-e1:13"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P065",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "lv2:fx:wttj-e1:15",
+    "rc:wttj-e1:15"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P066",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:16",
+    "lv2:fx:wttj-e1:17",
+    "diff:21302450a75c09e0",
+    "diff:8618e3af9308a63b",
+    "rc:wttj-e1:16",
+    "rc:wttj-e1:17",
+    "rc:wttj-e2:vantage"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P067",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:18",
+    "diff:3670f601612bb721",
+    "rc:wttj-e1:18"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P068",
+   "evidence": "real",
+   "primarySource": "Welcome to the Jungle (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "lv2:fx:wttj-e1:19",
+    "diff:4b82171d6c18e1c4",
+    "diff:b7f4724f6c9a7093",
+    "rc:wttj-e1:19",
+    "rc:wttj-e2:zeta-global"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P069",
+   "evidence": "real",
+   "primarySource": "We Work Remotely",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL,af:INCIDENTAL,und:INCIDENTAL,und:INCIDENTAL,und:INCIDENTAL",
+   "records": [
+    "diff:0057d390300e417a",
+    "diff:43ff36f495ab7794",
+    "diff:d8b7d8033d444286",
+    "rc:14b:wwr-dropbox-default",
+    "rc:14b:wwr-dropbox-highlighted",
+    "page:we-work-remotely-dropbox.html"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P070",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "diff:015523920cd8ecff",
+    "diff:030d9b807a561525",
+    "diff:032899560a458e79",
+    "diff:216be92413d255bf",
+    "diff:26af91d6712adef9",
+    "diff:6e2684405c59aa27",
+    "diff:73d668025bfe7ee8",
+    "diff:7653212d7771ce0c",
+    "diff:8308ce3710a99242",
+    "diff:8428ab680f5e98af",
+    "diff:843b09d7ec066da0",
+    "diff:9556eb25623ee75a",
+    "diff:97792ba1d439c33b",
+    "diff:9f1a28d2bd57258e",
+    "diff:9f48efa106864182",
+    "diff:a88293258169a360",
+    "diff:aa172e47c6d62359",
+    "diff:b3d831142a4a33ad",
+    "diff:d002ba6b63d24e6a",
+    "diff:d47a22dd1e856fc3",
+    "diff:d69b0a41c44932fb",
+    "diff:e2ac5dffff32dc35",
+    "diff:eb8b85843ef0ae47",
+    "diff:f1343fcf8a032537",
+    "diff:f60b463ba0e055a2",
+    "rc:nov28:salesforce"
+   ],
+   "statements": [
+    "RN07"
+   ]
+  },
+  {
+   "posting": "P071",
+   "evidence": "real",
+   "primarySource": "Wellfound",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:0eef2ff229326283"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P072",
+   "evidence": "real",
+   "primarySource": "Greenhouse",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:15dbae0c42d2303a",
+    "diff:784826402e14e238",
+    "rc:14b:safebreach-default"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P073",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE,und:INCIDENTAL",
+   "records": [
+    "diff:3e02d45990c6506a",
+    "rc:mode-b-e5-linkedin-nov7.json:nearmap",
+    "rc:nov7pages:nearmap"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P074",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "UNCERTAIN en:COMPLETE",
+   "records": [
+    "diff:4c868f00b453f7ed",
+    "rc:linkedin-nov9-q4-descriptions.json:kerv"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P075",
+   "evidence": "real",
+   "primarySource": "Wellfound",
+   "postingLanguage": "CONFIDENT en:COMPLETE,fr:INCIDENTAL",
+   "records": [
+    "diff:57bad9ba33e8f8b7",
+    "diff:fe5deb74cc9bdf14"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P076",
+   "evidence": "real",
+   "primarySource": "Wellfound",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:672c0de4e735ac3a",
+    "diff:bf4bd8e79ab56c6d"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P077",
+   "evidence": "real",
+   "primarySource": "Remote OK",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:6d8a219719ae6720",
+    "diff:a182f54495c1567c",
+    "rc:14b:remoteok-innergy-default",
+    "page:remote-ok-innergy.html"
+   ],
+   "statements": [
+    "RN05",
+    "RS12"
+   ]
+  },
+  {
+   "posting": "P078",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:7fc30b8c1db04d4d",
+    "rc:linkedin-nov9-q4-descriptions.json:staffr"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P079",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:882f6d18acc93267",
+    "rc:linkedin-nov9-q4-descriptions.json:sweep"
+   ],
+   "statements": [
+    "RS06"
+   ]
+  },
+  {
+   "posting": "P080",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:96f91e8adeeb66f0",
+    "diff:b64e2141a595e96f",
+    "rc:mode-b-e5-linkedin-nov7.json:thomson-reuters",
+    "rc:nov7pages:thomson-reuters"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P081",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:aaff4a67ee865b0d",
+    "rc:linkedin-nov9-q4-descriptions.json:busuu"
+   ],
+   "statements": [
+    "RN02",
+    "RS07"
+   ]
+  },
+  {
+   "posting": "P082",
+   "evidence": "real",
+   "primarySource": "Remote OK",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:bba1835295e93326",
+    "rc:14b:remoteok-renaissance-default"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P083",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:c7f1f690ff563ac9",
+    "rc:linkedin-nov9-q4-descriptions.json:easyship"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P084",
+   "evidence": "real",
+   "primarySource": "SmartRecruiters",
+   "postingLanguage": "CONFIDENT en:COMPLETE,ca:INCIDENTAL",
+   "records": [
+    "diff:ef83094b393fad0f",
+    "rc:14b:smartrecruiters-qad-default"
+   ],
+   "statements": []
+  },
+  {
+   "posting": "P085",
+   "evidence": "real",
+   "primarySource": "LinkedIn (extension)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:f01ddd50b34896dc",
+    "rc:linkedin-nov9-q4-descriptions.json:papirfly"
+   ],
+   "statements": [
+    "RN03",
+    "RS08"
+   ]
+  },
+  {
+   "posting": "P086",
+   "evidence": "real",
+   "primarySource": "SmartRecruiters",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "diff:f5dffa11efffcefe",
+    "rc:14b:smartrecruiters-servicenow-default"
+   ],
+   "statements": [
+    "RS09"
+   ]
+  },
+  {
+   "posting": "P087",
+   "evidence": "derived (reconstruction)",
+   "primarySource": "manual reconstruction (derived)",
+   "postingLanguage": "CONFIDENT en:COMPLETE",
+   "records": [
+    "manual:instrumentl-customer-enablement-manager.txt"
+   ],
+   "statements": []
+  }
+ ]
+}

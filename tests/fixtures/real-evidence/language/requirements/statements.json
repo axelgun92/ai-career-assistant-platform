@@ -1,0 +1,574 @@
+{
+  "evidence": "real",
+  "purpose": "Layer 1 real-world evidence for professional language requirement interpretation (Language Eligibility rev 2.1 §3.3, LE-01 amendment). Each statement is original employer wording; the full original text is loaded from the repository location in `text`. Expected values were set from the approved specification before the reader's output was examined, and are not copied from it.",
+  "established": "2026-12-09",
+  "corpus": "86 unique real postings deduplicated from 283 retained records (see JD_LANGUAGE_PATTERNS.md, Real-world evidence inventory). Statements below are every professional language statement found in that corpus, plus incidental and communication-only negative controls.",
+  "independence": "All statements here were inspected while designing the December 9 corrections, so none is held out. The held-out real set is the acceptance database descriptions that are not retained in the repository (see HANDOFFS.md).",
+  "profiles": {
+    "alex": {
+      "acceptedJdLanguages": [
+        "en"
+      ],
+      "languages": [
+        {
+          "code": "en",
+          "native": true
+        }
+      ],
+      "note": "Alex's initial configuration (Amendment L1)"
+    },
+    "enNative": {
+      "acceptedJdLanguages": [
+        "en",
+        "fr"
+      ],
+      "languages": [
+        {
+          "code": "en",
+          "native": true
+        }
+      ]
+    },
+    "frNative": {
+      "acceptedJdLanguages": [
+        "en",
+        "fr"
+      ],
+      "languages": [
+        {
+          "code": "fr",
+          "native": true
+        }
+      ]
+    },
+    "enNativeFrC1": {
+      "acceptedJdLanguages": [
+        "en",
+        "fr"
+      ],
+      "languages": [
+        {
+          "code": "en",
+          "native": true
+        },
+        {
+          "code": "fr",
+          "cefr": "C1"
+        }
+      ]
+    },
+    "enNativeFaNative": {
+      "acceptedJdLanguages": [
+        "en",
+        "fr"
+      ],
+      "languages": [
+        {
+          "code": "en",
+          "native": true
+        },
+        {
+          "code": "fa",
+          "native": true
+        }
+      ]
+    }
+  },
+  "statements": [
+    {
+      "id": "RS01",
+      "source": "Greenhouse API (GitLab)",
+      "text": {
+        "corpus": "differential",
+        "id": "628a6771a9cf575e"
+      },
+      "provenance": "tests/fixtures/sources/greenhouse/response.json jobs[1] (id 8860302002), content",
+      "context": "requirements list; next line: \"Experience selling to development or DevSecOps teams is helpful, but not required.\"",
+      "statement": "Fluent French language skills (required).",
+      "classes": [
+        "explicit-mandatory",
+        "natural-proficiency:fluent",
+        "single-language",
+        "non-English-language-required-in-English-posting"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "fr",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent",
+            "modality": "ANY"
+          }
+        ],
+        "operator": null
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "enNative": "REJECT",
+        "frNative": "COMPATIBLE"
+      },
+      "reason": "\"(required)\" marks the requirement mandatory; \"Fluent\" in a professional requirement maps to the fluent professional term (L-D1)."
+    },
+    {
+      "id": "RS02",
+      "source": "Himalayas API",
+      "text": {
+        "corpus": "differential",
+        "id": "91dde4effb4297d7"
+      },
+      "provenance": "tests/fixtures/sources/himalayas/response.json (guid …d-4549241642), description",
+      "context": "under the heading \"Requirements\"",
+      "statement": "You have excellent communication skills in the English language",
+      "classes": [
+        "section-mandatory",
+        "natural-proficiency:excellent",
+        "communication-skill-naming-a-language"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "excellent",
+            "modality": "ANY"
+          }
+        ],
+        "operator": null
+      },
+      "eligibility": {
+        "alex": "COMPATIBLE",
+        "frNative": "REJECT"
+      },
+      "reason": "A requirement under \"Requirements\" naming English; \"excellent\" is an employer term (approximate)."
+    },
+    {
+      "id": "RS03",
+      "source": "Himalayas API",
+      "text": {
+        "corpus": "differential",
+        "id": "0c5419528d211a7f"
+      },
+      "provenance": "tests/fixtures/sources/himalayas/response.json (guid …frastructure), description",
+      "context": "qualification list; later: \"If you think you’d excel in this role, send us your resume in English\"",
+      "statement": "Excellent written and spoken English.",
+      "classes": [
+        "section-mandatory",
+        "natural-proficiency:excellent",
+        "modality:both"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "excellent",
+            "modality": "BOTH"
+          }
+        ],
+        "operator": null
+      },
+      "eligibility": {
+        "alex": "COMPATIBLE",
+        "frNative": "REJECT"
+      },
+      "reason": "Qualification list item; \"written and spoken\" is both modalities."
+    },
+    {
+      "id": "RS04",
+      "source": "Working Nomads API",
+      "text": {
+        "corpus": "differential",
+        "id": "b98a3527c86dbe89"
+      },
+      "provenance": "tests/fixtures/sources/working-nomads/response.json (url …1944774/), description",
+      "context": "short bullet under the lead-in \"To sign up, ensure you are:\"",
+      "statement": "Fluent in spoken & written English",
+      "classes": [
+        "lead-in-mandatory",
+        "short-bullet-line",
+        "natural-proficiency:fluent",
+        "modality:both"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent",
+            "modality": "BOTH"
+          }
+        ],
+        "operator": null
+      },
+      "eligibility": {
+        "alex": "COMPATIBLE",
+        "frNative": "REJECT"
+      },
+      "reason": "\"ensure you are:\" introduces prerequisites, so the list items are mandatory."
+    },
+    {
+      "id": "RS05",
+      "source": "Working Nomads API (iMerit)",
+      "text": {
+        "corpus": "differential",
+        "id": "aa6beda18e009992"
+      },
+      "provenance": "tests/fixtures/sources/working-nomads/response.json (url …1939844/), description",
+      "context": "\"Please apply only for languages in which you have native or fluent proficiency.\"",
+      "statement": "iMerit, an EXL Company, is looking for native or fluent speakers of Burmese, Persian, Khmer, Maltese, and Slovenian for upcoming remote language projects.",
+      "classes": [
+        "alternatives-written-as-and-list",
+        "native-or-fluent",
+        "language-is-the-job"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "my",
+            "strength": "REQUIRED",
+            "proficiencyStated": "native or fluent"
+          },
+          {
+            "language": "fa",
+            "strength": "REQUIRED",
+            "proficiencyStated": "native or fluent"
+          },
+          {
+            "language": "km",
+            "strength": "REQUIRED",
+            "proficiencyStated": "native or fluent"
+          },
+          {
+            "language": "mt",
+            "strength": "REQUIRED",
+            "proficiencyStated": "native or fluent"
+          },
+          {
+            "language": "sl",
+            "strength": "REQUIRED",
+            "proficiencyStated": "native or fluent"
+          }
+        ],
+        "operator": "ANY_OF"
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "enNativeFaNative": "COMPATIBLE"
+      },
+      "reason": "The list reads \"and\", but candidates apply for one language each (\"apply only for languages in which you have…\"): alternatives. Each member shares \"native or fluent\"."
+    },
+    {
+      "id": "RS06",
+      "source": "LinkedIn (extension, Sweep)",
+      "text": {
+        "corpus": "differential",
+        "id": "882f6d18acc93267"
+      },
+      "provenance": "tests/fixtures/real-captures/linkedin-nov9-q4-descriptions.json listings.sweep.description",
+      "context": "opening paragraph; repeated later: \"Professional fluency in English and French, spoken and written, including customer meetings, business reviews, and difficult conversations.\"",
+      "statement": "Professional fluency in English and French, spoken and written, is mandatory. You must be able to lead customer-facing success activities in both languages.",
+      "classes": [
+        "simultaneous",
+        "explicit-mandatory",
+        "natural-proficiency:professional-fluency",
+        "postposed-modality",
+        "customer-facing-duty"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent",
+            "modality": "BOTH"
+          },
+          {
+            "language": "fr",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent",
+            "modality": "BOTH"
+          }
+        ],
+        "operator": "ALL_OF"
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "frNative": "REJECT"
+      },
+      "reason": "Both languages are mandatory; \"professional fluency\" is fluency in a professional context; \"spoken and written\" applies to both."
+    },
+    {
+      "id": "RS07",
+      "source": "LinkedIn (extension, Busuu)",
+      "text": {
+        "corpus": "differential",
+        "id": "aaff4a67ee865b0d"
+      },
+      "provenance": "tests/fixtures/real-captures/linkedin-nov9-q4-descriptions.json listings.busuu.description",
+      "context": "short bullet under \"Essential Skills & Experience\"; under \"Bonus Skills & Experience\": \"Additional European language skills\"; the company sells language learning (incidental)",
+      "statement": "French and English fluency",
+      "classes": [
+        "section-mandatory:essential",
+        "short-bullet-line",
+        "simultaneous",
+        "postposed-shared-proficiency",
+        "unnamed-additional-language-preferred",
+        "incidental-product-domain"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "fr",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent"
+          },
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent"
+          }
+        ],
+        "operator": "ALL_OF"
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "frNative": "REJECT"
+      },
+      "reason": "\"Essential\" makes the list mandatory; \"fluency\" governs both coordinated languages; \"Additional European language skills\" names no language and is a bonus, so it adds no mandatory leaf."
+    },
+    {
+      "id": "RS08",
+      "source": "LinkedIn (extension, Papirfly)",
+      "text": {
+        "corpus": "differential",
+        "id": "f01ddd50b34896dc"
+      },
+      "provenance": "tests/fixtures/real-captures/linkedin-nov9-q4-descriptions.json listings.papirfly.description",
+      "context": "under \"Knowledge And Experience Required\"; elsewhere: \"Papirfly is the Norwegian word for ‘paper plane’\" (incidental)",
+      "statement": "Fluent in French and English, with the confidence to work with clients in French.",
+      "classes": [
+        "section-mandatory:required",
+        "simultaneous",
+        "natural-proficiency:fluent",
+        "customer-facing-duty",
+        "incidental-language-word"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "fr",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent"
+          },
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "proficiencyTerm": "fluent"
+          }
+        ],
+        "operator": "ALL_OF"
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "frNative": "REJECT"
+      },
+      "reason": "The section heading says Required; Norwegian names a word's origin, not a language the candidate uses."
+    },
+    {
+      "id": "RS09",
+      "source": "SmartRecruiters page (extension, ServiceNow/Armis)",
+      "text": {
+        "corpus": "differential",
+        "id": "f5dffa11efffcefe"
+      },
+      "provenance": "tests/fixtures/real-captures/feature-14b-live-round-2.json captures.smartrecruiters-servicenow-default.rawDescription",
+      "context": "short bullet under \"Bonus points\"",
+      "statement": "Portuguese working proficiency",
+      "classes": [
+        "section-preferred:bonus",
+        "short-bullet-line",
+        "bare-noun-phrase",
+        "natural-proficiency:working-proficiency"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "pt",
+            "strength": "PREFERRED",
+            "proficiencyStated": "working proficiency"
+          }
+        ],
+        "operator": null
+      },
+      "eligibility": {
+        "alex": "COMPATIBLE",
+        "frNative": "COMPATIBLE"
+      },
+      "reason": "A bonus is a preference; the language must still be recorded as a preferred requirement."
+    },
+    {
+      "id": "RS10",
+      "source": "Welcome to the Jungle (extension; French posting)",
+      "text": {
+        "corpus": "lv2",
+        "id": "acc:93cde265"
+      },
+      "provenance": "Codex bundle evidence/acceptance/WTTJ-Otta/93cde265-af53-4a45-aab4-9894a8f9deeb.json rawDescription",
+      "context": "under \"Compétences requises\"",
+      "statement": "· Langues : Français courant ; un bon niveau d’anglais est requis (à l’oral comme à l’écrit), une autre langue est un plus.",
+      "classes": [
+        "foreign-only-posting",
+        "approved-limitation:not-interpreted"
+      ],
+      "expected": {
+        "uninterpreted": "fr",
+        "leaves": []
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "enNative": "REVIEW"
+      },
+      "reason": "French-only posting: the English reader does not interpret French requirements (approved rev 2.1 §3.3; the LE-01 cues apply only to counterparts of an English version). With English accepted only (alex), the posting language rejects it; with French also accepted, the uninterpreted requirements hold it for review."
+    },
+    {
+      "id": "RS11",
+      "source": "Welcome to the Jungle (extension; French posting)",
+      "text": {
+        "corpus": "lv2",
+        "id": "acc:a84a569f"
+      },
+      "provenance": "Codex bundle evidence/acceptance/WTTJ-Otta/a84a569f-4915-4c1d-bf64-95b8da716026.json rawDescription",
+      "context": "under the English heading \"We're looking for\" in a French posting",
+      "statement": "Bon niveau d’anglais professionnel, certaines communications internes se font en anglais.",
+      "classes": [
+        "foreign-only-posting",
+        "mixed-headings",
+        "approved-limitation:not-interpreted"
+      ],
+      "expected": {
+        "uninterpreted": "fr",
+        "leaves": []
+      },
+      "eligibility": {
+        "alex": "REJECT",
+        "enNative": "REVIEW"
+      },
+      "reason": "As RS10."
+    },
+    {
+      "id": "RS12",
+      "source": "Remote OK page residue (a different job card on the INNERGY page)",
+      "text": {
+        "page": "tests/fixtures/pages/remote-ok-innergy.html",
+        "excerpt": "What we are looking for:\n• Strong commercial experience in React, TypeScript and Next.js;\n• Strong UI/UX experience with Figma;\n• Good English skills in speaking and writing (B2+)."
+      },
+      "provenance": "tests/fixtures/pages/remote-ok-innergy.html (embedded job card; excerpt keeps the heading and two neighbouring bullets verbatim)",
+      "context": "under \"What we are looking for:\"",
+      "statement": "Good English skills in speaking and writing (B2+).",
+      "classes": [
+        "section-mandatory",
+        "standardized-scale:CEFR",
+        "level-after-modality-phrase",
+        "modality:both(speaking-and-writing)"
+      ],
+      "expected": {
+        "leaves": [
+          {
+            "language": "en",
+            "strength": "REQUIRED",
+            "cefr": "B2+",
+            "modality": "BOTH"
+          }
+        ],
+        "operator": null
+      },
+      "eligibility": {
+        "alex": "COMPATIBLE",
+        "frNative": "REJECT"
+      },
+      "reason": "The scale level in parentheses belongs to English even after \"speaking and writing\"; \"speaking and writing\" is both modalities."
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "RN01",
+      "text": {
+        "corpus": "differential",
+        "id": "f4b86891441398a1"
+      },
+      "excerpt": "text in over 150 languages",
+      "class": "incidental:product-capability",
+      "expected": "no requirement leaf"
+    },
+    {
+      "id": "RN02",
+      "text": {
+        "corpus": "differential",
+        "id": "aaff4a67ee865b0d"
+      },
+      "excerpt": "We are the world’s largest online community for language learning",
+      "class": "incidental:product-domain",
+      "expected": "no leaf beyond RS07"
+    },
+    {
+      "id": "RN03",
+      "text": {
+        "corpus": "differential",
+        "id": "f01ddd50b34896dc"
+      },
+      "excerpt": "Papirfly is the Norwegian word for ‘paper plane’",
+      "class": "incidental:word-origin",
+      "expected": "no Norwegian leaf"
+    },
+    {
+      "id": "RN04",
+      "text": {
+        "corpus": "differential",
+        "id": "bc90866cd10308d0"
+      },
+      "excerpt": "умение находить общий язык",
+      "class": "idiom-in-foreign-posting",
+      "expected": "no leaf; Russian posting"
+    },
+    {
+      "id": "RN05",
+      "text": {
+        "page": "tests/fixtures/pages/remote-ok-innergy.html"
+      },
+      "excerpt": "🇬🇫 French Guiana\n🇹🇫 French Southern Territories",
+      "class": "incidental:country-name",
+      "expected": "no French leaf",
+      "note": "excerpt lines are read on their own; each line occurs verbatim in the page"
+    },
+    {
+      "id": "RN06",
+      "text": {
+        "corpus": "differential",
+        "id": "2920ebe2db7d7271"
+      },
+      "excerpt": "Strong written and verbal communication skills, with the ability to convey complex information in a clear and understandable manner",
+      "class": "communication-only:no-language-named",
+      "expected": "no leaf"
+    },
+    {
+      "id": "RN07",
+      "text": {
+        "corpus": "differential",
+        "id": "015523920cd8ecff"
+      },
+      "excerpt": "You speak the customer's language, fluently discussing ROAS, conversion funnels, and omnichannel orchestration",
+      "class": "idiom",
+      "expected": "no leaf"
+    },
+    {
+      "id": "RN08",
+      "text": {
+        "corpus": "differential",
+        "id": "34d24369d1d04c97"
+      },
+      "excerpt": "Prior experience with analytics, statistics, visualization tools, programming languages, research methods, or business analysis may be helpful, but is not required.",
+      "class": "incidental:programming-languages",
+      "expected": "no leaf"
+    }
+  ]
+}

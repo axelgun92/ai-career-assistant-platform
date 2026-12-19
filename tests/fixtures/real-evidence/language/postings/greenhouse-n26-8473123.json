@@ -1,0 +1,94 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "n26",
+ "employer": "N26",
+ "title": "AFC Analyst ",
+ "sourceUrl": "https://n26.com/en-eu/careers/positions/8473123?gh_jid=8473123",
+ "sourceJobId": "8473123",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/n26/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'You are fluent in English and Spanish languages.' Spanish authorities and regulations are incidental.",
+ "languageWording": [
+  "- Experience handling requests from Spanish AML authorities (Authority Requests) will be a plus.",
+  "- Relevant knowledge of European and Spanish regulations on Financial Crime.",
+  "- You are fluent in English and Spanish languages.",
+  "- Employee benefits that range from a competitive personal development budget, work from home budget, discounts to fitness & wellness memberships, language apps and public transportation."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "en",
+   "es"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+es": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://n26.com/en-eu/careers/positions/8473123?gh_jid=8473123",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": false
+   }
+  ],
+  "internal_job_id": 3673620,
+  "location": {
+   "name": "Madrid"
+  },
+  "metadata": [
+   {
+    "id": 746453,
+    "name": "Time Type",
+    "value": "Full time",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8473123,
+  "updated_at": "2026-12-15T03:48:50-05:00",
+  "requisition_id": "R7197",
+  "title": "AFC Analyst ",
+  "company_name": "N26",
+  "first_published": "2026-12-14T11:07:00-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;h2&gt;&lt;strong&gt;About the opportunity&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;We are looking for a dynamic AFC Analyst to join our AFC Department to ensure compliance with applicable regulations and relevant company policies related to Anti-Financial Crime. Our target in AFC is to lead and shape the industry by creating a culture of compliance within N26 that authorities, customers and stakeholders can trust. This role is crucial to achieve this goal.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;In this role, you will:&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;As AFC Analyst, you will support all Anti-Financial Crime tasks including AML, terrorism financing, sanctions, KYC, and fraud. You’ll detect Money Laundering typologies and Financial Crime patterns, while handling external and internal requests to detect potential financial crime.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Your responsibilities will include:&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Review and improve the investigation/assessments escalated by the Investigators, ensuring quality Investigations of complex Financial Crime escalations or cases of suspicious activities identified.&lt;/li&gt;\n&lt;li&gt;Ensuring quality and suggesting better ways of working when difficulties are identified and /or for gaining efficiency.&lt;/li&gt;\n&lt;li&gt;Enhancing our analysis, and expanding the processes in our procedures and rulebook, as well as identifying improvements related to our internal transaction monitoring systems.&lt;/li&gt;\n&lt;li&gt;Draft and submit Suspicious Activity Reports/Authority requests to SEPBLAC and the corresponding authorities, prior escalation to the Associate/TL.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;What you need to be successful:&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Background:&amp;nbsp;&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Min. 4 years with relevant banking experience in AML/CFT (money laundering, terrorist financing, fraud, tax evasion, etc.).&lt;/li&gt;\n&lt;li&gt;Relevant experience in drafting both Special Analyses (exámenes especiales) and Suspicious Activity Reports (SARs / comunicaciones por indicio) for submission to SEPBLAC is mandatory.&lt;/li&gt;\n&lt;li&gt;Experience on drafting other regulatory reports will be a plus (FTF, F1918, etc.).&lt;/li&gt;\n&lt;li&gt;Experience handling requests from Spanish AML authorities (Authority Requests) will be a plus.&lt;/li&gt;\n&lt;li&gt;Bachelor’s degree (preferably in Law, Business Administration, Finance).&lt;/li&gt;\n&lt;li&gt;Advanced use of MS Office (G suits) skills for Excel and Word. Salesforce experience is a plus.&lt;/li&gt;\n&lt;li&gt;Relevant knowledge of European and Spanish regulations on Financial Crime.&lt;/li&gt;\n&lt;li&gt;You are fluent in English and Spanish languages.&lt;/li&gt;\n&lt;li&gt;Deliver with quality and keep confidentiality.&lt;/li&gt;\n&lt;li&gt;Maintain an analytical mindset, willingness of thinking out of the box and appetite for learning.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Skills:&amp;nbsp;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You are detail oriented, diligent and reliable.&lt;/li&gt;\n&lt;li&gt;You have a hands-on mentality and take on ownership.&lt;/li&gt;\n&lt;li&gt;You should enjoy a fast paced working environment, show high willingness to learn and work autonomously to grasp new topics.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Traits:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Actively help yourself (and others) be successful.&lt;/li&gt;\n&lt;li&gt;Continuously learn and challenge the status quo.&lt;/li&gt;\n&lt;li&gt;Think globally, act locally.&lt;/li&gt;\n&lt;li&gt;Strong bias for action.&lt;/li&gt;\n&lt;li&gt;Give and receive open, direct and timely feedback.&lt;/li&gt;\n&lt;li&gt;Respect and follow internal escalation rules&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;strong&gt;What’s in it for you:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Accelerate your career growth by joining one of Europe’s most talked about disruptors 🚀.&lt;/li&gt;\n&lt;li&gt;Employee benefits that range from a competitive personal development budget, work from home budget, discounts to fitness &amp;amp; wellness memberships, language apps and public transportation.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;As an N26 employee you will have access to a Premium subscription on your personal N26 bank account. As well as subscriptions for friends and family members.&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Vacation days vary depending on your location of work. Additional day of annual leave for each year of service.&amp;nbsp;&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;A high degree of autonomy and access to cutting edge technologies - all while working with a friendly team of peers of diverse nationalities, life experiences and family statuses.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;A relocation package with visa support for those who need it.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Who we are&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;N26 has reimagined banking for today’s digital world. Technology and design empower everything we do and it’s how we are building the global banking platform the world loves to use.&lt;/p&gt;\n&lt;p&gt;We&#39;ve eliminated physical branches, paperwork, and hidden fees for an elegant digital experience and supreme savings. Giving people the power to live and bank their way is what gets us out of bed in the morning and inspires the work that we do.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Founded in 2013, N26 now has 7 million customers in 24 markets. We employ more than 1,500 employees across 3 office locations in Berlin, Vienna and Barcelona. Besides the main offices, N26 also has local offices in Paris, Madrid, Milan, and São Paolo.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Sound good? Apply now for this position.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;em&gt;N26 is an equal opportunity employer and values diversity. We do not discriminate on the basis of race, religion, color, national origin, gender, sexual orientation, age, marital status or disability status.&lt;/em&gt;&lt;/p&gt;",
+  "departments": [
+   {
+    "id": 67006,
+    "name": "Operations",
+    "child_ids": [
+     72651,
+     72624,
+     81310,
+     64524,
+     211203,
+     211204
+    ],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 63744,
+    "name": "Madrid",
+    "location": "Madrid, Madrid, Spain",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}

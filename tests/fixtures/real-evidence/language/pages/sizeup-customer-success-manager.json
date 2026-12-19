@@ -1,0 +1,19 @@
+{
+ "provenance": "verified-authentic",
+ "capture": "page",
+ "employer": "SizeUp",
+ "title": "Customer Success Manager – Economic Development Internet Software Company",
+ "sourceUrl": "https://www.sizeup.com/customer-success-manager-economic-development-experience-internet-company/",
+ "html": "sizeup-customer-success-manager.html.gz",
+ "captured": "2026-12-18",
+ "select": "#main-content",
+ "edited": {
+  "title": "Customer Success Manager – Economic Development Internet Software Company",
+  "company": "SizeUp"
+ },
+ "pageDates": {
+  "datePublished": "2022-01-04T18:11:46+00:00",
+  "dateModified": "2022-01-06T20:58:34+00:00"
+ },
+ "note": "The complete page as served on December 18, 2026 (rendered in a browser; the site answers plain HTTP clients with a challenge page). The page reader alone picks a side block, so the posting area (#main-content) is selected, as a user would, and the title and company are corrected in the preview; neither affects language reading. 'Fluency in reading, writing, and speaking English' under 'Requirements'; 'It is preferred that you can read, write, and speak Spanish.'"
+}

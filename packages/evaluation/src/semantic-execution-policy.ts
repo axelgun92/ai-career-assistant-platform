@@ -137,3 +137,50 @@ export function resolveSemanticOperationExecution(input: {
   if (!pricing) throw configurationFailure();
   return { route, pricing };
 }
+
+const routeFields = [
+  "provider",
+  "model",
+  "pricingVersion",
+  "reasoningEffort",
+  "maximumOutputTokens",
+  "timeoutMs",
+  "semanticRetryLimit",
+] as const satisfies readonly (keyof SemanticOperationExecutionPolicy)[];
+
+// Every difference between the per-operation routes an evaluation was queued
+// with and the worker's active policy (November 30, 2026): an operation
+// present on one side only, or any route field (provider, model, pricing
+// version, reasoning effort, output maximum, timeout, retry limit) that
+// differs. Empty when they are identical. Returned as safe dotted paths
+// ("<operationId>.<field>"); unreadable queued routes are one discrepancy.
+export function executionPolicyDiscrepancies(input: {
+  queuedOperations: unknown;
+  activePolicy: SemanticExecutionPolicy;
+}): string[] {
+  const queued = z
+    .record(requiredText, z.record(z.string(), z.unknown()))
+    .safeParse(input.queuedOperations);
+  if (!queued.success) return ["operations"];
+  const discrepancies: string[] = [];
+  const operationIds = [
+    ...new Set([
+      ...Object.keys(queued.data),
+      ...Object.keys(input.activePolicy.operations),
+    ]),
+  ].sort();
+  for (const operationId of operationIds) {
+    const queuedRoute = queued.data[operationId];
+    const activeRoute = input.activePolicy.operations[operationId];
+    if (!queuedRoute || !activeRoute) {
+      discrepancies.push(operationId);
+      continue;
+    }
+    for (const field of routeFields) {
+      if (queuedRoute[field] !== activeRoute[field]) {
+        discrepancies.push(`${operationId}.${field}`);
+      }
+    }
+  }
+  return discrepancies;
+}

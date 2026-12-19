@@ -1,0 +1,121 @@
+{
+ "provenance": "verified-authentic",
+ "platform": "greenhouse",
+ "board": "celonis",
+ "employer": "Celonis",
+ "title": "Senior AI Transformation & Innovation Consultant",
+ "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8203723003?gh_jid=8203723003",
+ "sourceJobId": "8203723003",
+ "apiUrl": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true",
+ "captured": "2026-12-17",
+ "note": "'Native-level German proficiency (C1/C2) is required'. German-speaking customers are incidental.",
+ "languageWording": [
+  "Native-level German proficiency (C1/C2) is required for this role.",
+  "Candidates must be able to lead customer workshops, conduct executive presentations, and manage stakeholder interactions in German.",
+  "You can speak the language of C-suite executives and seamlessly connect complex, systemic bottlenecks to strategic AI solutions.",
+  "- Native-level or near-native German language skills ((C1/C2)), with the ability to confidently engage German-speaking customers, facilitate workshops, and present to executive stakeholders."
+ ],
+ "expected": {
+  "postingLanguage": "en",
+  "required": [
+   "de"
+  ],
+  "preferred": [],
+  "ambiguous": [],
+  "incidental": [],
+  "outcomes": {
+   "en": "REJECT",
+   "en+de": "COMPATIBLE"
+  }
+ },
+ "deviations": [],
+ "raw": {
+  "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/8203723003?gh_jid=8203723003",
+  "data_compliance": [
+   {
+    "type": "gdpr",
+    "requires_consent": false,
+    "requires_processing_consent": false,
+    "requires_retention_consent": false,
+    "retention_period": null,
+    "demographic_data_consent_applies": true
+   }
+  ],
+  "internal_job_id": 6056685003,
+  "location": {
+   "name": "Munich, Germany"
+  },
+  "metadata": [
+   {
+    "id": 4008575003,
+    "name": "Employment Type",
+    "value": "Regular - Unlimited",
+    "value_type": "single_select"
+   },
+   {
+    "id": 13879587003,
+    "name": "Type",
+    "value": "Professional Hire",
+    "value_type": "single_select"
+   },
+   {
+    "id": 5699689003,
+    "name": "Company",
+    "value": "Celonis",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4072205003,
+    "name": "Language",
+    "value": "English",
+    "value_type": "single_select"
+   },
+   {
+    "id": 4080290003,
+    "name": "Recruiter",
+    "value": {
+     "name": "Daniel Toth",
+     "email": "d.toth@celonis.de",
+     "user_id": 4903644003,
+     "employee_id": null
+    },
+    "value_type": "user"
+   },
+   {
+    "id": 9155214003,
+    "name": "Job Function",
+    "value": "Orbit",
+    "value_type": "single_select"
+   }
+  ],
+  "id": 8203723003,
+  "updated_at": "2026-12-15T05:56:23-05:00",
+  "requisition_id": "R15738",
+  "title": "Senior AI Transformation & Innovation Consultant",
+  "company_name": "Celonis",
+  "first_published": "2026-11-16T04:58:52-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Celonis is the trusted platform to industrialize Enterprise AI. At our core is the Celonis Context Model — which combines process data, business knowledge, and intelligence into a living digital twin of the enterprise that AI can actually understand, turning AI&#39;s operational blind spots into operational clarity. World&#39;s leading companies trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. We believe there&#39;s a massive opportunity to unlock global productivity and sustainability by giving AI the context to understand how every business process really works. Join our mission to make processes work for people, companies, and the planet.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;The Team:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As a Senior AI Transformation &amp;amp; Innovation Consultant (internal title: Senior Applied Value Engineer )you push the envelope in solving mission-critical problems for our customers. You will work with our most strategic customers, understand their strategy and key challenges, and build Celonis solutions using cutting-edge AI technologies from market leaders such as Microsoft and OpenAI. With Celonis’ market-leading Process Intelligence (PI) Platform we feed operational context to AI so it understands our customers’ businesses and enables them to industrialize AI unlocking real ROI on AI deployments and at scale. There is no AI without PI. You will prototype these solutions, demonstrate their value to executives, and ensure successful implementation, adoption and value realization to increase Celonis&#39; footprint at those customers.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The Role:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As Senior Applied Value Engineer, you are a strategic pioneer leading the charge in solving complex, business-critical problems for our customers. Working with our most strategic global accounts, you will diagnose their strategy and key operational challenges to &lt;strong&gt;discover and build tailored, domain-specific use cases&lt;/strong&gt;. You will architect and prototype &lt;strong&gt;state-of-the-art AI and technical solutions&lt;/strong&gt; on the Celonis platform, demonstrate their business impact to C-suite Executives, and ensure successful implementation, adoption, and value realization.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Native-level German proficiency (C1/C2) is required for this role. Candidates must be able to lead customer workshops, conduct executive presentations, and manage stakeholder interactions in German.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The role is based in Munich.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The work you’ll do:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Discovery &amp;amp; Advanced AI Solutioning:&lt;/strong&gt; Act as the foremost Celonis product and domain positioning expert. Seamlessly translate deep domain expertise and complex customer requirements into flawless enterprise architecture. You will lead technical discovery to architect, prototype, and build bespoke, state-of-the-art AI solutions targeting nuanced operational pain points.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;AI Solution Development:&lt;/strong&gt; Lead the end-to-end execution of high-stakes Proof-of-Value (PoV) projects. Architect and deliver highly secure, scalable LLM/agent systems with advanced RAG, tools, and strict guardrails; integrating flawlessly with rigid enterprise data, identity, and compliance frameworks.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Value Selling &amp;amp; Realization:&lt;/strong&gt; Act as a trusted advisor, maintaining active involvement with strategic accounts to ensure programmatic value realization until agreed-upon value, massive adoption thresholds, and operational transformations are achieved.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Domain &amp;amp; Industry Specialization:&lt;/strong&gt; Leverage deep domain expertise combined with cross-system, AI-driven solutioning to architect industry-specific E2E solutions. You will codify this work into reusable methodology and globally scalable assets to accelerate time-to-value and mentor junior peers.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;The qualifications you need:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Executive-Facing Presales &amp;amp; Value Engineering (5+ years):&lt;/strong&gt; Demonstrated experience independently owning the technical close and driving compelling AI transformation narratives. Requires a proven background in accountable PoV execution, complex ROI/TCO modeling, and showcasing the &quot;Art of the Possible&quot; by pitching visionary solutions to hidden problems—with a clear track record of driving projects all the way through to achieved value.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Domain &amp;amp; Industry Expertise:&lt;/strong&gt; Comprehensive knowledge of core operational workflows and industry landscapes (e.g., supply chain, finance). You can speak the language of C-suite executives and seamlessly connect complex, systemic bottlenecks to strategic AI solutions.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Software/Data Engineering: &lt;/strong&gt;Python proficiency, modular API design, creating reusable libraries, advanced SQL, and scalable data integration using ML/AI frameworks (PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face).&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Strong presentation skills&lt;/strong&gt; to both internal and external stakeholders (including executives), whether whiteboarding sessions or formal readouts and demos.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Degree:&lt;/strong&gt; Masters Degree in computer science, engineering, mathematics or related fields, or equivalent work experience preferred.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Native-level or near-native German language skills ((C1/C2)), with the ability to confidently engage German-speaking customers, facilitate workshops, and present to executive stakeholders.&lt;/strong&gt;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;The role is based in Munich.&lt;/strong&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;What Celonis can offer you:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Pioneer Innovation:&lt;/span&gt; Work with the global leader in Process Mining and the Process Intelligence Graph to shape the future of AI-driven business operations.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Ownership from Day 1:&lt;/span&gt; Every full-time &quot;Celonaut&quot; is an owner, receiving Restricted Stock Units (RSUs) and merit-based refresh grants.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Unrivaled Family Support:&lt;/span&gt; Benefit from our inclusive parental leave policy—24 weeks of fully paid leave for primary carers and 12 weeks for supporting carers, available from your first day of employment.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Work-Life Integration:&lt;/span&gt; Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Continuous Growth:&lt;/span&gt; Elevate your skills through our 70-20-10 learning framework, mentorship programs, and access to a dedicated learning platform.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Holistic Well-being:&lt;/span&gt; Prioritize your health with subsidized Wellhub memberships, mental health counseling, and dedicated &quot;Wellness Weeks&quot; that prioritize work/life balance.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Drive Sustainability:&lt;/span&gt; Participate in annual Impact Days, where you receive paid time off to volunteer for community and environmental causes with your local office, or virtually.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Global Inclusion &amp;amp; Belonging:&lt;/span&gt; Find community through our Inclusion Think Tank and participate in our annual Inclusion Days, ensuring every voice is heard and valued.&lt;/li&gt;\n&lt;li&gt;&lt;span style=&quot;text-decoration: underline;&quot;&gt;Value-Driven Impact:&lt;/span&gt; Join a mission-led organization where our core values—Live for Customer Value, The Best Team Wins, We Own It, and Earth Is Our Future—drive every decision.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;About Us:&lt;/strong&gt;&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1264&quot;&gt;Celonis is the trusted platform to industrialize Enterprise AI, empowering organizations to analyze, design, and operate AI-driven processes. The Celonis Platform is powered by the Celonis Context Model, which combines process data, business knowledge, and intelligence to create a living digital twin of the enterprise that AI can understand — turning AI’s operational blind spots into operational clarity. Industry-leading companies around the world trust Celonis and its global ecosystem of partners to make their AI agents, people, systems, and processes work together, achieving transformational outcomes. Celonis is headquartered in Munich, Germany, and New York City, USA, with more than 20 offices worldwide.&lt;/p&gt;\n&lt;p data-renderer-start-pos=&quot;1982&quot;&gt;Get familiar with the Celonis Process Intelligence Platform by watching this &lt;a class=&quot;_ymio1r31 _ypr0glyw _zcxs1o36 _mizu194a _1ah3dkaa _ra3xnqa1 _128mdkaa _1cvmnqa1 _4davt94y _4bfu18uv _1hms8stv _ajmmnqa1 _vchhusvi _kqswh2mm _ect4ttxp _2rkolb4i _syaz13af _1a3b18uv _4fpr8stv _5goinqa1 _f8pj13af _9oik18uv _1bnxglyw _jf4cnqa1 _30l313af _1nrm18uv _c2waglyw _1iohnqa1 _9h8h12zz _10531ra0 _1ien1ra0 _n0fx1ra0 _1vhv17z1&quot; href=&quot;https://www.youtube.com/watch?v=YR5oRJGhJYg&amp;amp;list=PLuVor-ZUD4pnM6G33C5D0tjXUvlTPYBRe&quot; data-renderer-mark=&quot;true&quot; data-is-router-link=&quot;false&quot; data-testid=&quot;link-with-safety&quot;&gt;video&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Celonis Inclusion Statement:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Celonis, we believe our people make us who we are and that “The Best Team Wins”. We know that the best teams are made up of people who bring different perspectives to the table. And when everyone feels included, able to speak up and knows their voice is heard - that&#39;s when creativity and innovation happen.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Your Privacy:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Any information you submit to Celonis as part of your application will be processed in accordance with Celonis’ &lt;a href=&quot;https://www.celonis.com/careers/candidate-notices&quot;&gt;Accessibility and Candidate Notices&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;By submitting this application, you confirm that you agree to the storing and processing of your personal data by Celonis as described in our &lt;a href=&quot;https://www.celonis.com/careers/privacy-notice/&quot;&gt;Privacy Notice for the Application and Hiring Process&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Use of Artificial Intelligence Tools&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We rely on an artificial intelligence tool to match the information from your resume to the relevant Celonis job descriptions. This processing is limited to the information provided in your resume or in your candidate profile. The tool produces a match score per candidate for a role, suggests preliminary ranking, and provides recommendations.&lt;br&gt;&lt;br&gt;The tool is only used for support in parts of the job application process, including to facilitate the identification of the relevant Celonis Jobs for candidates and recruiters. All final decisions are made by hiring managers and the Celonis talent acquisition team. Hiring managers and HR specialists use this tool responsibly, are aware of the risk of potential bias, and are equipped to mitigate it.&lt;/p&gt;\n&lt;p&gt;Please be aware of common job offer scams, impersonators and frauds. Learn more &lt;a href=&quot;https://www.celonis.com/careers/fraud-alert/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;",
+  "departments": [
+   {
+    "id": 4057030003,
+    "name": "Value Engineering",
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "offices": [
+   {
+    "id": 4001034003,
+    "name": "Munich, Germany",
+    "location": null,
+    "child_ids": [],
+    "parent_id": null
+   }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": null
+ }
+}
