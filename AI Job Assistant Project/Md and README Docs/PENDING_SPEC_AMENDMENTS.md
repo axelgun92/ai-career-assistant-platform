@@ -223,7 +223,7 @@ This file holds every amendment the unified implementation needs. It covers Work
 
 ## Workstream B — Remaining normalization (WP0–WP6)
 
-### WP1 — Adzuna removal (implemented December 8; reconciled December 19, 2026; acceptance pending)
+### WP1 — Adzuna removal (implemented December 8; accepted and integrated December 19, 2026)
 
 - **Core TDD, Section 51:**
   - Retrieval sources no longer include Adzuna: no adapter, registry entry, known-site host or environment variables.

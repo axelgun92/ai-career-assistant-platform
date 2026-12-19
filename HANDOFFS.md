@@ -4,7 +4,9 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
-## Larger normalization WP0/WP1 reconciled; ready for acceptance review (December 19, 2026)
+## Larger normalization WP0/WP1: ACCEPTED and integrated (December 19, 2026)
+
+- Alex accepted the reconciled WP0/WP1 candidate and authorized integration; `integration/final-evaluator-product` was fast-forwarded from `c1a41d6` to the candidate's head. Next: WP2 on that baseline.
 
 - **Candidate:** `claude/wp0-wp1-reconciliation-2026-12-19`, based on `integration/final-evaluator-product` at `c1a41d6` (language accepted and integrated December 18).
 - **WP0:** `NORMALIZATION_IMPLEMENTATION_PLAN.md` is reconciled in place (status, step markers, "WP0 reconciliation" after section H, Adzuna inventory entry). It supersedes the provisional `0f85572`.
@@ -28,7 +30,6 @@ Technical and semantic acceptance is approved; the evaluator is frozen. Preserve
   - differential 0 changes against `c1a41d6`;
   - coverage unchanged.
 - **Not included:** branch B's other commits (its language records duplicate the integrated history); the WP2 holding branch (`cf32ba4`) is untouched.
-- **Integration:** awaits Alex's authorization after acceptance.
 
 ## Language eligibility: ACCEPTED; language-only integration prepared (December 18, 2026)
 

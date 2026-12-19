@@ -27,8 +27,8 @@ Read this first after any context compaction, session interruption or usage-limi
 | 3 | WP-L2 persistence / profile / evaluator omission / UI | complete (f770950; backup pushed) |
 | 4 | WP-L3 triage / fingerprints | complete (23c8785; integration 630/630) |
 | 5 | WP-L4 language acceptance + closeout checkpoint (Alex approval, Codex verification) | **complete: accepted December 18, 2026; integrated into `integration/final-evaluator-product` at `c1a41d6`** (history below) |
-| 6 | WP0 reconcile | reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19` (from `c1a41d6`; supersedes the provisional `0f85572`); acceptance pending |
-| 7 | WP1 Adzuna removal | implemented December 8 (`be28cd0`), reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19`; acceptance pending |
+| 6 | WP0 reconcile | reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19` (from `c1a41d6`; supersedes the provisional `0f85572`); **accepted and integrated December 19, 2026** |
+| 7 | WP1 Adzuna removal | implemented December 8 (`be28cd0`), reconciled December 19, 2026 on `claude/wp0-wp1-reconciliation-2026-12-19`; **accepted and integrated December 19, 2026** |
 | 8 | WP2 coverage PRODUCT_WIDE | paused; unfinished draft only on `claude/wp2-unaccepted-holding-2026-12-08` (`cf32ba4`) |
 | 9 | WP3 shared corrections (Codex verification) | pending |
 | 10 | WP4 source mappings (V4 gate) | pending |
@@ -199,4 +199,6 @@ This assignment's commits, on the language-only branch:
 
 **WP0/WP1 reconciliation (December 19, 2026):** WP0 rewritten for the accepted baseline (plan, after section H); WP1 applied from `be28cd0` with its normalization-baseline timeout dropped (already present) and one documentation correction. Candidate `claude/wp0-wp1-reconciliation-2026-12-19`.
 
-**Next action:** WP0/WP1 acceptance, then integration on Alex's authorization; then WP2.
+**WP0/WP1 accepted (December 19, 2026):** Alex accepted the reconciled candidate and authorized integration; `integration/final-evaluator-product` fast-forwarded from `c1a41d6`.
+
+**Next action:** WP2 (coverage PRODUCT_WIDE) on the new integration baseline.

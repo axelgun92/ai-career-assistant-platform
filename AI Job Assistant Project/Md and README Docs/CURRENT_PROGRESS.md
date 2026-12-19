@@ -1,7 +1,12 @@
 # Current Progress
 
 
-## Larger normalization WP0/WP1 reconciled on the accepted language baseline (December 19, 2026; not accepted)
+## Larger normalization WP0/WP1: ACCEPTED and integrated (December 19, 2026)
+
+- **Accepted by Alex on December 19, 2026** and integrated by fast-forward into `integration/final-evaluator-product` (from `c1a41d6`) with his authorization.
+- **Next:** WP2 (coverage PRODUCT_WIDE) on the new baseline; the WP2 holding branch `claude/wp2-unaccepted-holding-2026-12-08` stays unaccepted.
+
+**Reconciliation record:**
 
 - **Baseline:** `integration/final-evaluator-product` at `c1a41d6`. Language eligibility is accepted (December 18) and was integrated by fast-forward from `20f7b18` with Alex's authorization.
 - **WP0:** the normalization plan is reconciled in place for the accepted baseline:
@@ -22,14 +27,13 @@
   - differential: 0 changes against `c1a41d6`, and the 9 historical INTENDED changes against `3304085` intact; both historical Adzuna records still replay;
   - coverage report unchanged (0 structural, 0 interim).
 - **E2E environment note:** in this container the extension projects need `PLAYWRIGHT_CHROMIUM_EXECUTABLE` set to the full Chromium, because the bundled headless shell cannot load extensions. Without it the extension project fails identically on `c1a41d6`.
-- **Next:** WP0/WP1 acceptance, then integration on Alex's authorization; then WP2.
 
 | Workstream | Status |
 |---|---|
 | Final evaluator | Accepted and frozen |
 | Language eligibility | Accepted |
 | Language integration | **Complete** (December 18, `c1a41d6`) |
-| Larger normalization WP0/WP1 | Reconciled; acceptance pending |
+| Larger normalization WP0/WP1 | **Accepted and integrated** (December 19) |
 | Larger normalization WP2–WP6 | Pending implementation |
 | Combined formal documentation revisions | Pending |
 | Final product integration testing | Pending |

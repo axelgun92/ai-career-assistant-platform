@@ -18,7 +18,7 @@
 - **Status (December 19, 2026):**
   - all decision-register items approved by Alex on December 8; implementation authorized the same day, unified with the Language Eligibility Plan rev 2.1;
   - step 5 (language eligibility: WP-C1, WP-L1 to WP-L4 and the later corrections) is **complete: accepted on December 18 and integrated into `integration/final-evaluator-product` at `c1a41d6`**;
-  - step 6 resumes on that baseline: WP0 and WP1 are reconciled and await acceptance (see "WP0 reconciliation" after section H); WP2–WP6 are pending.
+  - step 6 resumes on that baseline: WP0 and WP1 were reconciled, **accepted and integrated on December 19, 2026** (see "WP0 reconciliation" after section H); WP2–WP6 are pending.
   - Progress: `IMPLEMENTATION_LEDGER.md`.
 - *Superseded status (December 8):* consolidated roadmap ready for final review and explicit implementation authorization; no implementation performed.
 
@@ -699,7 +699,7 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
 
 ---
 
-## G. Adzuna removal plan (approved scope; implemented in step 6, WP1; reconciled December 19, 2026, acceptance pending)
+## G. Adzuna removal plan (approved scope; implemented in step 6, WP1; reconciled, accepted and integrated December 19, 2026)
 - **Actual dependencies (d876351):**
   - `packages/discovery/src/adapters/adzuna.ts` (adapter, client, redaction);
   - `registry.ts:1,48`;
@@ -755,8 +755,8 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
    - **WP-L3:** triage reasons and outcome matrix.
    - **WP-L4:** parity integration across every path; the 25-item mixed-language Mode B batch; evaluator-subject regression evidence; differential; full gate; Codex review; docs; commit and push after approval; remote, checkout, sync and clean-worktree verification; refresh of Alex's documentation copies.
 6. **Resume the larger plan on the new baseline:**
-   - **WP0 Reconcile** (*reconciled December 19, 2026; acceptance pending*): reconcile references; mark WP-C1 and WP-L* complete; adjust only affected dependencies and references; incorporate relevant completed work and implementation findings into the preserved plan without reopening unaffected approved scope.
-   - **WP1:** Adzuna removal (G) (*implemented December 8 and reconciled December 19, 2026; acceptance pending*).
+   - **WP0 Reconcile** (*reconciled, accepted and integrated December 19, 2026*): reconcile references; mark WP-C1 and WP-L* complete; adjust only affected dependencies and references; incorporate relevant completed work and implementation findings into the preserved plan without reopening unaffected approved scope.
+   - **WP1:** Adzuna removal (G) (*implemented December 8; reconciled, accepted and integrated December 19, 2026*).
    - **WP2 Coverage completion:** extend the same resources to every remaining field, source and path; completeness at PRODUCT_WIDE.
    - **WP3 Shared corrections**, each with class-level positive and negative tests:
      - S2: grouped alternatives and multiple remote options; re-establish the 754f956 behaviour inside the current splitter; office options kept;
