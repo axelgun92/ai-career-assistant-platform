@@ -358,7 +358,7 @@ The questions per source: (Q1) structured fields; (Q2) meaning; (Q3) multiple va
 - **Status:** SY/R for the shared readers; V5 open.
 
 ## Adzuna
-Excluded (removal approved; G).
+Removed (WP1, larger plan section G). Historical Adzuna records stay readable through the unknown-adapter handling; an Adzuna URL is an ordinary capture.
 
 ## Isolation and cross-source risk
 - Source differences sit in adapters, the extension site readers and the capture site rules.

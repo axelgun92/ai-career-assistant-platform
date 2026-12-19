@@ -191,6 +191,12 @@ describe("retrieval worker", () => {
     expect(await instance.runOnce()).toMatchObject({ status: "PARTIAL", errorCode: "RATE_LIMITED", counts: { created: 1 } });
   });
 
+  it("does not run a source whose adapter was removed (Adzuna, December 8, 2026; WP1), and leaves it in place", async () => {
+    const removed = worker({ responses: {}, source: sourceRecord({ adapterKey: "adzuna", config: { country: "gb" } }) });
+    expect(await removed.instance.runOnce()).toMatchObject({ status: "FAILED", errorCode: "ADAPTER_UNAVAILABLE", counts: { created: 0 } });
+    expect(removed.ingested).toEqual([]);
+  });
+
   it("does not run an unverified adapter, one missing environment, or an invalid configuration", async () => {
     const unverified = worker({ responses: {}, adapter: createTestAdapter({ verified: false }) });
     expect(await unverified.instance.runOnce()).toMatchObject({ status: "FAILED", errorCode: "ADAPTER_UNAVAILABLE" });

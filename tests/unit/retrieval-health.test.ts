@@ -457,6 +457,11 @@ describe("pnpm app:doctor source health", () => {
     expect(text).not.toContain("Healthy board (");
   });
 
+  it("reports a stored source of a removed adapter as an unknown source type (Adzuna, December 8, 2026; WP1)", async () => {
+    const text = await doctor([{ adapterKey: "adzuna", name: "Old Adzuna source" }]);
+    expect(text).toContain("Old Adzuna source (unknown source type)");
+  });
+
   it("passes when every enabled source is healthy", async () => {
     expect(await doctor([{ adapterKey: "greenhouse", name: "Healthy board", health: sourceHealth() }])).toContain(
       "PASS  Retrieval source health: no enabled source needs attention",
