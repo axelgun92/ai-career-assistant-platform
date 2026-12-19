@@ -62,9 +62,11 @@
     "equity": null,
     "externalListingId": "893cd08a-929c-4077-b39c-64bc34f347ea",
     "jobDescription": {
-     "first": "ABOUT THIS ROLE Our Customer Success team is passionate about shaping",
-     "last": "in screening, assessing, and selecting candidates for this position.",
-     "minChars": 6648
+     "paths": [
+      [
+       "descriptionHtml"
+      ]
+     ]
     },
     "location": "Remote (Australia, Singapore, South Korea, Philippines, Japan)",
     "postingDate": "2026-07-21T12:38:25.967Z",
@@ -112,7 +114,7 @@
     "residencyRequirement": "the five remote-hiring countries permit residence outside the U.S. (S5; the country list also needs the approved D4 country names)",
     "compensationTiers": "five regional Salary components (Australia AUD … Philippines PHP); TDD: pay in regional tiers has no single range",
     "currency": "several currencies, no single one",
-    "jobDescription": "completeness against the posting text in the cited artifact (descriptionPlain): its opening and closing text and at least 85% of its length (7822 canonical characters)",
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
     "residencyRegions": "the five countries (D4 country names)"
    },
    "specimen": {
@@ -232,9 +234,8 @@
     "equity": null,
     "externalListingId": "ashby:jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
     "jobDescription": {
-     "first": "About this Role Our Customer Success team is passionate about shaping",
-     "last": "in screening, assessing, and selecting candidates for this position.",
-     "minChars": 6595
+     "whole": true,
+     "jsonLd": true
     },
     "location": "Remote (Singapore, South Korea, Philippines, Japan, Australia)",
     "postingDate": "2026-11-19T00:00:00.000Z",
@@ -274,7 +275,7 @@
     "residencyRequirement": "remote-hiring places outside the US (TDD; country names per approved D4)",
     "remoteStatus": "JobPosting telecommute / workplace REMOTE",
     "salaryMin": "the served page has no salary in its structured data or description",
-    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (7759 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
@@ -326,9 +327,11 @@
     "equity": null,
     "externalListingId": "8716179002",
     "jobDescription": {
-     "first": "GitLab is the intelligent orchestration platform for DevSecOps.",
-     "last": "accommodation , please let us know during the recruiting process .",
-     "minChars": 9841
+     "paths": [
+      [
+       "content"
+      ]
+     ]
     },
     "location": "Remote, Canada; Remote, United Kingdom; Remote, United States",
     "postingDate": "2026-08-19T20:52:27.000Z",
@@ -370,7 +373,7 @@
     "bonus": "incentive pay is stated for sales roles only; this role is not a sales role",
     "employmentType": "'How GitLab Supports Full-Time Employees' is a benefits heading, not this role's type",
     "equity": "retrieved paths do not read equity (TDD: equity is read by the pasted-posting reader only)",
-    "jobDescription": "completeness against the posting text in the cited artifact (content): its opening and closing text and at least 85% of its length (11578 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://job-boards.greenhouse.io/gitlab/jobs/8716179002",
@@ -499,9 +502,13 @@
     "equity": null,
     "externalListingId": "greenhouse:job-boards.greenhouse.io/safebreach/jobs/4431702009",
     "jobDescription": {
-     "first": "Title: Customer Success Manager",
-     "last": "but cherished.",
-     "minChars": 5020
+     "paths": [
+      [
+       "rawDescription"
+      ]
+     ],
+     "from": "Title: Customer Success Manager",
+     "to": "but cherished."
     },
     "location": "United States (East Coast)",
     "postingDate": null,
@@ -542,7 +549,7 @@
     "salaryMin": "'💸 Base Salary Range: $120,000-140,000'",
     "bonus": "'Competitive employee referral bonus program' is not the role's variable pay",
     "postingDate": "the page states no date",
-    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (5907 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)"
    },
    "specimen": {
     "url": "https://job-boards.greenhouse.io/safebreach/jobs/4431702009",
@@ -619,9 +626,11 @@
     "equity": null,
     "externalListingId": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us",
     "jobDescription": {
-     "first": "Lumen is the trusted network for the AI‑powered world, connecting",
-     "last": "another company with a similar name. Originally posted on Himalayas",
-     "minChars": 6587
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "Remote (United States)",
     "postingDate": "2026-10-17T22:41:05.000Z",
@@ -660,7 +669,7 @@
     "bonus": "'Learn more about Lumen's: Benefits Bonus Structure' is a link, not a variable-pay statement",
     "closingDate": "expiresAt is the listing's expiry, not an application deadline (TDD)",
     "atsRequisitionId": "labelled line 'Requisition #: 344125' in the job text (TDD: a labelled requisition ID fills a missing source value)",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7750 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us",
@@ -763,9 +772,17 @@
     "equity": null,
     "externalListingId": "1345438c-ebfc-4fa5-b545-30c1414f317c",
     "jobDescription": {
-     "first": "A World-Changing Company Palantir builds the world’s leading software",
-     "last": "data will be processed by Palantir, please see our Privacy Policy.",
-     "minChars": 8164
+     "paths": [
+      [
+       "description"
+      ],
+      [
+       "lists"
+      ],
+      [
+       "additional"
+      ]
+     ]
     },
     "location": "Washington, D.C.",
     "postingDate": "2025-02-24T22:18:51.334Z",
@@ -802,7 +819,7 @@
     "compensationBasis": "no base or OTE wording",
     "bonus": "'may also include … sign-on bonus' is indefinite",
     "equity": "not read on retrieved paths",
-    "jobDescription": "completeness against the posting text in the cited artifact (lever-full): its opening and closing text and at least 85% of its length (9605 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
@@ -906,9 +923,8 @@
     "equity": null,
     "externalListingId": "lever:jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
     "jobDescription": {
-     "first": "A World-Changing Company Palantir builds the world’s leading software",
-     "last": "data will be processed by Palantir, please see our Privacy Policy .",
-     "minChars": 8166
+     "whole": true,
+     "jsonLd": true
     },
     "location": "Washington, D.C.",
     "postingDate": "2025-02-24T00:00:00.000Z",
@@ -944,7 +960,7 @@
     "relocationSupport": "'• Relocation assistance'",
     "postingDate": "JobPosting datePosted 2025-02-24",
     "workArrangements": "As lever.EXT_A.remoteStatus.",
-    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (9608 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
@@ -1012,9 +1028,13 @@
     "equity": null,
     "externalListingId": "linkedin:4465315142",
     "jobDescription": {
-     "first": "To get the best candidate experience, please consider applying for a maximum of 3 roles",
-     "last": "equity or benefits, as applicable.",
-     "minChars": 10443
+     "paths": [
+      [
+       "html"
+      ]
+     ],
+     "from": "To get the best candidate experience, please consider applying for a maximum of 3 roles",
+     "to": "equity or benefits, as applicable."
     },
     "location": "Atlanta, GA",
     "postingDate": "2026-12-01T00:00:00.000Z",
@@ -1056,7 +1076,7 @@
     "currency": "'$' is US dollars (Core TDD v1.24 §51 currency rule, Version 1.16 correction).",
     "salaryText": "The two stated ranges become the salary text (as linkedin.EXT_A.salaryMin).",
     "compensationTiers": "As linkedin.EXT_A.salaryMin.",
-    "jobDescription": "completeness against the posting text in the cited artifact (html): its opening and closing text and at least 85% of its length (12286 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)"
    },
    "specimen": {
     "url": "https://www.linkedin.com/jobs/view/4465315142",
@@ -1116,9 +1136,11 @@
     "equity": null,
     "externalListingId": "linkedin:4483904436",
     "jobDescription": {
-     "first": "Do work that matters. At AlertMedia, we help organizations protect",
-     "last": "our Privacy Policy – https://www.alertmedia.com/legal/privacy-policy/",
-     "minChars": 6015
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "Austin, Texas Metropolitan Area",
     "postingDate": "2026-10-31T00:00:00.000Z",
@@ -1178,7 +1200,7 @@
     "bonus": "'Company-wide bonus program' has no amount",
     "postingDate": "source posted-age field '5 days ago', observed 2026-11-05: day precision",
     "applicationUrl": "As linkedin.EXT_A.applicationUrl.",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7077 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://www.linkedin.com/jobs/view/4483904436",
@@ -1259,9 +1281,11 @@
     "equity": null,
     "externalListingId": null,
     "jobDescription": {
-     "first": "Do work that matters. At AlertMedia, we help organizations protect",
-     "last": "our Privacy Policy – https://www.alertmedia.com/legal/privacy-policy/",
-     "minChars": 6015
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "Austin, Texas Metropolitan Area",
     "postingDate": null,
@@ -1320,7 +1344,7 @@
     "visaSponsorship": "'not eligible for visa sponsorship'",
     "salaryMin": "'Competitive base salary' has no amount",
     "equity": "no equity statement",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7077 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": null,
@@ -1391,9 +1415,9 @@
     "equity": "Restricted Stock units",
     "externalListingId": null,
     "jobDescription": {
-     "first": "Backend Software Engineer - Defense",
-     "last": "please see our Privacy Policy.",
-     "minChars": 8230
+     "whole": true,
+     "from": "A World-Changing Company",
+     "to": "please see our Privacy Policy."
     },
     "location": null,
     "postingDate": null,
@@ -1429,7 +1453,7 @@
     "currency": "Core TDD v1.24 §51 (Version 1.16 correction): a recognized symbol is read directly, '$' as US dollars, with no geography. The first draft applied the superseded Version 1.15 rule.",
     "bonus": "'may also include … sign-on bonus' is indefinite",
     "equity": "Core TDD v1.24 §51 (manual entry): equity joined to a pay statement fills equity; 'Total compensation for this position may also include Restricted Stock units' is one. The rule has no definiteness condition (unlike bonus).",
-    "jobDescription": "completeness against the posting text in the cited artifact (text): its opening and closing text and at least 85% of its length (9683 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)"
    },
    "specimen": {
     "url": null,
@@ -1475,9 +1499,11 @@
     "equity": null,
     "externalListingId": "1137537",
     "jobDescription": {
-     "first": "We are hiring a Head of Technology for the garden3d creative",
-     "last": "these words to find applicants that read this and see they're human.",
-     "minChars": 12241
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": null,
     "postingDate": "2026-10-16T17:55:35.000Z",
@@ -1511,7 +1537,7 @@
     "residencyRequirement": "'we would happily hire in Europe, Singapore, Chicago, or wherever you are' is an openness, not a requirement",
     "salaryMin": "API salary_min/max carry no currency (plan B: kept as source data only); the JD pay is hourly ($110 - $175 p/hr), below the 10,000 threshold",
     "timeZoneRequirements": "'we already work across timezones' is not a requirement",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (14402 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://remoteok.com/remote-jobs/remote-head-of-technology-sanctuary-computer-1137537",
@@ -1573,9 +1599,13 @@
     "equity": null,
     "externalListingId": "remote-ok:remoteok.com/remote-jobs/remote-customer-success-manager-innergy-1134651",
     "jobDescription": {
-     "first": "INNERGY is transforming the woodworking industry",
-     "last": "are not eligible for consideration.",
-     "minChars": 5301
+     "paths": [
+      [
+       "rawDescription"
+      ]
+     ],
+     "from": "INNERGY is transforming the woodworking industry",
+     "to": "are not eligible for consideration."
     },
     "location": "Remote (United States)",
     "postingDate": "2026-07-09T22:30:53.000Z",
@@ -1621,7 +1651,7 @@
     "closingDate": "Core TDD v1.24 §51: structured closing dates (JobPosting validThrough) are collected; only LinkedIn, Welcome to the Jungle and Otta validThrough are listing expiries. The first draft wrongly treated every validThrough as an expiry.",
     "postingDate": "structured datePosted",
     "salaryText": "The page shows no salary text ('Upgrade to Premium to see salary'); the structured salary carries no text of its own.",
-    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (6237 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)"
    },
    "specimen": {
     "url": "https://remoteok.com/remote-jobs/remote-customer-success-manager-innergy-1134651",
@@ -1756,9 +1786,29 @@
     "equity": null,
     "externalListingId": "744000156080369",
     "jobDescription": {
-     "first": "We Are Bosch. At Bosch, we shape the future by inventing high-quality",
-     "last": "position must pass both screenings before their start date. #LI-JM1",
-     "minChars": 4791
+     "artifact": 1,
+     "paths": [
+      [
+       "jobAd",
+       "sections",
+       "companyDescription"
+      ],
+      [
+       "jobAd",
+       "sections",
+       "jobDescription"
+      ],
+      [
+       "jobAd",
+       "sections",
+       "qualifications"
+      ],
+      [
+       "jobAd",
+       "sections",
+       "additionalInformation"
+      ]
+     ]
     },
     "location": "Sunnyvale, CA, United States",
     "postingDate": "2026-10-16T20:52:12.836Z",
@@ -1797,7 +1847,7 @@
     "salaryMin": "'a competitive base salary … with a range in US-California of $185,000 - $205,000'",
     "compensationBasis": "'base salary' in the statement",
     "bonus": "'along with an annual corporate bonus, and a long-term incentive bonus' has no amount of its own (TDD: bonus only from a variable-pay statement with its own amount)",
-    "jobDescription": "completeness against the posting text in the cited artifact (jobAd): its opening and closing text and at least 85% of its length (5637 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.smartrecruiters.com/BoschGroup/744000156080369-senior-account-manager-semiconductors",
@@ -1930,9 +1980,11 @@
     "equity": null,
     "externalListingId": "smartrecruiters:jobs.smartrecruiters.com/servicenow/744000153853519-sr-customer-success-manager-armis-veza-",
     "jobDescription": {
-     "first": "Company Description It all started when engineer Fred Luddy wrote",
-     "last": "Fortune Media IP Limited. All rights reserved. Used under license.",
-     "minChars": 5208
+     "paths": [
+      [
+       "rawDescription"
+      ]
+     ]
     },
     "location": "San Diego, CALIFORNIA, United States",
     "postingDate": "2026-10-06T20:14:25.779Z",
@@ -1968,7 +2020,7 @@
     "salaryMin": "'we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation'",
     "bonus": "variable/incentive compensation has no amount of its own",
     "workArrangements": "Core TDD v1.24 §51: arrangements a posting offers as options are kept in workArrangements in the posting's order with remoteStatus null; 'Work Persona: Flexible or Remote' is a labelled value offering two.",
-    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (6128 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.smartrecruiters.com/ServiceNow/744000153853519-sr-customer-success-manager-armis-veza-",
@@ -2061,9 +2113,13 @@
     "equity": null,
     "externalListingId": "we-work-remotely:weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
     "jobDescription": {
-     "first": "Dropbox isn’t just a workplace",
-     "last": "Dropbox is ready for you.",
-     "minChars": 741
+     "paths": [
+      [
+       "rawDescription"
+      ]
+     ],
+     "from": "Dropbox isn’t just a workplace",
+     "to": "Dropbox is ready for you."
     },
     "location": "United States of America",
     "postingDate": "2026-10-06T00:00:00.000Z",
@@ -2103,7 +2159,7 @@
     "salaryMin": "labelled page value 'Salary $100,000 or more USD': a floor only",
     "postingDate": "labelled page line 'Posted on 23 days ago', observed 2026-10-29: day precision",
     "closingDate": "Alex (December 19, 2026): the Closing date is an established employer-stated application deadline, and an automatically generated job-board listing expiry is not one. WWR's 'Apply before Nov 5th, 2026' matched the board's 30-day listing window on the evidence so far; its source-wide interpretation is being investigated on fresh postings and source metadata before it is finalized. Investigation result: tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/README.md.",
-    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (872 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)"
    },
    "specimen": {
     "url": "https://weworkremotely.com/remote-jobs/dropbox-scaled-customer-success-manager",
@@ -2170,9 +2226,9 @@
     "equity": null,
     "externalListingId": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success",
     "jobDescription": {
-     "first": "For over 10 years, New Law Business Model",
-     "last": "contract for services.",
-     "minChars": 5961
+     "rss": true,
+     "from": "For over 10 years, New Law Business Model",
+     "to": "contract for services."
     },
     "location": "Remote (Anywhere in the World)",
     "postingDate": "2023-02-07T20:07:41.000Z",
@@ -2214,7 +2270,7 @@
     "salaryMin": "'Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)'",
     "compensationBasis": "'Base' wage",
     "closingDate": "expiresAt is the listing expiry",
-    "jobDescription": "completeness against the posting text in the cited artifact (rss): its opening and closing text and at least 85% of its length (7013 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)"
    },
    "specimen": {
     "url": "https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success",
@@ -2268,9 +2324,12 @@
     "equity": null,
     "externalListingId": "welcome-to-the-jungle:welcometothejungle.com/en/companies/ogury/jobs/customer-success-manager_denver_ogury_1m6d3lp",
     "jobDescription": {
-     "first": "Ogury is a global adtech company that delivers Personified Advertising solutions",
-     "last": "existing vacancy and is open to all qualified candidates.",
-     "minChars": 6397
+     "paths": [
+      [
+       "mainHTML"
+      ]
+     ],
+     "jsonLd": true
     },
     "location": "Denver, US",
     "postingDate": "2026-07-16T09:06:07.000Z",
@@ -2306,7 +2365,7 @@
     "salaryMin": "'Salary: Not specified'",
     "postingDate": "structured datePosted",
     "closingDate": "The posting states 'Applications will close on October 15, 2025.' (an explicit closing-date statement the first draft missed). The date precedes the posting date; it is what the posting says.",
-    "jobDescription": "completeness against the posting's JobPosting description in the cited page record (7526 canonical characters); the page's main HTML also holds company sections that are not the posting"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://www.welcometothejungle.com/en/companies/ogury/jobs/customer-success-manager_denver_OGURY_1M6D3lP",
@@ -2371,9 +2430,11 @@
     "equity": null,
     "externalListingId": "welcome-to-the-jungle:welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3",
     "jobDescription": {
-     "first": "You will provide the best customer experience by building a",
-     "last": "the driving force behind our customer’s satisfaction and retention",
-     "minChars": 1583
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "Chicago, US",
     "postingDate": "2026-10-31T00:13:26.000Z",
@@ -2402,7 +2463,7 @@
     "department": "'Customer Success Managers are integral to our Operations team' describes the function, not a join/part-of statement",
     "remoteStatus": "the PARTIAL read states no arrangement",
     "postingDate": "structured datePosted",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (1863 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://www.welcometothejungle.com/en/companies/fourkites/jobs/customer-success-manager_chicago_u5qqn3w3",
@@ -2479,9 +2540,11 @@
     "equity": null,
     "externalListingId": "1716423",
     "jobDescription": {
-     "first": "### Key Result Areas of our Ideal Candidate### **First and Foremost:",
-     "last": "a longer notice period? Don’t hesitate to apply and talk to us :)*",
-     "minChars": 2061
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "Bengaluru",
     "postingDate": "2026-09-23T13:28:12.000Z",
@@ -2515,7 +2578,7 @@
     "salaryMin": "the text states no pay period, so its amounts do not count (TDD)",
     "currency": "'₹' read directly as INR, including salary text a source supplies (TDD currency rule)",
     "closingDate": "'deadline-driven environment' is not a date",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2425 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://wellfound.com/jobs/1716423-customer-success-specialist",
@@ -2637,9 +2700,8 @@
     "equity": null,
     "externalListingId": "wellfound:wellfound.com/jobs/5280900-customer-success-specialist",
     "jobDescription": {
-     "first": "Piper Companies is seeking a Customer Success Specialist to support",
-     "last": "will be accepted for at least 30 days from the posting date. #REMOTE",
-     "minChars": 2141
+     "whole": true,
+     "jsonLd": true
     },
     "location": "Durham, North Carolina, United States",
     "postingDate": "2026-12-05T04:26:32.000Z",
@@ -2678,7 +2740,7 @@
     "relocationSupport": "'Relocation: Allowed' accepts relocating candidates; it does not offer relocation support",
     "salaryMin": "'$20-$23 per hour' is below the 10,000 threshold",
     "residencyRequirement": "an office location never sets eligible geography",
-    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (2519 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://wellfound.com/jobs/5280900-customer-success-specialist",
@@ -2726,9 +2788,11 @@
     "equity": null,
     "externalListingId": "0686d816-4047-43c8-8fc9-e73eb6aa2bf2",
     "jobDescription": {
-     "first": "Lead ClickView's growth across the US market, shaping the next phase",
-     "last": "your mental health and wellbeing at the forefront of what we do 💆‍♂️",
-     "minChars": 5125
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "United States",
     "postingDate": "2026-09-29T05:43:28.059Z",
@@ -2765,7 +2829,7 @@
     "remoteStatus": "Workable workplace remote",
     "residencyRequirement": "'Permanent, full-time remote role based in the US' (TDD: explicit remote base statement sets eligible geography)",
     "salaryMin": "no compensation statement",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (6030 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
@@ -2868,9 +2932,8 @@
     "equity": null,
     "externalListingId": "workable-jobs:jobs.workable.com/view/1nkdjxgovbrfqreydkmaw3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
     "jobDescription": {
-     "first": "Lead ClickView's growth across the US market, shaping the next phase",
-     "last": "your mental health and wellbeing at the forefront of what we do 💆‍♂️",
-     "minChars": 5093
+     "whole": true,
+     "jsonLd": true
     },
     "location": "Remote (United States)",
     "postingDate": "2026-09-29T05:43:28.059Z",
@@ -2905,7 +2968,7 @@
     "seniority": "title 'VP'",
     "location": "JobPosting applicantLocationRequirements 'United States' -> 'Remote (United States)'",
     "residencyRequirement": "remote-hiring place United States; also 'Permanent, full-time remote role based in the US'",
-    "jobDescription": "completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (5992 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
@@ -2968,9 +3031,11 @@
     "equity": null,
     "externalListingId": "workday:servicetitan.wd1.myworkdayjobs.com/en-us/servicetitan/job/customer-success-manager_jr115657-1",
     "jobDescription": {
-     "first": "Ready to be a Titan? As a CSM Team Customer Success Manager, you play",
-     "last": "started. Click here to view our Global Applicant Privacy Notice",
-     "minChars": 8262
+     "paths": [
+      [
+       "rawDescription"
+      ]
+     ]
     },
     "location": "US CA Remote, United States of America",
     "postingDate": "2026-10-14T00:00:00.000Z",
@@ -2983,7 +3048,10 @@
     "responsibilities": null,
     "salaryMax": null,
     "salaryMin": null,
-    "salaryText": "Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations.",
+    "salaryText": [
+     "Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA",
+     "Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations"
+    ],
     "seniority": null,
     "seniorityLabel": null,
     "source": "browser-extension",
@@ -3015,7 +3083,7 @@
     "bonus": "'eligible for a variable commission plan' has no amount of its own (same reading as workday.PUBLIC and smartrecruiters.EXT_A)",
     "postingDate": "structured datePosted 2026-10-14",
     "timeZoneRequirements": "The requirements list states 'Able to work PST/MST hours' (missed in the first draft).",
-    "jobDescription": "completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (9721 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Customer-Success-Manager_JR115657-1",
@@ -3124,9 +3192,13 @@
     "equity": null,
     "externalListingId": "workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
     "jobDescription": {
-     "first": "Your work days are brighter here. We’re obsessed with making hard",
-     "last": "or coaching services, in order to apply for a job at Workday.",
-     "minChars": 6939
+     "artifact": 1,
+     "paths": [
+      [
+       "jobPostingInfo",
+       "jobDescription"
+      ]
+     ]
     },
     "location": "USA, IL, Chicago; USA, NY, New York City; USA, UT, Salt Lake City; USA, GA, Atlanta; USA, CO, Boulder; USA, CA, Pleasanton",
     "postingDate": "2026-10-15T00:00:00.000Z",
@@ -3164,7 +3236,7 @@
     "closingDate": "Workday endDate 2026-11-30, which the posting states is the application deadline ('The application deadline for this role is the same as the posting end date')",
     "postingDate": "'Posted 3 Days Ago' dated approximately (TDD)",
     "workArrangements": "As workday.PUBLIC.remoteStatus.",
-    "jobDescription": "completeness against the posting text in the cited artifact (workday-detail): its opening and closing text and at least 85% of its length (8164 canonical characters)"
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682",
@@ -3267,9 +3339,11 @@
     "equity": null,
     "externalListingId": "1936318",
     "jobDescription": {
-     "first": "Set your own hours, take inbound banking card calls from home, and",
-     "last": "work remotely, and provide your own workspace and equipment.",
-     "minChars": 2513
+     "paths": [
+      [
+       "description"
+      ]
+     ]
     },
     "location": "United States",
     "postingDate": "2026-10-12T15:35:50.000Z",
@@ -3304,8 +3378,8 @@
     "remoteStatus": "'You set your own schedule, work remotely …' (role subject)",
     "residencyRequirement": "'Remote, U.S.-based, 1099 independent contractor' (explicit remote base)",
     "salaryMin": "'$15.00–$17.00 per hour' is below the 10,000 threshold",
-    "bonus": "Unknown expected. Alex's compensation-scope decision (December 19, 2026): the product needs base salary, OTE, comparable stated total or target compensation and amounts that establish the overall package, not separate extraction of small incentives or certification bonuses. §51 also counts a compensation statement only with an amount of at least 10,000. '$300 certification bonus' and '+$50 bonus' are therefore not read, and no production correction is made for them.",
-    "jobDescription": "completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2957 canonical characters)"
+    "bonus": "Unknown expected. Alex's compensation-scope decision (December 19, 2026): the product needs base salary, OTE, comparable stated total or target compensation and amounts that establish the overall package, not separate extraction of small incentives or certification bonuses. Mechanism: the shared reader (packages/normalization/src/job-text-facts.ts collectBonus) fills bonus only from pay statements, and a pay statement needs a salary-scale amount (salaryAmount, line 1141: a thousands-grouped or 'k' amount); '$300 certification bonus' and '+$50 bonus' are not, so they are not read. No production correction is made for them. (Core TDD v1.24 §51 says bonus comes only from a variable-pay statement or a qualifying clause with its own amount; it sets no universal minimum for bonus amounts, so the decision, not the TDD, is the basis for accepting this Unknown.)",
+    "jobDescription": "completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order"
    },
    "specimen": {
     "url": "https://www.workingnomads.com/job/go/1936318/",
@@ -3721,7 +3795,7 @@
    "disposition": "DECISION_PENDING",
    "defect": "WWR 'Apply before' (listing window vs deadline)",
    "workPackage": "decision for Alex",
-   "explanation": "The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Proposed: listing expiry, not a closing date, so this becomes a defect (WP3). Alex finalizes; pending until then."
+   "explanation": "The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Evidence so far points to a board-set listing window, but this is not yet a finding. Three facts are recorded separately: the board's listing expiry (source metadata), an employer-stated deadline (the Closing date when the posting states one), and application availability (neither date alone establishes it). Whether the page's 'Apply before' always equals the feed's expires_at, and so is never an employer deadline, is confirmed with fresh page/feed pairs of the same postings during the pilot; the interpretation stays pending until then. If confirmed, the page path's reading would be a defect (WP3); Alex finalizes."
   },
   "ashby.API.location": {
    "observed": "Australia",
@@ -3986,7 +4060,7 @@
     ]
    },
    "corrected": null,
-   "reason": "Corrected rationale (Phase 0, Codex): §51 counts a compensation statement only with an amount of at least 10,000, and the shared fallback fills bonus only from such a variable-pay statement; '$300 certification bonus' and '+$50 bonus' are below it, so Unknown is expected. (The first rationale, a one-time incentive, had no approved basis.) Confirmed by Alex's compensation-scope decision (December 19, 2026): no separate extraction of small incentives or certification bonuses."
+   "reason": "Corrected rationale (Phase 0, Codex reviews of 0303600 and 7e8df70): Unknown is expected under Alex's compensation-scope decision (December 19, 2026): the product needs base, OTE and comparable overall compensation, not separate extraction of small incentives or certification bonuses. Mechanism: the shared reader (packages/normalization/src/job-text-facts.ts collectBonus) fills bonus only from pay statements, and a pay statement needs a salary-scale amount (salaryAmount, line 1141: a thousands-grouped or 'k' amount); '$300 certification bonus' and '+$50 bonus' are not, so they are not read. Core TDD v1.24 §51 sets no universal minimum amount for bonus facts, so it is not cited as the basis. (The first rationale, a one-time incentive, had no approved basis.)"
   },
   {
    "cell": "lever.EXT_A.remoteStatus",
@@ -4055,6 +4129,15 @@
     "JP"
    ],
    "reason": "Phase 0 B4 (Codex finding 3: displaced defect). The holding branch recorded S5 for this posting. The plan lists S5 as a confirmed defect, and the same posting's page names Australia, Singapore, South Korea, Philippines and Japan as its applicantLocationRequirements: the secondary locations are remote-hiring places for this posting (V4 evidence for 893cd08a). The first draft authored the current unpromoted mapping."
+  },
+  {
+   "cell": "workday.EXT_A.salaryText",
+   "firstDraft": "Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations.",
+   "corrected": [
+    "Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA",
+    "Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations"
+   ],
+   "reason": "Core TDD v1.24 §51 compensation: pay stated in ranges each labelled with its own place or zone has no single range; 'its tiers, each with its label, become the salary text'. The authored value is therefore the two zone statements, not one run-on string (granularity correction when the salary-text comparator began requiring whole statements, Codex WP2 review of 7e8df70)."
   }
  ],
  "classItems": {

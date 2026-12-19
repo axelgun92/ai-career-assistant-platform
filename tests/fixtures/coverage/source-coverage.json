@@ -3727,7 +3727,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of greenhouse:8716179002: {\"first\":\"GitLab is the intelligent orchestration platform for DevSecOps.\",\"last\":\"accommodation , please let us know during the recruiting process .\",\"minChars\":9841} — completeness against the posting text in the cited artifact (content): its opening and closing text and at least 85% of its length (11578 canonical characters)",
+      "expected": "jobDescription of greenhouse:8716179002: {\"paths\":[[\"content\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -4711,7 +4711,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of safebreach-default: {\"first\":\"Title: Customer Success Manager\",\"last\":\"but cherished.\",\"minChars\":5020} — completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (5907 canonical characters)",
+      "expected": "jobDescription of safebreach-default: {\"paths\":[[\"rawDescription\"]],\"from\":\"Title: Customer Success Manager\",\"to\":\"but cherished.\"} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -5695,7 +5695,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of lever:1345438c-ebfc-4fa5-b545-30c1414f317c: {\"first\":\"A World-Changing Company Palantir builds the world’s leading software\",\"last\":\"data will be processed by Palantir, please see our Privacy Policy.\",\"minChars\":8164} — completeness against the posting text in the cited artifact (lever-full): its opening and closing text and at least 85% of its length (9605 canonical characters)",
+      "expected": "jobDescription of lever:1345438c-ebfc-4fa5-b545-30c1414f317c: {\"paths\":[[\"description\"],[\"lists\"],[\"additional\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -6679,7 +6679,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of lever-1345438c: {\"first\":\"A World-Changing Company Palantir builds the world’s leading software\",\"last\":\"data will be processed by Palantir, please see our Privacy Policy .\",\"minChars\":8166} — completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (9608 canonical characters)",
+      "expected": "jobDescription of lever-1345438c: {\"whole\":true,\"jsonLd\":true} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -7663,7 +7663,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of ashby:893cd08a-929c-4077-b39c-64bc34f347ea: {\"first\":\"ABOUT THIS ROLE Our Customer Success team is passionate about shaping\",\"last\":\"in screening, assessing, and selecting candidates for this position.\",\"minChars\":6648} — completeness against the posting text in the cited artifact (descriptionPlain): its opening and closing text and at least 85% of its length (7822 canonical characters)",
+      "expected": "jobDescription of ashby:893cd08a-929c-4077-b39c-64bc34f347ea: {\"paths\":[[\"descriptionHtml\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -8649,7 +8649,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of ashby-893cd08a: {\"first\":\"About this Role Our Customer Success team is passionate about shaping\",\"last\":\"in screening, assessing, and selecting candidates for this position.\",\"minChars\":6595} — completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (7759 canonical characters)",
+      "expected": "jobDescription of ashby-893cd08a: {\"whole\":true,\"jsonLd\":true} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -9723,7 +9723,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of smartrecruiters:744000156080369: {\"first\":\"We Are Bosch. At Bosch, we shape the future by inventing high-quality\",\"last\":\"position must pass both screenings before their start date. #LI-JM1\",\"minChars\":4791} — completeness against the posting text in the cited artifact (jobAd): its opening and closing text and at least 85% of its length (5637 canonical characters)",
+      "expected": "jobDescription of smartrecruiters:744000156080369: {\"artifact\":1,\"paths\":[[\"jobAd\",\"sections\",\"companyDescription\"],[\"jobAd\",\"sections\",\"jobDescription\"],[\"jobAd\",\"sections\",\"qualifications\"],[\"jobAd\",\"sections\",\"additionalInformation\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -10822,7 +10822,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of smartrecruiters-servicenow-default: {\"first\":\"Company Description It all started when engineer Fred Luddy wrote\",\"last\":\"Fortune Media IP Limited. All rights reserved. Used under license.\",\"minChars\":5208} — completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (6128 canonical characters)",
+      "expected": "jobDescription of smartrecruiters-servicenow-default: {\"paths\":[[\"rawDescription\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -11896,7 +11896,7 @@
       "path": "PUBLIC",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682: {\"first\":\"Your work days are brighter here. We’re obsessed with making hard\",\"last\":\"or coaching services, in order to apply for a job at Workday.\",\"minChars\":6939} — completeness against the posting text in the cited artifact (workday-detail): its opening and closing text and at least 85% of its length (8164 canonical characters)",
+      "expected": "jobDescription of workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682: {\"artifact\":1,\"paths\":[[\"jobPostingInfo\",\"jobDescription\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -12995,7 +12995,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of servicetitan-default: {\"first\":\"Ready to be a Titan? As a CSM Team Customer Success Manager, you play\",\"last\":\"started. Click here to view our Global Applicant Privacy Notice\",\"minChars\":8262} — completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (9721 canonical characters)",
+      "expected": "jobDescription of servicetitan-default: {\"paths\":[[\"rawDescription\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -13283,7 +13283,7 @@
       "path": "EXT_A",
       "field": "salaryText",
       "class": "FIELD",
-      "expected": "salaryText of servicetitan-default: \"Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations.\"",
+      "expected": "salaryText of servicetitan-default: [\"Zone 1: $76,900 USD - $115,300 USD Applicable for: CA, CT, DC, MD, MA, NJ, NY, VA, and WA\",\"Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations\"]",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -13979,7 +13979,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2: {\"first\":\"Lead ClickView's growth across the US market, shaping the next phase\",\"last\":\"your mental health and wellbeing at the forefront of what we do 💆‍♂️\",\"minChars\":5125} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (6030 canonical characters)",
+      "expected": "jobDescription of workable:0686d816-4047-43c8-8fc9-e73eb6aa2bf2: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -14963,7 +14963,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of workable-clickview: {\"first\":\"Lead ClickView's growth across the US market, shaping the next phase\",\"last\":\"your mental health and wellbeing at the forefront of what we do 💆‍♂️\",\"minChars\":5093} — completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (5992 canonical characters)",
+      "expected": "jobDescription of workable-clickview: {\"whole\":true,\"jsonLd\":true} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -15947,7 +15947,7 @@
       "path": "EMBEDDED",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of wellfound:1716423: {\"first\":\"### Key Result Areas of our Ideal Candidate### **First and Foremost:\",\"last\":\"a longer notice period? Don’t hesitate to apply and talk to us :)*\",\"minChars\":2061} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2425 canonical characters)",
+      "expected": "jobDescription of wellfound:1716423: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -16931,7 +16931,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of wellfound-5280900: {\"first\":\"Piper Companies is seeking a Customer Success Specialist to support\",\"last\":\"will be accepted for at least 30 days from the posting date. #REMOTE\",\"minChars\":2141} — completeness against the posting text in the cited artifact (jsonld): its opening and closing text and at least 85% of its length (2519 canonical characters)",
+      "expected": "jobDescription of wellfound-5280900: {\"whole\":true,\"jsonLd\":true} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -17915,7 +17915,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of remote-ok:1137537: {\"first\":\"We are hiring a Head of Technology for the garden3d creative\",\"last\":\"these words to find applicants that read this and see they're human.\",\"minChars\":12241} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (14402 canonical characters)",
+      "expected": "jobDescription of remote-ok:1137537: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -18901,7 +18901,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of remoteok-innergy-default: {\"first\":\"INNERGY is transforming the woodworking industry\",\"last\":\"are not eligible for consideration.\",\"minChars\":5301} — completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (6237 canonical characters)",
+      "expected": "jobDescription of remoteok-innergy-default: {\"paths\":[[\"rawDescription\"]],\"from\":\"INNERGY is transforming the woodworking industry\",\"to\":\"are not eligible for consideration.\"} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -19888,7 +19888,7 @@
       "path": "FEED",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success: {\"first\":\"For over 10 years, New Law Business Model\",\"last\":\"contract for services.\",\"minChars\":5961} — completeness against the posting text in the cited artifact (rss): its opening and closing text and at least 85% of its length (7013 canonical characters)",
+      "expected": "jobDescription of we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success: {\"rss\":true,\"from\":\"For over 10 years, New Law Business Model\",\"to\":\"contract for services.\"} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -20625,7 +20625,7 @@
         "tests/unit/source-field-coverage.test.ts::we-work-remotely.EXT_A (wwr-dropbox-default)"
       ],
       "status": "UV",
-      "limitation": "Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Proposed: listing expiry, not a closing date, so this becomes a defect (WP3). Alex finalizes; pending until then.",
+      "limitation": "Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Evidence so far points to a board-set listing window, but this is not yet a finding. Three facts are recorded separately: the board's listing expiry (source metadata), an employer-stated deadline (the Closing date when the posting states one), and application availability (neither date alone establishes it). Whether the page's 'Apply before' always equals the feed's expires_at, and so is never an employer deadline, is confirmed with fresh page/feed pairs of the same postings during the pilot; the interpretation stays pending until then. If confirmed, the page path's reading would be a defect (WP3); Alex finalizes.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -20876,7 +20876,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of wwr-dropbox-default: {\"first\":\"Dropbox isn’t just a workplace\",\"last\":\"Dropbox is ready for you.\",\"minChars\":741} — completeness against the posting text in the cited artifact (rawDescription): its opening and closing text and at least 85% of its length (872 canonical characters)",
+      "expected": "jobDescription of wwr-dropbox-default: {\"paths\":[[\"rawDescription\"]],\"from\":\"Dropbox isn’t just a workplace\",\"to\":\"Dropbox is ready for you.\"} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -21860,7 +21860,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us: {\"first\":\"Lumen is the trusted network for the AI‑powered world, connecting\",\"last\":\"another company with a similar name. Originally posted on Himalayas\",\"minChars\":6587} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7750 canonical characters)",
+      "expected": "jobDescription of himalayas:https://himalayas.app/companies/centurylink/jobs/data-analytics-decision-science-summer-2027-internship-pathway-remote-us: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -23200,7 +23200,7 @@
       "path": "API",
       "field": "bonus",
       "class": "FIELD",
-      "expected": "bonus of working-nomads:1936318: null — Unknown expected. Alex's compensation-scope decision (December 19, 2026): the product needs base salary, OTE, comparable stated total or target compensation and amounts that establish the overall package, not separate extraction of small incentives or certification bonuses. §51 also counts a compensation statement only with an amount of at least 10,000. '$300 certification bonus' and '+$50 bonus' are therefore not read, and no production correction is made for them.",
+      "expected": "bonus of working-nomads:1936318: null — Unknown expected. Alex's compensation-scope decision (December 19, 2026): the product needs base salary, OTE, comparable stated total or target compensation and amounts that establish the overall package, not separate extraction of small incentives or certification bonuses. Mechanism: the shared reader (packages/normalization/src/job-text-facts.ts collectBonus) fills bonus only from pay statements, and a pay statement needs a salary-scale amount (salaryAmount, line 1141: a thousands-grouped or 'k' amount); '$300 certification bonus' and '+$50 bonus' are not, so they are not read. No production correction is made for them. (Core TDD v1.24 §51 says bonus comes only from a variable-pay statement or a qualifying clause with its own amount; it sets no universal minimum for bonus amounts, so the decision, not the TDD, is the basis for accepting this Unknown.)",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -23512,7 +23512,7 @@
       "path": "API",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of working-nomads:1936318: {\"first\":\"Set your own hours, take inbound banking card calls from home, and\",\"last\":\"work remotely, and provide your own workspace and equipment.\",\"minChars\":2513} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (2957 canonical characters)",
+      "expected": "jobDescription of working-nomads:1936318: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -25154,7 +25154,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of linkedin-salesforce: {\"first\":\"To get the best candidate experience, please consider applying for a maximum of 3 roles\",\"last\":\"equity or benefits, as applicable.\",\"minChars\":10443} — completeness against the posting text in the cited artifact (html): its opening and closing text and at least 85% of its length (12286 canonical characters)",
+      "expected": "jobDescription of linkedin-salesforce: {\"paths\":[[\"html\"]],\"from\":\"To get the best candidate experience, please consider applying for a maximum of 3 roles\",\"to\":\"equity or benefits, as applicable.\"} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -26147,7 +26147,7 @@
       "path": "EXT_B",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of linkedin-alertmedia: {\"first\":\"Do work that matters. At AlertMedia, we help organizations protect\",\"last\":\"our Privacy Policy – https://www.alertmedia.com/legal/privacy-policy/\",\"minChars\":6015} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7077 canonical characters)",
+      "expected": "jobDescription of linkedin-alertmedia: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -27139,7 +27139,7 @@
       "path": "EXT_A",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of wttj-ogury: {\"first\":\"Ogury is a global adtech company that delivers Personified Advertising solutions\",\"last\":\"existing vacancy and is open to all qualified candidates.\",\"minChars\":6397} — completeness against the posting's JobPosting description in the cited page record (7526 canonical characters); the page's main HTML also holds company sections that are not the posting",
+      "expected": "jobDescription of wttj-ogury: {\"paths\":[[\"mainHTML\"]],\"jsonLd\":true} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -28123,7 +28123,7 @@
       "path": "EXT_B",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of welcome-to-the-jungle-fourkites-wttj: {\"first\":\"You will provide the best customer experience by building a\",\"last\":\"the driving force behind our customer’s satisfaction and retention\",\"minChars\":1583} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (1863 canonical characters)",
+      "expected": "jobDescription of welcome-to-the-jungle-fourkites-wttj: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -29108,7 +29108,7 @@
       "path": "MANUAL",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of manual-alertmedia: {\"first\":\"Do work that matters. At AlertMedia, we help organizations protect\",\"last\":\"our Privacy Policy – https://www.alertmedia.com/legal/privacy-policy/\",\"minChars\":6015} — completeness against the posting text in the cited artifact (description): its opening and closing text and at least 85% of its length (7077 canonical characters)",
+      "expected": "jobDescription of manual-alertmedia: {\"paths\":[[\"description\"]]} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order",
       "impl": "packages/normalization/src/index.ts (createManualOpportunityNormalizer)",
       "evidence": [
         {
@@ -30098,7 +30098,7 @@
       "path": "PASTE",
       "field": "jobDescription",
       "class": "FIELD",
-      "expected": "jobDescription of paste-lever-1345438c: {\"first\":\"Backend Software Engineer - Defense\",\"last\":\"please see our Privacy Policy.\",\"minChars\":8230} — completeness against the posting text in the cited artifact (text): its opening and closing text and at least 85% of its length (9683 canonical characters)",
+      "expected": "jobDescription of paste-lever-1345438c: {\"whole\":true,\"from\":\"A World-Changing Company\",\"to\":\"please see our Privacy Policy.\"} — completeness against the posting text of the cited artifact, extracted by the test (descriptionUnits): every substantive paragraph, list item and sentence present and in order (trimmed to the posting body; the artifact also holds page content that is not the posting)",
       "impl": "packages/normalization/src/index.ts (createManualOpportunityNormalizer)",
       "evidence": [
         {

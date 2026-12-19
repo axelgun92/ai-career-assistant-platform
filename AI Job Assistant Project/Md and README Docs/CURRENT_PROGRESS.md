@@ -1,6 +1,27 @@
 # Current Progress
 
 
+## Larger normalization WP2: Phase 0 verification-resource revision after Codex's review of 7e8df70 (December 19, 2026)
+
+Codex found Phase 0 (`7e8df70`) NOT READY FOR PHASE 1: matchers still accepted materially wrong values, and a tier label alone earned live credit. This revision changes test tooling and documentation only. No production code changed.
+
+**Reconciled against `ef1ea60`:** the N1 reproduction and the WWR evidence are kept. The certification-bonus rationale and the WWR wording are corrected (below).
+
+**Blockers and resolutions:**
+
+- **Salary text.** The comparator now compares statements, not only numbers: each authored statement must appear in the normalized text, and the amount sets must match. A different currency, monthly pay, base and OTE swapped, regions reassigned, total compensation, a missing statement or an extra amount are all rejected. The matcher's K/k error is fixed (`$45–60k` reads as 45,000–60,000). Workday EXT_A's salary text was re-authored as its two zone statements (§51).
+- **Locations and tier labels.** Compared as complete geographic units. "Portland, Maine; Boston, Oregon" is rejected for "Portland, Oregon; Boston, Maine", including inside a tier. Reordering and recognized abbreviations are accepted. Lost qualifiers and exclusions are rejected.
+- **Job description.** Each of the 26 specimens names where its description is in the cited artifact. The normalized text must contain every substantive unit of that independent text, in order. A replaced middle, a reversed order and an altered restriction are rejected.
+- **Replay binding.** A new test checks that each replayed raw record is the specimen its citations locate (identifiers, title, opening text). Other postings of the same source and path, and a Lever record cited as Greenhouse, are rejected.
+- **Live evidence.** Live credit needs a collection record (`tests/fixtures/coverage/live-evidence.json`) whose SHA-256 matches the file, with HTTP 200 and the posting published. A tier label alone is now a structural error with no credit. The report separates fresh public fetches (replayed offline), product acquisition and historical-only cells. The one record so far is the WWR feed snapshot; no matrix cell is live yet.
+- **Field map.** Salary has no raw-text fallback: with no range and no tiers it is Unknown; salaryText supplies only the basis wording. Time zone is withheld from the frozen evaluator, which derives its own from the JD. It is display and market intelligence only, so it is now P2.
+- **Unknown outcomes.** A new test checks the existing triage rules: Unknown employment type, salary, currency, residency or work arrangement goes to Needs Review, never Reject. Unknown title, basis (when the range is above the floor) and location text pass to evaluation. No trigger was added.
+- **Owner-decision wording.**
+  - The certification bonus is Unknown under Alex's compensation-scope decision. The mechanism is the reader's salary-scale amount pattern. §51 sets no universal bonus minimum, and the bonus reasons no longer claim one.
+  - WWR "Apply before" is pending. Listing expiry, employer deadline and application availability are recorded separately; fresh page/feed pairs during the pilot confirm the relationship.
+
+**Verification:** see HANDOFFS.md (the entry for this revision).
+
 ## Larger normalization WP2: owner decisions and targeted investigations after Phase 0 (December 19, 2026)
 
 **Alex's decisions:**
@@ -27,7 +48,7 @@
 
 - **Feed analysis:** in the current public feed (100 items), 69 expire exactly 30 days after `pubDate` and others at fixed renewal durations. Three employers share one identical expiry timestamp. The only employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3).
 - **Pages blocked:** current job pages returned a Cloudflare challenge to the cloud client, so page requests stopped. Page-level checks need an ordinary local browser.
-- **Proposal:** "Apply before" is the board's listing expiry, not a closing date. The WWR page-path cell stays DECISION_PENDING until Alex finalizes.
+- **Pending (not finalized):** the evidence points to a board-set listing window. Listing expiry, employer deadline and application availability are recorded separately. Fresh page/feed pairs during the pilot confirm the relationship. The WWR page-path cell stays DECISION_PENDING until Alex finalizes.
 - **Observation for Phase 1:** Meowtel's own yearless deadline is not read.
 
 **Full Phase 1 collection is not authorized; nothing beyond this targeted investigation was collected.**

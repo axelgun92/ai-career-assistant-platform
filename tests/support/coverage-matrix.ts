@@ -10,6 +10,7 @@
 //
 //   pnpm coverage:report    regenerate SOURCE_COVERAGE.md from the matrix
 //   pnpm coverage:scaffold  add missing pending placeholder cells (never edits existing cells)
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
@@ -140,7 +141,44 @@ export interface MatrixProblems {
 
 const passing = new Set(["RT", "EXP", "EXT", "NA", "DEFER"]);
 
-export function validateMatrix(matrix: CoverageMatrix, readFile: (file: string) => string | null = (file) => (existsSync(file) ? readFileSync(file, "utf8") : null), kindOf: (fixture: string) => "real" | "synthetic" | null = (fixture) => fixtureEvidenceKind(fixture)): MatrixProblems {
+// Live evidence (WP2, Codex review of 7e8df70): an artifact counts as live
+// only with a collection record in tests/fixtures/coverage/live-evidence.json
+// that matches the file's content and records that the posting was
+// published when collected. A tier label alone never earns live credit.
+//   PUBLIC_FETCH         fetched fresh from the public source (normalization
+//                        replays it offline)
+//   PRODUCT_ACQUISITION  acquired by the product itself (adapter run or the
+//                        browser extension), then exported
+export const liveEvidenceFile = "tests/fixtures/coverage/live-evidence.json";
+export const liveRecordSchema = z
+  .object({
+    url: z.string().url(),
+    collectedAt: z.string().datetime({ offset: true }),
+    httpStatus: z.number().int(),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    acquisition: z.enum(["PUBLIC_FETCH", "PRODUCT_ACQUISITION"]),
+    operator: z.string().min(1),
+    liveness: z.object({ published: z.boolean(), checks: z.array(z.string().min(1)).min(1) }).strict(),
+  })
+  .strict();
+export type LiveRecord = z.infer<typeof liveRecordSchema>;
+export function loadLiveRecords(file = liveEvidenceFile): Record<string, LiveRecord> {
+  if (!existsSync(file)) return {};
+  return z.object({ note: z.string(), records: z.record(z.string(), liveRecordSchema) }).strict().parse(JSON.parse(readFileSync(file, "utf8"))).records;
+}
+// Null when the artifact is verified live evidence; otherwise why not.
+export function liveEvidenceProblem(artifactPath: string, records: Record<string, LiveRecord>, readBytes: (file: string) => Buffer | null = (file) => (existsSync(file) ? readFileSync(file) : null)): string | null {
+  const record = records[artifactPath];
+  if (!record) return "no collection record";
+  const bytes = readBytes(artifactPath);
+  if (!bytes) return "artifact missing";
+  if (createHash("sha256").update(bytes).digest("hex") !== record.sha256) return "artifact content does not match its collection record";
+  if (record.httpStatus !== 200) return `collected with HTTP ${record.httpStatus}`;
+  if (!record.liveness.published) return "not published when collected";
+  return null;
+}
+
+export function validateMatrix(matrix: CoverageMatrix, readFile: (file: string) => string | null = (file) => (existsSync(file) ? readFileSync(file, "utf8") : null), kindOf: (fixture: string) => "real" | "synthetic" | null = (fixture) => fixtureEvidenceKind(fixture), liveRecords: Record<string, LiveRecord> = loadLiveRecords()): MatrixProblems {
   const problems: MatrixProblems = { structural: [], interim: [], productWide: [] };
   const ids = new Set<string>();
   const annotationCache = new Map<string, ReturnType<typeof annotatedCells> | null>();
@@ -157,6 +195,10 @@ export function validateMatrix(matrix: CoverageMatrix, readFile: (file: string) 
     if (cell.source !== "*" && !(cell.source in sourcePaths)) problems.structural.push(`${cell.id}: unknown or removed source ${cell.source}`);
     if (cell.source !== "*" && cell.path !== "*" && !sourcePaths[cell.source]?.includes(cell.path)) problems.structural.push(`${cell.id}: path ${cell.path} not applicable to ${cell.source}`);
     for (const evidence of cell.evidence) {
+      if (evidence.tier === "live") {
+        const problem = liveEvidenceProblem(evidence.path, liveRecords);
+        if (problem) problems.structural.push(`${cell.id}: evidence ${evidence.path} is labelled live but ${problem}`);
+      }
       if (readFile(evidence.path) === null) problems.structural.push(`${cell.id}: evidence ${evidence.path} does not exist`);
       const kind = kindOf(evidence.path);
       if (kind === null) problems.structural.push(`${cell.id}: evidence ${evidence.path} has no real/synthetic classification`);
@@ -245,10 +287,21 @@ export function renderReport(matrix: CoverageMatrix, problems: MatrixProblems): 
   }
   // Live acceptance (WP2): a cell counts only with an RT assertion on live
   // evidence; historical evidence alone never completes it.
-  const liveRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && cell.evidence.some((item) => item.tier === "live"));
-  const historicalOnlyRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && !cell.evidence.some((item) => item.tier === "live"));
-  lines.push("", "## Live acceptance", "", "| Scope | RT on live evidence | RT on historical evidence only |", "|---|---|---|");
-  for (const scope of ["INTERIM_WORKSTREAM", "PRODUCT_WIDE"]) lines.push(`| ${scope} | ${liveRt(scope)} | ${historicalOnlyRt(scope)} |`);
+  const records = loadLiveRecords();
+  const verified = (item: CoverageCell["evidence"][number]) => item.tier === "live" && liveEvidenceProblem(item.path, records) === null;
+  const liveBy = (scope: string, acquisition: LiveRecord["acquisition"]) =>
+    count(scope, (cell) => cell.status === "RT" && cell.evidence.some((item) => verified(item) && records[item.path]!.acquisition === acquisition));
+  const historicalOnlyRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && !cell.evidence.some(verified));
+  lines.push(
+    "",
+    "## Live acceptance",
+    "",
+    "Live credit needs a verified collection record (`tests/fixtures/coverage/live-evidence.json`: URL, time, HTTP status, liveness checks and the artifact's SHA-256); a tier label alone earns none.",
+    "",
+    "| Scope | RT on fresh public fetch (offline replay) | RT on product acquisition | RT on historical evidence only |",
+    "|---|---|---|---|",
+  );
+  for (const scope of ["INTERIM_WORKSTREAM", "PRODUCT_WIDE"]) lines.push(`| ${scope} | ${liveBy(scope, "PUBLIC_FETCH")} | ${liveBy(scope, "PRODUCT_ACQUISITION")} | ${historicalOnlyRt(scope)} |`);
   lines.push("", "## Workstream and non-placeholder cells", "", "| Cell | Source | Path | Field | Class | Status | Evidence | Limitation / deferral |", "|---|---|---|---|---|---|---|---|");
   for (const cell of matrix.cells.filter((item) => !(item.pending && item.class === "FIELD"))) {
     const evidence = cell.evidence.map((item) => `${item.kind}${item.tier ? ` (${item.tier})` : ""}`).join(", ") || "—";

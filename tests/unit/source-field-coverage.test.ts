@@ -10,7 +10,7 @@
 // stated value and class demonstration is stated in that specimen.
 import { beforeAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { allItems, authoredItem, cueFiles, cueSentences, difference, excerptProblem, expectations, normalizedItems, observedValue, productFields, specimenSegment, type ProductField } from "../support/field-coverage";
+import { allItems, authoredItem, cueFiles, cueSentences, excerptProblem, itemDifference, replayBindingProblem, expectations, normalizedItems, observedValue, productFields, specimenSegment, type ProductField } from "../support/field-coverage";
 
 let items: Awaited<ReturnType<typeof normalizedItems>>;
 beforeAll(async () => {
@@ -22,7 +22,7 @@ const observed = (key: string, field: string) => observedValue(items[key]!.outpu
 // Null when the observed value is the authored value, or exactly the recorded deviation.
 function problem(key: string, field: string): string | null {
   const deviation = expectations.deviations[`${key}.${field}`];
-  if (!deviation) return difference(field, observed(key, field), authored(key, field));
+  if (!deviation) return itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field));
   return JSON.stringify(observed(key, field)) === JSON.stringify(deviation.observed) ? null : `recorded deviation changed: was ${JSON.stringify(deviation.observed)}, now ${JSON.stringify(observed(key, field))}`;
 }
 
@@ -2295,6 +2295,9 @@ describe("evidence binding, recorded deviations and authored values", () => {
   it("every specimen is located exactly once in each cited artifact", () => {
     for (const [key, item] of allItems()) for (const artifact of item.specimen.artifacts) expect(() => specimenSegment(artifact), `${key}: ${artifact.path}`).not.toThrow();
   });
+  it("every replayed specimen is the specimen its citations locate", () => {
+    for (const [key, entry] of Object.entries(items)) expect(replayBindingProblem(authoredItem(key)!, entry.item.raw), key).toBeNull();
+  });
   it("every stated authored value cites what states it in its own specimen", () => {
     const identity = new Set(["source","sourceType","externalListingId","canonicalUrl","jobDescription"]);
     for (const [key, item] of allItems()) {
@@ -2326,7 +2329,7 @@ describe("evidence binding, recorded deviations and authored values", () => {
     for (const cell of Object.keys(expectations.deviations)) {
       const key = cell.slice(0, cell.lastIndexOf("."));
       const field = cell.slice(cell.lastIndexOf(".") + 1);
-      expect(difference(field, observed(key, field), authored(key, field)), cell).not.toBeNull();
+      expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field)), cell).not.toBeNull();
     }
   });
   it("every authoring correction cites the rule, accepted behaviour or decision behind it", () => {

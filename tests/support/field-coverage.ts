@@ -26,26 +26,33 @@ export type ProductField = (typeof productFields)[number];
 // How each contract field is compared.
 //   exact        identical value (codes, amounts, identifiers, empty-by-design fields)
 //   text         same canonical text (names stated by a source or the posting)
-//   words        same set of significant words, any order or connector (place lists)
+//   places       the same complete places (city with its state or province and
+//                country, a state, a country), as alternatives in any order;
+//                recognized abbreviations are equivalent; qualifiers such as
+//                "Remote" or an exclusion must match
+//   statements   every authored compensation statement (§51: the whole
+//                statement is the salary text) is present, and the text
+//                states no other amount; currency, pay period, base or OTE
+//                wording and region association are inside the statement
 //   url          same scheme, host, path (trailing slash aside) and query
-//   amounts      the same set of stated amounts (a compensation statement's
-//                boundaries are not fixed by the contract; its amounts are)
 //   clause       the authored core is present and nothing comes from outside
 //                the sentence that states it (a requirement in the posting's words)
 //   equity       the same instrument (RSUs, stock options, equity) or the same stated grant
 //   set          the same members, any order; ordered: the same members in order
 //   tiers        the same tiers in order: same place words, amounts and currency
 //   instant      the same moment
-//   description  the posting's opening and closing text present, and at least
-//                the length of the posting text in the cited artifact
-export const fieldTypes: Record<ProductField, "exact" | "text" | "words" | "url" | "amounts" | "clause" | "equity" | "set" | "ordered" | "tiers" | "instant" | "description"> = {
+//   description  every substantive unit (paragraph, list item or sentence) of
+//                the posting text in the cited artifact, extracted by the test
+//                itself, is present and in order; HTML-to-text formatting is
+//                ignored
+export const fieldTypes: Record<ProductField, "exact" | "text" | "places" | "url" | "statements" | "clause" | "equity" | "set" | "ordered" | "tiers" | "instant" | "description"> = {
   source: "exact", sourceType: "exact", atsPlatform: "exact", externalListingId: "exact", atsRequisitionId: "exact",
   canonicalUrl: "url", applicationUrl: "url",
-  companyId: "text", title: "text", department: "text", seniorityLabel: "text", location: "words", timeZoneRequirements: "clause", bonus: "clause", equity: "equity",
+  companyId: "text", title: "text", department: "text", seniorityLabel: "text", location: "places", timeZoneRequirements: "clause", bonus: "clause", equity: "equity",
   employmentType: "exact", seniority: "exact", remoteStatus: "exact", residencyRequirement: "exact", workAuthorizationRequirement: "exact",
   visaSponsorship: "exact", relocationSupport: "exact", compensationBasis: "exact", currency: "exact", salaryMin: "exact", salaryMax: "exact",
   workArrangements: "ordered", residencyRegions: "set", residencyExclusions: "set", workAuthorizationRegions: "set", employerOfRecordRegions: "set",
-  salaryText: "amounts", compensationTiers: "tiers", postingDate: "instant", closingDate: "instant", jobDescription: "description",
+  salaryText: "statements", compensationTiers: "tiers", postingDate: "instant", closingDate: "instant", jobDescription: "description",
   responsibilities: "exact", requirements: "exact", benefits: "exact", additionalNotes: "exact", compensationNotes: "exact",
 };
 
@@ -57,7 +64,7 @@ export const fieldPriority: Record<ProductField, "P1" | "P2" | "P3"> = {
   title: "P1", location: "P1", salaryMin: "P1", salaryMax: "P1", currency: "P1", compensationBasis: "P1", compensationTiers: "P1",
   remoteStatus: "P1", workArrangements: "P1", residencyRequirement: "P1", residencyRegions: "P1", workAuthorizationRequirement: "P1",
   workAuthorizationRegions: "P1", visaSponsorship: "P1", relocationSupport: "P1", employerOfRecordRegions: "P1", employmentType: "P1",
-  seniority: "P1", seniorityLabel: "P1", timeZoneRequirements: "P1", jobDescription: "P1",
+  seniority: "P1", seniorityLabel: "P1", timeZoneRequirements: "P2", jobDescription: "P1",
   companyId: "P2", salaryText: "P2", postingDate: "P2", closingDate: "P2", residencyExclusions: "P2", canonicalUrl: "P2", applicationUrl: "P2",
   atsRequisitionId: "P2", externalListingId: "P2", source: "P2", sourceType: "P2",
   department: "P3", atsPlatform: "P3", bonus: "P3", equity: "P3", responsibilities: "P3", requirements: "P3", benefits: "P3", additionalNotes: "P3", compensationNotes: "P3",
@@ -138,6 +145,7 @@ export function canonical(text: string): string {
     .replace(/[*_`#]+/g, " ")
     .replace(/\s+/g, " ")
     .replace(/\s+([.,;:!?)])/g, "$1")
+    .replace(/\(\s+/g, "(")
     .trim()
     .toLowerCase();
 }
@@ -223,6 +231,26 @@ export function excerptProblem(item: ExpectedItem, excerpt: Excerpt): string | n
 }
 
 // ---------------------------------------------------------------------------
+// Replay binding (Codex WP2 review of 7e8df70): the specimen the test
+// normalizes must be the specimen its citations locate. The replayed input's
+// identifier (listing ID or URL path), title and opening posting text must
+// all be found in the cited specimen; checking citations and replay
+// separately would let them refer to different postings.
+export function replayBindingProblem(item: ExpectedItem, raw: { externalId?: string | null; sourceUrl?: string | null; title?: string | null; description?: string | null }): string | null {
+  const cited = item.specimen.artifacts.map((artifact) => canonical(specimenSegment(artifact))).join("\n");
+  const identifiers = [raw.externalId?.replace(/^[a-z-]+:/i, ""), raw.sourceUrl ? new URL(raw.sourceUrl).pathname.replace(/\/+$/, "").split("/").pop() : null]
+    .filter((value): value is string => Boolean(value && value.length >= 4))
+    .map(canonical);
+  if (identifiers.length && !identifiers.some((identifier) => cited.includes(identifier))) return `replayed listing ${JSON.stringify(identifiers)} is not the cited specimen`;
+  if (raw.title && !cited.includes(canonical(raw.title))) return `replayed title ${JSON.stringify(raw.title)} is not in the cited specimen`;
+  const opening = postingUnits(raw.description ?? "").slice(0, 3).map(unitForm);
+  const citedForm = unitForm(cited);
+  const absent = opening.filter((unit) => !citedForm.includes(unit));
+  if (!opening.length) return "the replayed specimen has no posting text";
+  return absent.length ? `replayed posting text is not in the cited specimen: ${JSON.stringify(absent[0]!.slice(0, 100))}` : null;
+}
+
+// ---------------------------------------------------------------------------
 // Normalization through the production paths.
 
 export async function normalizedItems(): Promise<Record<string, { item: EvidenceItem; output: Record<string, unknown> }>> {
@@ -260,27 +288,183 @@ function sameUrl(a: string, b: string): boolean {
   }
 }
 
-// Connector words that do not change which places a label or location names.
-const connectors = new Set(["and", "or", "the", "of", "in", "&", "select", "cities", "metropolitan", "areas", "area"]);
-export const wordsOf = (text: string) => [...new Set(canonical(text).replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((word) => word && !connectors.has(word)))].sort();
-// Stated amounts: a number with a currency symbol or code beside it, with
-// thousands separators, of four or more digits, or with a K suffix.
+// ---------------------------------------------------------------------------
+// Places: complete geographic units with their associations.
+const usStates: Record<string, string> = {
+  alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA",
+  hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD",
+  massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH",
+  "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR",
+  pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT",
+  virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY", "district of columbia": "DC", "d.c.": "DC", "puerto rico": "PR",
+};
+const caProvinces: Record<string, string> = {
+  alberta: "AB", "british columbia": "BC", manitoba: "MB", "new brunswick": "NB", "newfoundland and labrador": "NL", "nova scotia": "NS", ontario: "ON",
+  "prince edward island": "PE", quebec: "QC", saskatchewan: "SK", yukon: "YT", nunavut: "NU", "northwest territories": "NT",
+};
+const countries: Record<string, string> = {
+  "united states": "US", "united states of america": "US", usa: "US", "u.s.": "US", "u.s.a.": "US", us: "US", america: "US",
+  canada: "CA-COUNTRY", "united kingdom": "GB", uk: "GB", "great britain": "GB", england: "GB", ireland: "IE", australia: "AU", "new zealand": "NZ",
+  singapore: "SG", "south korea": "KR", korea: "KR", philippines: "PH", japan: "JP", india: "IN-COUNTRY", germany: "DE-COUNTRY", france: "FR", spain: "ES",
+  portugal: "PT", italy: "IT", netherlands: "NL-COUNTRY", belgium: "BE", poland: "PL", estonia: "EE", latvia: "LV", lithuania: "LT", sweden: "SE",
+  norway: "NO", denmark: "DK", finland: "FI", switzerland: "CH", austria: "AT", mexico: "MX", brazil: "BR", argentina: "AR-COUNTRY", colombia: "CO-COUNTRY",
+  chile: "CL", israel: "IL-COUNTRY", "south africa": "ZA", china: "CN", "hong kong": "HK", taiwan: "TW", vietnam: "VN", indonesia: "ID-COUNTRY", malaysia: "MY",
+  thailand: "TH", "united arab emirates": "AE", uae: "AE",
+};
+const stateCodes = new Set(Object.values(usStates));
+const provinceCodes = new Set(Object.values(caProvinces));
+type PlaceUnit = { city?: string; region?: string; country?: string };
+type Token = { kind: "city" | "region" | "country" | "literal"; value: string };
+function placeToken(raw: string): Token | null {
+  const text = canonical(raw).replace(/^[\s,;(]+|[\s,;)]+$/g, "").replace(/\.$/, (dot) => (/\b[a-z]\.[a-z]\.?$/i.test(raw.trim()) ? dot : ""));
+  if (!text) return null;
+  const upper = text.toUpperCase().replace(/\./g, "");
+  if (usStates[text]) return { kind: "region", value: `US-${usStates[text]}` };
+  if (caProvinces[text]) return { kind: "region", value: `CA-${caProvinces[text]}` };
+  if (countries[text] || countries[text.replace(/\./g, "")]) return { kind: "country", value: countries[text] ?? countries[text.replace(/\./g, "")]! };
+  if (/^[A-Z]{2}$/.test(upper) && (stateCodes.has(upper) || upper === "DC")) return { kind: "region", value: `US-${upper}` };
+  if (/^[A-Z]{2}$/.test(upper) && provinceCodes.has(upper)) return { kind: "region", value: `CA-${upper}` };
+  if (/^(?:remote|hybrid|on-?site|onsite|anywhere|worldwide|global)\b|\b(?:except|excluding|only|not)\b/.test(text)) return { kind: "literal", value: text };
+  return { kind: "city", value: text };
+}
+// A group is one alternative of a location (separated by ";" or a new line):
+// its places in order, each a city with the state, province and country that
+// follow it, or a state or country on its own; other words are kept as
+// literals. A parenthesized list ("Remote (Japan, Singapore)") is a list of
+// places qualified by the words before it.
+function placeGroup(text: string): string {
+  const units: PlaceUnit[] = [];
+  const literals: string[] = [];
+  let current: PlaceUnit | null = null;
+  const paren = /^(.*?)\(([^()]*)\)\s*$/.exec(text.trim());
+  const body = paren ? paren[2]! : text;
+  if (paren && paren[1]!.trim()) literals.push(canonical(paren[1]!));
+  for (const part of body.split(/,|\s+\/\s+|\s+(?:and|or)\s+/i)) {
+    const token = placeToken(part);
+    if (!token) continue;
+    if (token.kind === "literal") { literals.push(token.value); continue; }
+    const slot = token.kind as keyof PlaceUnit;
+    // A state, province or country completes the place before it when that
+    // place has no value for it; a city always starts a new place.
+    if (token.kind !== "city" && current && current[slot] === undefined && (slot !== "region" || current.country === undefined || current.city === undefined)) {
+      current[slot] = token.value;
+    } else {
+      current = { [slot]: token.value };
+      units.push(current);
+    }
+  }
+  const unitKey = (unit: PlaceUnit) => [unit.city ?? "", unit.region ?? "", unit.country ?? ""].join("|");
+  return JSON.stringify({ literals: [...new Set(literals)].sort(), places: units.map(unitKey).sort() });
+}
+export function placesOf(text: string): string[] {
+  return text.split(/\s*;\s*|\n+/).filter((part) => part.trim()).map(placeGroup).sort();
+}
+
+// ---------------------------------------------------------------------------
+// Compensation statements. Stated amounts: a number with a currency sign or
+// code beside it, with thousands separators, of four or more digits, or with
+// a K/k suffix; a suffix stated once for a range applies to both ends
+// ("$45–60k" is 45,000–60,000), the convention the production parser follows.
 export function amountsOf(text: string): number[] {
   const found = new Set<number>();
-  const pattern = /(?:[$€£₹¥₩]|\b(?:USD|EUR|GBP|CAD|AUD|SGD|JPY|KRW|PHP|INR|NZD|CHF)\b)?\s?(\d{1,3}(?:,\d{3})+|\d{4,}|\d+(?:\.\d+)?)(\s?[kK]\b)?/g;
-  for (const match of decodeEntities(text).matchAll(pattern)) {
+  const expanded = decodeEntities(text).replace(/(?<![\d.,])(\d{1,3}(?:\.\d+)?)(\s*(?:-|–|—|to)\s*[$€£₹]?\s*\d{1,3}(?:\.\d+)?\s*)([kK])(?![a-zA-Z])/g, "$1$3$2$3");
+  const pattern = /(?:[$€£₹¥₩₱]|\b(?:USD|EUR|GBP|CAD|AUD|SGD|JPY|KRW|PHP|INR|NZD|CHF)\b)?\s?(\d{1,3}(?:,\d{3})+|\d{4,}|\d+(?:\.\d+)?)(\s?[kK](?![a-zA-Z]))?/g;
+  for (const match of expanded.matchAll(pattern)) {
     const symbol = /^[^\d\s]/.test(match[0].trim());
     const plain = match[1]!.replace(/,/g, "");
     if (!symbol && !match[2] && !/,/.test(match[1]!) && plain.length < 4) continue;
-    found.add(Number(plain) * (match[2] ? 1000 : 1));
+    found.add(Math.round(Number(plain) * (match[2] ? 1000 : 1) * 100) / 100);
   }
   return [...found].sort((a, b) => a - b);
 }
+// Formatting a statement may differ by without changing it: spacing around
+// dashes, slashes and colons, and a currency code's non-breaking space.
+const statementForm = (text: string) => canonical(text).replace(/\s*([-/:])\s*/g, "$1").replace(/[.;]+$/, "");
+
 const instrument = (text: string) => /\d/.test(text) ? canonical(text) : /\brsus?\b|restricted stock/i.test(text) ? "rsus" : /stock option/i.test(text) ? "stock options" : /equity|ownership/i.test(text) ? "equity" : canonical(text);
 const trimClause = (text: string) => canonical(text).replace(/[.;,:]+$/, "");
 type Clause = { core: string; sentence: string };
 type Tier = { label: string; minimum: number | null; maximum: number | null; currency: string | null };
-type DescriptionCheck = { first: string; last: string; minChars: number };
+// Where the posting text is in the cited artifact: string values at key paths
+// of the located specimen, the page's JobPosting JSON-LD description (in the
+// whole page or in the string at a key path), or the whole file; trimmed to
+// the posting body between `from` and `to` when the artifact holds more.
+export type DescriptionSource = { artifact?: number; paths?: Array<Array<string | number>>; jsonLd?: boolean; whole?: boolean; rss?: boolean; from?: string; to?: string };
+export function artifactText(path: string): string {
+  return readArtifact(path);
+}
+function jsonLdDescription(html: string): string | null {
+  for (const match of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const data = JSON.parse(match[1]!) as unknown;
+      const found = (Array.isArray(data) ? data : [data]).flatMap((entry) => (entry && typeof entry === "object" && "@graph" in entry ? (entry as { "@graph": unknown[] })["@graph"] : [entry]));
+      const posting = found.find((entry) => entry && typeof entry === "object" && typeof (entry as { description?: unknown }).description === "string") as { description: string } | undefined;
+      if (posting) return posting.description;
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+// The substantive units of a posting text: block-level elements and
+// sentences, in order, in canonical form.
+export function postingUnits(html: string): string[] {
+  const blocks = decodeEntities(html)
+    .replace(/<\s*(?:script|style)[^>]*>[\s\S]*?<\/\s*(?:script|style)\s*>/gi, "\n")
+    .replace(/<\s*(?:br|\/p|\/li|li|\/div|\/h[1-6]|\/ul|\/ol|\/tr|\/section)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\\n/g, "\n");
+  return blocks
+    .split(/\n+/)
+    .flatMap((line) => line.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/))
+    .map((unit) => canonical(unit).replace(/^[-•·*–]\s*/, ""))
+    .filter((unit) => unit.length >= 20);
+}
+export function descriptionUnits(item: ExpectedItem, source: DescriptionSource): string[] {
+  const artifact = item.specimen.artifacts[source.artifact ?? 0]!;
+  let text: string;
+  if (source.whole) text = readArtifact(artifact.path);
+  else if (source.rss) text = /<description>([\s\S]*?)<\/description>/.exec(specimenSegment(artifact))?.[1]?.replace(/<!\[CDATA\[|\]\]>/g, "") ?? "";
+  else if (source.paths) {
+    const object = specimenObject(artifact);
+    const strings = (value: unknown): string[] => typeof value === "string" ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+    text = source.paths.map((keys) => {
+      let value: unknown = object;
+      for (const key of keys) value = (value as Record<string, unknown> | undefined)?.[key as string];
+      return strings(value).join("\n");
+    }).join("\n");
+  } else text = readArtifact(artifact.path);
+  if (source.jsonLd) text = jsonLdDescription(text) ?? "";
+  let units = postingUnits(text);
+  if (source.from) units = units.slice(Math.max(0, units.findIndex((unit) => unit.includes(canonical(source.from!)))));
+  if (source.to) {
+    const end = units.findLastIndex((unit) => unit.includes(canonical(source.to!)));
+    units = units.slice(0, end + 1);
+  }
+  return units;
+}
+// Null when every unit is present in order; otherwise what is missing or out
+// of order.
+// Spacing around dashes, slashes and colons is formatting (inline tags and
+// HTML-to-text conversion move it).
+const unitForm = (text: string) => text.replace(/\s*([-/:])\s*/g, "$1");
+export function unitsProblem(observed: string, authoredUnits: string[]): string | null {
+  const units = authoredUnits.map(unitForm);
+  if (!units.length) return "no posting text found in the cited artifact";
+  const text = unitForm(canonical(observed));
+  let position = 0;
+  const missing: string[] = [];
+  const outOfOrder: string[] = [];
+  for (const unit of units) {
+    const index = text.indexOf(unit, position);
+    if (index >= 0) position = index;
+    else if (text.includes(unit)) outOfOrder.push(unit);
+    else missing.push(unit);
+  }
+  if (missing.length) return `description lacks ${missing.length} of ${units.length} posting units, e.g. ${JSON.stringify(missing[0]!.slice(0, 120))}`;
+  if (outOfOrder.length) return `description has ${outOfOrder.length} posting units out of order, e.g. ${JSON.stringify(outOfOrder[0]!.slice(0, 120))}`;
+  return null;
+}
 
 // Whether an observed value equals the authored value for that field type.
 // Returns null when equal, otherwise the reason it differs.
@@ -292,13 +476,19 @@ export function difference(field: string, observed: unknown, authored: unknown):
       return JSON.stringify(observed) === JSON.stringify(authored) ? null : `expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
     case "text":
       return typeof observed === "string" && canonical(observed) === canonical(String(authored)) ? null : `text differs: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
-    case "words":
-      return typeof observed === "string" && JSON.stringify(wordsOf(observed)) === JSON.stringify(wordsOf(String(authored))) ? null : `places differ: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+    case "places":
+      return typeof observed === "string" && JSON.stringify(placesOf(observed)) === JSON.stringify(placesOf(String(authored))) ? null : `places differ: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
     case "url":
       return typeof observed === "string" && sameUrl(observed, String(authored)) ? null : `URL differs: expected ${authored}, got ${String(observed)}`;
-    case "amounts": {
-      const want = amountsOf((Array.isArray(authored) ? authored : [authored]).join("\n"));
-      return typeof observed === "string" && JSON.stringify(amountsOf(observed)) === JSON.stringify(want) ? null : `stated amounts differ: expected ${JSON.stringify(want)}, got ${typeof observed === "string" ? JSON.stringify(amountsOf(observed)) : JSON.stringify(observed)}`;
+    case "statements": {
+      if (typeof observed !== "string") return `expected compensation statements, got ${JSON.stringify(observed)}`;
+      const statements = (Array.isArray(authored) ? authored : [authored]).map(String);
+      const text = statementForm(observed);
+      const missing = statements.filter((statement) => !text.includes(statementForm(statement)));
+      if (missing.length) return `compensation statement missing or altered: ${JSON.stringify(missing[0])} not in ${JSON.stringify(observed)}`;
+      const want = amountsOf(statements.join("\n"));
+      const got = amountsOf(observed);
+      return JSON.stringify(got) === JSON.stringify(want) ? null : `salary text states other amounts: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`;
     }
     case "clause": {
       const clause = authored as Clause;
@@ -318,18 +508,15 @@ export function difference(field: string, observed: unknown, authored: unknown):
       const want = authored as Tier[];
       const got = observed as Tier[];
       if (!Array.isArray(got) || got.length !== want.length) return `tier count differs: expected ${want.length}, got ${Array.isArray(got) ? got.length : "none"}`;
-      const bad = want.findIndex((tier, index) => JSON.stringify(wordsOf(tier.label)) !== JSON.stringify(wordsOf(got[index]!.label)) || tier.minimum !== got[index]!.minimum || tier.maximum !== got[index]!.maximum || tier.currency !== got[index]!.currency);
+      const bad = want.findIndex((tier, index) => JSON.stringify(placesOf(tier.label)) !== JSON.stringify(placesOf(got[index]!.label)) || tier.minimum !== got[index]!.minimum || tier.maximum !== got[index]!.maximum || tier.currency !== got[index]!.currency);
       return bad < 0 ? null : `tier ${bad + 1} differs: expected ${JSON.stringify(want[bad])}, got ${JSON.stringify(got[bad])}`;
     }
     case "instant":
       return typeof observed === "string" && Date.parse(observed) === Date.parse(String(authored)) ? null : `date differs: expected ${authored}, got ${String(observed)}`;
     case "description": {
-      const check = authored as DescriptionCheck;
       if (typeof observed !== "string") return "no description";
-      const text = canonical(observed);
-      if (!text.includes(canonical(check.first))) return "description lacks the posting's opening text";
-      if (!text.includes(canonical(check.last))) return "description lacks the posting's closing text";
-      return text.length >= check.minChars ? null : `description is shorter (${text.length}) than the posting text in the artifact (minimum ${check.minChars})`;
+      const units = (authored as { units?: string[] }).units;
+      return units ? unitsProblem(observed, units) : "description check needs the posting units of its artifact (use descriptionDifference)";
     }
     default:
       return `no comparator for ${field}`;
@@ -337,6 +524,15 @@ export function difference(field: string, observed: unknown, authored: unknown):
 }
 
 export const equals = (field: string, observed: unknown, authored: unknown) => difference(field, observed, authored) === null;
+
+// The comparison for an item's field: a job description is checked against
+// the posting units extracted from the item's own cited artifact.
+export function itemDifference(item: ExpectedItem, field: string, observed: unknown, authored: unknown): string | null {
+  if (field === "jobDescription" && authored && typeof authored === "object" && !Array.isArray(authored) && ("paths" in authored || "jsonLd" in authored || "whole" in authored || "rss" in authored)) {
+    return difference(field, observed, { units: descriptionUnits(item, authored as DescriptionSource) });
+  }
+  return difference(field, observed, authored);
+}
 
 // ---------------------------------------------------------------------------
 // Cue scan (Phase 0, Codex finding 3): the sentences of a specimen that

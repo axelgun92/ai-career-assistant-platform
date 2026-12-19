@@ -13,10 +13,12 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 
 ## Live acceptance
 
-| Scope | RT on live evidence | RT on historical evidence only |
-|---|---|---|
-| INTERIM_WORKSTREAM | 0 | 94 |
-| PRODUCT_WIDE | 0 | 862 |
+Live credit needs a verified collection record (`tests/fixtures/coverage/live-evidence.json`: URL, time, HTTP status, liveness checks and the artifact's SHA-256); a tier label alone earns none.
+
+| Scope | RT on fresh public fetch (offline replay) | RT on product acquisition | RT on historical evidence only |
+|---|---|---|---|
+| INTERIM_WORKSTREAM | 0 | 0 | 94 |
+| PRODUCT_WIDE | 0 | 0 | 862 |
 
 ## Workstream and non-placeholder cells
 
@@ -851,7 +853,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 | `we-work-remotely.EXT_A.benefits.FIELD` | we-work-remotely | EXT_A | benefits | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |
 | `we-work-remotely.EXT_A.bonus.FIELD` | we-work-remotely | EXT_A | bonus | FIELD | RT | real (historical) |  |
 | `we-work-remotely.EXT_A.canonicalUrl.FIELD` | we-work-remotely | EXT_A | canonicalUrl | FIELD | RT | real (historical) |  |
-| `we-work-remotely.EXT_A.closingDate.FIELD` | we-work-remotely | EXT_A | closingDate | FIELD | UV | real (historical) | Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Proposed: listing expiry, not a closing date, so this becomes a defect (WP3). Alex finalizes; pending until then. |
+| `we-work-remotely.EXT_A.closingDate.FIELD` | we-work-remotely | EXT_A | closingDate | FIELD | UV | real (historical) | Expected value awaits Alex's decision: we-work-remotely.EXT_A.closingDate: WWR 'Apply before' (listing window vs deadline) → decision for Alex: The page's 'Apply before' date is read as the closing date. Targeted investigation (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19): WWR expiries are board-set (69 of 100 current feed items expire exactly 30 days after pubDate, the rest at other fixed or renewal durations; three employers share one identical expiry timestamp), and the one employer-stated deadline (Meowtel, December 29) differs from its WWR expiry (January 3). Evidence so far points to a board-set listing window, but this is not yet a finding. Three facts are recorded separately: the board's listing expiry (source metadata), an employer-stated deadline (the Closing date when the posting states one), and application availability (neither date alone establishes it). Whether the page's 'Apply before' always equals the feed's expires_at, and so is never an employer deadline, is confirmed with fresh page/feed pairs of the same postings during the pilot; the interpretation stays pending until then. If confirmed, the page path's reading would be a defect (WP3); Alex finalizes. |
 | `we-work-remotely.EXT_A.companyId.FIELD` | we-work-remotely | EXT_A | companyId | FIELD | RT | real (historical) |  |
 | `we-work-remotely.EXT_A.compensationBasis.FIELD` | we-work-remotely | EXT_A | compensationBasis | FIELD | RT | real (historical) |  |
 | `we-work-remotely.EXT_A.compensationNotes.FIELD` | we-work-remotely | EXT_A | compensationNotes | FIELD | EXP | real (historical) | Not populated by normalization by design: the full description is kept in jobDescription (Core TDD v1.24 §51). |

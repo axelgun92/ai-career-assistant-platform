@@ -4,6 +4,32 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2: Phase 0 verification-resource revision ready for targeted Codex verification (December 19, 2026)
+
+Branch `claude/wp2-coverage-completion-2026-12-19`; revises `ef1ea60` after Codex's NOT READY FOR PHASE 1 review of `7e8df70`. Test tooling and documentation only. Record: CURRENT_PROGRESS.md, top entry.
+
+- **For Codex to confirm (targeted):**
+  1. The salary-text, place/tier and description comparators reject Codex's incorrect values and accept legitimate equivalents (`tests/unit/field-coverage-comparators.test.ts`).
+  2. Replay binding is enforced (`tests/unit/field-coverage-binding.test.ts`).
+  3. A tier-label flip earns no live credit and is a structural error (`tests/unit/field-coverage-live.test.ts`; registry `tests/fixtures/coverage/live-evidence.json`).
+  4. The field map: Salary has no raw-text fallback; Time zone is withheld from the evaluator (P2).
+  5. Unknown outcomes never Reject (`tests/unit/field-coverage-unknown-triage.test.ts`).
+  6. The certification-bonus and WWR wording.
+- **Verification (this session):**
+  - focused suites 108 pass (8 files);
+  - full unit suite 3,499 pass, 8 skipped, 1 failed. The failure is `mode-b-diagnostics` "names the checked-out commit": it reads `.git` as a directory and fails in a git worktree. It failed identically in the earlier rounds and is unrelated to this change;
+  - typecheck and lint pass;
+  - generated test and report are current;
+  - structural 0, interim 0;
+  - differential against the WP2 records from `81bc330`: 506 compared, 0 changes;
+  - no file under `packages/`, `apps/` or `domains/` changed.
+- **Limitations:**
+  - Every matrix cell is still historical evidence; live acceptance starts with Phase 1;
+  - WWR stays DECISION_PENDING until the pilot's page/feed pairs;
+  - the description comparator checks substantive units (20+ characters), so a dropped short fragment is not caught;
+  - the place gazetteer covers US states, Canadian provinces and the countries in the corpus, and an unrecognized place compares as text.
+- **Unchanged:** production code, accepted language eligibility, the frozen evaluator, the integration branch (`81bc330`) and the holding branch (`cf32ba4`). Phase 1 is not started.
+
 ## Larger normalization WP2: ready for Codex verification of Phase 0 and the owner-decision follow-ups (December 19, 2026)
 
 - **Scope for Codex:**
