@@ -13,7 +13,7 @@ Enforcement: INTERIM_WORKSTREAM=enforce, PRODUCT_WIDE=report
 
 ## Live acceptance
 
-Live credit needs a verified collection record (`tests/fixtures/coverage/live-evidence.json`: URL, time, HTTP status, liveness checks and the artifact's SHA-256); a tier label alone earns none.
+Live credit needs a verified collection record (`tests/fixtures/coverage/live-evidence.json`: URL, time, HTTP status, liveness checks, the artifact's SHA-256, and the source, path and posting URL of the specimen it was collected for) and a live specimen that cites the artifact and asserts the cell. A tier label, or another specimen's record, earns none.
 
 | Scope | RT on fresh public fetch (offline replay) | RT on product acquisition | RT on historical evidence only |
 |---|---|---|---|

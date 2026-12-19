@@ -14,6 +14,7 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createManualOpportunityNormalizer, createRetrievedOpportunityNormalizer } from "@ai-career/normalization";
+import { listingUrlKey } from "@ai-career/deduplication";
 import { coverageEvidence, type EvidenceItem } from "./coverage-evidence";
 import { contractFields } from "./coverage-matrix";
 
@@ -26,25 +27,25 @@ export type ProductField = (typeof productFields)[number];
 // How each contract field is compared.
 //   exact        identical value (codes, amounts, identifiers, empty-by-design fields)
 //   text         same canonical text (names stated by a source or the posting)
-//   places       the same complete places (city with its state or province and
-//                country, a state, a country), as alternatives in any order;
-//                recognized abbreviations are equivalent; qualifiers such as
-//                "Remote" or an exclusion must match
-//   statements   every authored compensation statement (§51: the whole
-//                statement is the salary text) is present, and the text
-//                states no other amount; currency, pay period, base or OTE
-//                wording and region association are inside the statement
+//   places       the same text after formatting; recognized state, province
+//                and country abbreviations stand for their names in place;
+//                ";"-, "|"- or line-separated alternatives in any order;
+//                a comma-level reordering needs review (comparePlaces)
+//   statements   the authored compensation statement(s) (§51: the whole
+//                statement is the salary text), the same text after
+//                formatting; several are joined by " / " as the reader does
 //   url          same scheme, host, path (trailing slash aside) and query
 //   clause       the authored core is present and nothing comes from outside
 //                the sentence that states it (a requirement in the posting's words)
 //   equity       the same instrument (RSUs, stock options, equity) or the same stated grant
 //   set          the same members, any order; ordered: the same members in order
-//   tiers        the same tiers in order: same place words, amounts and currency
+//   tiers        the same tiers in order: same amounts and currency, labels as places
 //   instant      the same moment
-//   description  every substantive unit (paragraph, list item or sentence) of
-//                the posting text in the cited artifact, extracted by the test
-//                itself, is present and in order; HTML-to-text formatting is
-//                ignored
+//   description  every unit (paragraph, list item or sentence, however short)
+//                of the posting text in the cited artifact, extracted by the
+//                test itself, is present as whole words and in order;
+//                HTML-to-text formatting is ignored
+// Each comparison passes, is a MISMATCH or needs REVIEW (compare).
 export const fieldTypes: Record<ProductField, "exact" | "text" | "places" | "url" | "statements" | "clause" | "equity" | "set" | "ordered" | "tiers" | "instant" | "description"> = {
   source: "exact", sourceType: "exact", atsPlatform: "exact", externalListingId: "exact", atsRequisitionId: "exact",
   canonicalUrl: "url", applicationUrl: "url",
@@ -231,17 +232,41 @@ export function excerptProblem(item: ExpectedItem, excerpt: Excerpt): string | n
 }
 
 // ---------------------------------------------------------------------------
-// Replay binding (Codex WP2 review of 7e8df70): the specimen the test
-// normalizes must be the specimen its citations locate. The replayed input's
-// identifier (listing ID or URL path), title and opening posting text must
-// all be found in the cited specimen; checking citations and replay
-// separately would let them refer to different postings.
+// Replay binding (Codex WP2 reviews of 7e8df70 and f10e70b): the specimen the
+// test normalizes must be the specimen its citations locate. Every replayed
+// identifier (listing ID and URL path) must be found in the cited specimen,
+// the replayed URL must be the specimen's recorded URL, and the title and
+// opening posting text must be found there too; checking citations and
+// replay separately would let them refer to different postings.
 export function replayBindingProblem(item: ExpectedItem, raw: { externalId?: string | null; sourceUrl?: string | null; title?: string | null; description?: string | null }): string | null {
   const cited = item.specimen.artifacts.map((artifact) => canonical(specimenSegment(artifact))).join("\n");
-  const identifiers = [raw.externalId?.replace(/^[a-z-]+:/i, ""), raw.sourceUrl ? new URL(raw.sourceUrl).pathname.replace(/\/+$/, "").split("/").pop() : null]
-    .filter((value): value is string => Boolean(value && value.length >= 4))
-    .map(canonical);
-  if (identifiers.length && !identifiers.some((identifier) => cited.includes(identifier))) return `replayed listing ${JSON.stringify(identifiers)} is not the cited specimen`;
+  // 1. The replayed URL is the specimen's recorded URL (a matching listing ID
+  //    never overrides a conflicting URL).
+  if (raw.sourceUrl && !item.specimen.url) return `the specimen records no URL to check the replayed URL ${raw.sourceUrl} against`;
+  if (raw.sourceUrl && item.specimen.url && !sameUrl(raw.sourceUrl, item.specimen.url)) return `replayed URL ${raw.sourceUrl} conflicts with the specimen URL ${item.specimen.url}`;
+  // 2. The listing ID names the same posting: a URL-valued ID is the replayed
+  //    URL; a path-shaped ID is the replayed URL's key as the product derives
+  //    it ("ashby:jobs.ashbyhq.com/ashby/<id>"; listingUrlKey,
+  //    packages/deduplication/src/listing-identity.ts) or the end of its path
+  //    (Workday "<tenant>/<site>:/job/…"); any other ID is stated by the
+  //    cited specimen.
+  const id = raw.externalId ?? null;
+  const urlId = id && /^https?:\/\//i.test(id) ? id : null;
+  const keyOrId = urlId ? null : id ? id.slice(id.lastIndexOf(":") + 1) : null;
+  if (urlId && raw.sourceUrl && !sameUrl(urlId, raw.sourceUrl)) return `replayed listing ID ${id} and URL ${raw.sourceUrl} name different postings`;
+  if (keyOrId?.includes("/") && raw.sourceUrl && keyOrId !== listingUrlKey(raw.sourceUrl) && !new URL(raw.sourceUrl).pathname.replace(/\/+$/, "").endsWith(keyOrId.replace(/\/+$/, ""))) {
+    return `replayed listing ID ${id} and URL ${raw.sourceUrl} name different postings`;
+  }
+  if (keyOrId && !keyOrId.includes("/") && !cited.includes(canonical(keyOrId))) return `replayed listing ID ${JSON.stringify(id)} is not in the cited specimen`;
+  // 3. The replayed URL is stated by the cited specimen, or built from an ID
+  //    the specimen states (its last path segment, or the listing ID in it).
+  if (raw.sourceUrl) {
+    const url = new URL(raw.sourceUrl);
+    const lastSegment = url.pathname.replace(/\/+$/, "").split("/").pop() ?? "";
+    const stated = cited.includes(canonical(raw.sourceUrl)) || cited.includes(canonical(url.host + url.pathname));
+    const built = (lastSegment.length >= 4 && cited.includes(canonical(lastSegment))) || (keyOrId !== null && !keyOrId.includes("/") && raw.sourceUrl.includes(keyOrId) && cited.includes(canonical(keyOrId)));
+    if (!stated && !built) return `replayed URL ${raw.sourceUrl} is not stated by the cited specimen`;
+  }
   if (raw.title && !cited.includes(canonical(raw.title))) return `replayed title ${JSON.stringify(raw.title)} is not in the cited specimen`;
   const opening = postingUnits(raw.description ?? "").slice(0, 3).map(unitForm);
   const citedForm = unitForm(cited);
@@ -289,96 +314,91 @@ function sameUrl(a: string, b: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Places: complete geographic units with their associations.
-const usStates: Record<string, string> = {
-  alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA",
-  hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD",
-  massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH",
-  "new jersey": "NJ", "new mexico": "NM", "new york": "NY", "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR",
-  pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT",
-  virginia: "VA", washington: "WA", "west virginia": "WV", wisconsin: "WI", wyoming: "WY", "district of columbia": "DC", "d.c.": "DC", "puerto rico": "PR",
+// Comparison verdicts (Alex, December 19, 2026, after Codex's review of
+// f10e70b). A comparison passes, is a material mismatch, or needs a person's
+// review. The comparators are conservative: they ignore only formatting the
+// contract does not fix. Anything they cannot safely call equivalent is a
+// mismatch or a review, never a pass. They interpret no amounts, places or
+// meanings: the structured fields (salary amounts, currency, basis, tiers,
+// residency, arrangement) are asserted separately, each exactly.
+export type Verdict = { verdict: "PASS" } | { verdict: "MISMATCH" | "REVIEW"; detail: string };
+const pass: Verdict = { verdict: "PASS" };
+const mismatch = (detail: string): Verdict => ({ verdict: "MISMATCH", detail });
+const review = (detail: string): Verdict => ({ verdict: "REVIEW", detail });
+
+// ---------------------------------------------------------------------------
+// Places (location and tier labels): literal text after formatting. The only
+// other equivalences:
+//   - a recognized abbreviation standing in place for its name: a U.S. state
+//     or Canadian province code, or a short form of the United States or the
+//     United Kingdom, as a whole comma-separated part (nothing is moved);
+//   - alternatives separated by ";", "|" or a line break, in another order,
+//     each alternative kept whole.
+// Text that differs only in the order of comma-separated parts within an
+// alternative (or of a parenthesized list) may be reordered alternatives or
+// a broken association (a region or qualifier moved to another place), so it
+// needs review. Any other difference is a mismatch.
+const stateNames: Record<string, string> = {
+  al: "alabama", ak: "alaska", az: "arizona", ar: "arkansas", ca: "california", co: "colorado", ct: "connecticut", de: "delaware", fl: "florida", ga: "georgia",
+  hi: "hawaii", id: "idaho", il: "illinois", in: "indiana", ia: "iowa", ks: "kansas", ky: "kentucky", la: "louisiana", me: "maine", md: "maryland",
+  ma: "massachusetts", mi: "michigan", mn: "minnesota", ms: "mississippi", mo: "missouri", mt: "montana", ne: "nebraska", nv: "nevada", nh: "new hampshire",
+  nj: "new jersey", nm: "new mexico", ny: "new york", nc: "north carolina", nd: "north dakota", oh: "ohio", ok: "oklahoma", or: "oregon", pa: "pennsylvania",
+  ri: "rhode island", sc: "south carolina", sd: "south dakota", tn: "tennessee", tx: "texas", ut: "utah", vt: "vermont", va: "virginia", wa: "washington",
+  wv: "west virginia", wi: "wisconsin", wy: "wyoming", dc: "district of columbia", "d.c.": "district of columbia", pr: "puerto rico",
+  ab: "alberta", bc: "british columbia", mb: "manitoba", nb: "new brunswick", nl: "newfoundland and labrador", ns: "nova scotia", on: "ontario",
+  pe: "prince edward island", qc: "quebec", sk: "saskatchewan", yt: "yukon", nu: "nunavut", nt: "northwest territories",
+  us: "united states", usa: "united states", "u.s.": "united states", "u.s.a.": "united states", "united states of america": "united states",
+  uk: "united kingdom", "u.k.": "united kingdom",
 };
-const caProvinces: Record<string, string> = {
-  alberta: "AB", "british columbia": "BC", manitoba: "MB", "new brunswick": "NB", "newfoundland and labrador": "NL", "nova scotia": "NS", ontario: "ON",
-  "prince edward island": "PE", quebec: "QC", saskatchewan: "SK", yukon: "YT", nunavut: "NU", "northwest territories": "NT",
-};
-const countries: Record<string, string> = {
-  "united states": "US", "united states of america": "US", usa: "US", "u.s.": "US", "u.s.a.": "US", us: "US", america: "US",
-  canada: "CA-COUNTRY", "united kingdom": "GB", uk: "GB", "great britain": "GB", england: "GB", ireland: "IE", australia: "AU", "new zealand": "NZ",
-  singapore: "SG", "south korea": "KR", korea: "KR", philippines: "PH", japan: "JP", india: "IN-COUNTRY", germany: "DE-COUNTRY", france: "FR", spain: "ES",
-  portugal: "PT", italy: "IT", netherlands: "NL-COUNTRY", belgium: "BE", poland: "PL", estonia: "EE", latvia: "LV", lithuania: "LT", sweden: "SE",
-  norway: "NO", denmark: "DK", finland: "FI", switzerland: "CH", austria: "AT", mexico: "MX", brazil: "BR", argentina: "AR-COUNTRY", colombia: "CO-COUNTRY",
-  chile: "CL", israel: "IL-COUNTRY", "south africa": "ZA", china: "CN", "hong kong": "HK", taiwan: "TW", vietnam: "VN", indonesia: "ID-COUNTRY", malaysia: "MY",
-  thailand: "TH", "united arab emirates": "AE", uae: "AE",
-};
-const stateCodes = new Set(Object.values(usStates));
-const provinceCodes = new Set(Object.values(caProvinces));
-type PlaceUnit = { city?: string; region?: string; country?: string };
-type Token = { kind: "city" | "region" | "country" | "literal"; value: string };
-function placeToken(raw: string): Token | null {
-  const text = canonical(raw).replace(/^[\s,;(]+|[\s,;)]+$/g, "").replace(/\.$/, (dot) => (/\b[a-z]\.[a-z]\.?$/i.test(raw.trim()) ? dot : ""));
-  if (!text) return null;
-  const upper = text.toUpperCase().replace(/\./g, "");
-  if (usStates[text]) return { kind: "region", value: `US-${usStates[text]}` };
-  if (caProvinces[text]) return { kind: "region", value: `CA-${caProvinces[text]}` };
-  if (countries[text] || countries[text.replace(/\./g, "")]) return { kind: "country", value: countries[text] ?? countries[text.replace(/\./g, "")]! };
-  if (/^[A-Z]{2}$/.test(upper) && (stateCodes.has(upper) || upper === "DC")) return { kind: "region", value: `US-${upper}` };
-  if (/^[A-Z]{2}$/.test(upper) && provinceCodes.has(upper)) return { kind: "region", value: `CA-${upper}` };
-  if (/^(?:remote|hybrid|on-?site|onsite|anywhere|worldwide|global)\b|\b(?:except|excluding|only|not)\b/.test(text)) return { kind: "literal", value: text };
-  return { kind: "city", value: text };
+// One alternative in canonical form, abbreviations replaced in place.
+function placeForm(alternative: string): string {
+  return canonical(alternative)
+    .split(/\s*([,()])\s*/)
+    .map((part, index) => (index % 2 ? { ",": ", ", "(": " (", ")": ") " }[part]! : stateNames[part] ?? part))
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
 }
-// A group is one alternative of a location (separated by ";" or a new line):
-// its places in order, each a city with the state, province and country that
-// follow it, or a state or country on its own; other words are kept as
-// literals. A parenthesized list ("Remote (Japan, Singapore)") is a list of
-// places qualified by the words before it.
-function placeGroup(text: string): string {
-  const units: PlaceUnit[] = [];
-  const literals: string[] = [];
-  let current: PlaceUnit | null = null;
-  const paren = /^(.*?)\(([^()]*)\)\s*$/.exec(text.trim());
-  const body = paren ? paren[2]! : text;
-  if (paren && paren[1]!.trim()) literals.push(canonical(paren[1]!));
-  for (const part of body.split(/,|\s+\/\s+|\s+(?:and|or)\s+/i)) {
-    const token = placeToken(part);
-    if (!token) continue;
-    if (token.kind === "literal") { literals.push(token.value); continue; }
-    const slot = token.kind as keyof PlaceUnit;
-    // A state, province or country completes the place before it when that
-    // place has no value for it; a city always starts a new place.
-    if (token.kind !== "city" && current && current[slot] === undefined && (slot !== "region" || current.country === undefined || current.city === undefined)) {
-      current[slot] = token.value;
-    } else {
-      current = { [slot]: token.value };
-      units.push(current);
-    }
+const placeAlternatives = (text: string) => text.split(/[;|\n]/).map(placeForm).filter(Boolean);
+// The same alternatives with their comma-separated parts (and any
+// parenthesized list) in sorted order: equal only when the text differs by
+// the order of those parts.
+function looseAlternative(alternative: string): string {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const char of alternative) {
+    if (char === "(") depth += 1;
+    if (char === ")") depth -= 1;
+    if (char === "," && depth === 0) {
+      parts.push(current);
+      current = "";
+    } else current += char;
   }
-  const unitKey = (unit: PlaceUnit) => [unit.city ?? "", unit.region ?? "", unit.country ?? ""].join("|");
-  return JSON.stringify({ literals: [...new Set(literals)].sort(), places: units.map(unitKey).sort() });
+  parts.push(current);
+  return parts
+    .map((part) => part.trim().replace(/\(([^()]*)\)/g, (_whole, inner: string) => `(${inner.split(",").map((entry) => entry.trim()).sort().join(", ")})`))
+    .sort()
+    .join(" + ");
 }
-export function placesOf(text: string): string[] {
-  return text.split(/\s*;\s*|\n+/).filter((part) => part.trim()).map(placeGroup).sort();
+export function comparePlaces(observed: string, authored: string): Verdict {
+  const got = placeAlternatives(observed);
+  const want = placeAlternatives(authored);
+  if (JSON.stringify([...got].sort()) === JSON.stringify([...want].sort())) return pass;
+  const loose = (alternatives: string[]) => JSON.stringify(alternatives.map(looseAlternative).sort());
+  if (loose(got) === loose(want)) return review(`same places in another order or grouping; whether every place keeps its region and qualifier needs review: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`);
+  return mismatch(`places differ: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`);
 }
 
 // ---------------------------------------------------------------------------
-// Compensation statements. Stated amounts: a number with a currency sign or
-// code beside it, with thousands separators, of four or more digits, or with
-// a K/k suffix; a suffix stated once for a range applies to both ends
-// ("$45–60k" is 45,000–60,000), the convention the production parser follows.
-export function amountsOf(text: string): number[] {
-  const found = new Set<number>();
-  const expanded = decodeEntities(text).replace(/(?<![\d.,])(\d{1,3}(?:\.\d+)?)(\s*(?:-|–|—|to)\s*[$€£₹]?\s*\d{1,3}(?:\.\d+)?\s*)([kK])(?![a-zA-Z])/g, "$1$3$2$3");
-  const pattern = /(?:[$€£₹¥₩₱]|\b(?:USD|EUR|GBP|CAD|AUD|SGD|JPY|KRW|PHP|INR|NZD|CHF)\b)?\s?(\d{1,3}(?:,\d{3})+|\d{4,}|\d+(?:\.\d+)?)(\s?[kK](?![a-zA-Z]))?/g;
-  for (const match of expanded.matchAll(pattern)) {
-    const symbol = /^[^\d\s]/.test(match[0].trim());
-    const plain = match[1]!.replace(/,/g, "");
-    if (!symbol && !match[2] && !/,/.test(match[1]!) && plain.length < 4) continue;
-    found.add(Math.round(Number(plain) * (match[2] ? 1000 : 1) * 100) / 100);
-  }
-  return [...found].sort((a, b) => a - b);
-}
-// Formatting a statement may differ by without changing it: spacing around
-// dashes, slashes and colons, and a currency code's non-breaking space.
+// Salary text (§51: the whole compensation statement is the salary text):
+// the normalized text must be the authored statement. Formatting only is
+// ignored: canonical text, spacing around dashes, slashes and colons, and the
+// final sentence punctuation. Several authored statements (regional tiers)
+// are compared the way the shared reader writes them: in order, joined by
+// " / " (packages/normalization/src/job-text-facts.ts, tier statements). No
+// amount or wording is interpreted, so any added, removed or altered words
+// (a correction, a bonus, another period or currency) are a mismatch.
 const statementForm = (text: string) => canonical(text).replace(/\s*([-/:])\s*/g, "$1").replace(/[.;]+$/, "");
 
 const instrument = (text: string) => /\d/.test(text) ? canonical(text) : /\brsus?\b|restricted stock/i.test(text) ? "rsus" : /stock option/i.test(text) ? "stock options" : /equity|ownership/i.test(text) ? "equity" : canonical(text);
@@ -406,8 +426,10 @@ function jsonLdDescription(html: string): string | null {
   }
   return null;
 }
-// The substantive units of a posting text: block-level elements and
-// sentences, in order, in canonical form.
+// The units of a posting text: block-level elements and sentences, in order,
+// in canonical form. Every unit with a letter or digit counts, however short
+// ("No visa sponsorship.", "French required."): only HTML-to-text and
+// presentation formatting (tags, entities, bullets, spacing) is ignored.
 export function postingUnits(html: string): string[] {
   const blocks = decodeEntities(html)
     .replace(/<\s*(?:script|style)[^>]*>[\s\S]*?<\/\s*(?:script|style)\s*>/gi, "\n")
@@ -418,7 +440,7 @@ export function postingUnits(html: string): string[] {
     .split(/\n+/)
     .flatMap((line) => line.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/))
     .map((unit) => canonical(unit).replace(/^[-•·*–]\s*/, ""))
-    .filter((unit) => unit.length >= 20);
+    .filter((unit) => /[\p{L}\p{N}]/u.test(unit));
 }
 export function descriptionUnits(item: ExpectedItem, source: DescriptionSource): string[] {
   const artifact = item.specimen.artifacts[source.artifact ?? 0]!;
@@ -443,11 +465,25 @@ export function descriptionUnits(item: ExpectedItem, source: DescriptionSource):
   }
   return units;
 }
-// Null when every unit is present in order; otherwise what is missing or out
-// of order.
+// Statements the eligibility and triage facts are read from (work
+// authorization, sponsorship, residency, location, arrangement, time zone,
+// language): named first when missing, since losing one changes a decision.
+const decisionCue = /\b(?:visa|sponsor\w*|resid\w*|citizen\w*|authori[sz]\w*|clearance|relocat\w*|on-?site|hybrid|remote|in[- ]office|time ?zones?|languages?|bilingual|fluen\w*|english|french|german|spanish|portuguese|italian|dutch|polish|japanese|mandarin|korean|only|required|must)\b/i;
 // Spacing around dashes, slashes and colons is formatting (inline tags and
 // HTML-to-text conversion move it).
 const unitForm = (text: string) => text.replace(/\s*([-/:])\s*/g, "$1");
+const wordChar = /[\p{L}\p{N}]/u;
+// The next occurrence of a unit at or after a position, as whole words.
+function findUnit(text: string, unit: string, from: number): number {
+  for (let index = text.indexOf(unit, from); index >= 0; index = text.indexOf(unit, index + 1)) {
+    const before = index === 0 || !wordChar.test(text[index - 1]!);
+    const after = index + unit.length >= text.length || !wordChar.test(text[index + unit.length]!) || !wordChar.test(unit[unit.length - 1]!);
+    if (before && after) return index;
+  }
+  return -1;
+}
+// Null when every unit is present in order; otherwise what is missing or out
+// of order, decision-relevant statements first.
 export function unitsProblem(observed: string, authoredUnits: string[]): string | null {
   const units = authoredUnits.map(unitForm);
   if (!units.length) return "no posting text found in the cited artifact";
@@ -456,71 +492,83 @@ export function unitsProblem(observed: string, authoredUnits: string[]): string 
   const missing: string[] = [];
   const outOfOrder: string[] = [];
   for (const unit of units) {
-    const index = text.indexOf(unit, position);
-    if (index >= 0) position = index;
-    else if (text.includes(unit)) outOfOrder.push(unit);
+    const index = findUnit(text, unit, position);
+    if (index >= 0) position = index + unit.length;
+    else if (findUnit(text, unit, 0) >= 0) outOfOrder.push(unit);
     else missing.push(unit);
   }
-  if (missing.length) return `description lacks ${missing.length} of ${units.length} posting units, e.g. ${JSON.stringify(missing[0]!.slice(0, 120))}`;
-  if (outOfOrder.length) return `description has ${outOfOrder.length} posting units out of order, e.g. ${JSON.stringify(outOfOrder[0]!.slice(0, 120))}`;
+  const first = (list: string[]) => JSON.stringify((list.find((unit) => decisionCue.test(unit)) ?? list[0]!).slice(0, 120));
+  const decisive = (list: string[]) => list.filter((unit) => decisionCue.test(unit)).length;
+  if (missing.length) return `description lacks ${missing.length} of ${units.length} posting units (${decisive(missing)} decision-relevant), e.g. ${first(missing)}`;
+  if (outOfOrder.length) return `description has ${outOfOrder.length} posting units out of order (${decisive(outOfOrder)} decision-relevant), e.g. ${first(outOfOrder)}`;
   return null;
 }
 
-// Whether an observed value equals the authored value for that field type.
-// Returns null when equal, otherwise the reason it differs.
-export function difference(field: string, observed: unknown, authored: unknown): string | null {
+// The verdict for an observed value against the authored value of a field.
+export function compare(field: string, observed: unknown, authored: unknown): Verdict {
   const type = fieldTypes[field as ProductField];
-  if (authored === null || observed === null) return authored === observed ? null : `expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+  const differs = (what: string) => mismatch(`${what}: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`);
+  if (authored === null || observed === null) return authored === observed ? pass : differs("value differs");
   switch (type) {
     case "exact":
-      return JSON.stringify(observed) === JSON.stringify(authored) ? null : `expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+    case "ordered":
+      return JSON.stringify(observed) === JSON.stringify(authored) ? pass : differs("value differs");
     case "text":
-      return typeof observed === "string" && canonical(observed) === canonical(String(authored)) ? null : `text differs: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+      return typeof observed === "string" && canonical(observed) === canonical(String(authored)) ? pass : differs("text differs");
     case "places":
-      return typeof observed === "string" && JSON.stringify(placesOf(observed)) === JSON.stringify(placesOf(String(authored))) ? null : `places differ: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+      return typeof observed === "string" ? comparePlaces(observed, String(authored)) : differs("places differ");
     case "url":
-      return typeof observed === "string" && sameUrl(observed, String(authored)) ? null : `URL differs: expected ${authored}, got ${String(observed)}`;
+      return typeof observed === "string" && sameUrl(observed, String(authored)) ? pass : differs("URL differs");
     case "statements": {
-      if (typeof observed !== "string") return `expected compensation statements, got ${JSON.stringify(observed)}`;
+      if (typeof observed !== "string") return differs("expected compensation statements");
       const statements = (Array.isArray(authored) ? authored : [authored]).map(String);
-      const text = statementForm(observed);
-      const missing = statements.filter((statement) => !text.includes(statementForm(statement)));
-      if (missing.length) return `compensation statement missing or altered: ${JSON.stringify(missing[0])} not in ${JSON.stringify(observed)}`;
-      const want = amountsOf(statements.join("\n"));
-      const got = amountsOf(observed);
-      return JSON.stringify(got) === JSON.stringify(want) ? null : `salary text states other amounts: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`;
+      return statementForm(observed) === statementForm(statements.join(" / ")) ? pass : differs("salary text differs");
     }
     case "clause": {
       const clause = authored as Clause;
-      if (typeof observed !== "string") return `expected ${JSON.stringify(clause.core)}, got ${JSON.stringify(observed)}`;
-      if (!trimClause(observed).includes(trimClause(clause.core))) return `the stated requirement is missing: expected ${JSON.stringify(clause.core)}, got ${JSON.stringify(observed)}`;
-      return canonical(clause.sentence).includes(trimClause(observed)) ? null : `text beyond the stating sentence: got ${JSON.stringify(observed)}`;
+      if (typeof observed !== "string") return differs("expected the stated requirement");
+      if (!trimClause(observed).includes(trimClause(clause.core))) return mismatch(`the stated requirement is missing: expected ${JSON.stringify(clause.core)}, got ${JSON.stringify(observed)}`);
+      return canonical(clause.sentence).includes(trimClause(observed)) ? pass : mismatch(`text beyond the stating sentence: got ${JSON.stringify(observed)}`);
     }
     case "equity":
-      return typeof observed === "string" && instrument(observed) === instrument(String(authored)) ? null : `equity differs: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+      return typeof observed === "string" && instrument(observed) === instrument(String(authored)) ? pass : differs("equity differs");
     case "set": {
       const sorted = (value: unknown) => (Array.isArray(value) ? value.map(String).sort() : value);
-      return JSON.stringify(sorted(observed)) === JSON.stringify(sorted(authored)) ? null : `set differs: expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
+      return JSON.stringify(sorted(observed)) === JSON.stringify(sorted(authored)) ? pass : differs("set differs");
     }
-    case "ordered":
-      return JSON.stringify(observed) === JSON.stringify(authored) ? null : `expected ${JSON.stringify(authored)}, got ${JSON.stringify(observed)}`;
     case "tiers": {
       const want = authored as Tier[];
       const got = observed as Tier[];
-      if (!Array.isArray(got) || got.length !== want.length) return `tier count differs: expected ${want.length}, got ${Array.isArray(got) ? got.length : "none"}`;
-      const bad = want.findIndex((tier, index) => JSON.stringify(placesOf(tier.label)) !== JSON.stringify(placesOf(got[index]!.label)) || tier.minimum !== got[index]!.minimum || tier.maximum !== got[index]!.maximum || tier.currency !== got[index]!.currency);
-      return bad < 0 ? null : `tier ${bad + 1} differs: expected ${JSON.stringify(want[bad])}, got ${JSON.stringify(got[bad])}`;
+      if (!Array.isArray(got) || got.length !== want.length) return mismatch(`tier count differs: expected ${want.length}, got ${Array.isArray(got) ? got.length : "none"}`);
+      let reviewed: Verdict | null = null;
+      for (const [index, tier] of want.entries()) {
+        const other = got[index]!;
+        if (tier.minimum !== other.minimum || tier.maximum !== other.maximum || tier.currency !== other.currency) return mismatch(`tier ${index + 1} differs: expected ${JSON.stringify(tier)}, got ${JSON.stringify(other)}`);
+        const label = comparePlaces(other.label, tier.label);
+        if (label.verdict === "MISMATCH") return mismatch(`tier ${index + 1} label: ${label.detail}`);
+        if (label.verdict === "REVIEW") reviewed ??= review(`tier ${index + 1} label: ${label.detail}`);
+      }
+      return reviewed ?? pass;
     }
     case "instant":
-      return typeof observed === "string" && Date.parse(observed) === Date.parse(String(authored)) ? null : `date differs: expected ${authored}, got ${String(observed)}`;
+      return typeof observed === "string" && Date.parse(observed) === Date.parse(String(authored)) ? pass : differs("date differs");
     case "description": {
-      if (typeof observed !== "string") return "no description";
+      if (typeof observed !== "string") return mismatch("no description");
       const units = (authored as { units?: string[] }).units;
-      return units ? unitsProblem(observed, units) : "description check needs the posting units of its artifact (use descriptionDifference)";
+      if (!units) return mismatch("description check needs the posting units of its artifact (use itemDifference)");
+      const problem = unitsProblem(observed, units);
+      return problem ? mismatch(problem) : pass;
     }
     default:
-      return `no comparator for ${field}`;
+      return mismatch(`no comparator for ${field}`);
   }
+}
+
+// Null when the comparison passes; otherwise the verdict and why
+// ("MISMATCH: …" or "REVIEW: …").
+export function difference(field: string, observed: unknown, authored: unknown): string | null {
+  const verdict = compare(field, observed, authored);
+  return verdict.verdict === "PASS" ? null : `${verdict.verdict}: ${verdict.detail}`;
 }
 
 export const equals = (field: string, observed: unknown, authored: unknown) => difference(field, observed, authored) === null;

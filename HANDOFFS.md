@@ -4,6 +4,35 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2: simplified verification framework ready for targeted Codex verification (December 19, 2026)
+
+Branch `claude/wp2-coverage-completion-2026-12-19`; revises `f10e70b` after Codex's second NOT READY FOR PHASE 1 and Alex's directive to simplify. Test tooling and documentation only. Record: CURRENT_PROGRESS.md, top entry.
+
+- **For Codex to confirm (targeted):**
+  1. Live credit is bound to the exact specimen. The WWR-record-on-Greenhouse case and the other wrong-specimen cases are structural errors with no credit; the positive control credits only the exact live specimen (`tests/unit/field-coverage-live.test.ts`).
+  2. A conflicting replay URL with a matching listing ID is rejected, along with the other identity disagreements (`tests/unit/field-coverage-binding.test.ts`).
+  3. Codex's comparator counterexamples are rejected (`tests/unit/field-coverage-comparators.test.ts`):
+     - salary text with an appended correction or an added bonus is a MISMATCH;
+     - qualifiers swapped between places are a MISMATCH;
+     - a comma-level region swap and reordered unrecognized names are REVIEW;
+     - dropping "No visa sponsorship.", "US residents only." or "French required." is a MISMATCH.
+     Harmless formatting still passes.
+  4. The five re-authored salary texts and their corrections.
+- **Verification (this session):**
+  - focused suites 118 pass (8 files); the live-evidence file now carries a 120-second timeout;
+  - full unit suite 3,509 pass, 8 skipped, 1 failed. The failure is `mode-b-diagnostics` "names the checked-out commit": it fails in a git worktree, identically in earlier rounds, and is unrelated;
+  - typecheck and lint pass;
+  - generated test and report are current;
+  - structural 0, interim 0; no cell status changed;
+  - differential against the WP2 records from `81bc330`: 506 compared, 0 changes;
+  - no file under `packages/`, `apps/` or `domains/` changed.
+- **Limitations:**
+  - No live evidence exists yet; Phase 1 adds the first collection records.
+  - A REVIEW verdict fails until a person adjudicates it, so the pilot may surface reviews for legitimately reordered comma lists.
+  - Units are matched as whole words in order. A dropped unit could still escape only if its exact words appeared in normalized text that is not itself part of the posting.
+  - WWR stays DECISION_PENDING until the pilot's page/feed pairs.
+- **Unchanged:** production code, accepted language eligibility, the frozen evaluator, the field map, Needs Review behaviour, the historical defect trace, the certification-bonus decision, N1 (WP6), the integration branch (`81bc330`) and the holding branch (`cf32ba4`). Phase 1 is not started.
+
 ## Larger normalization WP2: Phase 0 verification-resource revision ready for targeted Codex verification (December 19, 2026)
 
 Branch `claude/wp2-coverage-completion-2026-12-19`; revises `ef1ea60` after Codex's NOT READY FOR PHASE 1 review of `7e8df70`. Test tooling and documentation only. Record: CURRENT_PROGRESS.md, top entry.

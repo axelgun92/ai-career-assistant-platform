@@ -19,10 +19,16 @@ beforeAll(async () => {
 
 const authored = (key: string, field: string) => authoredItem(key)!.expected[field];
 const observed = (key: string, field: string) => observedValue(items[key]!.output, field);
-// Null when the observed value is the authored value, or exactly the recorded deviation.
+// Null when the comparison passes, or the observed value is exactly the recorded
+// deviation, or a person has recorded this exact observed value as equivalent to a
+// comparison that needed review. A MISMATCH or an unreviewed REVIEW fails.
 function problem(key: string, field: string): string | null {
   const deviation = expectations.deviations[`${key}.${field}`];
-  if (!deviation) return itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field));
+  if (!deviation) {
+    const found = itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field));
+    const reviewed = (expectations as unknown as { reviews?: Record<string, { observed: unknown }> }).reviews?.[`${key}.${field}`];
+    return found?.startsWith("REVIEW:") && reviewed && JSON.stringify(reviewed.observed) === JSON.stringify(observed(key, field)) ? null : found;
+  }
   return JSON.stringify(observed(key, field)) === JSON.stringify(deviation.observed) ? null : `recorded deviation changed: was ${JSON.stringify(deviation.observed)}, now ${JSON.stringify(observed(key, field))}`;
 }
 
@@ -2330,6 +2336,13 @@ describe("evidence binding, recorded deviations and authored values", () => {
       const key = cell.slice(0, cell.lastIndexOf("."));
       const field = cell.slice(cell.lastIndexOf(".") + 1);
       expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field)), cell).not.toBeNull();
+    }
+  });
+  it("each recorded manual review is of a comparison that still needs review", () => {
+    for (const cell of Object.keys((expectations as unknown as { reviews?: Record<string, unknown> }).reviews ?? {})) {
+      const key = cell.slice(0, cell.lastIndexOf("."));
+      const field = cell.slice(cell.lastIndexOf(".") + 1);
+      expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field))?.startsWith("REVIEW:") ? null : "not a comparison needing review", cell).toBeNull();
     }
   });
   it("every authoring correction cites the rule, accepted behaviour or decision behind it", () => {

@@ -4015,7 +4015,7 @@
       "path": "API",
       "field": "salaryText",
       "class": "FIELD",
-      "expected": "salaryText of greenhouse:8716179002: \"$203,200—$345,600 USD\"",
+      "expected": "salaryText of greenhouse:8716179002: \"United States Salary Range: $203,200—$345,600 USD\"",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -10071,7 +10071,7 @@
       "path": "API",
       "field": "salaryText",
       "class": "FIELD",
-      "expected": "salaryText of smartrecruiters:744000156080369: \"We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000\"",
+      "expected": "salaryText of smartrecruiters:744000156080369: \"We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000, along with an annual corporate bonus, and a long-term incentive bonus designed to reward sustained impact and contribution over time.\"",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -11110,7 +11110,7 @@
       "path": "EXT_A",
       "field": "salaryText",
       "class": "FIELD",
-      "expected": "salaryText of smartrecruiters-servicenow-default: \"For positions in this location, we offer a base pay of $102,300 - $159,850\"",
+      "expected": "salaryText of smartrecruiters-servicenow-default: \"For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits.\"",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -12244,7 +12244,7 @@
       "path": "PUBLIC",
       "field": "salaryText",
       "class": "FIELD",
-      "expected": "salaryText of workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682: [\"Primary Location Base Pay Range: $184,800 USD - $277,200 USD\",\"Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD\",\"If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD\"]",
+      "expected": "salaryText of workday:workday/Workday:/job/USA-IL-Chicago/Revenue-Operations-Director--Global-Customer-Success_JR-0110682: [\"Primary Location Base Pay Range: $184,800 USD - $277,200 USD\",\"Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD\",\"If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD based on min and max pay range for that role if performed in CO.\"]",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {
@@ -20180,7 +20180,7 @@
       "path": "FEED",
       "field": "salaryText",
       "class": "FIELD",
-      "expected": "salaryText of we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success: \"Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)\"",
+      "expected": "salaryText of we-work-remotely:https://weworkremotely.com/remote-jobs/new-law-business-model-solutions-engineer-customer-success: \"Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)\"",
       "impl": "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)",
       "evidence": [
         {

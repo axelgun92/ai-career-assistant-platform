@@ -1,6 +1,33 @@
 # Current Progress
 
 
+## Larger normalization WP2: simplified verification framework after Codex's review of f10e70b (December 19, 2026)
+
+Codex found `f10e70b` NOT READY FOR PHASE 1, and Alex directed a simpler, conservative framework instead of further equivalence heuristics. This revision changes test tooling and documentation only. No production code changed.
+
+**Approach:**
+
+- Each comparison now passes, is a material MISMATCH, or needs REVIEW. Nothing the comparators cannot safely call equivalent passes.
+- A REVIEW fails the generated test until a person corrects the authoring or records that exact observed value as equivalent (`reviews`, with reviewer, date and reason). A stale review is itself a failure.
+- The comparators interpret no amounts, places or meanings; structured fields stay asserted separately and exactly.
+- No corpus comparison needed review in this round.
+
+**Codex's blockers:**
+
+- **Live evidence.** Live credit is bound to the exact specimen. The collection record names the specimen's source, path and posting URL. The specimen must be live, cite the artifact and assert the cell. Codex's case (the WWR feed record attached to a Greenhouse title cell) is now a structural error with no credit; so are a record for another source, path or posting, or a historical specimen. A positive control credits only the exact live specimen. The registry is now empty: the WWR feed snapshot is investigation evidence, not a specimen.
+- **Specimen identity.** Every replay identifier must name the same posting:
+  - the replayed URL must be the specimen's recorded URL;
+  - a URL-valued or URL-key listing ID must agree with that URL (the product's `listingUrlKey`); any other listing ID must be stated by the specimen;
+  - the URL must be stated by the specimen, or built from an ID it states.
+  A matching old ID no longer overrides a conflicting URL. One historical LinkedIn specimen gained the URL its own capture records.
+- **Salary text.** Compared as the authored statement itself, formatting aside, with no amount interpretation. Several statements are joined by " / ", as the reader writes them. An appended correction or an added bonus is now a MISMATCH. Five authored salary texts had cut the posting's statement short and were re-authored from the specimen text under §51 (whole statement), each recorded as a correction: Greenhouse (GitLab heading), SmartRecruiters API and EXT_A (rest of the sentence), WWR FEED ("Hourly Base Wage:" label) and Workday PUBLIC (rest of the Colorado sentence).
+- **Geography.** Literal text; no word sorting and no expanded dictionary. Recognized abbreviations stand for their names in place, and ";", "|" or line-separated alternatives may be reordered.
+  - Qualifiers swapped between locations are a MISMATCH.
+  - A comma-level reordering (regions swapped between cities, or unrecognized names) needs REVIEW.
+- **Short JD evidence.** Every description unit counts, however short, matched as whole words in order. Dropping "No visa sponsorship.", "US residents only." or "French required." is a MISMATCH, and the message counts decision-relevant losses. All 26 descriptions pass. Language eligibility is unchanged.
+
+**Verification:** see HANDOFFS.md (the entry for this revision).
+
 ## Larger normalization WP2: Phase 0 verification-resource revision after Codex's review of 7e8df70 (December 19, 2026)
 
 Codex found Phase 0 (`7e8df70`) NOT READY FOR PHASE 1: matchers still accepted materially wrong values, and a tier label alone earned live credit. This revision changes test tooling and documentation only. No production code changed.

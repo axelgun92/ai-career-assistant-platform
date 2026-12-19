@@ -348,7 +348,7 @@
     "responsibilities": null,
     "salaryMax": 345600,
     "salaryMin": 203200,
-    "salaryText": "$203,200—$345,600 USD",
+    "salaryText": "United States Salary Range: $203,200—$345,600 USD",
     "seniority": null,
     "seniorityLabel": null,
     "source": "greenhouse",
@@ -1821,7 +1821,7 @@
     "responsibilities": null,
     "salaryMax": 205000,
     "salaryMin": 185000,
-    "salaryText": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000",
+    "salaryText": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000, along with an annual corporate bonus, and a long-term incentive bonus designed to reward sustained impact and contribution over time.",
     "seniority": "SENIOR",
     "seniorityLabel": "Associate",
     "source": "smartrecruiters",
@@ -1955,7 +1955,7 @@
     "workAuthorizationRegions": "Indefinite U.S. work authorized individuals only",
     "currency": "range in US-California of $185,000 - $205,000",
     "salaryMax": "range in US-California of $185,000 - $205,000",
-    "salaryText": "range in US-California of $185,000 - $205,000"
+    "salaryText": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000, along with an annual corporate bonus, and a long-term incentive bonus designed to reward sustained impact and contribution over time."
    }
   },
   "smartrecruiters.EXT_A": {
@@ -1997,7 +1997,7 @@
     "responsibilities": null,
     "salaryMax": 159850,
     "salaryMin": 102300,
-    "salaryText": "For positions in this location, we offer a base pay of $102,300 - $159,850",
+    "salaryText": "For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits.",
     "seniority": "SENIOR",
     "seniorityLabel": null,
     "source": "browser-extension",
@@ -2088,7 +2088,7 @@
     "compensationBasis": "we offer a base pay of $102,300 - $159,850",
     "currency": "we offer a base pay of $102,300 - $159,850",
     "salaryMax": "we offer a base pay of $102,300 - $159,850",
-    "salaryText": "we offer a base pay of $102,300 - $159,850"
+    "salaryText": "For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits."
    }
   },
   "we-work-remotely.EXT_A": {
@@ -2243,7 +2243,7 @@
     "responsibilities": null,
     "salaryMax": 95000,
     "salaryMin": 85000,
-    "salaryText": "Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
+    "salaryText": "Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
     "seniority": null,
     "seniorityLabel": null,
     "source": "we-work-remotely",
@@ -2299,7 +2299,7 @@
     "workArrangements": "Anywhere in the World",
     "currency": "$40.87–$45.67 ($85,000 – $95,000 / annualized)",
     "salaryMax": "$40.87–$45.67 ($85,000 – $95,000 / annualized)",
-    "salaryText": "$40.87–$45.67 ($85,000 – $95,000 / annualized)"
+    "salaryText": "Hourly Base Wage: Pay Rate: $40.87–$45.67"
    }
   },
   "welcome-to-the-jungle.EXT_A": {
@@ -3214,7 +3214,7 @@
     "salaryText": [
      "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
      "Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD",
-     "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD"
+     "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD based on min and max pay range for that role if performed in CO."
     ],
     "seniority": "DIRECTOR",
     "seniorityLabel": null,
@@ -4138,6 +4138,44 @@
     "Zone 2: $71,800 USD - $107,800 USD Applicable for: All other US locations"
    ],
    "reason": "Core TDD v1.24 §51 compensation: pay stated in ranges each labelled with its own place or zone has no single range; 'its tiers, each with its label, become the salary text'. The authored value is therefore the two zone statements, not one run-on string (granularity correction when the salary-text comparator began requiring whole statements, Codex WP2 review of 7e8df70)."
+  },
+  {
+   "cell": "greenhouse.API.salaryText",
+   "firstDraft": "$203,200—$345,600 USD",
+   "corrected": "United States Salary Range: $203,200—$345,600 USD",
+   "reason": "Codex review of f10e70b: salary text is now compared as the whole statement (strict text, formatting aside), and the first authored value cut the statement short. Core TDD v1.24 §51 compensation: the whole statement is the salary text. The posting states the heading 'United States Salary Range' on its own line, with the amounts on the next; the shared reader writes such a heading statement as 'heading: amounts' (packages/normalization/src/job-text-facts.ts, collectPayStatements, heading rule), the one transformation applied here."
+  },
+  {
+   "cell": "smartrecruiters.API.salaryText",
+   "firstDraft": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000",
+   "corrected": "We offer a competitive base salary for this position with a range in US-California of $185,000 - $205,000, along with an annual corporate bonus, and a long-term incentive bonus designed to reward sustained impact and contribution over time.",
+   "reason": "Codex review of f10e70b: salary text is now compared as the whole statement (strict text, formatting aside), and the first authored value cut the statement short. Core TDD v1.24 §51 compensation: the whole statement is the salary text. The sentence continues after the range with the variable pay it comes with."
+  },
+  {
+   "cell": "smartrecruiters.EXT_A.salaryText",
+   "firstDraft": "For positions in this location, we offer a base pay of $102,300 - $159,850",
+   "corrected": "For positions in this location, we offer a base pay of $102,300 - $159,850, plus equity (when applicable), variable/incentive compensation and benefits.",
+   "reason": "Codex review of f10e70b: salary text is now compared as the whole statement (strict text, formatting aside), and the first authored value cut the statement short. Core TDD v1.24 §51 compensation: the whole statement is the salary text. The sentence continues after the range with what comes in addition to base pay."
+  },
+  {
+   "cell": "we-work-remotely.FEED.salaryText",
+   "firstDraft": "Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
+   "corrected": "Hourly Base Wage: Pay Rate: $40.87–$45.67 ($85,000 – $95,000 / annualized)",
+   "reason": "Codex review of f10e70b: salary text is now compared as the whole statement (strict text, formatting aside), and the first authored value cut the statement short. Core TDD v1.24 §51 compensation: the whole statement is the salary text. The labelled line 'Hourly Base Wage:' introduces the 'Pay Rate:' line and is part of the statement (the reader joins a heading ending in ':' with its line)."
+  },
+  {
+   "cell": "workday.PUBLIC.salaryText",
+   "firstDraft": [
+    "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD",
+    "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD"
+   ],
+   "corrected": [
+    "Primary Location Base Pay Range: $184,800 USD - $277,200 USD",
+    "Additional US Location(s) Base Pay Range: $167,200 USD - $297,000 USD",
+    "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD based on min and max pay range for that role if performed in CO."
+   ],
+   "reason": "Codex review of f10e70b: salary text is now compared as the whole statement (strict text, formatting aside), and the first authored value cut the statement short. Core TDD v1.24 §51 compensation: the whole statement is the salary text. The Colorado sentence continues after the range ('based on min and max pay range for that role if performed in CO.')."
   }
  ],
  "classItems": {
@@ -5307,7 +5345,7 @@
   "linkedin.EXT_B#linkedin-juniper-square": {
    "label": "linkedin-juniper-square",
    "specimen": {
-    "url": null,
+    "url": "https://www.linkedin.com/jobs/view/4474664066",
     "tier": "historical",
     "artifacts": [
      {

@@ -141,10 +141,17 @@ export interface MatrixProblems {
 
 const passing = new Set(["RT", "EXP", "EXT", "NA", "DEFER"]);
 
-// Live evidence (WP2, Codex review of 7e8df70): an artifact counts as live
-// only with a collection record in tests/fixtures/coverage/live-evidence.json
-// that matches the file's content and records that the posting was
-// published when collected. A tier label alone never earns live credit.
+// Live evidence (WP2, Codex reviews of 7e8df70 and f10e70b). A cell earns
+// live credit from an artifact only when all of these hold:
+//   - a collection record in tests/fixtures/coverage/live-evidence.json
+//     matches the artifact's content (SHA-256), with HTTP 200, and records
+//     that the posting was published when collected;
+//   - the record names the source, acquisition path and posting URL of the
+//     specimen it was collected for;
+//   - that specimen is a live specimen in the field-coverage expectations,
+//     cites this artifact, and asserts this cell (its own source and path;
+//     for a semantic class, one of the class's demonstrations).
+// A tier label alone, or a valid record of another specimen, earns none.
 //   PUBLIC_FETCH         fetched fresh from the public source (normalization
 //                        replays it offline)
 //   PRODUCT_ACQUISITION  acquired by the product itself (adapter run or the
@@ -153,6 +160,9 @@ export const liveEvidenceFile = "tests/fixtures/coverage/live-evidence.json";
 export const liveRecordSchema = z
   .object({
     url: z.string().url(),
+    source: z.string().min(1),
+    path: z.string().min(1),
+    specimenUrl: z.string().url(),
     collectedAt: z.string().datetime({ offset: true }),
     httpStatus: z.number().int(),
     sha256: z.string().regex(/^[0-9a-f]{64}$/),
@@ -178,7 +188,50 @@ export function liveEvidenceProblem(artifactPath: string, records: Record<string
   return null;
 }
 
-export function validateMatrix(matrix: CoverageMatrix, readFile: (file: string) => string | null = (file) => (existsSync(file) ? readFileSync(file, "utf8") : null), kindOf: (fixture: string) => "real" | "synthetic" | null = (fixture) => fixtureEvidenceKind(fixture), liveRecords: Record<string, LiveRecord> = loadLiveRecords()): MatrixProblems {
+// The specimens of the field-coverage expectations that can assert cells
+// (primary and class items; historical items never earn live credit).
+export interface LiveSpecimen { key: string; source: string; path: string; tier: "historical" | "live"; url: string | null; artifacts: string[]; classes: string[] }
+export const fieldExpectationsFile = "tests/fixtures/coverage/field-coverage-expectations.json";
+export function loadLiveSpecimens(file = fieldExpectationsFile): LiveSpecimen[] {
+  if (!existsSync(file)) return [];
+  type Item = { specimen: { url: string | null; tier: "historical" | "live"; artifacts: Array<{ path: string }> } };
+  const data = JSON.parse(readFileSync(file, "utf8")) as { items: Record<string, Item>; classItems: Record<string, Item>; classes: Array<{ id: string; demonstratedBy: Array<{ ref: string }> }> };
+  const specimens = [...Object.entries(data.items), ...Object.entries(data.classItems)].map(([key, item]) => {
+    const [source, path] = key.split("#")[0]!.split(".") as [string, string];
+    return { key, source, path, tier: item.specimen.tier, url: item.specimen.url, artifacts: item.specimen.artifacts.map((artifact) => artifact.path), classes: [] as string[] };
+  });
+  for (const entry of data.classes) for (const { ref } of entry.demonstratedBy) specimens.find((specimen) => specimen.key === ref.slice(0, ref.lastIndexOf(".")))?.classes.push(entry.id);
+  return specimens;
+}
+function sameUrl(a: string, b: string): boolean {
+  try {
+    const left = new URL(a);
+    const right = new URL(b);
+    const path = (url: URL) => url.pathname.replace(/\/+$/, "") || "/";
+    return left.protocol === right.protocol && left.host.toLowerCase() === right.host.toLowerCase() && path(left) === path(right) && left.search === right.search;
+  } catch {
+    return false;
+  }
+}
+export interface LiveContext { records: Record<string, LiveRecord>; specimens: LiveSpecimen[]; readBytes?: (file: string) => Buffer | null }
+export const loadLiveContext = (): LiveContext => ({ records: loadLiveRecords(), specimens: loadLiveSpecimens() });
+// Null when this artifact earns this cell live credit; otherwise why not.
+export function liveCreditProblem(cell: Pick<CoverageCell, "id" | "source" | "path">, artifactPath: string, context: LiveContext): string | null {
+  const content = liveEvidenceProblem(artifactPath, context.records, context.readBytes);
+  if (content) return content;
+  const record = context.records[artifactPath]!;
+  const asserting = context.specimens.filter(
+    (specimen) => specimen.artifacts.includes(artifactPath) && (cell.source === "*" ? specimen.classes.includes(cell.id) : specimen.source === cell.source && specimen.path === cell.path),
+  );
+  if (!asserting.length) return "no specimen asserting this cell cites it";
+  if (!asserting.some((specimen) => specimen.source === record.source && specimen.path === record.path)) return `its collection record is for ${record.source}.${record.path}, not the specimen asserting this cell`;
+  const sameSpecimen = asserting.filter((specimen) => specimen.source === record.source && specimen.path === record.path && specimen.url !== null && sameUrl(specimen.url, record.specimenUrl));
+  if (!sameSpecimen.length) return `its collection record names another posting (${record.specimenUrl})`;
+  if (!sameSpecimen.some((specimen) => specimen.tier === "live")) return "the specimen asserting this cell is historical";
+  return null;
+}
+
+export function validateMatrix(matrix: CoverageMatrix, readFile: (file: string) => string | null = (file) => (existsSync(file) ? readFileSync(file, "utf8") : null), kindOf: (fixture: string) => "real" | "synthetic" | null = (fixture) => fixtureEvidenceKind(fixture), live: LiveContext = loadLiveContext()): MatrixProblems {
   const problems: MatrixProblems = { structural: [], interim: [], productWide: [] };
   const ids = new Set<string>();
   const annotationCache = new Map<string, ReturnType<typeof annotatedCells> | null>();
@@ -196,7 +249,7 @@ export function validateMatrix(matrix: CoverageMatrix, readFile: (file: string) 
     if (cell.source !== "*" && cell.path !== "*" && !sourcePaths[cell.source]?.includes(cell.path)) problems.structural.push(`${cell.id}: path ${cell.path} not applicable to ${cell.source}`);
     for (const evidence of cell.evidence) {
       if (evidence.tier === "live") {
-        const problem = liveEvidenceProblem(evidence.path, liveRecords);
+        const problem = liveCreditProblem(cell, evidence.path, live);
         if (problem) problems.structural.push(`${cell.id}: evidence ${evidence.path} is labelled live but ${problem}`);
       }
       if (readFile(evidence.path) === null) problems.structural.push(`${cell.id}: evidence ${evidence.path} does not exist`);
@@ -265,7 +318,7 @@ export function scaffold(matrix: CoverageMatrix): CoverageMatrix {
   return { ...matrix, cells };
 }
 
-export function renderReport(matrix: CoverageMatrix, problems: MatrixProblems): string {
+export function renderReport(matrix: CoverageMatrix, problems: MatrixProblems, live: LiveContext = loadLiveContext()): string {
   const count = (scope: string, predicate: (cell: CoverageCell) => boolean) => matrix.cells.filter((cell) => cell.scope === scope && predicate(cell)).length;
   const lines = [
     "# Source Coverage (generated — do not edit)",
@@ -287,16 +340,15 @@ export function renderReport(matrix: CoverageMatrix, problems: MatrixProblems): 
   }
   // Live acceptance (WP2): a cell counts only with an RT assertion on live
   // evidence; historical evidence alone never completes it.
-  const records = loadLiveRecords();
-  const verified = (item: CoverageCell["evidence"][number]) => item.tier === "live" && liveEvidenceProblem(item.path, records) === null;
+  const verified = (cell: CoverageCell, item: CoverageCell["evidence"][number]) => item.tier === "live" && liveCreditProblem(cell, item.path, live) === null;
   const liveBy = (scope: string, acquisition: LiveRecord["acquisition"]) =>
-    count(scope, (cell) => cell.status === "RT" && cell.evidence.some((item) => verified(item) && records[item.path]!.acquisition === acquisition));
-  const historicalOnlyRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && !cell.evidence.some(verified));
+    count(scope, (cell) => cell.status === "RT" && cell.evidence.some((item) => verified(cell, item) && live.records[item.path]!.acquisition === acquisition));
+  const historicalOnlyRt = (scope: string) => count(scope, (cell) => cell.status === "RT" && !cell.evidence.some((item) => verified(cell, item)));
   lines.push(
     "",
     "## Live acceptance",
     "",
-    "Live credit needs a verified collection record (`tests/fixtures/coverage/live-evidence.json`: URL, time, HTTP status, liveness checks and the artifact's SHA-256); a tier label alone earns none.",
+    "Live credit needs a verified collection record (`tests/fixtures/coverage/live-evidence.json`: URL, time, HTTP status, liveness checks, the artifact's SHA-256, and the source, path and posting URL of the specimen it was collected for) and a live specimen that cites the artifact and asserts the cell. A tier label, or another specimen's record, earns none.",
     "",
     "| Scope | RT on fresh public fetch (offline replay) | RT on product acquisition | RT on historical evidence only |",
     "|---|---|---|---|",

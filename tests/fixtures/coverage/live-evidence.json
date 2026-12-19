@@ -1,20 +1,4 @@
 {
- "note": "Collection records for live evidence (WP2). An artifact earns live-acceptance credit only through a record here whose sha256 matches the file and whose liveness shows the posting published when collected. Historical fixtures and archived captures have no record and stay historical.",
- "records": {
-  "tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/remote-jobs.rss.gz": {
-   "url": "https://weworkremotely.com/remote-jobs.rss",
-   "collectedAt": "2026-12-19T21:18:54Z",
-   "httpStatus": 200,
-   "sha256": "aca9aca876971c89d663c101fcc6a182cfe2cfce2c7770d9488ab2904794c515",
-   "acquisition": "PUBLIC_FETCH",
-   "operator": "Claude (cloud session), targeted WWR investigation authorized by Alex",
-   "liveness": {
-    "published": true,
-    "checks": [
-     "the feed listed 100 current postings when fetched; each item is a published listing at that time (the feed omits expired listings)",
-     "stored as served (gzip of the unedited response)"
-    ]
-   }
-  }
- }
+ "note": "Collection records for live evidence (WP2). Keyed by artifact path. A cell earns live credit from an artifact only when its record here matches the file (sha256), was collected with HTTP 200 while the posting was published, and names the source, acquisition path and posting URL (specimenUrl) of a live specimen in field-coverage-expectations.json that cites the artifact and asserts the cell. Historical fixtures and archived captures have no record. Phase 1 adds the first records. The targeted WWR feed snapshot (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/) is investigation evidence for one decision, not a specimen, so it has no record here.",
+ "records": {}
 }
