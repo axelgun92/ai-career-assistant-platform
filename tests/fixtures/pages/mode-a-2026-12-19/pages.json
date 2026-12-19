@@ -1,0 +1,53 @@
+{
+ "note": "Real public job pages captured on December 19, 2026 for WP2 Mode A (extension single-page) coverage. Each file is the page's rendered DOM after load in Chromium (Playwright page.content()), the same document the extension reads; nothing was edited.",
+ "pages": {
+  "lever-00c2c97b": {
+   "source": "lever",
+   "url": "https://jobs.lever.co/palantir/00c2c97b-8514-4617-9883-e53e486b6dcd",
+   "status": 200,
+   "title": "Palantir Technologies - Forward Deployed Enablement Engineer - Customer Success",
+   "capturedAt": "2026-12-19T16:33:21.716Z",
+   "method": "public page loaded in Chromium (Playwright); rendered DOM saved with page.content(), gzip; never edited"
+  },
+  "lever-1345438c": {
+   "source": "lever",
+   "url": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
+   "status": 200,
+   "title": "Palantir Technologies - Backend Software Engineer - Defense",
+   "capturedAt": "2026-12-19T16:33:37.246Z",
+   "method": "public page loaded in Chromium (Playwright); rendered DOM saved with page.content(), gzip; never edited"
+  },
+  "ashby-893cd08a": {
+   "source": "ashby",
+   "url": "https://jobs.ashbyhq.com/ashby/893cd08a-929c-4077-b39c-64bc34f347ea",
+   "status": 200,
+   "title": "Founding Customer Success Manager - APAC @ Ashby",
+   "capturedAt": "2026-12-19T16:33:52.957Z",
+   "method": "public page loaded in Chromium (Playwright); rendered DOM saved with page.content(), gzip; never edited"
+  },
+  "workable-clickview": {
+   "source": "workable",
+   "url": "https://jobs.workable.com/view/1NKdjXGoVBrfqrEYDkmaW3/remote-vp-of-sales-and-customer-success-in-united-states-at-clickview",
+   "status": 200,
+   "title": "VP of Sales and Customer Success | ClickView | Jobs by Workable",
+   "capturedAt": "2026-12-19T16:29:52.733Z",
+   "method": "public page loaded in Chromium (Playwright); rendered DOM saved with page.content(), gzip; never edited"
+  },
+  "wellfound-5280900": {
+   "source": "wellfound",
+   "url": "https://wellfound.com/jobs/5280900-customer-success-specialist",
+   "status": 200,
+   "title": "Customer Success Specialist at Piper Companies • Durham | Wellfound",
+   "capturedAt": "2026-12-19T16:31:56.802Z",
+   "method": "public page loaded in Chromium (Playwright); rendered DOM saved with page.content(), gzip; never edited"
+  },
+  "wellfound-4779172": {
+   "source": "wellfound",
+   "url": "https://wellfound.com/jobs/4779172-customer-success-onboarding-specialist",
+   "status": 200,
+   "title": "Customer Success - Onboarding Specialist at ZenTrades • Pune | Wellfound",
+   "capturedAt": "2026-12-19T16:32:03.035Z",
+   "method": "public page loaded in Chromium (Playwright); rendered DOM saved with page.content(), gzip; never edited"
+  }
+ }
+}

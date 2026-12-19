@@ -18,7 +18,8 @@
 - **Status (December 19, 2026):**
   - all decision-register items approved by Alex on December 8; implementation authorized the same day, unified with the Language Eligibility Plan rev 2.1;
   - step 5 (language eligibility: WP-C1, WP-L1 to WP-L4 and the later corrections) is **complete: accepted on December 18 and integrated into `integration/final-evaluator-product` at `c1a41d6`**;
-  - step 6 resumes on that baseline: WP0 and WP1 were reconciled, **accepted and integrated on December 19, 2026** (see "WP0 reconciliation" after section H); WP2–WP6 are pending.
+  - step 6 resumes on that baseline: WP0 and WP1 were reconciled, **accepted and integrated on December 19, 2026** (see "WP0 reconciliation" after section H);
+  - WP2 (coverage completion) is a **candidate for independent Codex verification** on `claude/wp2-coverage-completion-2026-12-19` (December 19; record in `IMPLEMENTATION_LEDGER.md`), not accepted or integrated; WP3–WP6 are pending.
   - Progress: `IMPLEMENTATION_LEDGER.md`.
 - *Superseded status (December 8):* consolidated roadmap ready for final review and explicit implementation authorization; no implementation performed.
 
@@ -757,7 +758,7 @@ All 13 V1 classes become permanent matrix obligations, with class inventory posi
 6. **Resume the larger plan on the new baseline:**
    - **WP0 Reconcile** (*reconciled, accepted and integrated December 19, 2026*): reconcile references; mark WP-C1 and WP-L* complete; adjust only affected dependencies and references; incorporate relevant completed work and implementation findings into the preserved plan without reopening unaffected approved scope.
    - **WP1:** Adzuna removal (G) (*implemented December 8; reconciled, accepted and integrated December 19, 2026*).
-   - **WP2 Coverage completion:** extend the same resources to every remaining field, source and path; completeness at PRODUCT_WIDE.
+   - **WP2 Coverage completion:** extend the same resources to every remaining field, source and path; completeness at PRODUCT_WIDE. *(Candidate December 19, 2026, awaiting Codex verification and Alex's acceptance: every product-wide field cell of 26 of 28 source × path combinations classified against hand-authored values from real evidence, plus 46 semantic-class cells; Himalayas and Working Nomads EXT_A remain unverified pending Alex's decision; confirmed defects assigned to WP3–WP6, with six new findings proposed for a work package.)*
    - **WP3 Shared corrections**, each with class-level positive and negative tests:
      - S2: grouped alternatives and multiple remote options; re-establish the 754f956 behaviour inside the current splitter; office options kept;
      - S3: candidate or role subject guard;

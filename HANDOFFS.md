@@ -4,6 +4,23 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2 (coverage completion): candidate for Codex verification (December 19, 2026)
+
+- **Branch:** `claude/wp2-coverage-completion-2026-12-19`, from the accepted baseline `81bc330`. Not accepted, not integrated. Test resources and documentation only.
+- **Review scope for Codex:**
+  1. **Authored values.** Each value in `tests/fixtures/coverage/field-coverage-expectations.json` should follow from its item's raw evidence (`evidencePath`) and Core TDD v1.24 §51, with `basis` giving the reason for non-obvious values. None may be copied from normalizer output.
+  2. **The 25 `corrections`.** Each must be justified by a TDD rule or accepted documented behaviour, not by the observed value alone.
+  3. **The 45 field deviations and 1 class-item deviation.** Check each one's defect and work package, especially the six new findings W2-F1 to W2-F6.
+  4. **Class cells.** Each class's `demonstratedBy` assertions should demonstrate that class.
+  5. **The new Mode A pages.** They should be unedited captures (`tests/fixtures/pages/mode-a-2026-12-19/pages.json`).
+- **Reproduce:**
+  - `pnpm coverage:field-tests && git diff --exit-code` (the generated test and matrix are current);
+  - `pnpm vitest run tests/unit/source-field-coverage.test.ts tests/unit/source-coverage-matrix.test.ts`;
+  - `pnpm coverage:report` (0 structural, 0 interim, 156 product-wide open);
+  - the differential, per AGENTS.md step 6.
+- **Decisions for Alex:** Himalayas EXT_A deferral; Working Nomads EXT_A NA; work packages for W2-F1 to W2-F6; the plan §C hashtag row vs TDD #LI- tag rule (for the combined documentation update).
+- **Not changed:** `integration/final-evaluator-product`, branch B, the WP2 holding branch `cf32ba4`, the frozen evaluator, the accepted language implementation.
+
 ## Larger normalization WP0/WP1: ACCEPTED and integrated (December 19, 2026)
 
 - Alex accepted the reconciled WP0/WP1 candidate and authorized integration; `integration/final-evaluator-product` was fast-forwarded from `c1a41d6` to the candidate's head. Next: WP2 on that baseline.

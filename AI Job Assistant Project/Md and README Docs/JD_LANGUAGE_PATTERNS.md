@@ -70,6 +70,28 @@ All 13 classes are permanent obligations with positive and negative controls, pa
 
 Unresolved evidence: V1-0239 (relative jurisdiction, D11) — retain the requirement with unresolved jurisdiction.
 
+## 2a. WP2 class coverage (December 19, 2026; candidate, awaiting Codex verification)
+
+Every class in sections 1 and 2 is now a cross-source matrix cell (`*.*.<field>.<CLASS>`). The classes, their demonstrating assertions and their status are listed in `tests/fixtures/coverage/field-coverage-expectations.json` (`classes`) and in `SOURCE_COVERAGE.md`. A class is RT only when every demonstrating assertion is real evidence that equals its hand-authored value; DEF when one of them is a recorded deviation, or when it is a V1 confirmed missed class.
+
+- **RT (13):**
+  - direct role statement; weekly cadence with a flexibility cue;
+  - labelled arrangement options ("Work Persona: Flexible or Remote"); a page line that is only an arrangement;
+  - the employer's #LI- tag; remote location field; candidate-subject restriction;
+  - criteria employment type; single base range; OTE range;
+  - requirement verb plus country; sponsorship refusal with "sponsor"; seniority label vs level.
+- **DEF (26):**
+  - all 13 V1 classes;
+  - S1 combined header; S2 grouped alternatives and multiple remote options; S3 scoped "<place> only";
+  - S4 unknown-country list; state-list exclusions (INNERGY's "candidates located in California, Colorado, … are not eligible" not read);
+  - an office replacing a remote role's location; S7 alternatives;
+  - base-pay tiers (D1); place tiers (Ashby multi-tier, W2-F1); currency symbol (₹, W2-F5);
+  - stated deadline (W2-F6); pasted leading heading (W2-F4).
+- **UV (3):** proximity condition; residency preference; relative jurisdiction (D11). The real evidence for these is in Alex's local verification bundle, not the repository.
+- **EXP (4):** non-#LI hashtags; non-English arrangement text; search filters; level tiers.
+
+**Documentation inconsistency (for the combined documentation update; not reconciled here):** section 1 lists "Hashtag: not evidence (EXP)" with "#LI-Remote" as its negative example. Core Platform TDD v1.24 §51 instead counts the employer's #LI-Remote, #LI-Hybrid or #LI-Onsite tag as role-tier arrangement evidence, and the code follows the TDD (Ogury "#LI-Hybrid" → HYBRID, `rawText:explicit-workplace-tag`). The matrix records the TDD behaviour (`*.*.remoteStatus.EMPLOYER_LI_TAG`, RT) and keeps other hashtags as EXP.
+
 ## 3. Language classes (Amendment L; Language Eligibility Plan rev 2.1)
 
 ### 3.1 JD language detection (`packages/normalization/src/language-detection.ts`, parameters `jd-language/2`)

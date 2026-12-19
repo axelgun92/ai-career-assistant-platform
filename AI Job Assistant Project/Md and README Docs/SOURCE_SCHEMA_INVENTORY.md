@@ -360,6 +360,27 @@ The questions per source: (Q1) structured fields; (Q2) meaning; (Q3) multiple va
 ## Adzuna
 Removed (WP1, larger plan section G). Historical Adzuna records stay readable through the unknown-adapter handling; an Adzuna URL is an ordinary capture.
 
+## WP2 field-coverage findings (December 19, 2026; candidate, awaiting Codex verification)
+
+Source facts established while authoring the product-wide field expectations. Each confirmed defect is a DEF cell with the observed value; the record is in `tests/fixtures/coverage/field-coverage-expectations.json`.
+
+- **Ashby API (W2-F1):** 893cd08a publishes five regional Salary tiers (Australia AUD, Singapore SGD, Japan JPY, South Korea KRW, Philippines PHP) with `shouldDisplayCompensationOnJobPostings: true`. The adapter keeps multi-tier compensation only as source data, so no tiers and no tier salary text are normalized. Core TDD v1.24 §51 says regional tiers become the salary text and tiers. Proposed for WP6; Alex decides.
+- **Employer ATS page captures (W2-F2):** a Mode A capture of a Greenhouse, Lever, Ashby, SmartRecruiters or Workday page records `atsPlatform` "browser-extension". The cause is `retrieved.ts`, which sets `atsPlatform` to the raw source when `sourceCategory` is ATS. It should be the employer ATS the page belongs to. Impact is limited: Source Intelligence's ATS view prefers direct capture provenance (`captureSiteOf` in `source-intelligence.ts`) over the stored value, so it already shows the right ATS. The stored `Opportunity.atsPlatform` is still wrong, and any correction must confirm the frozen evaluator's input is unaffected. Proposed for WP4; Alex decides.
+- **Wellfound embedded (W2-F5):** the source compensation text "₹30,000 – ₹50,000" leaves currency Unknown, although "₹" is a recognized symbol on every path. Proposed for WP6; Alex decides.
+- **Remote OK page:** the page's "Location" block names the employer's location ("Austin, Austin, Texas, United States"). On INNERGY's U.S.-based remote role it replaces the remote-hiring place "United States" as the location (DEF, WP3 S1 page-context location lines).
+- **We Work Remotely page:**
+  - the page shows "Country (This job is GeoLocked)" with the hiring country; it is not read as remote-hiring places (DEF, the page form of S6, WP4);
+  - "Apply before <date>" is read as the closing date; it coincides with the board's listing window (recorded limitation).
+- **Lever page:** the category line "On-site" is read as the arrangement (a page line that is only an arrangement). "Relocation assistance" in the benefits is not read (DEF, ROLE_RELOCATION_OFFER, WP6).
+- **Workday:**
+  - "The application deadline … is the same as the posting end date stated as below: 11/30/2026" is not read as the closing date (W2-F6; proposed WP3);
+  - `remoteType` "Flex" names the employer's company-wide Flex Work model and states no role arrangement.
+- **Himalayas (Mode A):** himalayas.app serves a Cloudflare bot challenge (HTTP 403) to the capture browser (December 19, 2026), and no stored capture exists. Its EXT_A cells stay UV; a deferral decision is requested from Alex.
+- **Working Nomads (Mode A):** the site has no job page of its own (`/job/go/<id>/` redirects to the employer posting or a category page), so its EXT_A cells stay UV; an applicability (NA) decision is requested from Alex.
+- **New authentic Mode A pages (December 19, 2026):**
+  - Lever 00c2c97b and 1345438c, Ashby 893cd08a, Workable ClickView, Wellfound 5280900 and 4779172, in `tests/fixtures/pages/mode-a-2026-12-19/`;
+  - captured unedited with Chromium; the earlier Wellfound fixture jobs are taken down (410) and Ashby 55078a90 returns 404.
+
 ## Isolation and cross-source risk
 - Source differences sit in adapters, the extension site readers and the capture site rules.
 - Shared risk sits in:
