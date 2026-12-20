@@ -4193,6 +4193,7 @@
    },
    "specimen": {
     "url": "https://www.linkedin.com/jobs/view/4477741163",
+    "listingId": "linkedin:4477741163",
     "tier": "historical",
     "artifacts": [
      {
@@ -4226,6 +4227,7 @@
    },
    "specimen": {
     "url": "https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts",
+    "listingId": "https://weworkremotely.com/remote-jobs/fixd-automotive-client-success-manager-enterprise-accounts",
     "tier": "historical",
     "artifacts": [
      {
@@ -4253,6 +4255,7 @@
    },
    "specimen": {
     "url": "https://www.linkedin.com/jobs/view/4372638963",
+    "listingId": "linkedin:4372638963",
     "tier": "historical",
     "artifacts": [
      {
@@ -4274,6 +4277,7 @@
    "label": "working-nomads:1944774",
    "specimen": {
     "url": "https://www.workingnomads.com/job/go/1944774/",
+    "listingId": "1944774",
     "tier": "historical",
     "artifacts": [
      {
@@ -5150,6 +5154,7 @@
    "label": "ashby:dfc35159-ffe5-4d42-bea3-552b5dc17628",
    "specimen": {
     "url": "https://jobs.ashbyhq.com/ashby/dfc35159-ffe5-4d42-bea3-552b5dc17628",
+    "listingId": "dfc35159-ffe5-4d42-bea3-552b5dc17628",
     "tier": "historical",
     "artifacts": [
      {
@@ -5198,6 +5203,7 @@
    "label": "remote-ok:1136987",
    "specimen": {
     "url": "https://remoteok.com/remote-jobs/remote-consultant-implementation-engineer-harbor-1136987",
+    "listingId": "1136987",
     "tier": "historical",
     "artifacts": [
      {
@@ -5230,6 +5236,7 @@
    "label": "himalayas:https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
    "specimen": {
     "url": "https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
+    "listingId": "https://himalayas.app/companies/fyul/jobs/senior-cybersecurity-engineer-infrastructure",
     "tier": "historical",
     "artifacts": [
      {
@@ -5289,6 +5296,7 @@
    "label": "we-work-remotely:https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
    "specimen": {
     "url": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+    "listingId": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
     "tier": "historical",
     "artifacts": [
      {
@@ -5319,6 +5327,7 @@
    "label": "linkedin-tenex",
    "specimen": {
     "url": "https://www.linkedin.com/jobs/view/4372638963",
+    "listingId": "linkedin:4372638963",
     "tier": "historical",
     "artifacts": [
      {
@@ -5346,6 +5355,7 @@
    "label": "linkedin-juniper-square",
    "specimen": {
     "url": "https://www.linkedin.com/jobs/view/4474664066",
+    "listingId": "linkedin:4474664066",
     "tier": "historical",
     "artifacts": [
      {
@@ -5373,6 +5383,7 @@
    "label": "manual-tenex",
    "specimen": {
     "url": null,
+    "listingId": null,
     "tier": "historical",
     "artifacts": [
      {
@@ -5400,6 +5411,7 @@
    "label": "manual-juniper-square",
    "specimen": {
     "url": null,
+    "listingId": null,
     "tier": "historical",
     "artifacts": [
      {

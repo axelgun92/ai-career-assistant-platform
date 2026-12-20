@@ -149,9 +149,12 @@ const passing = new Set(["RT", "EXP", "EXT", "NA", "DEFER"]);
 //   - the record names the source, acquisition path and posting URL of the
 //     specimen it was collected for;
 //   - that specimen is a live specimen in the field-coverage expectations,
-//     cites this artifact, and asserts this cell (its own source and path;
-//     for a semantic class, one of the class's demonstrations).
-// A tier label alone, or a valid record of another specimen, earns none.
+//     cites this artifact, and itself asserts this cell: for a field cell,
+//     its own source and path and an authored value for this exact field;
+//     for a semantic class, one of the class's demonstrations.
+// A tier label alone, a valid record of another specimen, or a specimen that
+// only shares the artifact (one RSS file or API response holding several
+// postings) earns none.
 //   PUBLIC_FETCH         fetched fresh from the public source (normalization
 //                        replays it offline)
 //   PRODUCT_ACQUISITION  acquired by the product itself (adapter run or the
@@ -190,15 +193,15 @@ export function liveEvidenceProblem(artifactPath: string, records: Record<string
 
 // The specimens of the field-coverage expectations that can assert cells
 // (primary and class items; historical items never earn live credit).
-export interface LiveSpecimen { key: string; source: string; path: string; tier: "historical" | "live"; url: string | null; artifacts: string[]; classes: string[] }
+export interface LiveSpecimen { key: string; source: string; path: string; tier: "historical" | "live"; url: string | null; artifacts: string[]; fields: string[]; classes: string[] }
 export const fieldExpectationsFile = "tests/fixtures/coverage/field-coverage-expectations.json";
 export function loadLiveSpecimens(file = fieldExpectationsFile): LiveSpecimen[] {
   if (!existsSync(file)) return [];
-  type Item = { specimen: { url: string | null; tier: "historical" | "live"; artifacts: Array<{ path: string }> } };
+  type Item = { expected: Record<string, unknown>; specimen: { url: string | null; tier: "historical" | "live"; artifacts: Array<{ path: string }> } };
   const data = JSON.parse(readFileSync(file, "utf8")) as { items: Record<string, Item>; classItems: Record<string, Item>; classes: Array<{ id: string; demonstratedBy: Array<{ ref: string }> }> };
   const specimens = [...Object.entries(data.items), ...Object.entries(data.classItems)].map(([key, item]) => {
     const [source, path] = key.split("#")[0]!.split(".") as [string, string];
-    return { key, source, path, tier: item.specimen.tier, url: item.specimen.url, artifacts: item.specimen.artifacts.map((artifact) => artifact.path), classes: [] as string[] };
+    return { key, source, path, tier: item.specimen.tier, url: item.specimen.url, artifacts: item.specimen.artifacts.map((artifact) => artifact.path), fields: Object.keys(item.expected), classes: [] as string[] };
   });
   for (const entry of data.classes) for (const { ref } of entry.demonstratedBy) specimens.find((specimen) => specimen.key === ref.slice(0, ref.lastIndexOf(".")))?.classes.push(entry.id);
   return specimens;
@@ -216,17 +219,19 @@ function sameUrl(a: string, b: string): boolean {
 export interface LiveContext { records: Record<string, LiveRecord>; specimens: LiveSpecimen[]; readBytes?: (file: string) => Buffer | null }
 export const loadLiveContext = (): LiveContext => ({ records: loadLiveRecords(), specimens: loadLiveSpecimens() });
 // Null when this artifact earns this cell live credit; otherwise why not.
-export function liveCreditProblem(cell: Pick<CoverageCell, "id" | "source" | "path">, artifactPath: string, context: LiveContext): string | null {
+export function liveCreditProblem(cell: Pick<CoverageCell, "id" | "source" | "path" | "field">, artifactPath: string, context: LiveContext): string | null {
   const content = liveEvidenceProblem(artifactPath, context.records, context.readBytes);
   if (content) return content;
   const record = context.records[artifactPath]!;
   const asserting = context.specimens.filter(
-    (specimen) => specimen.artifacts.includes(artifactPath) && (cell.source === "*" ? specimen.classes.includes(cell.id) : specimen.source === cell.source && specimen.path === cell.path),
+    (specimen) =>
+      specimen.artifacts.includes(artifactPath) &&
+      (cell.source === "*" ? specimen.classes.includes(cell.id) : specimen.source === cell.source && specimen.path === cell.path && specimen.fields.includes(cell.field)),
   );
   if (!asserting.length) return "no specimen asserting this cell cites it";
   if (!asserting.some((specimen) => specimen.source === record.source && specimen.path === record.path)) return `its collection record is for ${record.source}.${record.path}, not the specimen asserting this cell`;
   const sameSpecimen = asserting.filter((specimen) => specimen.source === record.source && specimen.path === record.path && specimen.url !== null && sameUrl(specimen.url, record.specimenUrl));
-  if (!sameSpecimen.length) return `its collection record names another posting (${record.specimenUrl})`;
+  if (!sameSpecimen.length) return `its collection record names a posting that does not assert this cell (${record.specimenUrl})`;
   if (!sameSpecimen.some((specimen) => specimen.tier === "live")) return "the specimen asserting this cell is historical";
   return null;
 }

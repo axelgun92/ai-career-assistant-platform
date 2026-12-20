@@ -24,9 +24,10 @@ type Artifact = { path: string; locate: unknown };
 type Item = { label: string; specimen: { url: string | null; tier: "historical" | "live"; artifacts: Artifact[] }; expected: Record<string, unknown>; basis: Record<string, string> };
 type Deviation = { disposition: "DEFECT" | "OUTLIER_PROPOSED" | "DECISION_PENDING" | "EXTERNAL_LIMITATION"; defect: string; workPackage: string; explanation: string };
 type CoverageClass = { id: string; field: string; class: string; expected: string; demonstratedBy: Array<{ ref: string }>; status: CoverageCell["status"] | null; workPackage: string | null; limitation: string | null };
-// A comparison that needed review, adjudicated by a person: the exact observed
-// value is equivalent to the authored value, with who decided and why.
-type Review = { observed: unknown; reviewer: string; date: string; reason: string };
+// A comparison that needed review, approved by a person: the exact expected and
+// observed values, who approved it, when and why (validated by
+// reviewApprovalProblem in tests/support/field-coverage.ts).
+type Review = { expected: unknown; observed: unknown; reviewer: string; date: string; reason: string };
 type Expectations = {
   reviews?: Record<string, Review>;
   items: Record<string, Item>;
@@ -112,6 +113,15 @@ export function describeCell(block: string, field: string, expectations: Expecta
   const deviated = statusOf(keys.map((key) => `${key}.${field}`).filter((cell) => expectations.deviations[cell]).map((cell) => [cell, expectations.deviations[cell]!]));
   if (deviated) return { expected, evidence, tests, ...deviated };
   const reviewed = keys.map((key) => `${key}.${field}`).filter((cell) => expectations.reviews?.[cell]);
+  // The writer never reads normalizer output, so it checks what it can: every
+  // part present, and the approval made for the current expected value. The
+  // generated test checks the observed value.
+  const incomplete = reviewed.filter((cell) => {
+    const review = expectations.reviews![cell]!;
+    const key = cell.slice(0, cell.lastIndexOf("."));
+    return !review.reviewer?.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(review.date ?? "") || (review.reason ?? "").trim().length < 10 || !("observed" in review) || JSON.stringify(review.expected) !== JSON.stringify(itemOf(expectations, key)!.expected[field]);
+  });
+  if (incomplete.length) return { expected, evidence, tests, status: "UV", limitation: `Review approval incomplete or not for the current expected value: ${incomplete.join(", ")}` };
   if (reviewed.length) {
     const limitation = `Equivalence confirmed by manual review: ${reviewed.map((cell) => `${cell} (${expectations.reviews![cell]!.reviewer}, ${expectations.reviews![cell]!.date}: ${expectations.reviews![cell]!.reason})`).join(" | ")}`;
     return { expected, evidence, tests, status: evidence.every((item) => item.kind === "real") ? "RT" : "SY", limitation };
@@ -152,7 +162,7 @@ export function renderTest(expectations: Expectations): string {
     "// stated value and class demonstration is stated in that specimen.",
     'import { beforeAll, describe, expect, it } from "vitest";',
     'import { readFileSync } from "node:fs";',
-    'import { allItems, authoredItem, cueFiles, cueSentences, excerptProblem, itemDifference, replayBindingProblem, expectations, normalizedItems, observedValue, productFields, specimenSegment, type ProductField } from "../support/field-coverage";',
+    'import { allItems, authoredItem, cueFiles, cueSentences, excerptProblem, itemDifference, replayBindingProblem, reviewApprovalProblem, reviewedProblem, expectations, normalizedItems, observedValue, productFields, specimenSegment, type ProductField } from "../support/field-coverage";',
     "",
     "let items: Awaited<ReturnType<typeof normalizedItems>>;",
     "beforeAll(async () => {",
@@ -160,16 +170,17 @@ export function renderTest(expectations: Expectations): string {
     "}, 300_000);",
     "",
     "const authored = (key: string, field: string) => authoredItem(key)!.expected[field];",
+    "const reviews = (expectations as unknown as { reviews?: Record<string, unknown> }).reviews;",
     "const observed = (key: string, field: string) => observedValue(items[key]!.output, field);",
     "// Null when the comparison passes, or the observed value is exactly the recorded",
-    "// deviation, or a person has recorded this exact observed value as equivalent to a",
-    "// comparison that needed review. A MISMATCH or an unreviewed REVIEW fails.",
+    "// deviation, or a comparison that needed review has a valid approval for this",
+    "// exact cell, expected and observed value (reviewedProblem). A MISMATCH, or a",
+    "// REVIEW without such an approval, fails.",
     "function problem(key: string, field: string): string | null {",
     "  const deviation = expectations.deviations[`${key}.${field}`];",
     "  if (!deviation) {",
     "    const found = itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field));",
-    "    const reviewed = (expectations as unknown as { reviews?: Record<string, { observed: unknown }> }).reviews?.[`${key}.${field}`];",
-    "    return found?.startsWith(\"REVIEW:\") && reviewed && JSON.stringify(reviewed.observed) === JSON.stringify(observed(key, field)) ? null : found;",
+    "    return reviewedProblem(`${key}.${field}`, found, reviews, authored(key, field), observed(key, field));",
     "  }",
     "  return JSON.stringify(observed(key, field)) === JSON.stringify(deviation.observed) ? null : `recorded deviation changed: was ${JSON.stringify(deviation.observed)}, now ${JSON.stringify(observed(key, field))}`;",
     "}",
@@ -220,11 +231,13 @@ export function renderTest(expectations: Expectations): string {
     "      expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field)), cell).not.toBeNull();",
     "    }",
     "  });",
-    '  it("each recorded manual review is of a comparison that still needs review", () => {',
-    "    for (const cell of Object.keys((expectations as unknown as { reviews?: Record<string, unknown> }).reviews ?? {})) {",
+    '  it("each recorded manual review is a complete, current approval of a comparison that needs review", () => {',
+    "    for (const [cell, approval] of Object.entries(reviews ?? {})) {",
     '      const key = cell.slice(0, cell.lastIndexOf("."));',
     '      const field = cell.slice(cell.lastIndexOf(".") + 1);',
+    "      if (!authoredItem(key) || !(field in authoredItem(key)!.expected)) { expect(\"no such specimen field\", cell).toBeNull(); continue; }",
     "      expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field))?.startsWith(\"REVIEW:\") ? null : \"not a comparison needing review\", cell).toBeNull();",
+    "      expect(reviewApprovalProblem(approval, authored(key, field), observed(key, field)), cell).toBeNull();",
     "    }",
     "  });",
     '  it("every authoring correction cites the rule, accepted behaviour or decision behind it", () => {',

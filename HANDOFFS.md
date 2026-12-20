@@ -4,6 +4,23 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2: three validation fixes ready for targeted Codex verification (December 20, 2026)
+
+Branch `claude/wp2-coverage-completion-2026-12-19`; revises `8a844ae` after Codex's third NOT READY FOR PHASE 1. Test tooling and documentation only; the comparators are unchanged. Record: CURRENT_PROGRESS.md, top entry.
+
+- **For Codex to confirm (targeted):**
+  1. **Live credit:** the FIXD/NLBM shared-RSS case is rejected; FIXD's own cells and NLBM's own title are credited by their own records (`tests/unit/field-coverage-live.test.ts`).
+  2. **Manual review:** an observed-only approval, a changed expected or observed value, missing or invalid parts, and another specimen's or field's approval are all rejected. A complete approval of the exact values passes, and a mismatch never passes (`tests/unit/field-coverage-review.test.ts`, the same `reviewedProblem` the generated test calls).
+  3. **Exact listing ID:** GitLab 871617900 for 8716179002 is rejected, as are longer, missing and mismatched IDs in each identifier form; the corpus binds exactly (`tests/unit/field-coverage-binding.test.ts`).
+- **Verification (this session):**
+  - focused suites 129 pass (9 files);
+  - full unit suite 3,520 pass, 8 skipped, 1 failed. The failure is `mode-b-diagnostics`, the known worktree-only failure, unrelated;
+  - typecheck and lint pass;
+  - generated test regenerated; matrix and report unchanged; structural 0, interim 0;
+  - differential against the WP2 records from `81bc330`: 506 compared, 0 changes;
+  - no file under `packages/`, `apps/` or `domains/` changed.
+- **Unchanged:** the comparators, historical evidence and trace, owner decisions, production code, language eligibility, the frozen evaluator, integration (`81bc330`) and holding (`cf32ba4`). Phase 1 is not started.
+
 ## Larger normalization WP2: simplified verification framework ready for targeted Codex verification (December 19, 2026)
 
 Branch `claude/wp2-coverage-completion-2026-12-19`; revises `f10e70b` after Codex's second NOT READY FOR PHASE 1 and Alex's directive to simplify. Test tooling and documentation only. Record: CURRENT_PROGRESS.md, top entry.

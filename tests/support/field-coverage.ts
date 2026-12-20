@@ -77,7 +77,9 @@ export const fieldPriority: Record<ProductField, "P1" | "P2" | "P3"> = {
 // __NEXT_DATA__), or the RSS item that contains a given link.
 export type Locator = { whole: true } | { keyPath: string[] } | { match: Record<string, string | number> } | { embeddedMatch: Record<string, string | number> } | { rssItem: string };
 export interface Artifact { path: string; locate: Locator }
-export interface Specimen { url: string | null; tier: "historical" | "live"; artifacts: Artifact[] }
+// listingId: the specimen's listing ID under its source's identifier contract
+// (the adapter's externalId), for items that do not author externalListingId.
+export interface Specimen { url: string | null; tier: "historical" | "live"; artifacts: Artifact[]; listingId?: string | null }
 // DEFECT: a normalization defect (DEF, owning work package); OUTLIER_PROPOSED:
 // an unusual posting the normalizer need not handle, proposed for Alex's
 // acceptance (UV until accepted); DECISION_PENDING: the expected value
@@ -232,7 +234,36 @@ export function excerptProblem(item: ExpectedItem, excerpt: Excerpt): string | n
 }
 
 // ---------------------------------------------------------------------------
-// Replay binding (Codex WP2 reviews of 7e8df70 and f10e70b): the specimen the
+// The ID part of a listing ID: after its source prefix ("linkedin:4465315142"
+// → "4465315142"; "workday/Workday:/job/…" → "/job/…").
+const idPart = (listingId: string) => listingId.slice(listingId.lastIndexOf(":") + 1);
+// Whether text states a token as a whole (not inside a longer identifier:
+// "871617900" is not stated by "8716179002").
+function statesToken(text: string, token: string): boolean {
+  const form = canonical(token);
+  for (let index = text.indexOf(form); index >= 0; index = text.indexOf(form, index + 1)) {
+    const end = index + form.length;
+    if ((index === 0 || !/[\p{L}\p{N}]/u.test(text[index - 1]!)) && (end >= text.length || !/[\p{L}\p{N}]/u.test(text[end]!))) return true;
+  }
+  return false;
+}
+// Null when a recorded listing ID names the specimen under the source's
+// identifier contract: a URL-valued ID is the specimen URL; a path-shaped ID
+// is the specimen URL's key as the product derives it (listingUrlKey,
+// packages/deduplication/src/listing-identity.ts) or the URL's path ending
+// (Workday "<tenant>/<site>:/job/…"); any other ID is stated by the cited
+// specimen as a whole token.
+function listingIdProblem(listingId: string, specimenUrl: string | null, cited: string): string | null {
+  if (/^https?:\/\//i.test(listingId)) return specimenUrl && sameUrl(listingId, specimenUrl) ? null : `listing ID ${listingId} is not the specimen URL ${specimenUrl}`;
+  const part = idPart(listingId);
+  if (part.includes("/")) {
+    const matches = specimenUrl !== null && (part === listingUrlKey(specimenUrl) || (part.startsWith("/") && new URL(specimenUrl).pathname.replace(/\/+$/, "").endsWith(part.replace(/\/+$/, ""))));
+    return matches ? null : `listing ID ${listingId} does not name the specimen URL ${specimenUrl}`;
+  }
+  return statesToken(cited, part) ? null : `listing ID ${JSON.stringify(listingId)} is not stated by the cited specimen`;
+}
+
+// Replay binding (Codex WP2 reviews of 7e8df70, f10e70b and 8a844ae): the specimen the
 // test normalizes must be the specimen its citations locate. Every replayed
 // identifier (listing ID and URL path) must be found in the cited specimen,
 // the replayed URL must be the specimen's recorded URL, and the title and
@@ -244,27 +275,23 @@ export function replayBindingProblem(item: ExpectedItem, raw: { externalId?: str
   //    never overrides a conflicting URL).
   if (raw.sourceUrl && !item.specimen.url) return `the specimen records no URL to check the replayed URL ${raw.sourceUrl} against`;
   if (raw.sourceUrl && item.specimen.url && !sameUrl(raw.sourceUrl, item.specimen.url)) return `replayed URL ${raw.sourceUrl} conflicts with the specimen URL ${item.specimen.url}`;
-  // 2. The listing ID names the same posting: a URL-valued ID is the replayed
-  //    URL; a path-shaped ID is the replayed URL's key as the product derives
-  //    it ("ashby:jobs.ashbyhq.com/ashby/<id>"; listingUrlKey,
-  //    packages/deduplication/src/listing-identity.ts) or the end of its path
-  //    (Workday "<tenant>/<site>:/job/…"); any other ID is stated by the
-  //    cited specimen.
+  // 2. The replayed listing ID is the specimen's listing ID, exactly
+  //    (authored externalListingId, or specimen.listingId): never a part or
+  //    a longer form of it. The recorded ID itself must name the specimen.
+  const recorded = (item.expected.externalListingId as string | null | undefined) ?? item.specimen.listingId ?? null;
   const id = raw.externalId ?? null;
-  const urlId = id && /^https?:\/\//i.test(id) ? id : null;
-  const keyOrId = urlId ? null : id ? id.slice(id.lastIndexOf(":") + 1) : null;
-  if (urlId && raw.sourceUrl && !sameUrl(urlId, raw.sourceUrl)) return `replayed listing ID ${id} and URL ${raw.sourceUrl} name different postings`;
-  if (keyOrId?.includes("/") && raw.sourceUrl && keyOrId !== listingUrlKey(raw.sourceUrl) && !new URL(raw.sourceUrl).pathname.replace(/\/+$/, "").endsWith(keyOrId.replace(/\/+$/, ""))) {
-    return `replayed listing ID ${id} and URL ${raw.sourceUrl} name different postings`;
-  }
-  if (keyOrId && !keyOrId.includes("/") && !cited.includes(canonical(keyOrId))) return `replayed listing ID ${JSON.stringify(id)} is not in the cited specimen`;
+  if (id !== recorded) return `replayed listing ID ${JSON.stringify(id)} is not the specimen's listing ID ${JSON.stringify(recorded)}`;
+  const listingProblem = recorded ? listingIdProblem(recorded, item.specimen.url, cited) : null;
+  if (listingProblem) return listingProblem;
   // 3. The replayed URL is stated by the cited specimen, or built from an ID
-  //    the specimen states (its last path segment, or the listing ID in it).
+  //    the specimen states (its last path segment, or the listing ID, as a
+  //    whole token).
   if (raw.sourceUrl) {
     const url = new URL(raw.sourceUrl);
     const lastSegment = url.pathname.replace(/\/+$/, "").split("/").pop() ?? "";
-    const stated = cited.includes(canonical(raw.sourceUrl)) || cited.includes(canonical(url.host + url.pathname));
-    const built = (lastSegment.length >= 4 && cited.includes(canonical(lastSegment))) || (keyOrId !== null && !keyOrId.includes("/") && raw.sourceUrl.includes(keyOrId) && cited.includes(canonical(keyOrId)));
+    const plainId = recorded && !/^https?:\/\//i.test(recorded) && !idPart(recorded).includes("/") ? idPart(recorded) : null;
+    const stated = statesToken(cited, raw.sourceUrl) || statesToken(cited, url.host + url.pathname);
+    const built = (lastSegment.length >= 4 && statesToken(cited, lastSegment)) || (plainId !== null && statesToken(canonical(url.pathname), plainId));
     if (!stated && !built) return `replayed URL ${raw.sourceUrl} is not stated by the cited specimen`;
   }
   if (raw.title && !cited.includes(canonical(raw.title))) return `replayed title ${JSON.stringify(raw.title)} is not in the cited specimen`;
@@ -572,6 +599,33 @@ export function difference(field: string, observed: unknown, authored: unknown):
 }
 
 export const equals = (field: string, observed: unknown, authored: unknown) => difference(field, observed, authored) === null;
+
+// Manual review (Codex WP2 review of 8a844ae). A comparison that needs REVIEW
+// passes only with a person's approval recorded under that exact cell
+// ("<item key>.<field>" in expectations.reviews), which must state the
+// expected and observed values it approved, the reviewer, the date
+// (YYYY-MM-DD) and the reason. A missing part, or a change to either value,
+// voids it; an approval of another specimen or field is under another key and
+// never applies.
+export interface ReviewApproval { expected: unknown; observed: unknown; reviewer: string; date: string; reason: string }
+export function reviewApprovalProblem(approval: unknown, expected: unknown, observed: unknown): string | null {
+  if (!approval || typeof approval !== "object") return "no recorded review approval for this cell";
+  const record = approval as Record<string, unknown>;
+  for (const part of ["expected", "observed", "reviewer", "date", "reason"]) if (!(part in record)) return `review approval lacks ${part}`;
+  if (typeof record.reviewer !== "string" || !record.reviewer.trim()) return "review approval names no reviewer";
+  if (typeof record.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(record.date) || Number.isNaN(Date.parse(`${record.date}T00:00:00Z`))) return "review approval has no valid date (YYYY-MM-DD)";
+  if (typeof record.reason !== "string" || record.reason.trim().length < 10) return "review approval gives no reason";
+  if (JSON.stringify(record.expected) !== JSON.stringify(expected)) return "review approval was for another expected value";
+  if (JSON.stringify(record.observed) !== JSON.stringify(observed)) return "review approval was for another observed value";
+  return null;
+}
+// The outcome of one cell's comparison in the generated test: null when it
+// passes; a REVIEW passes only with a valid approval for that exact cell.
+export function reviewedProblem(cell: string, found: string | null, reviews: Record<string, unknown> | undefined, expected: unknown, observed: unknown): string | null {
+  if (!found?.startsWith("REVIEW:")) return found;
+  const problem = reviewApprovalProblem(reviews?.[cell], expected, observed);
+  return problem ? `${found} (${problem})` : null;
+}
 
 // The comparison for an item's field: a job description is checked against
 // the posting units extracted from the item's own cited artifact.

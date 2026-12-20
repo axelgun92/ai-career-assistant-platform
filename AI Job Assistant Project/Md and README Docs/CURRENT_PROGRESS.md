@@ -1,6 +1,16 @@
 # Current Progress
 
 
+## Larger normalization WP2: three validation fixes after Codex's review of 8a844ae (December 20, 2026)
+
+Codex found `8a844ae` NOT READY FOR PHASE 1 on three validation checks; the comparators are confirmed and unchanged. Test tooling and documentation only. No production code changed.
+
+- **Live credit on a shared artifact.** The live specimen must itself assert the credited cell: an authored value for that exact field, or a demonstration of that class. Codex's case (a FIXD Automotive record crediting New Law Business Model's title through the shared RSS file) is now a structural error with no credit. Controls show the same record still credits FIXD's own salary and OTE cells, and that NLBM's own record credits NLBM's title but not FIXD's class.
+- **Manual review.** An approval is valid only under its exact cell, and must hold the expected and observed values, reviewer, date (YYYY-MM-DD) and reason. Codex's cases are rejected: an approval with only the observed value, and an approval after the expected association changed. So are a changed observed value, each missing or invalid part, and an approval of another specimen or field; a mismatch never passes. The generated test and the unit controls call the same check (`reviewedProblem`). The matrix marks a reviewed cell RT only for a complete approval of the current expected value.
+- **Posting identity.** The replayed listing ID must equal the specimen's listing ID exactly. Primary items use their authored `externalListingId`; the 12 class and historical specimens now record `specimen.listingId`. The recorded ID must name the specimen under its source's identifier contract (URL, URL key, path ending, or a whole token the specimen states). Codex's case (GitLab 871617900 for 8716179002, with the correct URL) is rejected, and so is a recorded ID found only inside a longer one. URL identity checks are unchanged, except that the "URL stated by the specimen" test now also requires a whole token.
+
+**Verification:** see HANDOFFS.md (the entry for this revision).
+
 ## Larger normalization WP2: simplified verification framework after Codex's review of f10e70b (December 19, 2026)
 
 Codex found `f10e70b` NOT READY FOR PHASE 1, and Alex directed a simpler, conservative framework instead of further equivalence heuristics. This revision changes test tooling and documentation only. No production code changed.

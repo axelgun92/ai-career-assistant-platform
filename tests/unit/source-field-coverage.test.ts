@@ -10,7 +10,7 @@
 // stated value and class demonstration is stated in that specimen.
 import { beforeAll, describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { allItems, authoredItem, cueFiles, cueSentences, excerptProblem, itemDifference, replayBindingProblem, expectations, normalizedItems, observedValue, productFields, specimenSegment, type ProductField } from "../support/field-coverage";
+import { allItems, authoredItem, cueFiles, cueSentences, excerptProblem, itemDifference, replayBindingProblem, reviewApprovalProblem, reviewedProblem, expectations, normalizedItems, observedValue, productFields, specimenSegment, type ProductField } from "../support/field-coverage";
 
 let items: Awaited<ReturnType<typeof normalizedItems>>;
 beforeAll(async () => {
@@ -18,16 +18,17 @@ beforeAll(async () => {
 }, 300_000);
 
 const authored = (key: string, field: string) => authoredItem(key)!.expected[field];
+const reviews = (expectations as unknown as { reviews?: Record<string, unknown> }).reviews;
 const observed = (key: string, field: string) => observedValue(items[key]!.output, field);
 // Null when the comparison passes, or the observed value is exactly the recorded
-// deviation, or a person has recorded this exact observed value as equivalent to a
-// comparison that needed review. A MISMATCH or an unreviewed REVIEW fails.
+// deviation, or a comparison that needed review has a valid approval for this
+// exact cell, expected and observed value (reviewedProblem). A MISMATCH, or a
+// REVIEW without such an approval, fails.
 function problem(key: string, field: string): string | null {
   const deviation = expectations.deviations[`${key}.${field}`];
   if (!deviation) {
     const found = itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field));
-    const reviewed = (expectations as unknown as { reviews?: Record<string, { observed: unknown }> }).reviews?.[`${key}.${field}`];
-    return found?.startsWith("REVIEW:") && reviewed && JSON.stringify(reviewed.observed) === JSON.stringify(observed(key, field)) ? null : found;
+    return reviewedProblem(`${key}.${field}`, found, reviews, authored(key, field), observed(key, field));
   }
   return JSON.stringify(observed(key, field)) === JSON.stringify(deviation.observed) ? null : `recorded deviation changed: was ${JSON.stringify(deviation.observed)}, now ${JSON.stringify(observed(key, field))}`;
 }
@@ -2338,11 +2339,13 @@ describe("evidence binding, recorded deviations and authored values", () => {
       expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field)), cell).not.toBeNull();
     }
   });
-  it("each recorded manual review is of a comparison that still needs review", () => {
-    for (const cell of Object.keys((expectations as unknown as { reviews?: Record<string, unknown> }).reviews ?? {})) {
+  it("each recorded manual review is a complete, current approval of a comparison that needs review", () => {
+    for (const [cell, approval] of Object.entries(reviews ?? {})) {
       const key = cell.slice(0, cell.lastIndexOf("."));
       const field = cell.slice(cell.lastIndexOf(".") + 1);
+      if (!authoredItem(key) || !(field in authoredItem(key)!.expected)) { expect("no such specimen field", cell).toBeNull(); continue; }
       expect(itemDifference(authoredItem(key)!, field, observed(key, field), authored(key, field))?.startsWith("REVIEW:") ? null : "not a comparison needing review", cell).toBeNull();
+      expect(reviewApprovalProblem(approval, authored(key, field), observed(key, field)), cell).toBeNull();
     }
   });
   it("every authoring correction cites the rule, accepted behaviour or decision behind it", () => {
