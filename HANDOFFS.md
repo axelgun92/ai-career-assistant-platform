@@ -4,6 +4,23 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
+## Larger normalization WP2: reviewed-credit fix ready for final targeted Codex verification (December 20, 2026)
+
+Branch `claude/wp2-coverage-completion-2026-12-19`; revises `7fc82ba` for Codex's one remaining blocker: the coverage writer credited a reviewed cell after its observed value changed. Test tooling and documentation only. Record: CURRENT_PROGRESS.md, top entry.
+
+- **For Codex to confirm:**
+  - The writer credits a reviewed cell only when the current replay's observed value is known, the comparison still needs review, and `reviewedProblem` (shared with the generated test) accepts the exact expected and observed values. Otherwise the cell is UV.
+  - Codex's case is rejected, and a valid approval is still credited (`tests/unit/field-coverage-review-credit.test.ts`). Run against the previous writer, three of those controls fail.
+  - `pnpm coverage:field-tests` now runs the writer under vitest (`tests/support/vitest.coverage-writer.config.ts`), so the replay resolves the workspace packages.
+- **Verification (this session):**
+  - focused suites 135 pass (10 files);
+  - full unit suite 3,526 pass, 8 skipped, 1 failed. The failure is `mode-b-diagnostics`, the known worktree-only failure, unrelated;
+  - typecheck and lint pass;
+  - regenerated test, matrix and report unchanged; structural 0, interim 0;
+  - differential against the WP2 records from `81bc330`: 506 compared, 0 changes;
+  - no file under `packages/`, `apps/` or `domains/` changed.
+- **Unchanged:** comparators, historical evidence, owner decisions, production code, language eligibility, the frozen evaluator, integration (`81bc330`) and holding (`cf32ba4`). Phase 1 is not started.
+
 ## Larger normalization WP2: three validation fixes ready for targeted Codex verification (December 20, 2026)
 
 Branch `claude/wp2-coverage-completion-2026-12-19`; revises `8a844ae` after Codex's third NOT READY FOR PHASE 1. Test tooling and documentation only; the comparators are unchanged. Record: CURRENT_PROGRESS.md, top entry.

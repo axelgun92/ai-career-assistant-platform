@@ -2,9 +2,15 @@
 // field and semantic-class cells of the coverage matrix from the
 // hand-authored expectations (tests/fixtures/coverage/field-coverage-expectations.json).
 // Test tooling only; run with `pnpm coverage:field-tests` after a reviewed
-// change to the expectations. It never reads normalizer output: the expected
-// values, the recorded deviations and the classifications all come from the
-// expectations file and the rules below.
+// change to the expectations. That script runs writeCoverage under vitest
+// (tests/support/coverage-writer.run.ts), which resolves the workspace
+// packages the replay of reviewed cells needs. It never authors from normalizer output: the
+// expected values, the recorded deviations and the classifications all come
+// from the expectations file and the rules below. The one exception verifies,
+// never authors: a cell credited by a manual review approval is credited only
+// when the current replay's observed value is the one approved (Codex WP2
+// review of 7fc82ba), checked by the same reviewedProblem the generated test
+// calls.
 //
 // A field cell (source × path × field) aggregates every specimen of that
 // source and path that authors the field: the primary item, class items and
@@ -12,8 +18,13 @@
 // when another specimen passes, so a defect is never displaced by a change of
 // specimen (Codex WP2 review, finding 3).
 import { readFileSync, writeFileSync } from "node:fs";
-import path from "node:path";
 import { contractFields, fixtureEvidenceKind, loadMatrix, matrixFile, type CoverageCell } from "./coverage-matrix";
+import { itemDifference, normalizedItems, observedValue, reviewedProblem, type ExpectedItem } from "./field-coverage";
+
+// The current replay's observed value of a cell ("<item key>.<field>");
+// undefined when it was not replayed (the cell then cannot be verified).
+export type ReplayedValue = (cell: string) => { value: unknown } | undefined;
+const notReplayed: ReplayedValue = () => undefined;
 
 export const expectationsFile = "tests/fixtures/coverage/field-coverage-expectations.json";
 export const fieldTestFile = "tests/unit/source-field-coverage.test.ts";
@@ -101,7 +112,7 @@ const noEvidence: Record<string, string> = {
   "working-nomads.EXT_A": "Unverified: a sampled /job/go/<id>/ link redirected to the employer or a category page (December 19, 2026). Whether native Working Nomads job pages exist is to be verified on a current listing (Phase 1); not NA.",
 };
 
-export function describeCell(block: string, field: string, expectations: Expectations): Pick<CoverageCell, "expected" | "evidence" | "tests" | "status" | "limitation"> {
+export function describeCell(block: string, field: string, expectations: Expectations, replayed: ReplayedValue = notReplayed): Pick<CoverageCell, "expected" | "evidence" | "tests" | "status" | "limitation"> {
   const primary = expectations.items[block];
   if (!primary) return { expected: "pending product-wide coverage (WP2)", evidence: [], tests: [], status: "UV", limitation: noEvidence[block] ?? "No real evidence item." };
   const keys = allKeys(expectations).filter((key) => blockOf(key) === block && field in itemOf(expectations, key)!.expected);
@@ -113,15 +124,18 @@ export function describeCell(block: string, field: string, expectations: Expecta
   const deviated = statusOf(keys.map((key) => `${key}.${field}`).filter((cell) => expectations.deviations[cell]).map((cell) => [cell, expectations.deviations[cell]!]));
   if (deviated) return { expected, evidence, tests, ...deviated };
   const reviewed = keys.map((key) => `${key}.${field}`).filter((cell) => expectations.reviews?.[cell]);
-  // The writer never reads normalizer output, so it checks what it can: every
-  // part present, and the approval made for the current expected value. The
-  // generated test checks the observed value.
-  const incomplete = reviewed.filter((cell) => {
-    const review = expectations.reviews![cell]!;
-    const key = cell.slice(0, cell.lastIndexOf("."));
-    return !review.reviewer?.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(review.date ?? "") || (review.reason ?? "").trim().length < 10 || !("observed" in review) || JSON.stringify(review.expected) !== JSON.stringify(itemOf(expectations, key)!.expected[field]);
+  // A reviewed cell is credited only when the current replay's observed value
+  // is known, the comparison still needs review, and the approval accepts the
+  // exact expected and observed values (reviewedProblem). Otherwise it stays
+  // uncredited.
+  const unverified = reviewed.filter((cell) => {
+    const current = replayed(cell);
+    if (!current) return true;
+    const item = itemOf(expectations, cell.slice(0, cell.lastIndexOf(".")))! as unknown as ExpectedItem;
+    const found = itemDifference(item, field, current.value, item.expected[field]);
+    return !found?.startsWith("REVIEW:") || reviewedProblem(cell, found, expectations.reviews, item.expected[field], current.value) !== null;
   });
-  if (incomplete.length) return { expected, evidence, tests, status: "UV", limitation: `Review approval incomplete or not for the current expected value: ${incomplete.join(", ")}` };
+  if (unverified.length) return { expected, evidence, tests, status: "UV", limitation: `Manual review approval not verified against the current replay (missing replay, incomplete approval, or approved for other expected or observed values): ${unverified.join(", ")}` };
   if (reviewed.length) {
     const limitation = `Equivalence confirmed by manual review: ${reviewed.map((cell) => `${cell} (${expectations.reviews![cell]!.reviewer}, ${expectations.reviews![cell]!.date}: ${expectations.reviews![cell]!.reason})`).join(" | ")}`;
     return { expected, evidence, tests, status: evidence.every((item) => item.kind === "real") ? "RT" : "SY", limitation };
@@ -254,15 +268,24 @@ export function renderTest(expectations: Expectations): string {
   return lines.join("\n");
 }
 
-function main() {
+export async function writeCoverage(): Promise<void> {
   const expectations = JSON.parse(readFileSync(expectationsFile, "utf8")) as Expectations;
+  // Only reviewed cells need the replay, the same one the generated test makes.
+  let replayed = notReplayed;
+  if (Object.keys(expectations.reviews ?? {}).length) {
+    const items = await normalizedItems();
+    replayed = (cell) => {
+      const entry = items[cell.slice(0, cell.lastIndexOf("."))];
+      return entry ? { value: observedValue(entry.output, cell.slice(cell.lastIndexOf(".") + 1)) } : undefined;
+    };
+  }
   writeFileSync(fieldTestFile, renderTest(expectations));
   const matrix = loadMatrix();
   let changed = 0;
   for (const cell of matrix.cells) {
     if (cell.scope !== "PRODUCT_WIDE" || cell.class !== "FIELD" || !productFields.includes(cell.field as (typeof productFields)[number])) continue;
     const impl = cell.source === "manual" ? "packages/normalization/src/index.ts (createManualOpportunityNormalizer)" : "packages/normalization/src/retrieved.ts (createRetrievedOpportunityNormalizer)";
-    Object.assign(cell, describeCell(`${cell.source}.${cell.path}`, cell.field, expectations), { impl, deferral: null });
+    Object.assign(cell, describeCell(`${cell.source}.${cell.path}`, cell.field, expectations, replayed), { impl, deferral: null });
     // Unverified combinations stay pending: they are never counted complete.
     cell.pending = !expectations.items[`${cell.source}.${cell.path}`];
     changed += 1;
@@ -280,5 +303,3 @@ function main() {
   writeFileSync(matrixFile, `${JSON.stringify(matrix, null, 2)}\n`);
   console.log(`wrote ${fieldTestFile}; classified ${changed} product-wide field cells and ${expectations.classes.length} semantic-class cells`);
 }
-
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();

@@ -1,6 +1,24 @@
 # Current Progress
 
 
+## Larger normalization WP2: reviewed coverage credit verified against the current replay (December 20, 2026)
+
+Codex found one remaining blocker on `7fc82ba`. The generated test voided a manual approval when the observed value changed, but the coverage writer still credited the cell. Test tooling and documentation only. No comparator or production change.
+
+- **Fix.** The writer credits a reviewed cell only when all of these hold:
+  - the current replay's observed value is known;
+  - the comparison still needs review;
+  - `reviewedProblem`, the same check the generated test calls, accepts the approval for the exact expected and observed values.
+  Otherwise the cell is UV with the reason; that includes a cell whose observed value cannot be verified.
+- **How it replays.** `pnpm coverage:field-tests` now runs the writer under vitest (`tests/support/vitest.coverage-writer.config.ts`, `coverage-writer.run.ts`). Only there do the workspace packages and web-app modules the replay needs resolve; plain `tsx` cannot load them from the repository root. The replay runs only when an approval exists.
+- **Controls** (`tests/unit/field-coverage-review-credit.test.ts`):
+  - a valid approval of the current values is credited;
+  - Codex's case (observed value changed after approval) is not credited, nor are a changed expected value, an unknown replay, an incomplete approval, or an approval of a comparison that no longer needs review;
+  - the same controls run against the previous writer fail on three of these cases, reproducing the blocker;
+  - an end-to-end writer run with a temporary approval replayed the posting and left the cell uncredited; the files were then restored.
+
+**Verification:** see HANDOFFS.md (the entry for this revision).
+
 ## Larger normalization WP2: three validation fixes after Codex's review of 8a844ae (December 20, 2026)
 
 Codex found `8a844ae` NOT READY FOR PHASE 1 on three validation checks; the comparators are confirmed and unchanged. Test tooling and documentation only. No production code changed.
