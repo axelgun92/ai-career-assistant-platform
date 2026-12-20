@@ -5227,8 +5227,8 @@
         "tests/unit/source-field-coverage.test.ts::greenhouse.API#live-toast-8473230 (class item)",
         "tests/unit/source-field-coverage.test.ts::greenhouse.API#live-pagerduty-6231165004 (class item)"
       ],
-      "status": "UV",
-      "limitation": "Expected value awaits Alex's decision: greenhouse.API#live-pagerduty-6231165004.residencyExclusions: Company-wide exclusion list under a lead-in (Phase 1 finding P1-R1) → decision for Alex (if a requirement: WP3): 'While we offer flexibility within our established locations, we cannot employ candidates residing in: Location restrictions: Australia: …; Canada: …; United States: …' followed by 'Candidates must reside in an eligible location, which vary by role.' The reader keeps exclusions stated in one sentence (diagnostic control: 'We do not hire candidates residing in Alaska, Hawaii or Iowa.' → US-AK, US-HI, US-IA) but not a lead-in with labelled per-country lists. Whether a company-wide list qualified 'which vary by role' is a residency exclusion for this Santiago role is the open question; if it is, the list form is a reader gap (WP3).",
+      "status": "RT",
+      "limitation": null,
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -15113,8 +15113,8 @@
         "tests/unit/source-field-coverage.test.ts::workday.PUBLIC#live-salesforce-JR373264 (class item)",
         "tests/unit/source-field-coverage.test.ts::workday.PUBLIC#live-salesforce-JR372522 (class item)"
       ],
-      "status": "UV",
-      "limitation": "Expected value awaits Alex's decision: workday.PUBLIC#live-salesforce-JR373330.remoteStatus: One 'Remote' location among several office locations read as the role's arrangement (Phase 1 finding P1-A3) → decision for Alex (if a defect: WP3): The location field lists eight office cities and 'Florida - Remote'; the location-field reading takes the one remote entry as the role's only arrangement (REMOTE). Diagnostic control: the primary location alone gives Unknown. The tenant's remoteType 'Remote Customer-Based' (outside the accepted Remote/Onsite vocabulary) hints that the role may be remote-eligible, so whether REMOTE, options or Unknown is right needs Alex's decision.",
+      "status": "DEF",
+      "limitation": "workday.PUBLIC#live-salesforce-JR372522.remoteStatus: Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4) → WP3: The shared reader maps neither Workday's remote type 'Office - Flexible' nor 'flexible schedule, 3 days in-office' (diagnostic controls: 'in the office 3 days per week' is read as HYBRID; '3 days a week in-office' is not), so the arrangement stays Unknown. Workday's remote-type vocabulary is to be verified across further employers.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -15865,8 +15865,8 @@
         "tests/unit/source-field-coverage.test.ts::workday.PUBLIC#live-salesforce-JR373264 (class item)",
         "tests/unit/source-field-coverage.test.ts::workday.PUBLIC#live-salesforce-JR372522 (class item)"
       ],
-      "status": "UV",
-      "limitation": "Expected value awaits Alex's decision: workday.PUBLIC#live-salesforce-JR373330.workArrangements: One 'Remote' location among several office locations read as the role's arrangement (Phase 1 finding P1-A3) → decision for Alex (if a defect: WP3): The location field lists eight office cities and 'Florida - Remote'; the location-field reading takes the one remote entry as the role's only arrangement (REMOTE). Diagnostic control: the primary location alone gives Unknown. The tenant's remoteType 'Remote Customer-Based' (outside the accepted Remote/Onsite vocabulary) hints that the role may be remote-eligible, so whether REMOTE, options or Unknown is right needs Alex's decision.",
+      "status": "DEF",
+      "limitation": "workday.PUBLIC#live-salesforce-JR372522.workArrangements: Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4) → WP3: The shared reader maps neither Workday's remote type 'Office - Flexible' nor 'flexible schedule, 3 days in-office' (diagnostic controls: 'in the office 3 days per week' is read as HYBRID; '3 days a week in-office' is not), so the arrangement stays Unknown. Workday's remote-type vocabulary is to be verified across further employers.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -16787,8 +16787,8 @@
         "tests/unit/source-field-coverage.test.ts::workday.EXT_A#live-salesforce-JR373330 (class item)",
         "tests/unit/source-field-coverage.test.ts::workday.EXT_A#live-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "workday.EXT_A#live-salesforce-JR372522.remoteStatus: Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4) → WP4: The page's JobPosting JSON-LD says jobLocationType TELECOMMUTE (with applicantLocationRequirements Mexico) for a role whose own text and Workday remote type say 'Office - Flexible' / '3 days in-office'; structured precedence then gives REMOTE. Contradictory Workday TELECOMMUTE metadata, to be investigated under WP4 (the residency read from the same metadata is part of that investigation); the shared phrasing gap is WP3 as on the PUBLIC path.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -17363,8 +17363,8 @@
         "tests/unit/source-field-coverage.test.ts::workday.EXT_A#live-salesforce-JR373330 (class item)",
         "tests/unit/source-field-coverage.test.ts::workday.EXT_A#live-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "workday.EXT_A#live-salesforce-JR372522.workArrangements: Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4) → WP4: The page's JobPosting JSON-LD says jobLocationType TELECOMMUTE (with applicantLocationRequirements Mexico) for a role whose own text and Workday remote type say 'Office - Flexible' / '3 days in-office'; structured precedence then gives REMOTE. Contradictory Workday TELECOMMUTE metadata, to be investigated under WP4 (the residency read from the same metadata is part of that investigation); the shared phrasing gap is WP3 as on the PUBLIC path.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -33470,8 +33470,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.MANUAL#live-manual-pagerduty-6231165004 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.MANUAL#live-manual-cloudflare-7988072 (class item)"
       ],
-      "status": "UV",
-      "limitation": "Expected value awaits Alex's decision: manual.MANUAL#live-manual-pagerduty-6231165004.residencyExclusions: Company-wide exclusion list under a lead-in (Phase 1 finding P1-R1) → decision for Alex (if a requirement: WP3): Manual-entry reproduction of greenhouse.API#live-pagerduty-6231165004.residencyExclusions (same text, same result).",
+      "status": "RT",
+      "limitation": null,
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -34766,8 +34766,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-airtable-8936208002 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "manual.PASTE#live-paste-airtable-8936208002.location: Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1) → WP3: The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -34802,8 +34802,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-airtable-8936208002 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "manual.PASTE#live-paste-salesforce-JR372522.postingDate: Relative posted age not dated in pasted text (Phase 1 finding P1-P2) → WP3: The manual reader dates a relative age ('Posted 2 Days Ago') only for page captures (page context with an observation time); for pasted text it is not dated, although the submission time is known. Shared extraction gap, WP3: reuse the existing relative posting-date normalization and provenance (pageContext relative-posted-age), not a new date model.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -34874,8 +34874,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-airtable-8936208002 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "manual.PASTE#live-paste-airtable-8936208002.remoteStatus: Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1) → WP3: The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules. | manual.PASTE#live-paste-salesforce-JR372522.remoteStatus: Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4) → WP3: Paste reproduction: neither the pasted Workday pair 'remote type' / 'Office - Flexible' nor 'flexible schedule, 3 days in-office' is read, so the arrangement stays Unknown (same shared mechanism as workday.PUBLIC#live-salesforce-JR372522).",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -34982,8 +34982,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-airtable-8936208002 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "manual.PASTE#live-paste-airtable-8936208002.residencyRegions: Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1) → WP3: The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -35018,8 +35018,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-airtable-8936208002 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "manual.PASTE#live-paste-airtable-8936208002.residencyRequirement: Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1) → WP3: The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules.",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false
@@ -35450,8 +35450,8 @@
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-airtable-8936208002 (class item)",
         "tests/unit/source-field-coverage.test.ts::manual.PASTE#live-paste-salesforce-JR372522 (class item)"
       ],
-      "status": "RT",
-      "limitation": null,
+      "status": "DEF",
+      "limitation": "manual.PASTE#live-paste-airtable-8936208002.workArrangements: Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1) → WP3: The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules. | manual.PASTE#live-paste-salesforce-JR372522.workArrangements: Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4) → WP3: Paste reproduction: neither the pasted Workday pair 'remote type' / 'Office - Flexible' nor 'flexible schedule, 3 days in-office' is read, so the arrangement stays Unknown (same shared mechanism as workday.PUBLIC#live-salesforce-JR372522).",
       "deferral": null,
       "scope": "PRODUCT_WIDE",
       "pending": false

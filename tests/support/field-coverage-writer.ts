@@ -239,7 +239,8 @@ export function renderTest(expectations: Expectations): string {
     "      const entry = audit[`${key}.${field}`];",
     "      expect(entry && dispositions.has(entry.disposition) && entry.reason.length > 10 ? null : \"no reviewed disposition\", `${key}.${field}`).toBeNull();",
     "    }",
-    "  });",
+    // Scans every live specimen's text for cues: over vitest's 5 s default under full-suite load.
+    "  }, 60_000);",
     '  it("each recorded deviation still differs from the authored value", () => {',
     "    for (const cell of Object.keys(expectations.deviations)) {",
     '      const key = cell.slice(0, cell.lastIndexOf("."));',

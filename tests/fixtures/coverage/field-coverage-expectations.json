@@ -3992,13 +3992,6 @@
    "workPackage": "WP3",
    "explanation": "The employer's tag '#LI - hybrid' is not read; '#LI-Hybrid' is (diagnostic control). Screening: 19 spaced tags, all on Okta's board, against 1,100+ compact tags across 30 boards: one employer's convention, so low severity; the fix is generic (whitespace and case around the tag), never employer-specific. The arrangement stays Unknown (Needs Review), not wrong."
   },
-  "greenhouse.API#live-pagerduty-6231165004.residencyExclusions": {
-   "observed": [],
-   "disposition": "DECISION_PENDING",
-   "defect": "Company-wide exclusion list under a lead-in (Phase 1 finding P1-R1)",
-   "workPackage": "decision for Alex (if a requirement: WP3)",
-   "explanation": "'While we offer flexibility within our established locations, we cannot employ candidates residing in: Location restrictions: Australia: …; Canada: …; United States: …' followed by 'Candidates must reside in an eligible location, which vary by role.' The reader keeps exclusions stated in one sentence (diagnostic control: 'We do not hire candidates residing in Alaska, Hawaii or Iowa.' → US-AK, US-HI, US-IA) but not a lead-in with labelled per-country lists. Whether a company-wide list qualified 'which vary by role' is a residency exclusion for this Santiago role is the open question; if it is, the list form is a reader gap (WP3)."
-  },
   "workday.PUBLIC#live-salesforce-JR373330.salaryText": {
    "observed": "At Salesforce, we believe in equitable compensation practices that reflect the dynamic nature of labor markets across various regions.&#xa;&#xa;The typical base salary range for this position is $123,100 - $227,000 annually. / In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually.&#xa;&#xa;The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.",
    "disposition": "DEFECT",
@@ -4032,22 +4025,6 @@
    "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
    "workPackage": "WP6",
    "explanation": "Two mechanisms. (1) P1-C2: the accepted general-plus-exception reading (Salesforce, November 28, 2026) does not recognize 'In select cities within the San Francisco and New York City metropolitan area'; diagnostic control with the passage's line breaks restored: pay Unknown. (2) P1-W1 (WP4, Workday mapping): Workday's detail HTML double-escapes the line breaks ('&amp;#xa;'), which Workday's own page renders as line breaks (Mode A capture), but the PUBLIC path decodes once and stores the literal text '&#xa;' in the description, gluing the pay paragraph into one run: the ordinary tier reading then returns a 'Range 1' tier and a salary text that starts with the preceding policy sentence."
-  },
-  "workday.PUBLIC#live-salesforce-JR373330.remoteStatus": {
-   "observed": "REMOTE",
-   "disposition": "DECISION_PENDING",
-   "defect": "One 'Remote' location among several office locations read as the role's arrangement (Phase 1 finding P1-A3)",
-   "workPackage": "decision for Alex (if a defect: WP3)",
-   "explanation": "The location field lists eight office cities and 'Florida - Remote'; the location-field reading takes the one remote entry as the role's only arrangement (REMOTE). Diagnostic control: the primary location alone gives Unknown. The tenant's remoteType 'Remote Customer-Based' (outside the accepted Remote/Onsite vocabulary) hints that the role may be remote-eligible, so whether REMOTE, options or Unknown is right needs Alex's decision."
-  },
-  "workday.PUBLIC#live-salesforce-JR373330.workArrangements": {
-   "observed": [
-    "REMOTE"
-   ],
-   "disposition": "DECISION_PENDING",
-   "defect": "One 'Remote' location among several office locations read as the role's arrangement (Phase 1 finding P1-A3)",
-   "workPackage": "decision for Alex (if a defect: WP3)",
-   "explanation": "The location field lists eight office cities and 'Florida - Remote'; the location-field reading takes the one remote entry as the role's only arrangement (REMOTE). Diagnostic control: the primary location alone gives Unknown. The tenant's remoteType 'Remote Customer-Based' (outside the accepted Remote/Onsite vocabulary) hints that the role may be remote-eligible, so whether REMOTE, options or Unknown is right needs Alex's decision."
   },
   "greenhouse.EXT_A#live-airtable-8936208002.atsPlatform": {
    "observed": "browser-extension",
@@ -4210,19 +4187,98 @@
    "workPackage": "WP6",
    "explanation": "Paste reproduction of P1-C1: as on the API path, only the 'all other work locations (including remote)' tier is read and becomes the role's range (115,000–149,400 OTE)."
   },
-  "manual.MANUAL#live-manual-pagerduty-6231165004.residencyExclusions": {
-   "observed": [],
-   "disposition": "DECISION_PENDING",
-   "defect": "Company-wide exclusion list under a lead-in (Phase 1 finding P1-R1)",
-   "workPackage": "decision for Alex (if a requirement: WP3)",
-   "explanation": "Manual-entry reproduction of greenhouse.API#live-pagerduty-6231165004.residencyExclusions (same text, same result)."
-  },
   "manual.PASTE#live-paste-salesforce-JR372522.employmentType": {
    "observed": null,
    "disposition": "DEFECT",
    "defect": "Workday's 'time type' label not read in pasted text (Phase 1 finding P1-L1)",
    "workPackage": "WP3",
    "explanation": "The shared text reader reads 'employment type' / 'Full time' (diagnostic control: FULL_TIME) but not Workday's own label 'time type', so a pasted Workday posting's stated employment type stays Unknown. The Workday PUBLIC path reads the same fact from timeType. Confirmed scope: this paste; potential scope: any pasted Workday posting."
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.remoteStatus": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4)",
+   "workPackage": "WP3",
+   "explanation": "The shared reader maps neither Workday's remote type 'Office - Flexible' nor 'flexible schedule, 3 days in-office' (diagnostic controls: 'in the office 3 days per week' is read as HYBRID; '3 days a week in-office' is not), so the arrangement stays Unknown. Workday's remote-type vocabulary is to be verified across further employers."
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.workArrangements": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4)",
+   "workPackage": "WP3",
+   "explanation": "The shared reader maps neither Workday's remote type 'Office - Flexible' nor 'flexible schedule, 3 days in-office' (diagnostic controls: 'in the office 3 days per week' is read as HYBRID; '3 days a week in-office' is not), so the arrangement stays Unknown. Workday's remote-type vocabulary is to be verified across further employers."
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.remoteStatus": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4)",
+   "workPackage": "WP3",
+   "explanation": "Paste reproduction: neither the pasted Workday pair 'remote type' / 'Office - Flexible' nor 'flexible schedule, 3 days in-office' is read, so the arrangement stays Unknown (same shared mechanism as workday.PUBLIC#live-salesforce-JR372522)."
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.workArrangements": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4)",
+   "workPackage": "WP3",
+   "explanation": "Paste reproduction: neither the pasted Workday pair 'remote type' / 'Office - Flexible' nor 'flexible schedule, 3 days in-office' is read, so the arrangement stays Unknown (same shared mechanism as workday.PUBLIC#live-salesforce-JR372522)."
+  },
+  "workday.EXT_A#live-salesforce-JR372522.remoteStatus": {
+   "observed": "REMOTE",
+   "disposition": "DEFECT",
+   "defect": "Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4)",
+   "workPackage": "WP4",
+   "explanation": "The page's JobPosting JSON-LD says jobLocationType TELECOMMUTE (with applicantLocationRequirements Mexico) for a role whose own text and Workday remote type say 'Office - Flexible' / '3 days in-office'; structured precedence then gives REMOTE. Contradictory Workday TELECOMMUTE metadata, to be investigated under WP4 (the residency read from the same metadata is part of that investigation); the shared phrasing gap is WP3 as on the PUBLIC path."
+  },
+  "workday.EXT_A#live-salesforce-JR372522.workArrangements": {
+   "observed": [
+    "REMOTE"
+   ],
+   "disposition": "DEFECT",
+   "defect": "Flexible work location with office days not read as Hybrid (Phase 1 finding P1-A4)",
+   "workPackage": "WP4",
+   "explanation": "The page's JobPosting JSON-LD says jobLocationType TELECOMMUTE (with applicantLocationRequirements Mexico) for a role whose own text and Workday remote type say 'Office - Flexible' / '3 days in-office'; structured precedence then gives REMOTE. Contradictory Workday TELECOMMUTE metadata, to be investigated under WP4 (the residency read from the same metadata is part of that investigation); the shared phrasing gap is WP3 as on the PUBLIC path."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.location": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1)",
+   "workPackage": "WP3",
+   "explanation": "The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.remoteStatus": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1)",
+   "workPackage": "WP3",
+   "explanation": "The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.workArrangements": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1)",
+   "workPackage": "WP3",
+   "explanation": "The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.residencyRequirement": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1)",
+   "workPackage": "WP3",
+   "explanation": "The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.residencyRegions": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Unlabelled job-header line not read in pasted text (Phase 1 finding P1-P1)",
+   "workPackage": "WP3",
+   "explanation": "The pasted header line 'Remote - US' (directly under the title) states the location, a remote arrangement and United States eligibility, but the paste reader reads labelled values and sentences only (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Shared pasted-header extraction defect, WP3; the Greenhouse Mode A header acquisition defect is P1-M1 (WP4). The correction is to recognize labelled and unlabelled job-header information generally, without posting-specific rules."
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.postingDate": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Relative posted age not dated in pasted text (Phase 1 finding P1-P2)",
+   "workPackage": "WP3",
+   "explanation": "The manual reader dates a relative age ('Posted 2 Days Ago') only for page captures (page context with an observation time); for pasted text it is not dated, although the submission time is known. Shared extraction gap, WP3: reuse the existing relative posting-date normalization and provenance (pageContext relative-posted-age), not a new date model."
   }
  },
  "corrections": [
@@ -4589,6 +4645,160 @@
    "firstDraft": null,
    "corrected": "FULL_TIME",
    "reason": "Core TDD v1.24 §51 employment type from a labelled statement: the pasted text carries Workday's own header pair 'time type' / 'Full time' (labels and values on separate lines are read together). The first draft treated the pasted header as page furniture; the Phase 1 cue audit caught it."
+  },
+  {
+   "cell": "greenhouse.API#live-pagerduty-6231165004.residencyExclusions",
+   "firstDraft": [
+    "CA-AB",
+    "CA-MB",
+    "CA-NL",
+    "CA-NT",
+    "CA-NU",
+    "CA-PE",
+    "CA-QC",
+    "CA-SK",
+    "CA-YT",
+    "US-AK",
+    "US-HI",
+    "US-IA",
+    "US-LA",
+    "US-MS",
+    "US-NE",
+    "US-NM",
+    "US-OK",
+    "US-RI",
+    "US-SD",
+    "US-WV",
+    "US-WY"
+   ],
+   "corrected": [],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-R1: the company-wide list ('we cannot employ candidates residing in: …') does not clearly establish role-specific residency eligibility, so location eligibility is Unknown (location Santiago and Hybrid stand). Not a defect; the original evidence is kept. Country-grouped exclusion lists that clearly apply to the advertised role are to be investigated with further authentic postings."
+  },
+  {
+   "cell": "manual.MANUAL#live-manual-pagerduty-6231165004.residencyExclusions",
+   "firstDraft": [
+    "CA-AB",
+    "CA-MB",
+    "CA-NL",
+    "CA-NT",
+    "CA-NU",
+    "CA-PE",
+    "CA-QC",
+    "CA-SK",
+    "CA-YT",
+    "US-AK",
+    "US-HI",
+    "US-IA",
+    "US-LA",
+    "US-MS",
+    "US-NE",
+    "US-NM",
+    "US-OK",
+    "US-RI",
+    "US-SD",
+    "US-WV",
+    "US-WY"
+   ],
+   "corrected": [],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-R1: the company-wide list ('we cannot employ candidates residing in: …') does not clearly establish role-specific residency eligibility, so location eligibility is Unknown (location Santiago and Hybrid stand). Not a defect; the original evidence is kept. Country-grouped exclusion lists that clearly apply to the advertised role are to be investigated with further authentic postings."
+  },
+  {
+   "cell": "workday.PUBLIC#live-salesforce-JR373330.remoteStatus",
+   "firstDraft": null,
+   "corrected": "REMOTE",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A3: the role-level Workday remote type 'Remote Customer-Based' establishes Remote; multiple office locations do not imply Hybrid or On-site. Stated geography is kept as stated and kept apart from geographic eligibility. Not a defect."
+  },
+  {
+   "cell": "workday.PUBLIC#live-salesforce-JR373330.workArrangements",
+   "firstDraft": [],
+   "corrected": [
+    "REMOTE"
+   ],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A3: the role-level Workday remote type 'Remote Customer-Based' establishes Remote; multiple office locations do not imply Hybrid or On-site. Stated geography is kept as stated and kept apart from geographic eligibility. Not a defect."
+  },
+  {
+   "cell": "workday.PUBLIC#live-salesforce-JR372522.remoteStatus",
+   "firstDraft": null,
+   "corrected": "HYBRID",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A4: 'Office - Flexible' and 'Available for a flexible schedule, 3 days in-office' establish Hybrid (flexibility of work location, distinct from flexibility of working hours)."
+  },
+  {
+   "cell": "workday.PUBLIC#live-salesforce-JR372522.workArrangements",
+   "firstDraft": [],
+   "corrected": [
+    "HYBRID"
+   ],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A4: 'Office - Flexible' and 'Available for a flexible schedule, 3 days in-office' establish Hybrid (flexibility of work location, distinct from flexibility of working hours)."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-salesforce-JR372522.remoteStatus",
+   "firstDraft": null,
+   "corrected": "HYBRID",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A4: 'Office - Flexible' and 'Available for a flexible schedule, 3 days in-office' establish Hybrid (flexibility of work location, distinct from flexibility of working hours)."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-salesforce-JR372522.workArrangements",
+   "firstDraft": [],
+   "corrected": [
+    "HYBRID"
+   ],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A4: 'Office - Flexible' and 'Available for a flexible schedule, 3 days in-office' establish Hybrid (flexibility of work location, distinct from flexibility of working hours)."
+  },
+  {
+   "cell": "workday.EXT_A#live-salesforce-JR372522.remoteStatus",
+   "firstDraft": "REMOTE",
+   "corrected": "HYBRID",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A4: 'Office - Flexible' and 'Available for a flexible schedule, 3 days in-office' establish Hybrid (flexibility of work location, distinct from flexibility of working hours)."
+  },
+  {
+   "cell": "workday.EXT_A#live-salesforce-JR372522.workArrangements",
+   "firstDraft": [
+    "REMOTE"
+   ],
+   "corrected": [
+    "HYBRID"
+   ],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-A4: 'Office - Flexible' and 'Available for a flexible schedule, 3 days in-office' establish Hybrid (flexibility of work location, distinct from flexibility of working hours)."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-airtable-8936208002.location",
+   "firstDraft": null,
+   "corrected": "Remote - US",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-P1: for the Airtable posting the header 'Remote - US' gives location 'Remote - US', Remote, and United States eligibility."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-airtable-8936208002.remoteStatus",
+   "firstDraft": null,
+   "corrected": "REMOTE",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-P1: for the Airtable posting the header 'Remote - US' gives location 'Remote - US', Remote, and United States eligibility."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-airtable-8936208002.workArrangements",
+   "firstDraft": [],
+   "corrected": [
+    "REMOTE"
+   ],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-P1: for the Airtable posting the header 'Remote - US' gives location 'Remote - US', Remote, and United States eligibility."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-airtable-8936208002.residencyRequirement",
+   "firstDraft": null,
+   "corrected": "US_REQUIRED",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-P1: for the Airtable posting the header 'Remote - US' gives location 'Remote - US', Remote, and United States eligibility."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-airtable-8936208002.residencyRegions",
+   "firstDraft": [],
+   "corrected": [
+    "US"
+   ],
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-P1: for the Airtable posting the header 'Remote - US' gives location 'Remote - US', Remote, and United States eligibility."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-salesforce-JR372522.postingDate",
+   "firstDraft": null,
+   "corrected": "2026-12-18T00:00:00.000Z",
+   "reason": "Owner decision (Alex, December 20, 2026, WP2 Phase 1 Owner Decisions): P1-P2: the existing relative posting-date normalization applies to pasted descriptions; 'Posted 2 Days Ago' submitted on December 20, 2026 gives an approximate posting date of December 18 (Posting date stays distinct from Posting history)."
   }
  ],
  "classItems": {
@@ -5836,29 +6046,7 @@
     "visaSponsorship": null,
     "workAuthorizationRequirement": null,
     "workAuthorizationRegions": [],
-    "residencyExclusions": [
-     "CA-AB",
-     "CA-MB",
-     "CA-NL",
-     "CA-NT",
-     "CA-NU",
-     "CA-PE",
-     "CA-QC",
-     "CA-SK",
-     "CA-YT",
-     "US-AK",
-     "US-HI",
-     "US-IA",
-     "US-LA",
-     "US-MS",
-     "US-NE",
-     "US-NM",
-     "US-OK",
-     "US-RI",
-     "US-SD",
-     "US-WV",
-     "US-WY"
-    ],
+    "residencyExclusions": [],
     "compensationTiers": [],
     "additionalNotes": null,
     "benefits": null,
@@ -5949,8 +6137,7 @@
      "value": "Santiago"
     },
     "remoteStatus": "this role is expected to come into our Santiago office 2 times per week",
-    "workArrangements": "this role is expected to come into our Santiago office 2 times per week",
-    "residencyExclusions": "we cannot employ candidates residing in:"
+    "workArrangements": "this role is expected to come into our Santiago office 2 times per week"
    }
   },
   "greenhouse.API#live-okta-8419201": {
@@ -6202,8 +6389,10 @@
     "residencyRegions": [],
     "closingDate": null,
     "seniority": "SENIOR",
-    "remoteStatus": null,
-    "workArrangements": [],
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
     "salaryText": [
      "The typical base salary range for this position is $123,100 - $227,000 annually.",
      "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually."
@@ -6310,7 +6499,23 @@
     "salaryText": "The typical base salary range for this position is $123,100 - $227,000 annually.",
     "currency": "The typical base salary range for this position is $123,100 - $227,000 annually.",
     "compensationBasis": "The range represents base salary only",
-    "compensationTiers": "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually."
+    "compensationTiers": "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually.",
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "remoteType"
+     ],
+     "value": "Remote Customer-Based"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "remoteType"
+     ],
+     "value": "Remote Customer-Based"
+    }
    }
   },
   "workday.PUBLIC#live-salesforce-JR373264": {
@@ -6502,8 +6707,10 @@
     "residencyRegions": [],
     "closingDate": null,
     "seniority": null,
-    "remoteStatus": null,
-    "workArrangements": [],
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
     "salaryText": null,
     "salaryMin": null,
     "salaryMax": null,
@@ -6575,6 +6782,22 @@
       "location"
      ],
      "value": "Mexico - Mexico City"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "remoteType"
+     ],
+     "value": "Office - Flexible"
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "remoteType"
+     ],
+     "value": "Office - Flexible"
     }
    }
   },
@@ -6934,9 +7157,9 @@
     "location": "Mexico - Mexico City",
     "seniority": null,
     "employmentType": "FULL_TIME",
-    "remoteStatus": "REMOTE",
+    "remoteStatus": "HYBRID",
     "workArrangements": [
-     "REMOTE"
+     "HYBRID"
     ],
     "residencyRequirement": "NON_US",
     "residencyRegions": [
@@ -6967,8 +7190,8 @@
     "companyId": "120 SFDC Mexico S. de R.L. de C.V.",
     "title": "Customer Success Manager",
     "location": "Mexico - Mexico City",
-    "remoteStatus": "TELECOMMUTE",
-    "workArrangements": "TELECOMMUTE",
+    "remoteStatus": "3 days in-office",
+    "workArrangements": "3 days in-office",
     "residencyRequirement": "applicantLocationRequirements",
     "residencyRegions": "Mexico",
     "atsRequisitionId": "JR372522",
@@ -7035,13 +7258,17 @@
     "applicationUrl": null,
     "companyId": "Airtable",
     "title": "Customer Success Manager",
-    "location": null,
+    "location": "Remote - US",
     "seniority": null,
     "employmentType": null,
-    "remoteStatus": null,
-    "workArrangements": [],
-    "residencyRequirement": null,
-    "residencyRegions": [],
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "US_REQUIRED",
+    "residencyRegions": [
+     "US"
+    ],
     "salaryText": [
      "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York, the on-target earnings range for this role is: $128,000 - $166,900 USD",
      "For all other work locations (including remote), the on-target earnings range for this role is: $115,000 - $149,400 USD"
@@ -7069,7 +7296,12 @@
     "salaryText": "the on-target earnings range for this role is",
     "currency": "$128,000 - $166,900 USD",
     "compensationBasis": "on-target earnings range",
-    "compensationTiers": "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York"
+    "compensationTiers": "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York",
+    "location": "Remote - US",
+    "remoteStatus": "Remote - US",
+    "workArrangements": "Remote - US",
+    "residencyRequirement": "Remote - US",
+    "residencyRegions": "Remote - US"
    }
   },
   "manual.PASTE#live-paste-salesforce-JR372522": {
@@ -7117,8 +7349,10 @@
     "location": "Mexico - Mexico City",
     "seniority": null,
     "employmentType": "FULL_TIME",
-    "remoteStatus": null,
-    "workArrangements": [],
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
     "residencyRequirement": null,
     "residencyRegions": [],
     "salaryText": null,
@@ -7127,7 +7361,7 @@
     "currency": null,
     "compensationBasis": null,
     "equity": null,
-    "postingDate": null,
+    "postingDate": "2026-12-18T00:00:00.000Z",
     "jobDescription": {
      "whole": true
     }
@@ -7145,7 +7379,10 @@
     "companyId": "About Salesforce",
     "atsRequisitionId": "JR372522",
     "location": "Mexico - Mexico City",
-    "employmentType": "Full time"
+    "employmentType": "Full time",
+    "remoteStatus": "3 days in-office",
+    "workArrangements": "3 days in-office",
+    "postingDate": "Posted 2 Days Ago"
    }
   },
   "manual.MANUAL#live-manual-pagerduty-6231165004": {
@@ -7177,29 +7414,7 @@
     "visaSponsorship": null,
     "workAuthorizationRequirement": null,
     "workAuthorizationRegions": [],
-    "residencyExclusions": [
-     "CA-AB",
-     "CA-MB",
-     "CA-NL",
-     "CA-NT",
-     "CA-NU",
-     "CA-PE",
-     "CA-QC",
-     "CA-SK",
-     "CA-YT",
-     "US-AK",
-     "US-HI",
-     "US-IA",
-     "US-LA",
-     "US-MS",
-     "US-NE",
-     "US-NM",
-     "US-OK",
-     "US-RI",
-     "US-SD",
-     "US-WV",
-     "US-WY"
-    ],
+    "residencyExclusions": [],
     "closingDate": null,
     "department": null,
     "compensationTiers": [],
@@ -7251,8 +7466,7 @@
     "location": "Santiago",
     "applicationUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
     "remoteStatus": "this role is expected to come into our Santiago office 2 times per week",
-    "workArrangements": "this role is expected to come into our Santiago office 2 times per week",
-    "residencyExclusions": "we cannot employ candidates residing in:"
+    "workArrangements": "this role is expected to come into our Santiago office 2 times per week"
    }
   },
   "manual.MANUAL#live-manual-cloudflare-7988072": {

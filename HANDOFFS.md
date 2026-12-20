@@ -4,9 +4,9 @@
 
 Technical and semantic acceptance is approved; the evaluator is frozen. Preserve accepted routing, evidence validation, worker fencing and budget accounting. Product integration testing is next and has not begun. See [Evaluator Status](AI%20Job%20Assistant%20Project/Md%20and%20README%20Docs/EVALUATOR_STATUS.md#22-final-evaluator-baseline-and-acceptance-december-5-2026) for the verified individual and bulk outcomes, corrections, private-benchmark carry-forward requirement, and non-blocking monitoring observations. Do not rerun the evaluator to confirm the freeze.
 
-## Larger normalization WP2 Phase 1 pilot: for Alex's review (December 20, 2026)
+## Larger normalization WP2 Phase 1 pilot: owner decisions recorded; local captures in progress (December 20, 2026)
 
-Branch `claude/wp2-coverage-completion-2026-12-19`, on Phase 0 as accepted (`ca6790b`). Evidence, expectations, cue-audit dispositions and documentation only; no production, comparator or framework change. Report: `AI Job Assistant Project/Md and README Docs/WP2_PHASE1_PILOT_REPORT.md`.
+Branch `claude/wp2-coverage-completion-2026-12-19`, on Phase 0 as accepted (`ca6790b`). Evidence, expectations, cue-audit dispositions and documentation only; no production, UI, comparator or framework change. Report: `AI Job Assistant Project/Md and README Docs/WP2_PHASE1_PILOT_REPORT.md` (decisions §5, counts §1, local capture stages §8).
 
 - **Reproduce:**
   - `pnpm coverage:field-tests && pnpm coverage:report` (0 structural, 0 interim);
@@ -15,12 +15,12 @@ Branch `claude/wp2-coverage-completion-2026-12-19`, on Phase 0 as accepted (`ca6
 - **Live corpus:**
   - `tests/fixtures/live-corpus/` holds the manifest and artifacts as served;
   - `tests/support/live-corpus.ts` replays them;
-  - each live record is in `tests/fixtures/coverage/live-evidence.json`.
-- **Waiting on:**
-  - Alex's decisions (report §5);
-  - local captures (report §8);
-  - authorization for Phase 2.
-  Do not integrate WP2.
+  - each live record is in `tests/fixtures/coverage/live-evidence.json`;
+  - owner-decision corrections are recorded in the expectations' `corrections` with their reasons.
+- **Next:**
+  - Alex's local captures (§8 stages 1–4);
+  - then add those specimens, close Phase 1 and give the SHA for Codex.
+  Do not integrate WP2 or begin Phase 2.
 
 ## Larger normalization WP2: reviewed-credit fix ready for final targeted Codex verification (December 20, 2026)
 

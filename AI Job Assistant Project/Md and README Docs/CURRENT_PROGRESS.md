@@ -1,25 +1,27 @@
 # Current Progress
 
 
-## Larger normalization WP2 Phase 1 pilot: cloud collection complete, local captures pending (December 20, 2026)
+## Larger normalization WP2 Phase 1 pilot: owner decisions recorded, local captures pending (December 20, 2026)
 
-Alex accepted Phase 0 at `ca6790b` and authorized the Phase 1 pilot. The pilot covers evidence collection, verification and defect assessment only. No production normalization change, comparator change, database access or paid call. Full report: `WP2_PHASE1_PILOT_REPORT.md`.
+Alex accepted Phase 0 at `ca6790b` and authorized the Phase 1 pilot. The pilot covers evidence collection, verification and defect assessment only. No production normalization, UI or comparator change, no application database access, no paid calls. Full report: `WP2_PHASE1_PILOT_REPORT.md`.
 
 - **Corpus:**
   - 13 currently published postings, 21 live specimens;
   - paths: Greenhouse API and Mode A, Workday PUBLIC and Mode A, paste, manual entry;
-  - 814 values authored from raw evidence; 772 match.
-- **Findings:** 42 cells recorded.
-  - 36 are defects in ten mechanisms. New: P1-C1 and P1-C2 (compensation tiers), P1-A1 and P1-A2 (arrangement), P1-M1 (Greenhouse Mode A header), P1-K1 (company place guard), P1-L1 (Workday label in pasted text), P1-W1 (Workday double-escaped line breaks). Reproduced: S3, D1 and W2-F2.
-  - 6 await Alex's decisions (P1-R1, P1-A3). Further questions: P1-A4, P1-P1, P1-P2, R8 and the closing date.
-- **Matrix:**
-  - 168 PRODUCT_WIDE cells have verified live credit;
-  - 24 RT → DEF;
-  - 4 RT → UV pending decisions;
-  - 0 structural and 0 interim errors.
-- **Pending (local):** LinkedIn Mode A/B, WWR page/feed pairs, Himalayas, Working Nomads. Ubuntu commands for a disposable database are in the report, §8.
-- **Phase 2:** not started; awaits Alex.
-
+  - 814 values authored from raw evidence.
+- **Owner decisions (December 20):**
+  - P1-R1 and P1-A3 confirmed the observed values as correct: PagerDuty eligibility Unknown; Salesforce JR373330 Remote from "Remote Customer-Based".
+  - P1-A4, P1-P1 and P1-P2 set new expected values, and the cells are recorded as defects: flexible location with office days is Hybrid; a pasted "Remote - US" header gives location, Remote and United States; a pasted relative age is dated from submission.
+  - The UI amendment (always show Location eligibility, including Unknown) is recorded in `PENDING_SPEC_AMENDMENTS.md`, not implemented.
+- **Reconciled counts:**
+  - 764 of 814 match; 50 cells differ, all confirmed defects in 13 mechanisms;
+  - the first report's "36 defects + 6 pending" was wrong: the recorded cells were 38 + 4;
+  - 26 corrections: 10 authoring and 16 owner-decision;
+  - matrix: 162 PRODUCT_WIDE cells with live credit, 34 RT → DEF, 0 structural, 0 interim.
+- **Pending:**
+  - local captures: LinkedIn Mode A/B, WWR page/feed pairs, Himalayas, Working Nomads, and Workday tenants other than Salesforce (staged Ubuntu instructions in report §8, using a separate worktree from `~/aija/mode-b-rev3-acceptance`, a disposable database and an empty OpenAI key);
+  - the Phase 1 closing SHA for Codex.
+- **Phase 2:** not started.
 
 ## Larger normalization WP2: reviewed coverage credit verified against the current replay (December 20, 2026)
 

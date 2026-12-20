@@ -2287,14 +2287,6 @@
     "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
    ]
   },
-  "workday.PUBLIC#live-salesforce-JR372522.remoteStatus": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
-   "cues": [
-    "• Available for a flexible schedule, 3 days in-office."
-   ]
-  },
   "workday.PUBLIC#live-salesforce-JR372522.salaryMax": {
    "priority": "P1",
    "disposition": "UNSTATED",
@@ -2347,14 +2339,6 @@
    "reason": "'sponsors' are the customer's executive sponsors, not visa sponsorship",
    "cues": [
     "Cultivate and maintain stakeholder relationships with the customer’s IT and business executive leadership, sponsors, and decision-makers within customer organizations that have purchased Signature."
-   ]
-  },
-  "workday.PUBLIC#live-salesforce-JR372522.workArrangements": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
-   "cues": [
-    "• Available for a flexible schedule, 3 days in-office."
    ]
   },
   "greenhouse.EXT_A#live-airtable-8936208002.bonus": {
@@ -2711,15 +2695,6 @@
     "VEVRAA-Federal Contractor"
    ]
   },
-  "manual.PASTE#live-paste-airtable-8936208002.remoteStatus": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-P1): the pasted header line 'Remote - US' is an unlabelled page line; the manual text reader reads labelled values and sentences, and page lines only as page context on captures (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Whether pasted header lines should be read is for Alex",
-   "cues": [
-    "Remote - US",
-    "For all other work locations (including remote), the on-target earnings range for this role is:"
-   ]
-  },
   "manual.PASTE#live-paste-airtable-8936208002.seniority": {
    "priority": "P1",
    "disposition": "UNSTATED",
@@ -2734,15 +2709,6 @@
    "reason": "same posting text as greenhouse.API#live-airtable-8936208002.seniorityLabel: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
    "cues": [
     "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
-   ]
-  },
-  "manual.PASTE#live-paste-airtable-8936208002.workArrangements": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-P1): the pasted header line 'Remote - US' is an unlabelled page line; the manual text reader reads labelled values and sentences, and page lines only as page context on captures (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Whether pasted header lines should be read is for Alex",
-   "cues": [
-    "Remote - US",
-    "For all other work locations (including remote), the on-target earnings range for this role is:"
    ]
   },
   "manual.PASTE#live-paste-salesforce-JR372522.compensationTiers": {
@@ -2763,24 +2729,6 @@
     "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
     "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
     "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
-   ]
-  },
-  "manual.PASTE#live-paste-salesforce-JR372522.postingDate": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-P2): 'posted on' / 'Posted 2 Days Ago' is a relative age; pasted text carries no observation date of its own (the text may have been copied before it was submitted), and the manual reader dates relative ages only for page captures",
-   "cues": [
-    "posted on",
-    "Posted 2 Days Ago"
-   ]
-  },
-  "manual.PASTE#live-paste-salesforce-JR372522.remoteStatus": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
-   "cues": [
-    "remote type",
-    "• Available for a flexible schedule, 3 days in-office."
    ]
   },
   "manual.PASTE#live-paste-salesforce-JR372522.salaryMax": {
@@ -2835,15 +2783,6 @@
    "reason": "'sponsors' are the customer's executive sponsors, not visa sponsorship",
    "cues": [
     "Cultivate and maintain stakeholder relationships with the customer’s IT and business executive leadership, sponsors, and decision-makers within customer organizations that have purchased Signature."
-   ]
-  },
-  "manual.PASTE#live-paste-salesforce-JR372522.workArrangements": {
-   "priority": "P1",
-   "disposition": "AMBIGUOUS_OR_CONFLICTING",
-   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
-   "cues": [
-    "remote type",
-    "• Available for a flexible schedule, 3 days in-office."
    ]
   },
   "manual.MANUAL#live-manual-pagerduty-6231165004.compensationTiers": {

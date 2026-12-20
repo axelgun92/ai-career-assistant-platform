@@ -238,4 +238,15 @@ This file holds every amendment the unified implementation needs. It covers Work
 - **Core PRD, Current Product Status:** the source list without Adzuna.
 - **Decision:** Adzuna removal approved (larger plan section G; V7 recorded 0 Adzuna rows in the acceptance database).
 
+### WP2 Phase 1 owner decisions (December 20, 2026; recorded for later work packages, not implemented in WP2)
+
+- **UI amendment (Customer Success PRD and TDD, Normalized Opportunity section):** always display Location eligibility, showing Unknown when eligibility has not been established. Record only; implement after WP2.
+- **Residency (P1-R1):** a company-wide exclusion list ("we cannot employ candidates residing in: …") that does not clearly apply to the advertised role leaves location eligibility Unknown. Country-grouped exclusion lists that clearly apply to the role are to be investigated with authentic postings.
+- **Work arrangement (P1-A3, P1-A4):**
+  - a role-level remote designation (Workday "Remote Customer-Based") establishes Remote; multiple office locations never imply Hybrid or On-site; stated geography stays distinct from geographic eligibility;
+  - flexibility of work location with office days ("Office - Flexible", "flexible schedule, 3 days in-office") establishes Hybrid, distinct from flexibility of working hours (shared defect, WP3; contradictory Workday TELECOMMUTE metadata, WP4);
+  - Workday's remote-type vocabulary is to be verified across employers.
+- **Job headers (P1-P1):** labelled and unlabelled job-header information (for example "Remote - US" under the title) is recognized across applicable sources and paths, without posting-specific rules (pasted text, WP3; Greenhouse Mode A header acquisition, WP4).
+- **Relative posting dates (P1-P2):** pasted descriptions reuse the existing relative posting-date normalization and provenance ("Posted 2 Days Ago" submitted December 20 gives an approximate December 18). Posting date stays distinct from Posting history; date handling, repost tracking, change detection and listing lifecycle are unchanged (WP3).
+
 To be added as each work package completes: the D1 compensation contract; D2 alternatives; D3 authorization, citizenship, sponsorship and relocation; D4 country names and aliases; D6 employment geography with the five-field eligibility profile and salary-threshold selection; D7 search-filter context; D9 board identity; D10 permanent coverage; D11 relative jurisdiction; WTTJ tags; S1–S7 corrections (Adzuna removal: above). Each entry records its requirements, technical contracts, implementation changes, verification results, limitations and approved decisions.

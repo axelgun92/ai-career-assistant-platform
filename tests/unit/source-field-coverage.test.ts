@@ -4003,7 +4003,7 @@ describe("evidence binding, recorded deviations and authored values", () => {
       const entry = audit[`${key}.${field}`];
       expect(entry && dispositions.has(entry.disposition) && entry.reason.length > 10 ? null : "no reviewed disposition", `${key}.${field}`).toBeNull();
     }
-  });
+  }, 60_000);
   it("each recorded deviation still differs from the authored value", () => {
     for (const cell of Object.keys(expectations.deviations)) {
       const key = cell.slice(0, cell.lastIndexOf("."));
