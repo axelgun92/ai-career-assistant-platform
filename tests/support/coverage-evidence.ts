@@ -6,12 +6,11 @@
 // reaches the network.
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { JSDOM } from "jsdom";
-import { manualOpportunitySubmissionSchema, manualRawOpportunity, rawOpportunitySchema, type RawOpportunity } from "@ai-career/core";
-import { buildCaptureEnvelope } from "../../apps/extension/src/envelope";
+import { rawOpportunitySchema, type RawOpportunity } from "@ai-career/core";
 import { capturedListing, parseCapture } from "../../apps/web/src/server/extension-capture";
-import { readJobPage } from "../../apps/web/src/server/page-capture-acquisition";
+import { manualRaw, pageCapture } from "./capture-replay";
 import { collectFixture, type FixtureAdapterKey } from "./adapter-fixture-harness";
+import { liveCorpusEvidence } from "./live-corpus";
 
 export interface EvidenceItem {
   source: string;
@@ -53,20 +52,6 @@ function storedCapture(record: StoredCapture): RawOpportunity {
   }) as RawOpportunity;
 }
 
-// A real page read by the production reader and capture mapping.
-function pageCapture(html: string, url: string, method: "single" | "batch", capturedAt = new Date("2026-12-08T10:00:00Z")): RawOpportunity {
-  const window = new JSDOM(html, { url, runScripts: "outside-only" }).window;
-  try {
-    const extraction = readJobPage(window.document);
-    if (!extraction) throw new Error(`no posting on ${url}`);
-    const built = buildCaptureEnvelope({ ...extraction, pageUrl: url }, "page", { extensionVersion: "0.4.0", capturedAt });
-    if (!built.ok) throw new Error(`${url}: ${built.problems.join("; ")}`);
-    return capturedListing(parseCapture(built.envelope), { pairingId: "coverage", domain: "customer-success", receivedAt: capturedAt, method }).raw;
-  } finally {
-    window.close();
-  }
-}
-
 type ModeBListing = { sourceUrl: string; externalId: string; title: string; company: string; location: string; employmentType: string; postingDate: string; capturedAt: string; seniority: string[] | null; description: string };
 // A Mode B read as the job-page reader's fields (the E4 replay).
 function modeBCapture(listing: ModeBListing): RawOpportunity {
@@ -81,12 +66,6 @@ function modeBCapture(listing: ModeBListing): RawOpportunity {
     },
   };
   return capturedListing(parseCapture(envelope), { pairingId: "coverage", domain: "customer-success", receivedAt: capturedAt, method: "batch" }).raw;
-}
-
-// The product's own manual submission: typed fields plus the description
-// (manual entry), or the whole pasted posting with nothing typed (paste).
-function manualRaw(submission: Record<string, unknown>): RawOpportunity {
-  return manualRawOpportunity(manualOpportunitySubmissionSchema.parse({ domain: "customer-success", ...submission }), new Date("2026-12-08T00:00:00Z"));
 }
 
 const adapterPaths: Array<[FixtureAdapterKey, EvidenceItem["path"]]> = [
@@ -157,5 +136,7 @@ export async function coverageEvidence(): Promise<EvidenceItem[]> {
     const file = `tests/fixtures/real-evidence/pastes/${name}.txt`;
     items.push({ source: "manual", path: "PASTE", label: `paste-${name}`, evidencePath: file, normalizer: "manual", raw: manualRaw({ rawText: readFileSync(file, "utf8") }) });
   }
+  // WP2 Phase 1: the live corpus (tests/support/live-corpus.ts).
+  items.push(...(await liveCorpusEvidence()));
   return items;
 }

@@ -3910,6 +3910,319 @@
    "defect": "S8 (D1)",
    "workPackage": "WP6",
    "explanation": "U.S. and Canadian base salary ranges: the basis is not recorded."
+  },
+  "greenhouse.API#live-airtable-8936208002.compensationTiers": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "The San Francisco/Seattle/Los Angeles/New York lead-in (133 characters) exceeds the heading limit in the shared pay-statement reader (packages/normalization/src/job-text-facts.ts collectPayStatements, heading lines of at most 100 characters), so only the 'all other work locations (including remote)' tier is read, and it becomes the role's salary (115,000–149,400 OTE). Diagnostic control: with the lead-in shortened below 100 characters, both tiers are read with their stated labels and the bounds stay Unknown. Shared mechanism: every path through the shared job-text reader."
+  },
+  "greenhouse.API#live-airtable-8936208002.salaryText": {
+   "observed": "For all other work locations (including remote), the on-target earnings range for this role is: $115,000—$149,400 USD",
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "The San Francisco/Seattle/Los Angeles/New York lead-in (133 characters) exceeds the heading limit in the shared pay-statement reader (packages/normalization/src/job-text-facts.ts collectPayStatements, heading lines of at most 100 characters), so only the 'all other work locations (including remote)' tier is read, and it becomes the role's salary (115,000–149,400 OTE). Diagnostic control: with the lead-in shortened below 100 characters, both tiers are read with their stated labels and the bounds stay Unknown. Shared mechanism: every path through the shared job-text reader."
+  },
+  "greenhouse.API#live-airtable-8936208002.salaryMin": {
+   "observed": 115000,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "The San Francisco/Seattle/Los Angeles/New York lead-in (133 characters) exceeds the heading limit in the shared pay-statement reader (packages/normalization/src/job-text-facts.ts collectPayStatements, heading lines of at most 100 characters), so only the 'all other work locations (including remote)' tier is read, and it becomes the role's salary (115,000–149,400 OTE). Diagnostic control: with the lead-in shortened below 100 characters, both tiers are read with their stated labels and the bounds stay Unknown. Shared mechanism: every path through the shared job-text reader."
+  },
+  "greenhouse.API#live-airtable-8936208002.salaryMax": {
+   "observed": 149400,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "The San Francisco/Seattle/Los Angeles/New York lead-in (133 characters) exceeds the heading limit in the shared pay-statement reader (packages/normalization/src/job-text-facts.ts collectPayStatements, heading lines of at most 100 characters), so only the 'all other work locations (including remote)' tier is read, and it becomes the role's salary (115,000–149,400 OTE). Diagnostic control: with the lead-in shortened below 100 characters, both tiers are read with their stated labels and the bounds stay Unknown. Shared mechanism: every path through the shared job-text reader."
+  },
+  "greenhouse.API#live-mongodb-7944089.residencyRequirement": {
+   "observed": "NON_US",
+   "disposition": "DEFECT",
+   "defect": "S3 (scope-limited 'only' read as residency)",
+   "workPackage": "WP3",
+   "explanation": "'Please note, the base salary range listed below and the benefits in this paragraph are only applicable to candidates based in Canada.' scopes pay and benefits, but is read as an explicit residency statement (rawText:explicit-residency-statement → NON_US, CA). Diagnostic control: without that sentence, residency is Unknown. Live reproduction of the existing S3 class."
+  },
+  "greenhouse.API#live-mongodb-7944089.residencyRegions": {
+   "observed": [
+    "CA"
+   ],
+   "disposition": "DEFECT",
+   "defect": "S3 (scope-limited 'only' read as residency)",
+   "workPackage": "WP3",
+   "explanation": "'Please note, the base salary range listed below and the benefits in this paragraph are only applicable to candidates based in Canada.' scopes pay and benefits, but is read as an explicit residency statement (rawText:explicit-residency-statement → NON_US, CA). Diagnostic control: without that sentence, residency is Unknown. Live reproduction of the existing S3 class."
+  },
+  "greenhouse.API#live-toast-8473230.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "S8 (D1)",
+   "workPackage": "WP6",
+   "explanation": "The basis is stated a sentence before the heading statement ('The base salary range for this role is listed below.' … 'Pay Range: $100,000 — $160,000 USD'); the normalizer leaves the basis Unknown. Live reproduction of D1 (as GitLab)."
+  },
+  "greenhouse.API#live-figma-6281313004.remoteStatus": {
+   "observed": "ONSITE",
+   "disposition": "DEFECT",
+   "defect": "In-person part-week attendance read as on-site (Phase 1 finding P1-A1)",
+   "workPackage": "WP3",
+   "explanation": "'This is a full time role based in our San Francisco hub, with in-person work 2–3 days per week, …' is read as an on-site role statement (the 'in-person' cue) because 'in-person work N days per week' and a day range are not recognized as an office cadence (§51: office attendance stated as a weekly count, one to four days, is hybrid). Diagnostic controls: '2 days' still gives ONSITE; '2 in-office days per week' gives HYBRID. Material: a hybrid role is stored as on-site, which pre-evaluator triage treats as on-site only."
+  },
+  "greenhouse.API#live-figma-6281313004.workArrangements": {
+   "observed": [
+    "ONSITE"
+   ],
+   "disposition": "DEFECT",
+   "defect": "In-person part-week attendance read as on-site (Phase 1 finding P1-A1)",
+   "workPackage": "WP3",
+   "explanation": "'This is a full time role based in our San Francisco hub, with in-person work 2–3 days per week, …' is read as an on-site role statement (the 'in-person' cue) because 'in-person work N days per week' and a day range are not recognized as an office cadence (§51: office attendance stated as a weekly count, one to four days, is hybrid). Diagnostic controls: '2 days' still gives ONSITE; '2 in-office days per week' gives HYBRID. Material: a hybrid role is stored as on-site, which pre-evaluator triage treats as on-site only."
+  },
+  "greenhouse.API#live-okta-8419201.remoteStatus": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "#LI tag written with spaces or in lower case not recognized (Phase 1 finding P1-A2)",
+   "workPackage": "WP3",
+   "explanation": "The employer's tag '#LI - hybrid' is not read; '#LI-Hybrid' is (diagnostic control). Screening: 19 spaced tags, all on Okta's board, against 1,100+ compact tags across 30 boards: one employer's convention, so low severity; the fix is generic (whitespace and case around the tag), never employer-specific. The arrangement stays Unknown (Needs Review), not wrong."
+  },
+  "greenhouse.API#live-okta-8419201.workArrangements": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "#LI tag written with spaces or in lower case not recognized (Phase 1 finding P1-A2)",
+   "workPackage": "WP3",
+   "explanation": "The employer's tag '#LI - hybrid' is not read; '#LI-Hybrid' is (diagnostic control). Screening: 19 spaced tags, all on Okta's board, against 1,100+ compact tags across 30 boards: one employer's convention, so low severity; the fix is generic (whitespace and case around the tag), never employer-specific. The arrangement stays Unknown (Needs Review), not wrong."
+  },
+  "greenhouse.API#live-pagerduty-6231165004.residencyExclusions": {
+   "observed": [],
+   "disposition": "DECISION_PENDING",
+   "defect": "Company-wide exclusion list under a lead-in (Phase 1 finding P1-R1)",
+   "workPackage": "decision for Alex (if a requirement: WP3)",
+   "explanation": "'While we offer flexibility within our established locations, we cannot employ candidates residing in: Location restrictions: Australia: …; Canada: …; United States: …' followed by 'Candidates must reside in an eligible location, which vary by role.' The reader keeps exclusions stated in one sentence (diagnostic control: 'We do not hire candidates residing in Alaska, Hawaii or Iowa.' → US-AK, US-HI, US-IA) but not a lead-in with labelled per-country lists. Whether a company-wide list qualified 'which vary by role' is a residency exclusion for this Santiago role is the open question; if it is, the list form is a reader gap (WP3)."
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.salaryText": {
+   "observed": "At Salesforce, we believe in equitable compensation practices that reflect the dynamic nature of labor markets across various regions.&#xa;&#xa;The typical base salary range for this position is $123,100 - $227,000 annually. / In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually.&#xa;&#xa;The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.",
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Two mechanisms. (1) P1-C2: the accepted general-plus-exception reading (Salesforce, November 28, 2026) does not recognize 'In select cities within the San Francisco and New York City metropolitan area'; diagnostic control with the passage's line breaks restored: pay Unknown. (2) P1-W1 (WP4, Workday mapping): Workday's detail HTML double-escapes the line breaks ('&amp;#xa;'), which Workday's own page renders as line breaks (Mode A capture), but the PUBLIC path decodes once and stores the literal text '&#xa;' in the description, gluing the pay paragraph into one run: the ordinary tier reading then returns a 'Range 1' tier and a salary text that starts with the preceding policy sentence."
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Two mechanisms. (1) P1-C2: the accepted general-plus-exception reading (Salesforce, November 28, 2026) does not recognize 'In select cities within the San Francisco and New York City metropolitan area'; diagnostic control with the passage's line breaks restored: pay Unknown. (2) P1-W1 (WP4, Workday mapping): Workday's detail HTML double-escapes the line breaks ('&amp;#xa;'), which Workday's own page renders as line breaks (Mode A capture), but the PUBLIC path decodes once and stores the literal text '&#xa;' in the description, gluing the pay paragraph into one run: the ordinary tier reading then returns a 'Range 1' tier and a salary text that starts with the preceding policy sentence."
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.compensationTiers": {
+   "observed": [
+    {
+     "label": "Range 1",
+     "minimum": 123100,
+     "maximum": 227000,
+     "currency": "USD"
+    },
+    {
+     "label": "In select cities within San Francisco and New York City metropolitan area",
+     "minimum": 147400,
+     "maximum": 247900,
+     "currency": "USD"
+    }
+   ],
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Two mechanisms. (1) P1-C2: the accepted general-plus-exception reading (Salesforce, November 28, 2026) does not recognize 'In select cities within the San Francisco and New York City metropolitan area'; diagnostic control with the passage's line breaks restored: pay Unknown. (2) P1-W1 (WP4, Workday mapping): Workday's detail HTML double-escapes the line breaks ('&amp;#xa;'), which Workday's own page renders as line breaks (Mode A capture), but the PUBLIC path decodes once and stores the literal text '&#xa;' in the description, gluing the pay paragraph into one run: the ordinary tier reading then returns a 'Range 1' tier and a salary text that starts with the preceding policy sentence."
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.remoteStatus": {
+   "observed": "REMOTE",
+   "disposition": "DECISION_PENDING",
+   "defect": "One 'Remote' location among several office locations read as the role's arrangement (Phase 1 finding P1-A3)",
+   "workPackage": "decision for Alex (if a defect: WP3)",
+   "explanation": "The location field lists eight office cities and 'Florida - Remote'; the location-field reading takes the one remote entry as the role's only arrangement (REMOTE). Diagnostic control: the primary location alone gives Unknown. The tenant's remoteType 'Remote Customer-Based' (outside the accepted Remote/Onsite vocabulary) hints that the role may be remote-eligible, so whether REMOTE, options or Unknown is right needs Alex's decision."
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.workArrangements": {
+   "observed": [
+    "REMOTE"
+   ],
+   "disposition": "DECISION_PENDING",
+   "defect": "One 'Remote' location among several office locations read as the role's arrangement (Phase 1 finding P1-A3)",
+   "workPackage": "decision for Alex (if a defect: WP3)",
+   "explanation": "The location field lists eight office cities and 'Florida - Remote'; the location-field reading takes the one remote entry as the role's only arrangement (REMOTE). Diagnostic control: the primary location alone gives Unknown. The tenant's remoteType 'Remote Customer-Based' (outside the accepted Remote/Onsite vocabulary) hints that the role may be remote-eligible, so whether REMOTE, options or Unknown is right needs Alex's decision."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.atsPlatform": {
+   "observed": "browser-extension",
+   "disposition": "DEFECT",
+   "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
+   "explanation": "Live reproduction through the production capture mapping: a page captured on the employer's own ATS (Greenhouse job board, Workday career site) is stored with atsPlatform 'browser-extension' instead of the employer ATS the capture site names."
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.atsPlatform": {
+   "observed": "browser-extension",
+   "disposition": "DEFECT",
+   "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
+   "explanation": "Live reproduction through the production capture mapping: a page captured on the employer's own ATS (Greenhouse job board, Workday career site) is stored with atsPlatform 'browser-extension' instead of the employer ATS the capture site names."
+  },
+  "workday.EXT_A#live-salesforce-JR373330.atsPlatform": {
+   "observed": "browser-extension",
+   "disposition": "DEFECT",
+   "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
+   "explanation": "Live reproduction through the production capture mapping: a page captured on the employer's own ATS (Greenhouse job board, Workday career site) is stored with atsPlatform 'browser-extension' instead of the employer ATS the capture site names."
+  },
+  "workday.EXT_A#live-salesforce-JR372522.atsPlatform": {
+   "observed": "browser-extension",
+   "disposition": "DEFECT",
+   "defect": "W2-F2 (new WP2 finding: atsPlatform on employer-ATS page captures)",
+   "workPackage": "WP4 (provisionally accepted by Alex, December 19, 2026; no production fix authorized)",
+   "explanation": "Live reproduction through the production capture mapping: a page captured on the employer's own ATS (Greenhouse job board, Workday career site) is stored with atsPlatform 'browser-extension' instead of the employer ATS the capture site names."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.location": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Greenhouse job-board page header not read on Mode A (Phase 1 finding P1-M1)",
+   "workPackage": "WP4 (page reader site rule; proposed)",
+   "explanation": "The Mode A reader falls back to the page's main content on Greenhouse's current job-board layout ('Read from the page's main content; company and location were not detected'), so the header's location line 'Remote - US' (class job__location) is not read; the arrangement and residency it states stay Unknown. The API path reads the same posting's location field. Acquisition-path problem: the page states the fact in a dedicated header element."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.remoteStatus": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Greenhouse job-board page header not read on Mode A (Phase 1 finding P1-M1)",
+   "workPackage": "WP4 (page reader site rule; proposed)",
+   "explanation": "The Mode A reader falls back to the page's main content on Greenhouse's current job-board layout ('Read from the page's main content; company and location were not detected'), so the header's location line 'Remote - US' (class job__location) is not read; the arrangement and residency it states stay Unknown. The API path reads the same posting's location field. Acquisition-path problem: the page states the fact in a dedicated header element."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.workArrangements": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Greenhouse job-board page header not read on Mode A (Phase 1 finding P1-M1)",
+   "workPackage": "WP4 (page reader site rule; proposed)",
+   "explanation": "The Mode A reader falls back to the page's main content on Greenhouse's current job-board layout ('Read from the page's main content; company and location were not detected'), so the header's location line 'Remote - US' (class job__location) is not read; the arrangement and residency it states stay Unknown. The API path reads the same posting's location field. Acquisition-path problem: the page states the fact in a dedicated header element."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.residencyRequirement": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Greenhouse job-board page header not read on Mode A (Phase 1 finding P1-M1)",
+   "workPackage": "WP4 (page reader site rule; proposed)",
+   "explanation": "The Mode A reader falls back to the page's main content on Greenhouse's current job-board layout ('Read from the page's main content; company and location were not detected'), so the header's location line 'Remote - US' (class job__location) is not read; the arrangement and residency it states stay Unknown. The API path reads the same posting's location field. Acquisition-path problem: the page states the fact in a dedicated header element."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.residencyRegions": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Greenhouse job-board page header not read on Mode A (Phase 1 finding P1-M1)",
+   "workPackage": "WP4 (page reader site rule; proposed)",
+   "explanation": "The Mode A reader falls back to the page's main content on Greenhouse's current job-board layout ('Read from the page's main content; company and location were not detected'), so the header's location line 'Remote - US' (class job__location) is not read; the arrangement and residency it states stay Unknown. The API path reads the same posting's location field. Acquisition-path problem: the page states the fact in a dedicated header element."
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.location": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Greenhouse job-board page header not read on Mode A (Phase 1 finding P1-M1)",
+   "workPackage": "WP4 (page reader site rule; proposed)",
+   "explanation": "As greenhouse.EXT_A#live-airtable-8936208002.location: the header's location line 'Hybrid' is not read on the Greenhouse job-board layout (the arrangement is still read from the bare 'Hybrid' page line)."
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.companyId": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Employer's own '<Company> Offices' makes the page-title company look like a place (Phase 1 finding P1-K1)",
+   "workPackage": "WP3",
+   "explanation": "The page title 'Job Application for Customer Experience Manager at Cloudflare' gives 'Cloudflare', but the shared reader's place guard (packages/normalization/src/job-text-facts.ts namesSomethingElse: a name followed by 'office(s)', 'HQ' … in the text names a place) rejects it because the posting says 'one of the Cloudflare Offices or Cloudflare Hubs'. Diagnostic control: with that phrase reworded, the company is read. Airtable's page (no such phrase) is read. The company stays Unknown, not wrong."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.compensationTiers": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C1 on the same posting as greenhouse.API#live-airtable-8936208002: here pay is Unknown (the page also carries the remaining statement in its page context). Diagnostic control: with the long lead-in shortened, both tiers are read with their stated labels."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.salaryText": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C1 on the same posting as greenhouse.API#live-airtable-8936208002: here pay is Unknown (the page also carries the remaining statement in its page context). Diagnostic control: with the long lead-in shortened, both tiers are read with their stated labels."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.currency": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C1 on the same posting as greenhouse.API#live-airtable-8936208002: here pay is Unknown (the page also carries the remaining statement in its page context). Diagnostic control: with the long lead-in shortened, both tiers are read with their stated labels."
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C1 on the same posting as greenhouse.API#live-airtable-8936208002: here pay is Unknown (the page also carries the remaining statement in its page context). Diagnostic control: with the long lead-in shortened, both tiers are read with their stated labels."
+  },
+  "workday.EXT_A#live-salesforce-JR373330.compensationTiers": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C2 on the same posting as workday.PUBLIC#live-salesforce-JR373330: the page renders the pay passage with real line breaks, and 'In select cities within the San Francisco and New York City metropolitan area' is not recognized by the accepted general-plus-exception reading, so pay is Unknown (as the PUBLIC control with decoded line breaks)."
+  },
+  "workday.EXT_A#live-salesforce-JR373330.salaryText": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C2 on the same posting as workday.PUBLIC#live-salesforce-JR373330: the page renders the pay passage with real line breaks, and 'In select cities within the San Francisco and New York City metropolitan area' is not recognized by the accepted general-plus-exception reading, so pay is Unknown (as the PUBLIC control with decoded line breaks)."
+  },
+  "workday.EXT_A#live-salesforce-JR373330.currency": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C2 on the same posting as workday.PUBLIC#live-salesforce-JR373330: the page renders the pay passage with real line breaks, and 'In select cities within the San Francisco and New York City metropolitan area' is not recognized by the accepted general-plus-exception reading, so pay is Unknown (as the PUBLIC control with decoded line breaks)."
+  },
+  "workday.EXT_A#live-salesforce-JR373330.compensationBasis": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "General-plus-exception pay passage in another phrasing not read (Phase 1 finding P1-C2)",
+   "workPackage": "WP6",
+   "explanation": "Mode A reproduction of P1-C2 on the same posting as workday.PUBLIC#live-salesforce-JR373330: the page renders the pay passage with real line breaks, and 'In select cities within the San Francisco and New York City metropolitan area' is not recognized by the accepted general-plus-exception reading, so pay is Unknown (as the PUBLIC control with decoded line breaks)."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.compensationTiers": {
+   "observed": [],
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Paste reproduction of P1-C1: as on the API path, only the 'all other work locations (including remote)' tier is read and becomes the role's range (115,000–149,400 OTE)."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.salaryText": {
+   "observed": "For all other work locations (including remote), the on-target earnings range for this role is: $115,000 - $149,400 USD",
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Paste reproduction of P1-C1: as on the API path, only the 'all other work locations (including remote)' tier is read and becomes the role's range (115,000–149,400 OTE)."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.salaryMin": {
+   "observed": 115000,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Paste reproduction of P1-C1: as on the API path, only the 'all other work locations (including remote)' tier is read and becomes the role's range (115,000–149,400 OTE)."
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.salaryMax": {
+   "observed": 149400,
+   "disposition": "DEFECT",
+   "defect": "Long tier lead-in not read: a heading longer than 100 characters that introduces a tier's amount line is not read as a heading, so that tier is lost and the remaining tier becomes the role's single range (Phase 1 finding P1-C1)",
+   "workPackage": "WP6",
+   "explanation": "Paste reproduction of P1-C1: as on the API path, only the 'all other work locations (including remote)' tier is read and becomes the role's range (115,000–149,400 OTE)."
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.residencyExclusions": {
+   "observed": [],
+   "disposition": "DECISION_PENDING",
+   "defect": "Company-wide exclusion list under a lead-in (Phase 1 finding P1-R1)",
+   "workPackage": "decision for Alex (if a requirement: WP3)",
+   "explanation": "Manual-entry reproduction of greenhouse.API#live-pagerduty-6231165004.residencyExclusions (same text, same result)."
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.employmentType": {
+   "observed": null,
+   "disposition": "DEFECT",
+   "defect": "Workday's 'time type' label not read in pasted text (Phase 1 finding P1-L1)",
+   "workPackage": "WP3",
+   "explanation": "The shared text reader reads 'employment type' / 'Full time' (diagnostic control: FULL_TIME) but not Workday's own label 'time type', so a pasted Workday posting's stated employment type stays Unknown. The Workday PUBLIC path reads the same fact from timeType. Confirmed scope: this paste; potential scope: any pasted Workday posting."
   }
  },
  "corrections": [
@@ -4176,6 +4489,106 @@
     "If performed in Colorado, the pay range for this job is $176,000 - $264,000 USD based on min and max pay range for that role if performed in CO."
    ],
    "reason": "Codex review of f10e70b: salary text is now compared as the whole statement (strict text, formatting aside), and the first authored value cut the statement short. Core TDD v1.24 §51 compensation: the whole statement is the salary text. The Colorado sentence continues after the range ('based on min and max pay range for that role if performed in CO.')."
+  },
+  {
+   "cell": "greenhouse.API#live-airtable-8936208002.compensationTiers",
+   "firstDraft": [
+    {
+     "label": "San Francisco Bay Area, Seattle, Los Angeles, New York",
+     "minimum": 128000,
+     "maximum": 166900,
+     "currency": "USD"
+    },
+    {
+     "label": "Other locations",
+     "minimum": 115000,
+     "maximum": 149400,
+     "currency": "USD"
+    }
+   ],
+   "corrected": [
+    {
+     "label": "San Francisco Bay Area, Seattle, Los Angeles, and New York",
+     "minimum": 128000,
+     "maximum": 166900,
+     "currency": "USD"
+    },
+    {
+     "label": "all other work locations (including remote)",
+     "minimum": 115000,
+     "maximum": 149400,
+     "currency": "USD"
+    }
+   ],
+   "reason": "Core TDD v1.24 §51 (cross-source correction): pay stated in ranges each labelled with its own place keeps its tiers, each with its label. Airtable's statements state their own labels, so the labels are those words; the first draft wrongly borrowed the accepted Salesforce general-and-exception labels ('Other locations'), which apply only to a general range that names no place. Found while tracing the tier mismatch (Phase 1); a diagnostic control with a shortened heading confirms the reader keeps the stated labels."
+  },
+  {
+   "cell": "workday.PUBLIC#live-salesforce-JR373264.seniority",
+   "firstDraft": "LEAD",
+   "corrected": null,
+   "reason": "Accepted behaviour (title seniority rule, packages/normalization/src/position.ts): only unambiguous level words are read from a title; 'Lead' is deliberately not read in Customer Success titles. The first draft read 'Lead' as LEAD. Found while tracing the mismatch (Phase 1); diagnostic controls ('Lead Customer Success Manager', 'Customer Success Team Lead') confirm the rule is general."
+  },
+  {
+   "cell": "workday.EXT_A#live-salesforce-JR372522.location",
+   "firstDraft": "Remote (Mexico)",
+   "corrected": "Mexico - Mexico City",
+   "reason": "Core TDD v1.24 §51 (cross-source correction): a labelled location in the posting's own text that contains the source's location and names more is the fuller statement of the same fact and is used. The page's 'locations' / 'Mexico - Mexico City' contains the JobPosting's remote place (Mexico) and names the city; the first draft applied only the 'Remote (<places>)' rule. Found while tracing (Phase 1)."
+  },
+  {
+   "cell": "workday.EXT_A#live-salesforce-JR373330.jobDescription",
+   "firstDraft": {
+    "whole": true,
+    "jsonLd": true
+   },
+   "corrected": {
+    "whole": true,
+    "from": "To get the best candidate experience",
+    "to": "incentive for sales roles, equity or benefits, as applicable."
+   },
+   "reason": "Authoring source corrected (accepted behaviour: the Mode A reader reads the page's own description section when it is longer than the job data, as its capture note states). The first draft used the JobPosting description, which appends the employer's 'About Us' blurb that the page shows in its sidebar, outside the job description. The page's description section is the posting text."
+  },
+  {
+   "cell": "workday.EXT_A#live-salesforce-JR372522.jobDescription",
+   "firstDraft": {
+    "whole": true,
+    "jsonLd": true
+   },
+   "corrected": {
+    "whole": true,
+    "from": "To get the best candidate experience",
+    "to": "recall, training, and education."
+   },
+   "reason": "Authoring source corrected (accepted behaviour: the Mode A reader reads the page's own description section when it is longer than the job data, as its capture note states). The first draft used the JobPosting description, which appends the employer's 'About Us' blurb that the page shows in its sidebar, outside the job description. The page's description section is the posting text."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-salesforce-JR372522.atsRequisitionId",
+   "firstDraft": null,
+   "corrected": "JR372522",
+   "reason": "Core TDD v1.24 §51: a label and its value in separate lines are read together ('Visa Sponsorship' / 'Not Available'), and a labelled requisition ID fills a missing value. The pasted Workday metadata block states 'job requisition id' / 'JR372522'. The first draft required a 'Label:' colon, which the contract does not. Found while tracing (Phase 1)."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-salesforce-JR372522.location",
+   "firstDraft": null,
+   "corrected": "Mexico - Mexico City",
+   "reason": "Core TDD v1.24 §51: a label and its value in separate lines are read together, and 'Locations' is a location label. The first draft required a colon. Found while tracing (Phase 1)."
+  },
+  {
+   "cell": "manual.MANUAL#live-manual-cloudflare-7988072.equity",
+   "firstDraft": null,
+   "corrected": "Equity",
+   "reason": "Core TDD v1.24 §51 equity (an 'Equity:' label; a stated grant kept as stated): the section heading 'Equity' labels its one sentence, 'This role is eligible to participate in Cloudflare's equity plan.', which states equity for this role. The first draft required a colon. A judgment for Codex to review; equity is P3."
+  },
+  {
+   "cell": "manual.MANUAL#live-manual-pagerduty-6231165004.equity",
+   "firstDraft": "Company equity",
+   "corrected": null,
+   "reason": "Core TDD v1.24 §51 equity is read only as this role's pay: 'Company equity*' is an item of 'Your package may include:', footnoted '*Eligibility may vary by role, region, and tenure', so it does not state equity for this role. The first draft read the benefits line without its conditional lead-in and footnote. A judgment for Codex to review; equity is P3."
+  },
+  {
+   "cell": "manual.PASTE#live-paste-salesforce-JR372522.employmentType",
+   "firstDraft": null,
+   "corrected": "FULL_TIME",
+   "reason": "Core TDD v1.24 §51 employment type from a labelled statement: the pasted text carries Workday's own header pair 'time type' / 'Full time' (labels and values on separate lines are read together). The first draft treated the pasted header as page furniture; the Phase 1 cue audit caught it."
   }
  ],
  "classItems": {
@@ -4318,6 +4731,2609 @@
      ],
      "value": "USA, Canada, Ireland or UK only"
     }
+   }
+  },
+  "greenhouse.API#live-samsara-8282629": {
+   "label": "live:greenhouse.API#live-samsara-8282629",
+   "specimen": {
+    "url": "https://www.samsara.com/company/careers/roles/8282629?gh_jid=8282629",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/samsara.json.gz",
+      "locate": {
+       "match": {
+        "id": 8282629
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "8282629",
+    "canonicalUrl": "https://www.samsara.com/company/careers/roles/8282629?gh_jid=8282629",
+    "applicationUrl": "https://www.samsara.com/company/careers/roles/8282629?gh_jid=8282629",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "5459",
+    "companyId": "Samsara",
+    "title": "Customer Success Account Manager - Basic",
+    "department": "Customer Success",
+    "seniority": null,
+    "employmentType": null,
+    "location": "Remote - US",
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "US_REQUIRED",
+    "residencyRegions": [
+     "US"
+    ],
+    "salaryText": "Annual OTE Salary: $72,888 — $110,250 USD",
+    "salaryMin": 72888,
+    "salaryMax": 110250,
+    "currency": "USD",
+    "compensationBasis": "OTE",
+    "postingDate": "2026-11-05T16:27:00.000Z"
+   },
+   "basis": {
+    "location": "Greenhouse location field as stated",
+    "remoteStatus": "location field 'Remote - US' (§51 precedence 3) and 'This is a remote role …' agree",
+    "residencyRequirement": "'Remote - US' location and 'remote role open to candidate residing in the US' (§51 remote-hiring geography)",
+    "residencyExclusions": "'except the San Francisco Bay Metro Area, NYC Metro Area, and Washington, D.C. Metro Area': metro areas are not geography codes (US/CA/GB subdivisions, countries, regions), so nothing representable is excluded; a state-level reading (US-CA, US-NY, US-DC) would over-state the exclusion",
+    "salaryText": "§51: the heading 'Annual OTE Salary' introduces the amount line '$72,888 — $110,250 USD' (heading statement); the earlier OTE sentence states no amount",
+    "compensationBasis": "OTE wording in the statement ('Annual OTE Salary')",
+    "currency": "stated code USD",
+    "employmentType": "'full-time employees for this position' is vague wording (§51); Greenhouse metadata 'Employment Type: Regular (Fixed Term)' is employer-defined metadata the contract does not read (§51 Source facts: Greenhouse supplies a single department only)",
+    "workAuthorizationRequirement": "'All offers of employment are contingent upon … the legal right to work … if applicable' is conditional company boilerplate (§51: conditional wording stays Unknown)",
+    "bonus": "'performance-based bonus/variable pay' in Total Rewards has no amount of its own",
+    "seniority": "the title states no level"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://www.samsara.com/company/careers/roles/8282629?gh_jid=8282629"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "5459"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Samsara"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Account Manager - Basic"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Customer Success"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-11-05T11:27:00-05:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Remote - US"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "residencyRequirement": "This is a remote role open to candidate residing in the US",
+    "residencyRegions": "This is a remote role open to candidate residing in the US",
+    "salaryText": "Annual OTE Salary",
+    "salaryMin": "$72,888 — $110,250 USD",
+    "salaryMax": "$72,888 — $110,250 USD",
+    "currency": "$72,888 — $110,250 USD",
+    "compensationBasis": "Annual OTE Salary"
+   }
+  },
+  "greenhouse.API#live-brex-8963126002": {
+   "label": "live:greenhouse.API#live-brex-8963126002",
+   "specimen": {
+    "url": "https://www.brex.com/careers/8963126002?gh_jid=8963126002",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/brex.json.gz",
+      "locate": {
+       "match": {
+        "id": 8963126002
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "8963126002",
+    "canonicalUrl": "https://www.brex.com/careers/8963126002?gh_jid=8963126002",
+    "applicationUrl": "https://www.brex.com/careers/8963126002?gh_jid=8963126002",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "JR101582",
+    "companyId": "Brex",
+    "title": "Mid-Market Customer Success Manager",
+    "department": "Sales",
+    "seniority": null,
+    "employmentType": null,
+    "location": "San Francisco, California, United States",
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": "The expected OTE range for this role is $132,888 to $166,110.",
+    "salaryMin": 132888,
+    "salaryMax": 166110,
+    "currency": "USD",
+    "compensationBasis": "OTE",
+    "postingDate": "2026-12-07T16:20:53.000Z"
+   },
+   "basis": {
+    "remoteStatus": "no role-tier statement ('This role will be based in our San Francisco office' names a place, no arrangement cue); general tier: two company cadence statements, both three office days a week (one to four days is hybrid), agree; 'We are a hybrid environment' is the employer's own working model; 'up to four weeks per year of fully remote work' is limited remote work (§51)",
+    "salaryText": "the one compensation statement with an amount (§51: the whole statement)",
+    "currency": "bare '$' is US dollars (§51 currency)",
+    "compensationBasis": "OTE wording",
+    "bonus": "'includes base salary and commissions' gives no separate amount",
+    "residencyRequirement": "an office role's place is not residency",
+    "employmentType": "nothing stated"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://www.brex.com/careers/8963126002?gh_jid=8963126002"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "JR101582"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Brex"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Mid-Market Customer Success Manager"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Sales"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-12-07T11:20:53-05:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "San Francisco, California, United States"
+    },
+    "remoteStatus": "We currently require a minimum of three coordinated days in the office per week",
+    "workArrangements": "We currently require three days per week in office",
+    "salaryText": "The expected OTE range for this role is $132,888 to $166,110.",
+    "salaryMin": "$132,888 to $166,110",
+    "salaryMax": "$132,888 to $166,110",
+    "currency": "$132,888 to $166,110",
+    "compensationBasis": "The expected OTE range for this role"
+   }
+  },
+  "greenhouse.API#live-airtable-8936208002": {
+   "label": "live:greenhouse.API#live-airtable-8936208002",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/airtable.json.gz",
+      "locate": {
+       "match": {
+        "id": 8936208002
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "8936208002",
+    "canonicalUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "applicationUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [
+     {
+      "label": "San Francisco Bay Area, Seattle, Los Angeles, and New York",
+      "minimum": 128000,
+      "maximum": 166900,
+      "currency": "USD"
+     },
+     {
+      "label": "all other work locations (including remote)",
+      "minimum": 115000,
+      "maximum": 149400,
+      "currency": "USD"
+     }
+    ],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "Pipeline",
+    "companyId": "Airtable",
+    "title": "Customer Success Manager",
+    "department": "Customer Success & Services",
+    "seniority": null,
+    "employmentType": null,
+    "location": "Remote - US",
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "US_REQUIRED",
+    "residencyRegions": [
+     "US"
+    ],
+    "salaryText": [
+     "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York, the on-target earnings range for this role is: $128,000 — $166,900 USD",
+     "For all other work locations (including remote), the on-target earnings range for this role is: $115,000 — $149,400 USD"
+    ],
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": "USD",
+    "compensationBasis": "OTE",
+    "postingDate": "2026-11-10T21:47:36.000Z"
+   },
+   "basis": {
+    "atsRequisitionId": "the source's requisition_id as stated ('Pipeline', an evergreen marker rather than an ID; §51 passes source fields as stated)",
+    "compensationTiers": "§51: two ranges, each labelled with its own places → tiers, each with the label the posting states; bounds Unknown; the shared currency USD kept",
+    "salaryText": "the two tier statements, each heading with its amount line",
+    "compensationBasis": "both statements say on-target earnings",
+    "residencyRequirement": "'Remote - US' remote location field",
+    "bonus": "'may include incentive compensation' has no amount"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://job-boards.greenhouse.io/airtable/jobs/8936208002"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "Pipeline"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Airtable"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Manager"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Customer Success & Services"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-11-10T16:47:36-05:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Remote - US"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "residencyRequirement": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "residencyRegions": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "salaryText": "the on-target earnings range for this role is",
+    "currency": "$128,000 — $166,900 USD",
+    "compensationBasis": "the on-target earnings range for this role is",
+    "compensationTiers": "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York"
+   }
+  },
+  "greenhouse.API#live-datadog-8282212": {
+   "label": "live:greenhouse.API#live-datadog-8282212",
+   "specimen": {
+    "url": "https://careers.datadoghq.com/detail/8282212/?gh_jid=8282212",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/datadog.json.gz",
+      "locate": {
+       "match": {
+        "id": 8282212
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "8282212",
+    "canonicalUrl": "https://careers.datadoghq.com/detail/8282212/?gh_jid=8282212",
+    "applicationUrl": "https://careers.datadoghq.com/detail/8282212/?gh_jid=8282212",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "R22053",
+    "companyId": "Datadog",
+    "title": "Enterprise Customer Success Manager - Boston/New York",
+    "department": "Enterprise Customer Success",
+    "seniority": null,
+    "employmentType": null,
+    "location": "Boston, Massachusetts, USA; New York, New York, USA",
+    "remoteStatus": null,
+    "workArrangements": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": "The reasonably estimated yearly salary for this role at Datadog is: $90,000 — $120,000 USD",
+    "salaryMin": 90000,
+    "salaryMax": 120000,
+    "currency": "USD",
+    "compensationBasis": null,
+    "postingDate": "2026-10-21T07:40:06.000Z"
+   },
+   "basis": {
+    "remoteStatus": "'We operate as a hybrid workplace …' is the employer's description of its own working model (§51: states no arrangement for the role); the title's ' - Boston/New York' names places only",
+    "compensationBasis": "'yearly salary' names neither base nor OTE (§51: Unknown)",
+    "salaryText": "heading sentence ending in ':' with its amount line",
+    "employmentType": "metadata 'Time Type: Full time' is employer-defined metadata outside the contract; the text states none",
+    "workAuthorizationRequirement": "'citizenship' appears only in the EEO list (R7)",
+    "currency": "stated code USD",
+    "salaryMin": "the text range; metadata 'Pay Transparency Range' (USD 90,000–120,000) is not read by the contract but agrees"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://careers.datadoghq.com/detail/8282212/?gh_jid=8282212"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "R22053"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Datadog"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Enterprise Customer Success Manager - Boston/New York"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Enterprise Customer Success"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-10-21T03:40:06-04:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Boston, Massachusetts, USA; New York, New York, USA"
+    },
+    "salaryText": "The reasonably estimated yearly salary for this role at Datadog is:",
+    "salaryMin": "$90,000 — $120,000 USD",
+    "salaryMax": "$90,000 — $120,000 USD",
+    "currency": "$90,000 — $120,000 USD"
+   }
+  },
+  "greenhouse.API#live-mongodb-7944089": {
+   "label": "live:greenhouse.API#live-mongodb-7944089",
+   "specimen": {
+    "url": "https://www.mongodb.com/careers/job/?gh_jid=7944089",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/mongodb.json.gz",
+      "locate": {
+       "match": {
+        "id": 7944089
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "7944089",
+    "canonicalUrl": "https://www.mongodb.com/careers/job/?gh_jid=7944089",
+    "applicationUrl": "https://www.mongodb.com/careers/job/?gh_jid=7944089",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "426273",
+    "companyId": "MongoDB",
+    "title": "Senior Customer Success Manager - French Speaking",
+    "department": "Customer Success Americas",
+    "seniority": "SENIOR",
+    "employmentType": null,
+    "location": "Montreal",
+    "remoteStatus": null,
+    "workArrangements": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": "MongoDB’s base salary range for this role in Canada is: $107,000 — $148,000 CAD",
+    "salaryMin": 107000,
+    "salaryMax": 148000,
+    "currency": "CAD",
+    "compensationBasis": "BASE",
+    "postingDate": "2026-06-09T23:07:20.000Z"
+   },
+   "basis": {
+    "seniority": "title 'Senior'",
+    "remoteStatus": "'We are looking to speak to candidates who are based in Montreal for our hybrid working model' names the employer's own working model (§51: no arrangement for the role)",
+    "residencyRequirement": "'candidates who are based in Montreal' is a city preference, not an explicit residency statement; 'only applicable to candidates based in Canada' scopes pay and benefits (S3), not residency",
+    "salaryText": "one place-labelled range (Canada): a single range keeps its bounds (tiers need two or more)",
+    "currency": "stated code CAD wins over '$' (§51)",
+    "compensationBasis": "'base salary range' in the statement",
+    "employmentType": "metadata 'Employment Type: Full-time' is outside the contract"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://www.mongodb.com/careers/job/?gh_jid=7944089"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "426273"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "MongoDB"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Senior Customer Success Manager - French Speaking"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Customer Success Americas"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-06-09T19:07:20-04:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Montreal"
+    },
+    "seniority": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Senior Customer Success Manager - French Speaking"
+    },
+    "salaryText": "base salary range for this role in Canada is:",
+    "salaryMin": "$107,000 — $148,000 CAD",
+    "salaryMax": "$107,000 — $148,000 CAD",
+    "currency": "$107,000 — $148,000 CAD",
+    "compensationBasis": "base salary range for this role in Canada"
+   }
+  },
+  "greenhouse.API#live-cloudflare-7988072": {
+   "label": "live:greenhouse.API#live-cloudflare-7988072",
+   "specimen": {
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/cloudflare.json.gz",
+      "locate": {
+       "match": {
+        "id": 7988072
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "7988072",
+    "canonicalUrl": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "applicationUrl": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "886",
+    "companyId": "Cloudflare",
+    "title": "Customer Experience Manager",
+    "department": "Customer Renewals",
+    "seniority": null,
+    "employmentType": null,
+    "location": "Hybrid",
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "postingDate": "2026-06-08T16:29:51.000Z"
+   },
+   "basis": {
+    "location": "the source's location field states 'Hybrid' (an arrangement, no place); the structured value wins over the text's 'Available Locations: Austin, US' (§51 precedence)",
+    "remoteStatus": "location field 'Hybrid' (§51 precedence 3)",
+    "salaryText": "'The estimated annual salary range includes the on-target incentive compensation …' states no amount (the range is absent from the API content)",
+    "visaSponsorship": "'without sponsorship for an export license' is export-control licensing, not visa sponsorship (R7)",
+    "workAuthorizationRequirement": "'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and not work authorization",
+    "equity": "retrieved paths do not read equity (§51)"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "886"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Cloudflare"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Experience Manager"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Customer Renewals"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-06-08T12:29:51-04:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Hybrid"
+    },
+    "remoteStatus": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    },
+    "workArrangements": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ]
+    }
+   }
+  },
+  "greenhouse.API#live-toast-8473230": {
+   "label": "live:greenhouse.API#live-toast-8473230",
+   "specimen": {
+    "url": "https://careers.toasttab.com/jobs?gh_jid=8473230",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/toast.json.gz",
+      "locate": {
+       "match": {
+        "id": 8473230
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "8473230",
+    "canonicalUrl": "https://careers.toasttab.com/jobs?gh_jid=8473230",
+    "applicationUrl": "https://careers.toasttab.com/jobs?gh_jid=8473230",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "R15665",
+    "companyId": "Toast",
+    "title": "Sr. Customer Success Manager II, ENT",
+    "department": "Customer Success : Customer Success & Services : RMM/MM",
+    "seniority": "SENIOR",
+    "employmentType": null,
+    "location": "Remote, Canada",
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "NON_US",
+    "residencyRegions": [
+     "CA"
+    ],
+    "salaryText": "Pay Range: $100,000 — $160,000 USD",
+    "salaryMin": 100000,
+    "salaryMax": 160000,
+    "currency": "USD",
+    "compensationBasis": "BASE",
+    "postingDate": "2026-12-18T18:05:50.000Z"
+   },
+   "basis": {
+    "seniority": "title 'Sr.'",
+    "remoteStatus": "location 'Remote, Canada' and the role statement agree; 'Our Approach to Hybrid Working' is company policy (general tier, not consulted)",
+    "residencyRequirement": "'This remote role is open to candidates living in Canada.' (Canada only: residence outside the U.S.)",
+    "compensationBasis": "accepted D1 target (as GitLab): the basis stated a sentence away ('The base salary range for this role is listed below.') is BASE",
+    "salaryText": "heading 'Pay Range' with its amount line",
+    "currency": "stated code USD (for a Canada role; no currency is inferred from a place)",
+    "bonus": "'bonus/commissions if eligible' has no amount"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://careers.toasttab.com/jobs?gh_jid=8473230"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "R15665"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Toast"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Sr. Customer Success Manager II, ENT"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Customer Success : Customer Success & Services : RMM/MM"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-12-18T13:05:50-05:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Remote, Canada"
+    },
+    "seniority": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Sr. Customer Success Manager II, ENT"
+    },
+    "remoteStatus": "This remote role is open to candidates living in Canada.",
+    "workArrangements": "This remote role is open to candidates living in Canada.",
+    "residencyRequirement": "This remote role is open to candidates living in Canada.",
+    "residencyRegions": "This remote role is open to candidates living in Canada.",
+    "salaryText": "Pay Range",
+    "salaryMin": "$100,000 — $160,000 USD",
+    "salaryMax": "$100,000 — $160,000 USD",
+    "currency": "$100,000 — $160,000 USD",
+    "compensationBasis": "The base salary range for this role is listed below."
+   }
+  },
+  "greenhouse.API#live-pagerduty-6231165004": {
+   "label": "live:greenhouse.API#live-pagerduty-6231165004",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/pagerduty.json.gz",
+      "locate": {
+       "match": {
+        "id": 6231165004
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "6231165004",
+    "canonicalUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+    "applicationUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+    "jobDescription": {
+     "paths": [
+      [
+       "content"
+      ]
+     ]
+    },
+    "bonus": null,
+    "closingDate": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [
+     "CA-AB",
+     "CA-MB",
+     "CA-NL",
+     "CA-NT",
+     "CA-NU",
+     "CA-PE",
+     "CA-QC",
+     "CA-SK",
+     "CA-YT",
+     "US-AK",
+     "US-HI",
+     "US-IA",
+     "US-LA",
+     "US-MS",
+     "US-NE",
+     "US-NM",
+     "US-OK",
+     "US-RI",
+     "US-SD",
+     "US-WV",
+     "US-WY"
+    ],
+    "compensationTiers": [],
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "atsRequisitionId": "EFY27643",
+    "companyId": "PagerDuty",
+    "title": "Customer Success Manager",
+    "department": "Success",
+    "seniority": null,
+    "employmentType": null,
+    "location": "Santiago",
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "postingDate": "2026-10-22T17:19:28.000Z"
+   },
+   "basis": {
+    "remoteStatus": "role tier: 'this role is expected to come into our Santiago office 2 times per week' (office cadence with the role as subject; one to four days is hybrid); 'PagerDuty is a flexible, hybrid workplace' is general",
+    "residencyExclusions": "'we cannot employ candidates residing in:' with the labelled lists: the representable places (Canadian provinces and territories, U.S. states) are kept; the Australian states have no geography code; 'Newfoundland' is Newfoundland and Labrador, 'PEI' Prince Edward Island. The list is company-wide ('which vary by role'): a possible ambiguity to review",
+    "residencyRequirement": "'Candidates must reside in an eligible location, which vary by role' names no place",
+    "salaryText": "'Competitive salary' has no amount"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "EFY27643"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "PagerDuty"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Manager"
+    },
+    "department": {
+     "artifact": 0,
+     "path": [
+      "departments",
+      0,
+      "name"
+     ],
+     "value": "Success"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-10-22T13:19:28-04:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Santiago"
+    },
+    "remoteStatus": "this role is expected to come into our Santiago office 2 times per week",
+    "workArrangements": "this role is expected to come into our Santiago office 2 times per week",
+    "residencyExclusions": "we cannot employ candidates residing in:"
+   }
+  },
+  "greenhouse.API#live-okta-8419201": {
+   "label": "live:greenhouse.API#live-okta-8419201",
+   "specimen": {
+    "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8419201",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/okta.json.gz",
+      "locate": {
+       "match": {
+        "id": 8419201
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "8419201",
+    "atsRequisitionId": "REQ5210",
+    "canonicalUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8419201",
+    "applicationUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8419201",
+    "companyId": "Okta",
+    "title": "Customer Success Manager (Tokyo)",
+    "location": "Tokyo",
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "closingDate": null,
+    "postingDate": "2026-11-27T02:27:51.000Z"
+   },
+   "basis": {
+    "remoteStatus": "the employer's LinkedIn tag '#LI - hybrid' (§51 role tier: #LI-Hybrid), written with spaces and in lower case; the title's '(Tokyo)' is a place",
+    "closingDate": "'meet deadlines on a daily basis' is a skill, not an application deadline (R7)"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://www.okta.com/company/careers/job-listing/?gh_jid=8419201"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "REQ5210"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Okta"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "Customer Success Manager (Tokyo)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "Tokyo"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-11-26T21:27:51-05:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "remoteStatus": "#LI - hybrid",
+    "workArrangements": "#LI - hybrid"
+   }
+  },
+  "greenhouse.API#live-figma-6281313004": {
+   "label": "live:greenhouse.API#live-figma-6281313004",
+   "specimen": {
+    "url": "https://boards.greenhouse.io/figma/jobs/6281313004?gh_jid=6281313004",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/greenhouse/figma.json.gz",
+      "locate": {
+       "match": {
+        "id": 6281313004
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "greenhouse",
+    "sourceType": "ATS",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "6281313004",
+    "atsRequisitionId": "2767",
+    "canonicalUrl": "https://boards.greenhouse.io/figma/jobs/6281313004?gh_jid=6281313004",
+    "applicationUrl": "https://boards.greenhouse.io/figma/jobs/6281313004?gh_jid=6281313004",
+    "companyId": "Figma",
+    "title": "L&D & Onboarding Partner",
+    "location": "San Francisco, CA",
+    "employmentType": "FULL_TIME",
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "closingDate": null,
+    "salaryText": "Annual Base Salary Range: $105,000 — $221,000 USD",
+    "salaryMin": 105000,
+    "salaryMax": 221000,
+    "currency": "USD",
+    "compensationBasis": "BASE",
+    "compensationTiers": [],
+    "postingDate": "2026-12-10T20:46:25.000Z"
+   },
+   "basis": {
+    "employmentType": "'This is a full time role …' (explicit role statement)",
+    "remoteStatus": "role statement with in-person attendance of two to three days a week (one to four days is hybrid)",
+    "closingDate": "'organizing multiple priorities and deadlines' is a skill (R7)",
+    "compensationBasis": "'Annual Base Salary Range'"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "absolute_url"
+     ],
+     "value": "https://boards.greenhouse.io/figma/jobs/6281313004?gh_jid=6281313004"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "requisition_id"
+     ],
+     "value": "2767"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "company_name"
+     ],
+     "value": "Figma"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "title"
+     ],
+     "value": "L&D & Onboarding Partner"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "location",
+      "name"
+     ],
+     "value": "San Francisco, CA"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "first_published"
+     ],
+     "value": "2026-12-10T15:46:25-05:00"
+    },
+    "atsPlatform": {
+     "derived": "the Greenhouse adapter reads the employer's own Greenhouse board (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "employmentType": "This is a full time role based in our San Francisco hub",
+    "remoteStatus": "with in-person work 2–3 days per week",
+    "workArrangements": "with in-person work 2–3 days per week",
+    "salaryText": "Annual Base Salary Range:",
+    "salaryMin": "$105,000 — $221,000 USD",
+    "salaryMax": "$105,000 — $221,000 USD",
+    "currency": "$105,000 — $221,000 USD",
+    "compensationBasis": "Annual Base Salary Range:"
+   }
+  },
+  "workday.PUBLIC#live-salesforce-JR373330": {
+   "label": "live:workday.PUBLIC#live-salesforce-JR373330",
+   "specimen": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1.json.gz",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "workday",
+    "sourceType": "ATS",
+    "atsPlatform": "workday",
+    "externalListingId": "salesforce/External_Career_Site:/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+    "atsRequisitionId": "JR373330",
+    "canonicalUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+    "applicationUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+    "companyId": "100 Salesforce, Inc.",
+    "title": "Agentic Customer Success Manager/Senior Manager",
+    "location": "California - San Francisco; Florida - Remote; Illinois - Chicago; New York - New York; Washington - Seattle; Colorado - Denver; Georgia - Atlanta; Indiana - Indianapolis; Texas - Austin",
+    "employmentType": "FULL_TIME",
+    "postingDate": "2026-12-18T00:00:00.000Z",
+    "jobDescription": {
+     "artifact": 0,
+     "paths": [
+      [
+       "jobPostingInfo",
+       "jobDescription"
+      ]
+     ]
+    },
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "bonus": null,
+    "department": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "closingDate": null,
+    "seniority": "SENIOR",
+    "remoteStatus": null,
+    "workArrangements": [],
+    "salaryText": [
+     "The typical base salary range for this position is $123,100 - $227,000 annually.",
+     "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually."
+    ],
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": "USD",
+    "compensationBasis": "BASE",
+    "compensationTiers": [
+     {
+      "label": "Other locations",
+      "minimum": 123100,
+      "maximum": 227000,
+      "currency": "USD"
+     },
+     {
+      "label": "San Francisco, New York City",
+      "minimum": 147400,
+      "maximum": 247900,
+      "currency": "USD"
+     }
+    ]
+   },
+   "basis": {
+    "location": "Workday location and additionalLocations joined with '; ' (accepted mapping)",
+    "companyId": "structured hiringOrganization as stated, with its legal-entity code (precedent: 'LE0001 ServiceTitan, Inc.')",
+    "seniority": "title 'Manager/Senior Manager': 'Senior' is the only level word ('Manager' is not a level); the title offers two grades, a possible ambiguity",
+    "remoteStatus": "remoteType 'Remote Customer-Based' is tenant vocabulary outside Remote/Onsite (accepted mapping: not read); the locations name eight offices and one 'Florida - Remote', which states no single arrangement; the text states none",
+    "compensationTiers": "accepted general-plus-exception reading (Salesforce, November 28, 2026): the 'typical' range ('Other locations') and the range for the named cities, each a tier; no applicable tier for a multi-location role, so the bounds stay Unknown",
+    "compensationBasis": "'The range represents base salary only'",
+    "closingDate": "Workday endDate 2027-12-18 ('End Date: December 18, 2027') is the posting's end, and the text says 'Applications for this position will be accepted on an ongoing basis' (owner decision: the Closing date is an employer-stated deadline; a listing end is not)",
+    "postingDate": "Workday startDate (accepted mapping)",
+    "employmentType": "timeType 'Full time'",
+    "department": "'Job Category' / 'Customer Success' is not a department label (§51 labels: Department, Team)"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "externalUrl"
+     ],
+     "value": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "jobReqId"
+     ],
+     "value": "JR373330"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "hiringOrganization",
+      "name"
+     ],
+     "value": "100 Salesforce, Inc."
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "title"
+     ],
+     "value": "Agentic Customer Success Manager/Senior Manager"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "timeType"
+     ],
+     "value": "Full time"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "startDate"
+     ],
+     "value": "2026-12-18"
+    },
+    "atsPlatform": {
+     "derived": "the Workday adapter reads the employer's own Workday career site (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "location"
+     ],
+     "value": "California - San Francisco"
+    },
+    "seniority": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "title"
+     ],
+     "value": "Agentic Customer Success Manager/Senior Manager"
+    },
+    "salaryText": "The typical base salary range for this position is $123,100 - $227,000 annually.",
+    "currency": "The typical base salary range for this position is $123,100 - $227,000 annually.",
+    "compensationBasis": "The range represents base salary only",
+    "compensationTiers": "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually."
+   }
+  },
+  "workday.PUBLIC#live-salesforce-JR373264": {
+   "label": "live:workday.PUBLIC#live-salesforce-JR373264",
+   "specimen": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Lead_JR373264.json.gz",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "workday",
+    "sourceType": "ATS",
+    "atsPlatform": "workday",
+    "externalListingId": "salesforce/External_Career_Site:/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+    "atsRequisitionId": "JR373264",
+    "canonicalUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+    "applicationUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+    "companyId": "428 Salesforce UK Limited",
+    "title": "Customer Success Lead",
+    "location": "United Kingdom - London",
+    "employmentType": "FULL_TIME",
+    "postingDate": "2026-12-18T00:00:00.000Z",
+    "jobDescription": {
+     "artifact": 0,
+     "paths": [
+      [
+       "jobPostingInfo",
+       "jobDescription"
+      ]
+     ]
+    },
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "bonus": null,
+    "department": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "closingDate": null,
+    "seniority": null,
+    "remoteStatus": null,
+    "workArrangements": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "compensationTiers": []
+   },
+   "basis": {
+    "seniority": "accepted title rule (packages/normalization/src/position.ts seniorityFromTitle): 'Lead', 'Staff', 'Associate', 'Head' and 'Manager' are not read as levels in Customer Success titles; the prose 'As a Senior CSM' is not read for seniority",
+    "remoteStatus": "remoteType 'Office Tech-Flexible' is tenant vocabulary outside Remote/Onsite; the text states no arrangement",
+    "salaryText": "no pay is stated",
+    "companyId": "structured hiringOrganization as stated"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "externalUrl"
+     ],
+     "value": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "jobReqId"
+     ],
+     "value": "JR373264"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "hiringOrganization",
+      "name"
+     ],
+     "value": "428 Salesforce UK Limited"
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "title"
+     ],
+     "value": "Customer Success Lead"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "timeType"
+     ],
+     "value": "Full time"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "startDate"
+     ],
+     "value": "2026-12-18"
+    },
+    "atsPlatform": {
+     "derived": "the Workday adapter reads the employer's own Workday career site (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "location"
+     ],
+     "value": "United Kingdom - London"
+    }
+   }
+  },
+  "workday.PUBLIC#live-salesforce-JR372522": {
+   "label": "live:workday.PUBLIC#live-salesforce-JR372522",
+   "specimen": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Manager_JR372522.json.gz",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "expected": {
+    "source": "workday",
+    "sourceType": "ATS",
+    "atsPlatform": "workday",
+    "externalListingId": "salesforce/External_Career_Site:/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "atsRequisitionId": "JR372522",
+    "canonicalUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "applicationUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "companyId": "120 SFDC Mexico S. de R.L. de C.V.",
+    "title": "Customer Success Manager",
+    "location": "Mexico - Mexico City",
+    "employmentType": "FULL_TIME",
+    "postingDate": "2026-12-18T00:00:00.000Z",
+    "jobDescription": {
+     "artifact": 0,
+     "paths": [
+      [
+       "jobPostingInfo",
+       "jobDescription"
+      ]
+     ]
+    },
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "equity": null,
+    "bonus": null,
+    "department": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "closingDate": null,
+    "seniority": null,
+    "remoteStatus": null,
+    "workArrangements": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "compensationTiers": []
+   },
+   "basis": {
+    "remoteStatus": "remoteType 'Office - Flexible' is tenant vocabulary outside Remote/Onsite; the requirement 'Available for a flexible schedule, 3 days in-office.' states a count with no frequency (§51 office cadence: a weekly count), so strictly Unknown; a possible ambiguity",
+    "salaryText": "no pay is stated",
+    "companyId": "structured hiringOrganization as stated"
+   },
+   "excerpts": {
+    "applicationUrl": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "externalUrl"
+     ],
+     "value": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522"
+    },
+    "atsRequisitionId": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "jobReqId"
+     ],
+     "value": "JR372522"
+    },
+    "companyId": {
+     "artifact": 0,
+     "path": [
+      "hiringOrganization",
+      "name"
+     ],
+     "value": "120 SFDC Mexico S. de R.L. de C.V."
+    },
+    "title": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "title"
+     ],
+     "value": "Customer Success Manager"
+    },
+    "employmentType": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "timeType"
+     ],
+     "value": "Full time"
+    },
+    "postingDate": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "startDate"
+     ],
+     "value": "2026-12-18"
+    },
+    "atsPlatform": {
+     "derived": "the Workday adapter reads the employer's own Workday career site (Opportunity.atsPlatform is the adapter's source key)"
+    },
+    "location": {
+     "artifact": 0,
+     "path": [
+      "jobPostingInfo",
+      "location"
+     ],
+     "value": "Mexico - Mexico City"
+    }
+   }
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002": {
+   "label": "live:greenhouse.EXT_A#live-airtable-8936208002",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-airtable-8936208002.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [
+     {
+      "label": "San Francisco Bay Area, Seattle, Los Angeles, and New York",
+      "minimum": 128000,
+      "maximum": 166900,
+      "currency": "USD"
+     },
+     {
+      "label": "all other work locations (including remote)",
+      "minimum": 115000,
+      "maximum": 149400,
+      "currency": "USD"
+     }
+    ],
+    "source": "browser-extension",
+    "sourceType": "BROWSER_EXTENSION",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "greenhouse:job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "atsRequisitionId": null,
+    "canonicalUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "applicationUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "companyId": "Airtable",
+    "title": "Customer Success Manager",
+    "location": "Remote - US",
+    "seniority": null,
+    "employmentType": null,
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "US_REQUIRED",
+    "residencyRegions": [
+     "US"
+    ],
+    "salaryText": [
+     "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York, the on-target earnings range for this role is: $128,000 - $166,900 USD",
+     "For all other work locations (including remote), the on-target earnings range for this role is: $115,000 - $149,400 USD"
+    ],
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": "USD",
+    "compensationBasis": "OTE",
+    "equity": null,
+    "postingDate": null,
+    "jobDescription": {
+     "whole": true,
+     "from": "Airtable helps organizations",
+     "to": "$115,000 - $149,400 USD"
+    }
+   },
+   "basis": {
+    "companyId": "page title 'Job Application for Customer Success Manager at Airtable' (§51 precedence 4: page title, company only)",
+    "applicationUrl": "the captured page holds the application form (page:application-form)",
+    "atsPlatform": "the captured page is the employer's Greenhouse board (capture site greenhouse)",
+    "location": "the page header's location line",
+    "residencyRequirement": "'Remote - US' remote location",
+    "compensationTiers": "as the API specimen: two place-labelled OTE tiers, each with its stated label",
+    "postingDate": "the page states no date",
+    "atsRequisitionId": "the page states none"
+   },
+   "excerpts": {
+    "companyId": "Job Application for Customer Success Manager at Airtable",
+    "title": "Customer Success Manager",
+    "location": "Remote - US",
+    "remoteStatus": "Remote - US",
+    "workArrangements": "Remote - US",
+    "residencyRequirement": "Remote - US",
+    "residencyRegions": "Remote - US",
+    "applicationUrl": "Submit application",
+    "atsPlatform": {
+     "derived": "the capture site of job-boards.greenhouse.io is Greenhouse"
+    },
+    "salaryText": "the on-target earnings range for this role is",
+    "currency": "$128,000 - $166,900 USD",
+    "compensationBasis": "on-target earnings range",
+    "compensationTiers": "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York"
+   }
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072": {
+   "label": "live:greenhouse.EXT_A#live-cloudflare-7988072",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-cloudflare-7988072.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [],
+    "source": "browser-extension",
+    "sourceType": "BROWSER_EXTENSION",
+    "atsPlatform": "greenhouse",
+    "externalListingId": "greenhouse:job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "atsRequisitionId": null,
+    "canonicalUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "applicationUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "companyId": "Cloudflare",
+    "title": "Customer Experience Manager",
+    "location": "Hybrid",
+    "seniority": null,
+    "employmentType": null,
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "equity": null,
+    "postingDate": null,
+    "jobDescription": {
+     "whole": true,
+     "from": "At Cloudflare, we are on a mission",
+     "to": "San Francisco, CA 94107."
+    }
+   },
+   "basis": {
+    "location": "the page header's location line is 'Hybrid' (as the source's location field); 'Available Locations' / 'Austin, US' in the description is not a labelled location (no 'Location:' label)",
+    "remoteStatus": "the location 'Hybrid' (§51 precedence 3)",
+    "companyId": "page title",
+    "applicationUrl": "the page holds the application form",
+    "externalListingId": "listing key of the page URL; 'gh_jid' is not a tracking parameter (listingUrlKey), so it stays in the key",
+    "salaryText": "no amount stated"
+   },
+   "excerpts": {
+    "companyId": "Job Application for Customer Experience Manager at Cloudflare",
+    "title": "Customer Experience Manager",
+    "location": "Hybrid",
+    "remoteStatus": "Hybrid",
+    "workArrangements": "Hybrid",
+    "applicationUrl": "Submit application",
+    "atsPlatform": {
+     "derived": "the capture site of job-boards.greenhouse.io is Greenhouse"
+    }
+   }
+  },
+  "workday.EXT_A#live-salesforce-JR373330": {
+   "label": "live:workday.EXT_A#live-salesforce-JR373330",
+   "specimen": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR373330.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": "2027-12-18T00:00:00.000Z",
+    "department": null,
+    "compensationTiers": [
+     {
+      "label": "Other locations",
+      "minimum": 123100,
+      "maximum": 227000,
+      "currency": "USD"
+     },
+     {
+      "label": "San Francisco, New York City",
+      "minimum": 147400,
+      "maximum": 247900,
+      "currency": "USD"
+     }
+    ],
+    "source": "browser-extension",
+    "sourceType": "BROWSER_EXTENSION",
+    "atsPlatform": "workday",
+    "externalListingId": "workday:salesforce.wd12.myworkdayjobs.com/external_career_site/job/california---san-francisco/agentic-customer-success-manager-senior-manager_jr373330-1",
+    "atsRequisitionId": "JR373330",
+    "canonicalUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+    "applicationUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1/apply",
+    "companyId": "100 Salesforce, Inc.",
+    "title": "Agentic Customer Success Manager/Senior Manager",
+    "location": "Remote (United States of America)",
+    "seniority": "SENIOR",
+    "employmentType": "FULL_TIME",
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "US_REQUIRED",
+    "residencyRegions": [
+     "US"
+    ],
+    "salaryText": [
+     "The typical base salary range for this position is $123,100 - $227,000 annually.",
+     "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually."
+    ],
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": "USD",
+    "compensationBasis": "BASE",
+    "equity": null,
+    "postingDate": "2026-12-18T00:00:00.000Z",
+    "jobDescription": {
+     "whole": true,
+     "from": "To get the best candidate experience",
+     "to": "incentive for sales roles, equity or benefits, as applicable."
+    }
+   },
+   "basis": {
+    "location": "JobPosting applicantLocationRequirements (United States of America) with jobLocationType TELECOMMUTE: §51 remote-hiring geography gives 'Remote (<places>)'",
+    "remoteStatus": "JobPosting jobLocationType TELECOMMUTE (structured; §51: keeps its precedence over text)",
+    "residencyRequirement": "the applicant location requirement names the United States",
+    "companyId": "JobPosting hiringOrganization as stated (legal-entity code kept; precedent)",
+    "applicationUrl": "the page's apply link",
+    "postingDate": "JobPosting datePosted",
+    "closingDate": "JobPosting validThrough 2027-12-18: §51 keeps a source's validThrough as the closing date except LinkedIn, WTTJ and Otta. The page labels it 'End Date … (30+ days left to apply)' while the text says applications are accepted on an ongoing basis, and the PUBLIC path reads no closing date: a question for Alex under the December 19 closing-date decision",
+    "compensationTiers": "as the PUBLIC specimen: accepted general-plus-exception reading; no applicable tier for a multi-location role",
+    "employmentType": "JobPosting employmentType FULL_TIME",
+    "jobDescription": "completeness against the page's job description section (from 'To get the best candidate experience' to its last sentence), extracted by the test"
+   },
+   "excerpts": {
+    "companyId": "100 Salesforce, Inc.",
+    "title": "Agentic Customer Success Manager/Senior Manager",
+    "location": "United States of America",
+    "remoteStatus": "TELECOMMUTE",
+    "workArrangements": "TELECOMMUTE",
+    "residencyRequirement": "applicantLocationRequirements",
+    "residencyRegions": "United States of America",
+    "atsRequisitionId": "JR373330",
+    "applicationUrl": "/apply",
+    "atsPlatform": {
+     "derived": "the capture site of myworkdayjobs.com is Workday"
+    },
+    "seniority": "Agentic Customer Success Manager/Senior Manager",
+    "employmentType": "FULL_TIME",
+    "postingDate": "2026-12-18",
+    "closingDate": "2027-12-18",
+    "salaryText": "The typical base salary range for this position is $123,100 - $227,000 annually.",
+    "currency": "The typical base salary range for this position is $123,100 - $227,000 annually.",
+    "compensationBasis": "The range represents base salary only",
+    "compensationTiers": "In select cities within the San Francisco and New York City metropolitan area, the base salary range for this role is $147,400 - $247,900 annually."
+   }
+  },
+  "workday.EXT_A#live-salesforce-JR372522": {
+   "label": "live:workday.EXT_A#live-salesforce-JR372522",
+   "specimen": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR372522.html.gz",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [],
+    "source": "browser-extension",
+    "sourceType": "BROWSER_EXTENSION",
+    "atsPlatform": "workday",
+    "externalListingId": "workday:salesforce.wd12.myworkdayjobs.com/external_career_site/job/mexico---mexico-city/customer-success-manager_jr372522",
+    "atsRequisitionId": "JR372522",
+    "canonicalUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "applicationUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522/apply",
+    "companyId": "120 SFDC Mexico S. de R.L. de C.V.",
+    "title": "Customer Success Manager",
+    "location": "Mexico - Mexico City",
+    "seniority": null,
+    "employmentType": "FULL_TIME",
+    "remoteStatus": "REMOTE",
+    "workArrangements": [
+     "REMOTE"
+    ],
+    "residencyRequirement": "NON_US",
+    "residencyRegions": [
+     "MX"
+    ],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "equity": null,
+    "postingDate": "2026-12-18T00:00:00.000Z",
+    "jobDescription": {
+     "whole": true,
+     "from": "To get the best candidate experience",
+     "to": "recall, training, and education."
+    }
+   },
+   "basis": {
+    "remoteStatus": "JobPosting jobLocationType TELECOMMUTE (structured, §51 precedence) although the page's own 'remote type' is 'Office - Flexible' and the requirements say '3 days in-office': the contract yields REMOTE; whether to trust a tenant's blanket TELECOMMUTE is a question for Alex (R8)",
+    "location": "§51: the page's labelled location 'Mexico - Mexico City' contains the source's remote place (Mexico) and names more, so it is the fuller statement and is used",
+    "residencyRequirement": "the applicant location requirement names Mexico",
+    "closingDate": "the JobPosting states no validThrough",
+    "companyId": "JobPosting hiringOrganization as stated",
+    "jobDescription": "completeness against the page's job description section (from 'To get the best candidate experience' to its last sentence), extracted by the test"
+   },
+   "excerpts": {
+    "companyId": "120 SFDC Mexico S. de R.L. de C.V.",
+    "title": "Customer Success Manager",
+    "location": "Mexico - Mexico City",
+    "remoteStatus": "TELECOMMUTE",
+    "workArrangements": "TELECOMMUTE",
+    "residencyRequirement": "applicantLocationRequirements",
+    "residencyRegions": "Mexico",
+    "atsRequisitionId": "JR372522",
+    "applicationUrl": "/apply",
+    "atsPlatform": {
+     "derived": "the capture site of myworkdayjobs.com is Workday"
+    },
+    "employmentType": "FULL_TIME",
+    "postingDate": "2026-12-18"
+   }
+  },
+  "manual.PASTE#live-paste-airtable-8936208002": {
+   "label": "live:manual.PASTE#live-paste-airtable-8936208002",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/paste/greenhouse-airtable-8936208002.txt",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [
+     {
+      "label": "San Francisco Bay Area, Seattle, Los Angeles, and New York",
+      "minimum": 128000,
+      "maximum": 166900,
+      "currency": "USD"
+     },
+     {
+      "label": "all other work locations (including remote)",
+      "minimum": 115000,
+      "maximum": 149400,
+      "currency": "USD"
+     }
+    ],
+    "source": "manual-input",
+    "sourceType": "MANUAL",
+    "atsPlatform": null,
+    "externalListingId": null,
+    "atsRequisitionId": null,
+    "canonicalUrl": null,
+    "applicationUrl": null,
+    "companyId": "Airtable",
+    "title": "Customer Success Manager",
+    "location": null,
+    "seniority": null,
+    "employmentType": null,
+    "remoteStatus": null,
+    "workArrangements": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": [
+     "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York, the on-target earnings range for this role is: $128,000 - $166,900 USD",
+     "For all other work locations (including remote), the on-target earnings range for this role is: $115,000 - $149,400 USD"
+    ],
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": "USD",
+    "compensationBasis": "OTE",
+    "equity": null,
+    "postingDate": null,
+    "jobDescription": {
+     "whole": true
+    }
+   },
+   "basis": {
+    "title": "the heading among the posting's first lines (pasted-posting reader)",
+    "companyId": "'At Airtable, we are passionate …' ('At <Company>, we …'; the name appears more than twice)",
+    "location": "the second line 'Remote - US' is unlabelled pasted text: no 'Location:' label and not a supported location construction, so Unknown (as are the arrangement and residency it suggests)",
+    "compensationTiers": "as the API and Mode A specimens",
+    "equity": "no equity statement"
+   },
+   "excerpts": {
+    "title": "Customer Success Manager",
+    "companyId": "At Airtable, we are passionate",
+    "salaryText": "the on-target earnings range for this role is",
+    "currency": "$128,000 - $166,900 USD",
+    "compensationBasis": "on-target earnings range",
+    "compensationTiers": "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York"
+   }
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522": {
+   "label": "live:manual.PASTE#live-paste-salesforce-JR372522",
+   "specimen": {
+    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/paste/workday-salesforce-JR372522.txt",
+      "locate": {
+       "whole": true
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [],
+    "source": "manual-input",
+    "sourceType": "MANUAL",
+    "atsPlatform": null,
+    "externalListingId": null,
+    "atsRequisitionId": "JR372522",
+    "canonicalUrl": null,
+    "applicationUrl": null,
+    "companyId": "Salesforce",
+    "title": "Customer Success Manager",
+    "location": "Mexico - Mexico City",
+    "seniority": null,
+    "employmentType": "FULL_TIME",
+    "remoteStatus": null,
+    "workArrangements": [],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "equity": null,
+    "postingDate": null,
+    "jobDescription": {
+     "whole": true
+    }
+   },
+   "basis": {
+    "title": "the leading heading line",
+    "companyId": "'About Salesforce' (pasted-posting reader: 'About <Company>'; the name appears repeatedly)",
+    "location": "labelled 'locations' / 'Mexico - Mexico City' (label and value on separate lines, §51)",
+    "remoteStatus": "'remote type' / 'Office - Flexible' is not a recognized arrangement; 'Available for a flexible schedule, 3 days in-office.' states no weekly frequency (as the PUBLIC specimen)",
+    "postingDate": "'Posted 2 Days Ago' in pasted text is prose, not a source posted-date field (§51)",
+    "atsRequisitionId": "labelled 'job requisition id' / 'JR372522' (label and value on separate lines, §51)"
+   },
+   "excerpts": {
+    "title": "Customer Success Manager",
+    "companyId": "About Salesforce",
+    "atsRequisitionId": "JR372522",
+    "location": "Mexico - Mexico City",
+    "employmentType": "Full time"
+   }
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004": {
+   "label": "live:manual.MANUAL#live-manual-pagerduty-6231165004",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/manual/greenhouse-pagerduty-6231165004.json",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [
+     "CA-AB",
+     "CA-MB",
+     "CA-NL",
+     "CA-NT",
+     "CA-NU",
+     "CA-PE",
+     "CA-QC",
+     "CA-SK",
+     "CA-YT",
+     "US-AK",
+     "US-HI",
+     "US-IA",
+     "US-LA",
+     "US-MS",
+     "US-NE",
+     "US-NM",
+     "US-OK",
+     "US-RI",
+     "US-SD",
+     "US-WV",
+     "US-WY"
+    ],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [],
+    "source": "manual-input",
+    "sourceType": "MANUAL",
+    "atsPlatform": null,
+    "externalListingId": null,
+    "atsRequisitionId": null,
+    "canonicalUrl": null,
+    "applicationUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+    "companyId": "PagerDuty",
+    "title": "Customer Success Manager",
+    "location": "Santiago",
+    "seniority": null,
+    "employmentType": null,
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "equity": null,
+    "postingDate": null,
+    "jobDescription": {
+     "paths": [
+      [
+       "rawText"
+      ]
+     ]
+    }
+   },
+   "basis": {
+    "title": "user-entered (precedence 1)",
+    "companyId": "user-entered",
+    "location": "user-entered",
+    "applicationUrl": "user-entered",
+    "remoteStatus": "role tier: 'this role is expected to come into our Santiago office 2 times per week' (as the API specimen)",
+    "residencyExclusions": "as the API specimen (company-wide list under a lead-in; decision pending)",
+    "equity": "'Your package may include: … Company equity*' with '*Eligibility may vary by role, region, and tenure' is conditional, not this role's equity"
+   },
+   "excerpts": {
+    "title": "Customer Success Manager",
+    "companyId": "PagerDuty",
+    "location": "Santiago",
+    "applicationUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+    "remoteStatus": "this role is expected to come into our Santiago office 2 times per week",
+    "workArrangements": "this role is expected to come into our Santiago office 2 times per week",
+    "residencyExclusions": "we cannot employ candidates residing in:"
+   }
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072": {
+   "label": "live:manual.MANUAL#live-manual-cloudflare-7988072",
+   "specimen": {
+    "url": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+    "listingId": null,
+    "tier": "live",
+    "artifacts": [
+     {
+      "path": "tests/fixtures/live-corpus/2026-12-20/manual/greenhouse-cloudflare-7988072.json",
+      "locate": {
+       "keyPath": []
+      }
+     }
+    ]
+   },
+   "expected": {
+    "additionalNotes": null,
+    "benefits": null,
+    "compensationNotes": null,
+    "requirements": null,
+    "responsibilities": null,
+    "bonus": null,
+    "timeZoneRequirements": null,
+    "seniorityLabel": null,
+    "employerOfRecordRegions": [],
+    "relocationSupport": null,
+    "visaSponsorship": null,
+    "workAuthorizationRequirement": null,
+    "workAuthorizationRegions": [],
+    "residencyExclusions": [],
+    "closingDate": null,
+    "department": null,
+    "compensationTiers": [],
+    "source": "manual-input",
+    "sourceType": "MANUAL",
+    "atsPlatform": null,
+    "externalListingId": null,
+    "atsRequisitionId": null,
+    "canonicalUrl": null,
+    "applicationUrl": null,
+    "companyId": "Cloudflare",
+    "title": "Customer Experience Manager",
+    "location": "Austin, US",
+    "seniority": null,
+    "employmentType": null,
+    "remoteStatus": "HYBRID",
+    "workArrangements": [
+     "HYBRID"
+    ],
+    "residencyRequirement": null,
+    "residencyRegions": [],
+    "salaryText": null,
+    "salaryMin": null,
+    "salaryMax": null,
+    "currency": null,
+    "compensationBasis": null,
+    "equity": "Equity",
+    "postingDate": null,
+    "jobDescription": {
+     "paths": [
+      [
+       "rawText"
+      ]
+     ]
+    }
+   },
+   "basis": {
+    "location": "user-entered 'Austin, US' (precedence 1; the page header says 'Hybrid')",
+    "remoteStatus": "user-selected Hybrid (precedence 1)",
+    "equity": "the 'Equity' section heading labels 'This role is eligible to participate in Cloudflare's equity plan.'",
+    "visaSponsorship": "export-control 'without sponsorship for an export license' (R7)"
+   },
+   "excerpts": {
+    "title": "Customer Experience Manager",
+    "companyId": "Cloudflare",
+    "location": "Austin, US",
+    "remoteStatus": "HYBRID",
+    "workArrangements": "HYBRID",
+    "equity": "This role is eligible to participate in Cloudflare’s equity plan."
    }
   }
  },

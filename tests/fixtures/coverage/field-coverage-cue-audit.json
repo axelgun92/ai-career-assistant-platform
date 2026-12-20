@@ -1606,6 +1606,1451 @@
    "cues": [
     "The contract has a pool of 20,000+ hours of work available every month."
    ]
+  },
+  "greenhouse.API#live-samsara-8282629.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "variable pay is mentioned without an amount of its own (§51: bonus only from a variable-pay statement or a qualifying clause with its own amount)",
+   "cues": [
+    ": Experience with building deep knowledge of a suite of technical products (bonus points if familiar with integrating hardware with software solutions).",
+    "Our compensation program delivers above-market total compensation through a combination of base salary, performance-based bonus/variable pay, and equity (for eligible roles) in a high-growth public co"
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'The compensation range shown spans approved pay zones' introduces one range, not ranges labelled per place or zone",
+   "cues": [
+    "The compensation range shown spans approved pay zones for this role.",
+    "Annual on-target earnings (OTE) range for full-time employees for this position is below and depends on your city of residence.",
+    "Annual OTE Salary",
+    "$72,888"
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.employmentType": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'full-time employees for this position' is vague wording (§51); 'Regular (Fixed Term)' is employer-defined Greenhouse metadata, which the contract does not read",
+   "cues": [
+    "Annual on-target earnings (OTE) range for full-time employees for this position is below and depends on your city of residence.",
+    "Regular (Fixed Term)"
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.residencyExclusions": {
+   "priority": "P2",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the stated exclusions are metropolitan areas (San Francisco Bay, NYC, Washington, D.C.); the geography vocabulary holds countries, regions and US/Canadian/UK subdivisions only, so none is representable (recorded as a Phase 1 limitation for Alex)",
+   "cues": [
+    "except"
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Because you understand the value the customer has been getting out of Samsara, you are the right person to lead the ROI and value conversation, negotiate terms, and close a renewal that is a win for b",
+    "Lead the ROI and value conversation into the renewal, negotiate favorable terms, and close renewals that are a win for both the customer and Samsara while minimizing financial attrition."
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Because you understand the value the customer has been getting out of Samsara, you are the right person to lead the ROI and value conversation, negotiate terms, and close a renewal that is a win for b",
+    "Lead the ROI and value conversation into the renewal, negotiate favorable terms, and close renewals that are a win for both the customer and Samsara while minimizing financial attrition."
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'All offers … contingent upon … the legal right to work … if applicable' is conditional company boilerplate (§51: conditional wording stays Unknown)",
+   "cues": [
+    "All offers of employment are contingent upon an individual’s ability to secure and maintain the legal right to work at the company and in the specified work location, if applicable."
+   ]
+  },
+  "greenhouse.API#live-samsara-8282629.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'All offers … contingent upon … the legal right to work … if applicable' is conditional company boilerplate (§51: conditional wording stays Unknown)",
+   "cues": [
+    "All offers of employment are contingent upon an individual’s ability to secure and maintain the legal right to work at the company and in the specified work location, if applicable."
+   ]
+  },
+  "greenhouse.API#live-brex-8963126002.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Bonus Points' is a nice-to-have heading; 'includes base salary and commissions' gives the commission no amount of its own",
+   "cues": [
+    "Bonus Points",
+    "The OTE figure listed here includes base salary and commissions, which may or may not be earned depending on performance."
+   ]
+  },
+  "greenhouse.API#live-brex-8963126002.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range (or none) is stated; tiers need two or more ranges each labelled with its own place or zone (§51)",
+   "cues": [
+    "As a perk, we also have up to four weeks per year of fully remote work!",
+    "Compensation",
+    "The expected OTE range for this role is $132,888 to $166,110.",
+    "The OTE figure listed here includes base salary and commissions, which may or may not be earned depending on performance."
+   ]
+  },
+  "greenhouse.API#live-brex-8963126002.residencyRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'This role will be based in our San Francisco office' names an on-site office, not where candidates must reside (§51: an ordinary office location never sets eligible geography)",
+   "cues": [
+    "This role will be based in our San Francisco office."
+   ]
+  },
+  "greenhouse.API#live-brex-8963126002.residencyRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'This role will be based in our San Francisco office' names an on-site office, not where candidates must reside (§51: an ordinary office location never sets eligible geography)",
+   "cues": [
+    "This role will be based in our San Francisco office."
+   ]
+  },
+  "greenhouse.API#live-brex-8963126002.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead business reviews"
+   ]
+  },
+  "greenhouse.API#live-brex-8963126002.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead business reviews"
+   ]
+  },
+  "greenhouse.API#live-airtable-8936208002.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "variable pay is mentioned without an amount of its own (§51: bonus only from a variable-pay statement or a qualifying clause with its own amount)",
+   "cues": [
+    "Our total compensation package also includes the opportunity to receive benefits and may include incentive compensation."
+   ]
+  },
+  "greenhouse.API#live-airtable-8936208002.employmentType": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'VEVRAA-Federal Contractor' describes the employer's federal-contractor status, not the role's employment type",
+   "cues": [
+    "VEVRAA-Federal Contractor"
+   ]
+  },
+  "greenhouse.API#live-airtable-8936208002.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
+   ]
+  },
+  "greenhouse.API#live-airtable-8936208002.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "variable pay is mentioned without an amount of its own (§51: bonus only from a variable-pay statement or a qualifying clause with its own amount)",
+   "cues": [
+    "Datadog offers a competitive salary and equity package, and may include variable compensation."
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.compensationBasis": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "'The reasonably estimated yearly salary …' names neither base salary nor OTE; 'competitive salary … may include variable compensation' has no amount (§51: basis Unknown when the statement says neither)",
+   "cues": [
+    "Datadog offers a competitive salary and equity package, and may include variable compensation."
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range (or none) is stated; tiers need two or more ranges each labelled with its own place or zone (§51)",
+   "cues": [
+    "Datadog offers a competitive salary and equity package, and may include variable compensation.",
+    "Actual compensation is based on factors such as the candidate's skills, qualifications, and experience.",
+    "The reasonably estimated yearly salary for this role at Datadog is:",
+    "$90,000"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.employmentType": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the value appears only in employer-defined Greenhouse metadata, which the contract does not read (§51 Source facts: Greenhouse supplies a single department only); the text states none",
+   "cues": [
+    "Full time"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.remoteStatus": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'We operate as a hybrid workplace …' is the employer's own working model (§51: states no arrangement for the role); 'onsite visits' is travel to customers",
+   "cues": [
+    "We operate as a hybrid workplace to ensure our Datadogs can create a work-life harmony that best fits them.",
+    "Able to travel for customer onsite visits and events as required"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.workArrangements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'We operate as a hybrid workplace …' is the employer's own working model (§51: states no arrangement for the role); 'onsite visits' is travel to customers",
+   "cues": [
+    "We operate as a hybrid workplace to ensure our Datadogs can create a work-life harmony that best fits them.",
+    "Able to travel for customer onsite visits and events as required"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead QBRs …' is a responsibility and 'VP of Engineering' is the audience, not this role's level",
+   "cues": [
+    "Lead QBRs and strategic reviews as a forum to demonstrate impact, align on priorities, and define next-step initiatives.",
+    "A strong communicator with exceptional attention to detail and an ability to cater to a specific audience, including CTO, VP of Engineering and DevOps professionals"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead QBRs …' is a responsibility and 'VP of Engineering' is the audience, not this role's level; Greenhouse supplies no label",
+   "cues": [
+    "Lead QBRs and strategic reviews as a forum to demonstrate impact, align on priorities, and define next-step initiatives.",
+    "A strong communicator with exceptional attention to detail and an ability to cater to a specific audience, including CTO, VP of Engineering and DevOps professionals"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'citizenship' occurs only in the equal-opportunity list of protected characteristics, not as a requirement",
+   "cues": [
+    "to everyone regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity, veteran status, and other characteri"
+   ]
+  },
+  "greenhouse.API#live-datadog-8282212.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'citizenship' occurs only in the equal-opportunity list of protected characteristics, not as a requirement",
+   "cues": [
+    "to everyone regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity, veteran status, and other characteri"
+   ]
+  },
+  "greenhouse.API#live-mongodb-7944089.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one place-labelled range (Canada); tiers need two or more",
+   "cues": [
+    "MongoDB’s base salary range for this role is posted below.",
+    "Compensation at the time of offer is unique to each candidate and based on a variety of factors such as skill set, experience, qualifications, and work location.",
+    "Salary is one part of MongoDB’s total compensation and benefits package.",
+    "Please note, the base salary range listed below and the benefits in this paragraph are only applicable to candidates based in Canada."
+   ]
+  },
+  "greenhouse.API#live-mongodb-7944089.employmentType": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the value appears only in employer-defined Greenhouse metadata, which the contract does not read (§51 Source facts: Greenhouse supplies a single department only); the text states none",
+   "cues": [
+    "Full-time"
+   ]
+  },
+  "greenhouse.API#live-mongodb-7944089.remoteStatus": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'… candidates who are based in Montreal for our hybrid working model' names the employer's own working model (§51), and 'Working Model Eligibility: 2-Flexible' is metadata the contract does not read",
+   "cues": [
+    "We are looking to speak to candidates who are based in Montreal for our hybrid working model."
+   ]
+  },
+  "greenhouse.API#live-mongodb-7944089.workArrangements": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'… candidates who are based in Montreal for our hybrid working model' names the employer's own working model (§51), and 'Working Model Eligibility: 2-Flexible' is metadata the contract does not read",
+   "cues": [
+    "We are looking to speak to candidates who are based in Montreal for our hybrid working model."
+   ]
+  },
+  "greenhouse.API#live-mongodb-7944089.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the level comes from the title ('Senior'); Greenhouse supplies no seniority label, and the prose 'As a Senior Customer Success Manager' repeats the title",
+   "cues": [
+    "As a Senior Customer Success Manager, you are a highly experienced advisor helping customers navigate their most complex journeys on MongoDB.",
+    "You’ll be responsible for maximizing customer lifetime value and success for a portfolio of Enterprise (G2000) accounts, acting as a lead strategic connector between your customers and cross-functiona",
+    "You’ll build deep relationships with senior stakeholders, understand intricate technical environments inside and out, and navigate global account teams to deliver measurable impact in high-pressure sc",
+    "Partner with senior technical and business leaders to align on objectives and champion mutual success plans that foster long-term advocacy"
+   ]
+  },
+  "greenhouse.API#live-mongodb-7944089.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Executive Sponsor engagement' is a customer relationship, not visa sponsorship",
+   "cues": [
+    "Connect customers with the right internal resources, including Executive Sponsor engagement, while contributing to regional and global best practices to strengthen team success and act as a force mult"
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'on-target incentive compensation' is named without an amount of its own",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.compensationBasis": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.salaryText": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.employmentType": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'contract renewals' are customer contracts, not the role's employment type",
+   "cues": [
+    "The Customer Experience Manager leads the post-sale customer journey, managing everything from onboarding to long-term retention and contract renewals."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'lead critical engagements' is a responsibility, not a level; the title states none",
+   "cues": [
+    "You will collaborate tightly with the Sales team to maintain accurate weekly forecasts and lead critical engagements like Executive Business Reviews."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'lead critical engagements' is a responsibility, not a level; Greenhouse supplies no label",
+   "cues": [
+    "You will collaborate tightly with the Sales team to maintain accurate weekly forecasts and lead critical engagements like Executive Business Reviews."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'without sponsorship for an export license' concerns export-control licensing, not visa sponsorship",
+   "cues": [
+    "export laws without sponsorship for an export license."
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and concerns export control; 'citizenship' occurs only in the EEO list",
+   "cues": [
+    "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, s",
+    "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S.",
+    "race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medical condition, family care s"
+   ]
+  },
+  "greenhouse.API#live-cloudflare-7988072.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and concerns export control; 'citizenship' occurs only in the EEO list",
+   "cues": [
+    "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, s",
+    "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S.",
+    "race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medical condition, family care s"
+   ]
+  },
+  "greenhouse.API#live-toast-8473230.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'bonus/commissions if eligible' is conditional and has no amount",
+   "cues": [
+    "In addition to base salary, our total rewards components include cash compensation (overtime, bonus/commissions if eligible), equity, and benefits."
+   ]
+  },
+  "greenhouse.API#live-toast-8473230.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one range under 'Pay Range'; 'annual recurring revenue (ARR)' is a business metric",
+   "cues": [
+    "As a Customer Success Manager, you wear many different hats at once and support one overarching goal to keep customers happy and grow their annual recurring revenue (ARR).",
+    "We strive to provide competitive compensation and benefits programs that help to attract, retain, and motivate the best and brightest people in our industry.",
+    "The base salary range for this role is listed below.",
+    "The starting salary will be determined based on skills, experience, and geographic location."
+   ]
+  },
+  "greenhouse.API#live-toast-8473230.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the level comes from the title ('Sr.'); Greenhouse supplies no seniority label",
+   "cues": [
+    "As a Senior Customer Success Manager, Toast’s way of saying an “Account Manager”, you serve as the customer’s main point of contact, trusted advisor, and drive a wide variety of customer driven initia"
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.salaryText": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.residencyRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Candidates must reside in an eligible location, which vary by role' names no place; the exclusion list is recorded separately (P1-R1, decision pending)",
+   "cues": [
+    "employ candidates residing in:",
+    "Candidates must reside in an eligible location, which vary by role."
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.residencyRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Candidates must reside in an eligible location, which vary by role' names no place; the exclusion list is recorded separately (P1-R1, decision pending)",
+   "cues": [
+    "employ candidates residing in:",
+    "Candidates must reside in an eligible location, which vary by role."
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead cross-functional post-sales teams to deliver seamless customer experiences while preparing and facilitating business reviews, training sessions, and strategic interactions",
+    "PagerDuty has four key dimensions that define our Leadership Impact: Lead Self, Lead the Team, Lead the Business, and Lead the Future."
+   ]
+  },
+  "greenhouse.API#live-pagerduty-6231165004.seniorityLabel": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead cross-functional post-sales teams to deliver seamless customer experiences while preparing and facilitating business reviews, training sessions, and strategic interactions",
+    "PagerDuty has four key dimensions that define our Leadership Impact: Lead Self, Lead the Team, Lead the Business, and Lead the Future."
+   ]
+  },
+  "greenhouse.API#live-figma-6281313004.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "one base range under 'Annual Base Salary Range:'; sales incentives and the bonus plan are for other roles",
+   "cues": [
+    "Job level and actual compensation will be decided based on factors including, but not limited to, individual qualifications objectively assessed during the interview process (including skills and prio",
+    "Figma also offers sales incentive compensation for most sales roles and an annual bonus plan for eligible non-sales roles.",
+    "All compensation and benefits are subject to applicable plan terms and may be modified by Figma at any time, consistent with applicable law.",
+    "Annual Base Salary Range:"
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Certain roles may be eligible for incentive compensation' is conditional and names variable pay without an amount of its own (§51)",
+   "cues": [
+    "Certain roles may be eligible for incentive compensation, equity, and benefits.",
+    "The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the pay is stated as place-labelled tiers (authored in compensationTiers), so no single role-level range is stated (§51 compensation tiers)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience.",
+    "Certain roles may be eligible for incentive compensation, equity, and benefits."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the pay is stated as place-labelled tiers (authored in compensationTiers), so no single role-level range is stated (§51 compensation tiers)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience.",
+    "Certain roles may be eligible for incentive compensation, equity, and benefits."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the title 'Agentic Customer Success Manager/Senior Manager' states the level (seniority authored SENIOR); a seniority label is kept only when no level is read, and Workday supplies none; the other cues are other listings' titles and prose",
+   "cues": [
+    "As a Customer Success Senior Manager, you are a key driver of value for your customers.",
+    "Strong ability to present AI outcomes to senior business stakeholders, translating technical capabilities into tangible business value.",
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.",
+    "Manager/Director Field Service Readiness Architect (U.S."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'(U.S. Citizen)' belongs to another listing's title ('Manager/Director Field Service Readiness Architect (U.S. Citizen)') in the page's or list's related jobs, not to this posting",
+   "cues": [
+    "Citizen)\",\"externalPath\":\"/job/Indiana---Indianapolis/Field-Service-Readiness-Architect_JR365129\",\"timeType\":\"Full time\",\"locationsText\":\"3 Locations\",\"postedOn\":\"Posted 19 Days Ago\",\"startDate\":\"2026-12-01\",\"remoteType\"",
+    "Citizen)"
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373330.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'(U.S. Citizen)' belongs to another listing's title ('Manager/Director Field Service Readiness Architect (U.S. Citizen)') in the page's or list's related jobs, not to this posting",
+   "cues": [
+    "Citizen)\",\"externalPath\":\"/job/Indiana---Indianapolis/Field-Service-Readiness-Architect_JR365129\",\"timeType\":\"Full time\",\"locationsText\":\"3 Locations\",\"postedOn\":\"Posted 19 Days Ago\",\"startDate\":\"2026-12-01\",\"remoteType\"",
+    "Citizen)"
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.seniority": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "the title 'Customer Success Lead' states no level the contract reads ('Lead' is not read, §51 position words), while the body says 'As a Senior CSM'; title and body disagree, so the level stays Unknown (reported to Alex as a Phase 1 ambiguity)",
+   "cues": [
+    "As a Senior CSM, you'll manage a portfolio of customers, including some of our most strategic accounts, and you'll be responsible for deciding where to prioritise and invest your time.",
+    "Lead Success Plans, QBRs/EBRs, and strategic planning sessions with the customer.",
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.",
+    "Customer Success Lead"
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR373264.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "the title 'Customer Success Lead' states no level the contract reads ('Lead' is not read, §51 position words), while the body says 'As a Senior CSM'; title and body disagree, so the level stays Unknown (reported to Alex as a Phase 1 ambiguity)",
+   "cues": [
+    "As a Senior CSM, you'll manage a portfolio of customers, including some of our most strategic accounts, and you'll be responsible for deciding where to prioritise and invest your time.",
+    "Lead Success Plans, QBRs/EBRs, and strategic planning sessions with the customer.",
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.",
+    "Customer Success Lead"
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.remoteStatus": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
+   "cues": [
+    "• Available for a flexible schedule, 3 days in-office."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'lead the path to equality' is Salesforce's company statement; the title 'Customer Success Manager' states no level, and Workday supplies no seniority label",
+   "cues": [
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'lead the path to equality' is Salesforce's company statement; the title 'Customer Success Manager' states no level, and Workday supplies no seniority label",
+   "cues": [
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'sponsors' are the customer's executive sponsors, not visa sponsorship",
+   "cues": [
+    "Cultivate and maintain stakeholder relationships with the customer’s IT and business executive leadership, sponsors, and decision-makers within customer organizations that have purchased Signature."
+   ]
+  },
+  "workday.PUBLIC#live-salesforce-JR372522.workArrangements": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
+   "cues": [
+    "• Available for a flexible schedule, 3 days in-office."
+   ]
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.bonus: variable pay is mentioned without an amount of its own (§51: bonus only from a variable-pay statement or a qualifying clause with its own amount)",
+   "cues": [
+    "Our total compensation package also includes the opportunity to receive benefits and may include incentive compensation."
+   ]
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.employmentType": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.employmentType: 'VEVRAA-Federal Contractor' describes the employer's federal-contractor status, not the role's employment type",
+   "cues": [
+    "VEVRAA-Federal Contractor"
+   ]
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the pay is stated as place-labelled tiers (authored in compensationTiers), so no single role-level range is stated (§51 compensation tiers)",
+   "cues": [
+    "Compensation awarded to successful candidates will vary based on their work location, relevant skills, and experience.",
+    "Our total compensation package also includes the opportunity to receive benefits and may include incentive compensation.",
+    "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York, the on-target earnings range for this role is:",
+    "$128,000"
+   ]
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the pay is stated as place-labelled tiers (authored in compensationTiers), so no single role-level range is stated (§51 compensation tiers)",
+   "cues": [
+    "Compensation awarded to successful candidates will vary based on their work location, relevant skills, and experience.",
+    "Our total compensation package also includes the opportunity to receive benefits and may include incentive compensation.",
+    "For work locations in the San Francisco Bay Area, Seattle, Los Angeles, and New York, the on-target earnings range for this role is:",
+    "$128,000"
+   ]
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.seniority: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
+   ]
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.seniorityLabel: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.bonus: 'on-target incentive compensation' is named without an amount of its own",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\u003c/p\\u003e\\n\\u003ch4\\u003eEquity\\u003c/h4\\u003e\\n\\u003cp\\u003eThis r"
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.compensationBasis": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.compensationBasis: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\u003c/p\\u003e\\n\\u003ch4\\u003eEquity\\u003c/h4\\u003e\\n\\u003cp\\u003eThis r"
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.compensationTiers: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "military, ground, naval or air service who is entitled to compensation (or who but for the receipt of military retired pay would be entitled to compensation) under laws administered by the Secretary of Veterans Affairs; "
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.currency: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "military, ground, naval or air service who is entitled to compensation (or who but for the receipt of military retired pay would be entitled to compensation) under laws administered by the Secretary of Veterans Affairs; "
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.employmentType": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.employmentType: 'contract renewals' are customer contracts, not the role's employment type",
+   "cues": [
+    "The Customer Experience Manager leads the post-sale customer journey, managing everything from onboarding to long-term retention and contract renewals.",
+    "As a government contractor subject to the Vietnam Era Veterans Readjustment Assistance Act (VEVRAA), we request this information in order to measure"
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.salaryMax: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "military, ground, naval or air service who is entitled to compensation (or who but for the receipt of military retired pay would be entitled to compensation) under laws administered by the Secretary of Veterans Affairs; "
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.salaryMin: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "military, ground, naval or air service who is entitled to compensation (or who but for the receipt of military retired pay would be entitled to compensation) under laws administered by the Secretary of Veterans Affairs; "
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.salaryText: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.",
+    "military, ground, naval or air service who is entitled to compensation (or who but for the receipt of military retired pay would be entitled to compensation) under laws administered by the Secretary of Veterans Affairs; "
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.seniority: 'lead critical engagements' is a responsibility, not a level; the title states none",
+   "cues": [
+    "You will collaborate tightly with the Sales team to maintain accurate weekly forecasts and lead critical engagements like Executive Business Reviews."
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.seniorityLabel: 'lead critical engagements' is a responsibility, not a level; Greenhouse supplies no label",
+   "cues": [
+    "You will collaborate tightly with the Sales team to maintain accurate weekly forecasts and lead critical engagements like Executive Business Reviews."
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.visaSponsorship: 'without sponsorship for an export license' concerns export-control licensing, not visa sponsorship",
+   "cues": [
+    "export laws without sponsorship for an export license.",
+    "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+    "export laws without sponsorship for an export license.\\u003c/span\\u003e\\u003c/p\\u003e\\n\\u003cp\\u003e\\u003cspan style=\\\"font-weight: 400;\\\"\\u003eCloudflare is proud to be an equal opportunity employer."
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.workAuthorizationRegions: 'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and concerns export control; 'citizenship' occurs only in the EEO list",
+   "cues": [
+    "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, n",
+    "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S.",
+    "race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medical condition, family care status, or any other ",
+    "military, ground, naval or air service during a war, or in a campaign or expedition for which a campaign badge has been authorized under the laws administered by the Department of Defense."
+   ]
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.workAuthorizationRequirement: 'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and concerns export control; 'citizenship' occurs only in the EEO list",
+   "cues": [
+    "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, n",
+    "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S.",
+    "race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medical condition, family care status, or any other ",
+    "military, ground, naval or air service during a war, or in a campaign or expedition for which a campaign badge has been authorized under the laws administered by the Department of Defense."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Certain roles may be eligible for incentive compensation' is conditional and names variable pay without an amount of its own (§51)",
+   "cues": [
+    "Certain roles may be eligible for incentive compensation, equity, and benefits.",
+    "The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.",
+    "range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.salaryMax": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the pay is stated as place-labelled tiers (authored in compensationTiers), so no single role-level range is stated (§51 compensation tiers)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience.",
+    "Certain roles may be eligible for incentive compensation, equity, and benefits."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.salaryMin": {
+   "priority": "P1",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the pay is stated as place-labelled tiers (authored in compensationTiers), so no single role-level range is stated (§51 compensation tiers)",
+   "cues": [
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience.",
+    "Certain roles may be eligible for incentive compensation, equity, and benefits."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "BY_APPROVED_DESIGN",
+   "reason": "the title 'Agentic Customer Success Manager/Senior Manager' states the level (seniority authored SENIOR); a seniority label is kept only when no level is read, and Workday supplies none; the other cues are other listings' titles and prose",
+   "cues": [
+    "Agentic Customer Success Manager/Senior Manager",
+    "As a Customer Success Senior Manager, you are a key driver of value for your customers.",
+    "Strategic Communication: Strong ability to present AI outcomes to senior business stakeholders, translating technical capabilities into tangible business value.",
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.timeZoneRequirements": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Generated on … GMT' is the page's script build stamp, not a working-hours statement",
+   "cues": [
+    "* Generated on Wed, 25 Mar 2026 17:29:03 GMT"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'(U.S. Citizen)' belongs to another listing's title ('Manager/Director Field Service Readiness Architect (U.S. Citizen)') in the page's or list's related jobs, not to this posting",
+   "cues": [
+    "Citizen)"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR373330.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'(U.S. Citizen)' belongs to another listing's title ('Manager/Director Field Service Readiness Architect (U.S. Citizen)') in the page's or list's related jobs, not to this posting",
+   "cues": [
+    "Citizen)"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Providing timely, proactive Salesforce feature guidance based on the areas of interest for your customer Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules an",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Providing timely, proactive Salesforce feature guidance based on the areas of interest for your customer Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules an",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Providing timely, proactive Salesforce feature guidance based on the areas of interest for your customer Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules an",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Providing timely, proactive Salesforce feature guidance based on the areas of interest for your customer Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules an",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Providing timely, proactive Salesforce feature guidance based on the areas of interest for your customer Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules an",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.",
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'lead the path to equality' is Salesforce's company statement; the title 'Customer Success Manager' states no level, and Workday supplies no seniority label",
+   "cues": [
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'lead the path to equality' is Salesforce's company statement; the title 'Customer Success Manager' states no level, and Workday supplies no seniority label",
+   "cues": [
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.timeZoneRequirements": {
+   "priority": "P2",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'Generated on … GMT' is the page's script build stamp, not a working-hours statement",
+   "cues": [
+    "* Generated on Wed, 25 Mar 2026 17:29:03 GMT"
+   ]
+  },
+  "workday.EXT_A#live-salesforce-JR372522.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'sponsors' are the customer's executive sponsors, not visa sponsorship",
+   "cues": [
+    "Cultivate and maintain stakeholder relationships with the customer’s IT and business executive leadership, sponsors, and decision-makers within customer organizations that have purchased Signature."
+   ]
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.bonus: variable pay is mentioned without an amount of its own (§51: bonus only from a variable-pay statement or a qualifying clause with its own amount)",
+   "cues": [
+    "Our total compensation package also includes the opportunity to receive benefits and may include incentive compensation."
+   ]
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.employmentType": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.employmentType: 'VEVRAA-Federal Contractor' describes the employer's federal-contractor status, not the role's employment type",
+   "cues": [
+    "VEVRAA-Federal Contractor"
+   ]
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.remoteStatus": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-P1): the pasted header line 'Remote - US' is an unlabelled page line; the manual text reader reads labelled values and sentences, and page lines only as page context on captures (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Whether pasted header lines should be read is for Alex",
+   "cues": [
+    "Remote - US",
+    "For all other work locations (including remote), the on-target earnings range for this role is:"
+   ]
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.seniority: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
+   ]
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-airtable-8936208002.seniorityLabel: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "Lead Executive Business Reviews and data-driven value reviews that document ROI, surface risk and identify growth"
+   ]
+  },
+  "manual.PASTE#live-paste-airtable-8936208002.workArrangements": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-P1): the pasted header line 'Remote - US' is an unlabelled page line; the manual text reader reads labelled values and sentences, and page lines only as page context on captures (diagnostic controls: a pasted bare 'Remote' or 'Hybrid' line is not read either). Whether pasted header lines should be read is for Alex",
+   "cues": [
+    "Remote - US",
+    "For all other work locations (including remote), the on-target earnings range for this role is:"
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.postingDate": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-P2): 'posted on' / 'Posted 2 Days Ago' is a relative age; pasted text carries no observation date of its own (the text may have been copied before it was submitted), and the manual reader dates relative ages only for page captures",
+   "cues": [
+    "posted on",
+    "Posted 2 Days Ago"
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.remoteStatus": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
+   "cues": [
+    "remote type",
+    "• Available for a flexible schedule, 3 days in-office."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "no pay is stated; 'compensation' occurs only in Salesforce's equal-opportunity statement and responsibilities, which state no amount (§51: a statement needs a cue and an amount of at least 10,000)",
+   "cues": [
+    "Acting as an advisor to your customers for the adoption of new features of Salesforce’s annual release schedules and identifying potential challenges and risks to your customer’s implementation",
+    "It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between.",
+    "The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "'lead the path to equality' is Salesforce's company statement; the title 'Customer Success Manager' states no level, and Workday supplies no seniority label",
+   "cues": [
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "'lead the path to equality' is Salesforce's company statement; the title 'Customer Success Manager' states no level, and Workday supplies no seniority label",
+   "cues": [
+    "And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "'sponsors' are the customer's executive sponsors, not visa sponsorship",
+   "cues": [
+    "Cultivate and maintain stakeholder relationships with the customer’s IT and business executive leadership, sponsors, and decision-makers within customer organizations that have purchased Signature."
+   ]
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522.workArrangements": {
+   "priority": "P1",
+   "disposition": "AMBIGUOUS_OR_CONFLICTING",
+   "reason": "decision pending (Phase 1 question P1-A4): '3 days in-office' states an office cadence without its period (§51 reads a weekly cadence of 1–4 days as HYBRID), and Workday's remote type 'Office - Flexible' is not mapped (§51 Workday maps only 'Remote' and 'Onsite'). Diagnostic control: 'in the office 3 days per week' is read as HYBRID, but '3 days a week in-office' is not (a shared phrasing gap, potential scope, WP3)",
+   "cues": [
+    "remote type",
+    "• Available for a flexible schedule, 3 days in-office."
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.compensationTiers: 'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.currency: 'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.residencyRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.residencyRegions: 'Candidates must reside in an eligible location, which vary by role' names no place; the exclusion list is recorded separately (P1-R1, decision pending)",
+   "cues": [
+    "While we offer flexibility within our established locations, we cannot employ candidates residing in:",
+    "Candidates must reside in an eligible location, which vary by role."
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.residencyRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.residencyRequirement: 'Candidates must reside in an eligible location, which vary by role' names no place; the exclusion list is recorded separately (P1-R1, decision pending)",
+   "cues": [
+    "While we offer flexibility within our established locations, we cannot employ candidates residing in:",
+    "Candidates must reside in an eligible location, which vary by role."
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.salaryMax: 'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.salaryMin: 'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.salaryText: 'Competitive salary' states no amount; '20 hours per year' is volunteer time",
+   "cues": [
+    "Competitive salary",
+    "Paid volunteer time off: 20 hours per year"
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.seniority: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "PagerDuty has four key dimensions that define our Leadership Impact: Lead Self, Lead the Team, Lead the Business, and Lead the Future.",
+    "Lead cross-functional post-sales teams to deliver seamless customer experiences while preparing and facilitating business reviews, training sessions, and strategic interactions"
+   ]
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-pagerduty-6231165004.seniorityLabel: 'Lead …' is a verb in a responsibility or a company leadership framework, not a level; the title states no level, and Greenhouse supplies no seniority label",
+   "cues": [
+    "PagerDuty has four key dimensions that define our Leadership Impact: Lead Self, Lead the Team, Lead the Business, and Lead the Future.",
+    "Lead cross-functional post-sales teams to deliver seamless customer experiences while preparing and facilitating business reviews, training sessions, and strategic interactions"
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.bonus": {
+   "priority": "P3",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.bonus: 'on-target incentive compensation' is named without an amount of its own",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.compensationBasis": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.compensationBasis: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.compensationTiers": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.compensationTiers: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.currency": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.currency: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.employmentType": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.employmentType: 'contract renewals' are customer contracts, not the role's employment type",
+   "cues": [
+    "If you’re the type of person who values curiosity over bureaucracy, and that AI is a partner in solving tough problems to keep the Internet moving forward, you’ll fit right in.\\n\\nAvailable Locations\\nAustin, US\\nAbout t",
+    "The Customer Experience Manager leads the post-sale customer journey, managing everything from onboarding to long-term retention and contract renewals."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.salaryMax": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.salaryMax: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.salaryMin": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.salaryMin: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.salaryText": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.salaryText: no compensation amount is stated (§51: a statement needs an amount of at least 10,000)",
+   "cues": [
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan.\\n\\nEquity\\n\\nThis role is eligible to participate in Cloudflare’s equit",
+    "Compensation",
+    "Compensation may be adjusted depending on work location.",
+    "The estimated annual salary range includes the on-target incentive compensation that may be attained in this role under the Sales Compensation Plan."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.seniority": {
+   "priority": "P1",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.seniority: 'lead critical engagements' is a responsibility, not a level; the title states none",
+   "cues": [
+    "You will collaborate tightly with the Sales team to maintain accurate weekly forecasts and lead critical engagements like Executive Business Reviews."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.seniorityLabel": {
+   "priority": "P2",
+   "disposition": "UNSTATED",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.seniorityLabel: 'lead critical engagements' is a responsibility, not a level; Greenhouse supplies no label",
+   "cues": [
+    "You will collaborate tightly with the Sales team to maintain accurate weekly forecasts and lead critical engagements like Executive Business Reviews."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.visaSponsorship": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.visaSponsorship: 'without sponsorship for an export license' concerns export-control licensing, not visa sponsorship",
+   "cues": [
+    "export laws without sponsorship for an export license.\\n\\nCloudflare is proud to be an equal opportunity employer.",
+    "export laws without sponsorship for an export license."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.workAuthorizationRegions": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.workAuthorizationRegions: 'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and concerns export control; 'citizenship' occurs only in the EEO list",
+   "cues": [
+    "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, n",
+    "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S."
+   ]
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072.workAuthorizationRequirement": {
+   "priority": "P1",
+   "disposition": "NOT_A_STATEMENT",
+   "reason": "same posting text as greenhouse.API#live-cloudflare-7988072.workAuthorizationRequirement: 'may be conditioned on your authorization to receive software or technology controlled under … export laws' is conditional and concerns export control; 'citizenship' occurs only in the EEO list",
+   "cues": [
+    "All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, n",
+    "Please note that any offer of employment may be conditioned on your authorization to receive software or technology controlled under these U.S."
+   ]
   }
  }
 }

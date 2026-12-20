@@ -1,4 +1,383 @@
 {
  "note": "Collection records for live evidence (WP2). Keyed by artifact path. A cell earns live credit from an artifact only when its record here matches the file (sha256), was collected with HTTP 200 while the posting was published, and names the source, acquisition path and posting URL (specimenUrl) of a live specimen in field-coverage-expectations.json that cites the artifact and asserts the cell. Historical fixtures and archived captures have no record. Phase 1 adds the first records. The targeted WWR feed snapshot (tests/fixtures/real-evidence/wwr-apply-before-2026-12-19/) is investigation evidence for one decision, not a specimen, so it has no record here.",
- "records": {}
+ "records": {
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/samsara.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/samsara/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://www.samsara.com/company/careers/roles/8282629?gh_jid=8282629",
+   "collectedAt": "2026-12-20T11:39:46.321323+00:00",
+   "httpStatus": 200,
+   "sha256": "16b4d6e91da03402c2f3fe68dedfc657e84e77a85122d2e95765c191a3e9d0ce",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/brex.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/brex/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://www.brex.com/careers/8963126002?gh_jid=8963126002",
+   "collectedAt": "2026-12-20T11:40:34.754821+00:00",
+   "httpStatus": 200,
+   "sha256": "bf215be506a0e073a4a269e092867059b6acacd71750cd6b81031b30f835d6fa",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/airtable.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/airtable/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "collectedAt": "2026-12-20T11:39:04.045856+00:00",
+   "httpStatus": 200,
+   "sha256": "c3ab08b7a6916bf1e1d63d65af0fefd44149c67d1317aa4887a86fa7e751fc3b",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/datadog.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://careers.datadoghq.com/detail/8282212/?gh_jid=8282212",
+   "collectedAt": "2026-12-20T11:38:58.723171+00:00",
+   "httpStatus": 200,
+   "sha256": "7e1e1749c071a3a0d45f112dd2d07a8c5755db06422a592292f327f55d93ed54",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/mongodb.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://www.mongodb.com/careers/job/?gh_jid=7944089",
+   "collectedAt": "2026-12-20T11:40:13.689891+00:00",
+   "httpStatus": 200,
+   "sha256": "d233f30ac3b9719c6845729a96dec26c26377f2370c79dc66dd2925701707a6d",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/cloudflare.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "collectedAt": "2026-12-20T11:40:07.881927+00:00",
+   "httpStatus": 200,
+   "sha256": "539f890be0313981d1ae5f7c6bb9264cfcd879e17e977af6e36afad697b1225e",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/toast.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/toast/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://careers.toasttab.com/jobs?gh_jid=8473230",
+   "collectedAt": "2026-12-20T11:39:51.733429+00:00",
+   "httpStatus": 200,
+   "sha256": "26b1c8c0f0cc36a1f16f8231d0b1d02c89baf20909278b8c65ecfa085effe297",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/pagerduty.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/pagerduty/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+   "collectedAt": "2026-12-20T11:40:19.036873+00:00",
+   "httpStatus": 200,
+   "sha256": "dd5676055a939423c9cc60146c456e625f1016ad6e18c0a7f5276e19ea072d00",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/okta.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/okta/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8419201",
+   "collectedAt": "2026-12-20T11:39:35.489908+00:00",
+   "httpStatus": 200,
+   "sha256": "0d6ef99b6c6bc91ab16df47240727a8a95ec7e06ea74e56a162340b41fe9deff",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/greenhouse/figma.json.gz": {
+   "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+   "source": "greenhouse",
+   "path": "API",
+   "specimenUrl": "https://boards.greenhouse.io/figma/jobs/6281313004?gh_jid=6281313004",
+   "collectedAt": "2026-12-20T11:39:09.173349+00:00",
+   "httpStatus": 200,
+   "sha256": "7806824befc9f7736a44cfd20313e6f11a7ec77061c9b569f5931eeb808b4788",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the employer's current Greenhouse board response (HTTP 200) when fetched",
+     "the board response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1.json.gz": {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "source": "workday",
+   "path": "PUBLIC",
+   "specimenUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "collectedAt": "2026-12-20T12:01:26.697820+00:00",
+   "httpStatus": 200,
+   "sha256": "ffeeb7eacf36e4f11b43b09325d457d40e8f9a1af4e19b237cba4b4370e2480e",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the tenant's current job list and its detail answers HTTP 200 with posted: true and canApply: true",
+     "the detail response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Lead_JR373264.json.gz": {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+   "source": "workday",
+   "path": "PUBLIC",
+   "specimenUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+   "collectedAt": "2026-12-20T12:01:37.278562+00:00",
+   "httpStatus": 200,
+   "sha256": "588428e4136b0e31f3c19325a941bba982421c64b650c36b22067b1cde0ca9c9",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the tenant's current job list and its detail answers HTTP 200 with posted: true and canApply: true",
+     "the detail response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Manager_JR372522.json.gz": {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "source": "workday",
+   "path": "PUBLIC",
+   "specimenUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "collectedAt": "2026-12-20T12:01:47.701424+00:00",
+   "httpStatus": 200,
+   "sha256": "3bca862de2bf74cfa4b1fc531bc8e8f27abe27af454875a22b59a353f2e424d0",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the posting is listed in the tenant's current job list and its detail answers HTTP 200 with posted: true and canApply: true",
+     "the detail response is stored unedited (gzip of the body as served)"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-airtable-8936208002.html.gz": {
+   "url": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "source": "greenhouse",
+   "path": "EXT_A",
+   "specimenUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "collectedAt": "2026-12-20T12:06:33.425Z",
+   "httpStatus": 200,
+   "sha256": "b2e15d1bcd303d90ac9005972154c0c0089d801d3ce0957228093fee3b54ba8f",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-cloudflare-7988072.html.gz": {
+   "url": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "source": "greenhouse",
+   "path": "EXT_A",
+   "specimenUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "collectedAt": "2026-12-20T12:06:59.885Z",
+   "httpStatus": 200,
+   "sha256": "16a262600eb1a2938a93fc32db4720fb626269e2948bd5c6a79442c00664bf32",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR373330.html.gz": {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "source": "workday",
+   "path": "EXT_A",
+   "specimenUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "collectedAt": "2026-12-20T12:09:11.807Z",
+   "httpStatus": 200,
+   "sha256": "bd80af6b9e95e52adb004d7c7a6f2f65107febf7c979f047a6139848ce5ac6a0",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR372522.html.gz": {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "source": "workday",
+   "path": "EXT_A",
+   "specimenUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "collectedAt": "2026-12-20T12:09:27.907Z",
+   "httpStatus": 200,
+   "sha256": "61e9fdce7999321ba73e037250b5f4a08e3070fe310805d7d88a5905ce426663",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/paste/greenhouse-airtable-8936208002.txt": {
+   "url": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "source": "manual",
+   "path": "PASTE",
+   "specimenUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "collectedAt": "2026-12-20T12:06:33.425Z",
+   "httpStatus": 200,
+   "sha256": "37e34f5416a44abc1018add0e41357b5099174d741aabc56059c644e9b39c0e7",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/paste/workday-salesforce-JR372522.txt": {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "source": "manual",
+   "path": "PASTE",
+   "specimenUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "collectedAt": "2026-12-20T12:09:27.907Z",
+   "httpStatus": 200,
+   "sha256": "ec4017f4725aef7cb6c815c7044a4cfd0d3a45323fc2b15abc894a69c34c9e63",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/manual/greenhouse-pagerduty-6231165004.json": {
+   "url": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+   "source": "manual",
+   "path": "MANUAL",
+   "specimenUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+   "collectedAt": "2026-12-20T12:06:46.599Z",
+   "httpStatus": 200,
+   "sha256": "6dcd458616e383cd4ba233536637c0d51cc096f56f9f66677de742999b83cb6e",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  },
+  "tests/fixtures/live-corpus/2026-12-20/manual/greenhouse-cloudflare-7988072.json": {
+   "url": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "source": "manual",
+   "path": "MANUAL",
+   "specimenUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "collectedAt": "2026-12-20T12:06:59.885Z",
+   "httpStatus": 200,
+   "sha256": "3fccf41d30768fba116b1bf566e3108bce2c46d381ce39372e0bbcc621712626",
+   "acquisition": "PUBLIC_FETCH",
+   "operator": "Claude (cloud session), WP2 Phase 1 pilot authorized by Alex",
+   "liveness": {
+    "published": true,
+    "checks": [
+     "the job page answered HTTP 200 with the posting and its application form or apply link, and no closed, expired or not-found marker, when captured",
+     "page captures are stored as rendered; paste and manual artifacts are derived from that capture as their method states"
+    ]
+   }
+  }
+ }
 }

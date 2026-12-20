@@ -1,0 +1,408 @@
+{
+ "note": "WP2 Phase 1 live corpus (pilot, December 20, 2026). Each specimen: the authentic artifact as served, where the posting is in it, its provenance, and why it was selected (from its raw content, never from normalizer output). Expected values are in field-coverage-expectations.json (tier live); collection and liveness records are in tests/fixtures/coverage/live-evidence.json. Replayed offline through the production paths by tests/support/live-corpus.ts.",
+ "specimens": {
+  "greenhouse.API#live-samsara-8282629": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "samsara"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/samsara.json.gz",
+   "listingId": "8282629",
+   "employer": "Samsara",
+   "title": "Customer Success Account Manager - Basic",
+   "postingUrl": "https://www.samsara.com/company/careers/roles/8282629?gh_jid=8282629",
+   "collectedAt": "2026-12-20T11:39:46.321323+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/samsara/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "65ef60cfc8c08358e06f82ef120db0e71de822c86ca74fa18c6ac1f527a93448",
+   "depth": "core",
+   "selection": "R1 remote location field; R3 residency with metro-area exclusions (unrepresentable); single OTE range under a heading; misleading 'legal right to work … if applicable'; metadata employment type not in contract"
+  },
+  "greenhouse.API#live-brex-8963126002": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "brex"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/brex.json.gz",
+   "listingId": "8963126002",
+   "employer": "Brex",
+   "title": "Mid-Market Customer Success Manager",
+   "postingUrl": "https://www.brex.com/careers/8963126002?gh_jid=8963126002",
+   "collectedAt": "2026-12-20T11:40:34.754821+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/brex/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "07b815f5affc0eaa3318ba2a1c0f1cabad3e5bf178a335e8444c754a8f2d6e9b",
+   "depth": "core",
+   "selection": "office-based role with two company cadence statements (general tier, agreeing); OTE range; multi-office metadata vs location (R8); Spanish bilingual nice-to-have (language accepted, not authored here)"
+  },
+  "greenhouse.API#live-airtable-8936208002": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "airtable"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/airtable.json.gz",
+   "listingId": "8936208002",
+   "employer": "Airtable",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "collectedAt": "2026-12-20T11:39:04.045856+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/airtable/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "3c928220cfc570002c2360ab2a6be7f1f916a82fb7e13b6b5813d5520043d858",
+   "depth": "core",
+   "selection": "R1 remote location; two place-labelled OTE tiers; requisition field 'Pipeline' (misleading R7)"
+  },
+  "greenhouse.API#live-datadog-8282212": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "datadog"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/datadog.json.gz",
+   "listingId": "8282212",
+   "employer": "Datadog",
+   "title": "Enterprise Customer Success Manager - Boston/New York",
+   "postingUrl": "https://careers.datadoghq.com/detail/8282212/?gh_jid=8282212",
+   "collectedAt": "2026-12-20T11:38:58.723171+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "a515ef5d126cb0a42b784b991e80d8c9853bd70207652549e1da3945da030132",
+   "depth": "core",
+   "selection": "two-city location; company hybrid policy (negative R7); salary without basis; EEO 'citizenship' (negative); metadata pay range"
+  },
+  "greenhouse.API#live-mongodb-7944089": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "mongodb"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/mongodb.json.gz",
+   "listingId": "7944089",
+   "employer": "MongoDB",
+   "title": "Senior Customer Success Manager - French Speaking",
+   "postingUrl": "https://www.mongodb.com/careers/job/?gh_jid=7944089",
+   "collectedAt": "2026-12-20T11:40:13.689891+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "520539a9212e42e1db3227c5a5133814151f59d73f0777e3bd9c233bee240824",
+   "depth": "core",
+   "selection": "CAD base range with pay-scope 'only applicable to candidates based in Canada' (S3 negative for residency); company hybrid model (negative); location Montreal vs office Toronto (R8); French+English required (language accepted, not authored)"
+  },
+  "greenhouse.API#live-cloudflare-7988072": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "cloudflare"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/cloudflare.json.gz",
+   "listingId": "7988072",
+   "employer": "Cloudflare",
+   "title": "Customer Experience Manager",
+   "postingUrl": "https://boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "collectedAt": "2026-12-20T11:40:07.881927+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "bc973bdf42352025e901ff3dff9f2b007dba45d11b954c2a80e4be0dc8c20de0",
+   "depth": "core",
+   "selection": "location field is an arrangement word (R8 vs 'Available Locations'); no pay amount; export-control 'sponsorship' (negative R7)"
+  },
+  "greenhouse.API#live-toast-8473230": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "toast"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/toast.json.gz",
+   "listingId": "8473230",
+   "employer": "Toast",
+   "title": "Sr. Customer Success Manager II, ENT",
+   "postingUrl": "https://careers.toasttab.com/jobs?gh_jid=8473230",
+   "collectedAt": "2026-12-20T11:39:51.733429+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/toast/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "be0e97104c2c9af3d8a2f8f7841e81cdbc73779e14d2008145676334bd0528ed",
+   "depth": "core",
+   "selection": "remote Canada residency; USD pay for a Canadian role (currency vs place); base basis a sentence away (D1 live reproduction); company hybrid policy (negative)"
+  },
+  "greenhouse.API#live-pagerduty-6231165004": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "pagerduty"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/pagerduty.json.gz",
+   "listingId": "6231165004",
+   "employer": "PagerDuty",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+   "collectedAt": "2026-12-20T11:40:19.036873+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/pagerduty/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "a892d4191dc5b2fc6ed46d12e28edeb662f263d43f7d3cebbe06e70d8d799ab9",
+   "depth": "core",
+   "selection": "role-level office cadence ('2 times per week'); company-wide multi-country exclusion list (labelled lists; partly unrepresentable); no pay"
+  },
+  "greenhouse.API#live-okta-8419201": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "okta"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/okta.json.gz",
+   "listingId": "8419201",
+   "employer": "Okta",
+   "title": "Customer Success Manager (Tokyo)",
+   "postingUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8419201",
+   "collectedAt": "2026-12-20T11:39:35.489908+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/okta/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "cdfda82556b889c68bdaa0769683db6c3db5de150f322844d1db78b6e9ae080e",
+   "depth": "class",
+   "selection": "class: #LI tag variant (spacing, case); misleading 'deadlines'"
+  },
+  "greenhouse.API#live-figma-6281313004": {
+   "source": "greenhouse",
+   "path": "API",
+   "adapter": "greenhouse",
+   "config": {
+    "board": "figma"
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/greenhouse/figma.json.gz",
+   "listingId": "6281313004",
+   "employer": "Figma",
+   "title": "L&D & Onboarding Partner",
+   "postingUrl": "https://boards.greenhouse.io/figma/jobs/6281313004?gh_jid=6281313004",
+   "collectedAt": "2026-12-20T11:39:09.173349+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "GET https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true (the adapter's own request), response stored as served (gzip)",
+   "bodySha256": "6a71a844368f696c644d710e7e64eb89cf2126b8947544a88100184f2d32e998",
+   "depth": "class",
+   "selection": "class: role statement with a 2–3 day in-person range; explicit full-time statement; misleading 'deadlines'; heading pay statement"
+  },
+  "workday.PUBLIC#live-salesforce-JR373330": {
+   "source": "workday",
+   "path": "PUBLIC",
+   "adapter": "workday",
+   "config": {
+    "careerSite": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+   },
+   "replay": {
+    "list": {
+     "0": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0000.json.gz",
+     "20": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0020.json.gz",
+     "40": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0040.json.gz"
+    },
+    "details": {
+     "/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1.json.gz",
+     "/job/United-Kingdom---London/Customer-Success-Lead_JR373264": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Lead_JR373264.json.gz",
+     "/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Manager_JR372522.json.gz"
+    }
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1.json.gz",
+   "listingId": "salesforce/External_Career_Site:/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "employer": "Salesforce",
+   "title": "Agentic Customer Success Manager/Senior Manager",
+   "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "collectedAt": "2026-12-20T12:01:26.697820+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "the adapter's own requests: POST list pages (offsets 0, 20, 40; a fourth request was refused, so paging stopped) and GET each Customer Success posting's detail, stored as served (gzip)",
+   "bodySha256": "4debe22bb7ab45c1c11f1c2922eea215d31b01dc85a2e819a5849ed1e6e73a93",
+   "depth": "core",
+   "selection": "multi-location (9) role with one remote location; unmapped tenant remoteType; general-plus-exception base tiers in a new phrasing ('select cities within the … metropolitan area'); posting end date vs ongoing applications (closing-date negative); legal-entity company name"
+  },
+  "workday.PUBLIC#live-salesforce-JR373264": {
+   "source": "workday",
+   "path": "PUBLIC",
+   "adapter": "workday",
+   "config": {
+    "careerSite": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+   },
+   "replay": {
+    "list": {
+     "0": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0000.json.gz",
+     "20": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0020.json.gz",
+     "40": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0040.json.gz"
+    },
+    "details": {
+     "/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1.json.gz",
+     "/job/United-Kingdom---London/Customer-Success-Lead_JR373264": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Lead_JR373264.json.gz",
+     "/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Manager_JR372522.json.gz"
+    }
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Lead_JR373264.json.gz",
+   "listingId": "salesforce/External_Career_Site:/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+   "employer": "Salesforce",
+   "title": "Customer Success Lead",
+   "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Customer-Success-Lead_JR373264",
+   "collectedAt": "2026-12-20T12:01:37.278562+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "the adapter's own requests: POST list pages (offsets 0, 20, 40; a fourth request was refused, so paging stopped) and GET each Customer Success posting's detail, stored as served (gzip)",
+   "bodySha256": "c0615c45e688882b252b6ccf0c90eeeb23684599e7a58df076a5e8485651fed7",
+   "depth": "core",
+   "selection": "UK role, no pay; unmapped 'Office Tech-Flexible'; title level vs prose level"
+  },
+  "workday.PUBLIC#live-salesforce-JR372522": {
+   "source": "workday",
+   "path": "PUBLIC",
+   "adapter": "workday",
+   "config": {
+    "careerSite": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+   },
+   "replay": {
+    "list": {
+     "0": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0000.json.gz",
+     "20": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0020.json.gz",
+     "40": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/list-0040.json.gz"
+    },
+    "details": {
+     "/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1.json.gz",
+     "/job/United-Kingdom---London/Customer-Success-Lead_JR373264": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Lead_JR373264.json.gz",
+     "/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Manager_JR372522.json.gz"
+    }
+   },
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/workday/salesforce/detail-Customer-Success-Manager_JR372522.json.gz",
+   "listingId": "salesforce/External_Career_Site:/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "employer": "Salesforce",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "collectedAt": "2026-12-20T12:01:47.701424+00:00",
+   "operator": "Claude (cloud session)",
+   "method": "the adapter's own requests: POST list pages (offsets 0, 20, 40; a fourth request was refused, so paging stopped) and GET each Customer Success posting's detail, stored as served (gzip)",
+   "bodySha256": "86a9cc95fa1d0ad5c206052595c062da40e4d3945df5069e32f8fd6cd5fd3263",
+   "depth": "core",
+   "selection": "Mexico role; office count without a frequency ('3 days in-office'); unmapped 'Office - Flexible'; no pay"
+  },
+  "greenhouse.EXT_A#live-airtable-8936208002": {
+   "source": "greenhouse",
+   "path": "EXT_A",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-airtable-8936208002.html.gz",
+   "listingId": "greenhouse:job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "employer": "Airtable",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "collectedAt": "2026-12-20T12:06:33.425Z",
+   "operator": "Claude (cloud session)",
+   "method": "the rendered DOM of the public job page loaded in Chromium (ordinary load; the extension reads the rendered document), stored as rendered (gzip)",
+   "depth": "core",
+   "selection": "Mode A parity with greenhouse.API#live-airtable-8936208002 (same posting): page title company, application form, place-labelled OTE tiers",
+   "pageUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002"
+  },
+  "greenhouse.EXT_A#live-cloudflare-7988072": {
+   "source": "greenhouse",
+   "path": "EXT_A",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-cloudflare-7988072.html.gz",
+   "listingId": "greenhouse:job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "employer": "Cloudflare",
+   "title": "Customer Experience Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "collectedAt": "2026-12-20T12:06:59.885Z",
+   "operator": "Claude (cloud session)",
+   "method": "the rendered DOM of the public job page (boards.greenhouse.io redirected to job-boards.greenhouse.io), stored as rendered (gzip)",
+   "depth": "core",
+   "selection": "Mode A parity with greenhouse.API#live-cloudflare-7988072: arrangement word as the location; 'Available Locations' unlabelled; no pay",
+   "pageUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072"
+  },
+  "workday.EXT_A#live-salesforce-JR373330": {
+   "source": "workday",
+   "path": "EXT_A",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR373330.html.gz",
+   "listingId": "workday:salesforce.wd12.myworkdayjobs.com/external_career_site/job/california---san-francisco/agentic-customer-success-manager-senior-manager_jr373330-1",
+   "employer": "Salesforce",
+   "title": "Agentic Customer Success Manager/Senior Manager",
+   "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1",
+   "collectedAt": "2026-12-20T12:09:11.807Z",
+   "operator": "Claude (cloud session)",
+   "method": "the rendered DOM of the public Workday job page (fully rendered once Workday's page script host was allowed), stored as rendered (gzip)",
+   "depth": "core",
+   "selection": "Mode A parity with workday.PUBLIC#live-salesforce-JR373330: TELECOMMUTE JSON-LD; validThrough vs ongoing applications; pay passage with real line breaks",
+   "pageUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1"
+  },
+  "workday.EXT_A#live-salesforce-JR372522": {
+   "source": "workday",
+   "path": "EXT_A",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR372522.html.gz",
+   "listingId": "workday:salesforce.wd12.myworkdayjobs.com/external_career_site/job/mexico---mexico-city/customer-success-manager_jr372522",
+   "employer": "Salesforce",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "collectedAt": "2026-12-20T12:09:27.907Z",
+   "operator": "Claude (cloud session)",
+   "method": "the rendered DOM of the public Workday job page, stored as rendered (gzip)",
+   "depth": "core",
+   "selection": "Mode A parity with workday.PUBLIC#live-salesforce-JR372522: blanket TELECOMMUTE vs 'Office - Flexible' (R8)",
+   "pageUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522"
+  },
+  "manual.PASTE#live-paste-airtable-8936208002": {
+   "source": "manual",
+   "path": "PASTE",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/paste/greenhouse-airtable-8936208002.txt",
+   "listingId": "",
+   "employer": "Airtable",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/airtable/jobs/8936208002",
+   "collectedAt": "2026-12-20T12:06:33.425Z",
+   "operator": "Claude (cloud session)",
+   "method": "the visible text of the page's posting container (rendered offline from the captured DOM, scripts off), from the title line to the end of the description, before 'Create a Job Alert' and the application form; nothing edited",
+   "depth": "core",
+   "selection": "Paste parity (same posting as greenhouse.API and EXT_A): unlabelled header lines; place-labelled OTE tiers",
+   "sourcePage": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-airtable-8936208002.html.gz"
+  },
+  "manual.PASTE#live-paste-salesforce-JR372522": {
+   "source": "manual",
+   "path": "PASTE",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/paste/workday-salesforce-JR372522.txt",
+   "listingId": "",
+   "employer": "Salesforce",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Mexico---Mexico-City/Customer-Success-Manager_JR372522",
+   "collectedAt": "2026-12-20T12:09:27.907Z",
+   "operator": "Claude (cloud session)",
+   "method": "the visible text of the page's posting container (rendered offline from the captured DOM), from the title line to the end of the description, before 'Similar Jobs'; the screen-reader 'page is loaded' line left out; nothing edited",
+   "depth": "core",
+   "selection": "Paste of a Workday page: colon-less label/value lines; relative posted age in pasted text",
+   "sourcePage": "tests/fixtures/live-corpus/2026-12-20/pages/workday-salesforce-JR372522.html.gz"
+  },
+  "manual.MANUAL#live-manual-pagerduty-6231165004": {
+   "source": "manual",
+   "path": "MANUAL",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/manual/greenhouse-pagerduty-6231165004.json",
+   "listingId": "",
+   "employer": "PagerDuty",
+   "title": "Customer Success Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/pagerduty/jobs/6231165004",
+   "collectedAt": "2026-12-20T12:06:46.599Z",
+   "operator": "Claude (cloud session)",
+   "method": "a manual submission: title, company, location and application URL typed as the live page shows them, and the page's posting text (selected as for a paste) as the description",
+   "depth": "core",
+   "selection": "Manual parity with greenhouse.API#live-pagerduty-6231165004: typed identity; role cadence; exclusion list; benefits-line equity",
+   "sourcePage": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-pagerduty-6231165004.html.gz"
+  },
+  "manual.MANUAL#live-manual-cloudflare-7988072": {
+   "source": "manual",
+   "path": "MANUAL",
+   "artifact": "tests/fixtures/live-corpus/2026-12-20/manual/greenhouse-cloudflare-7988072.json",
+   "listingId": "",
+   "employer": "Cloudflare",
+   "title": "Customer Experience Manager",
+   "postingUrl": "https://job-boards.greenhouse.io/cloudflare/jobs/7988072?gh_jid=7988072",
+   "collectedAt": "2026-12-20T12:06:59.885Z",
+   "operator": "Claude (cloud session)",
+   "method": "a manual submission: title and company as the page shows them, location typed from 'Available Locations: Austin, US' and Hybrid selected (user values that differ from the page header), and the page's posting text as the description",
+   "depth": "core",
+   "selection": "Manual: user values that differ from the page header (precedence 1); equity heading without a label",
+   "sourcePage": "tests/fixtures/live-corpus/2026-12-20/pages/greenhouse-cloudflare-7988072.html.gz"
+  }
+ }
+}

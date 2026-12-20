@@ -54,5 +54,9 @@
   "tests/fixtures/real-evidence/language/postings": {
     "evidence": "real",
     "note": "Authentic public job postings from real employers (Greenhouse, Lever and Ashby board APIs, retrieved December 17, 2026), each the unchanged API job object with its source URL, job ID, capture date and independently authored expectations."
+  },
+  "tests/fixtures/live-corpus": {
+    "evidence": "real",
+    "note": "WP2 Phase 1 live corpus: authentic artifacts collected while each posting was published, stored as served (collection and liveness records in tests/fixtures/coverage/live-evidence.json; provenance in tests/fixtures/live-corpus/manifest.json)."
   }
 }

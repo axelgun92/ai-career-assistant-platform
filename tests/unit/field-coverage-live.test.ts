@@ -35,7 +35,14 @@ const liveRow = (report: string) => /\| PRODUCT_WIDE \| (\d+) \| (\d+) \| \d+ \|
 describe("live credit is bound to the exact specimen", { timeout: 120_000 }, () => {
   it("the committed matrix has no live evidence without a verified binding", () => {
     expect(validateMatrix(matrix).structural).toEqual([]);
-    expect(Object.keys(loadLiveRecords())).toEqual([]);
+  });
+  it("every committed collection record belongs to exactly one live specimen that cites its artifact (Phase 1)", () => {
+    for (const [artifact, record] of Object.entries(loadLiveRecords())) {
+      const owners = specimens.filter((specimen) => specimen.artifacts.includes(artifact));
+      expect(owners.map((owner) => owner.key), artifact).toHaveLength(1);
+      expect(owners[0]!.tier, artifact).toBe("live");
+      expect([owners[0]!.source, owners[0]!.path, owners[0]!.url], artifact).toEqual([record.source, record.path, record.specimenUrl]);
+    }
   });
   it("rejects an archived artifact relabelled live (no collection record)", () => {
     const flipped = withEvidence(greenhouseArtifact);

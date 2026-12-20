@@ -1,6 +1,26 @@
 # Current Progress
 
 
+## Larger normalization WP2 Phase 1 pilot: cloud collection complete, local captures pending (December 20, 2026)
+
+Alex accepted Phase 0 at `ca6790b` and authorized the Phase 1 pilot. The pilot covers evidence collection, verification and defect assessment only. No production normalization change, comparator change, database access or paid call. Full report: `WP2_PHASE1_PILOT_REPORT.md`.
+
+- **Corpus:**
+  - 13 currently published postings, 21 live specimens;
+  - paths: Greenhouse API and Mode A, Workday PUBLIC and Mode A, paste, manual entry;
+  - 814 values authored from raw evidence; 772 match.
+- **Findings:** 42 cells recorded.
+  - 36 are defects in ten mechanisms. New: P1-C1 and P1-C2 (compensation tiers), P1-A1 and P1-A2 (arrangement), P1-M1 (Greenhouse Mode A header), P1-K1 (company place guard), P1-L1 (Workday label in pasted text), P1-W1 (Workday double-escaped line breaks). Reproduced: S3, D1 and W2-F2.
+  - 6 await Alex's decisions (P1-R1, P1-A3). Further questions: P1-A4, P1-P1, P1-P2, R8 and the closing date.
+- **Matrix:**
+  - 168 PRODUCT_WIDE cells have verified live credit;
+  - 24 RT → DEF;
+  - 4 RT → UV pending decisions;
+  - 0 structural and 0 interim errors.
+- **Pending (local):** LinkedIn Mode A/B, WWR page/feed pairs, Himalayas, Working Nomads. Ubuntu commands for a disposable database are in the report, §8.
+- **Phase 2:** not started; awaits Alex.
+
+
 ## Larger normalization WP2: reviewed coverage credit verified against the current replay (December 20, 2026)
 
 Codex found one remaining blocker on `7fc82ba`. The generated test voided a manual approval when the observed value changed, but the coverage writer still credited the cell. Test tooling and documentation only. No comparator or production change.

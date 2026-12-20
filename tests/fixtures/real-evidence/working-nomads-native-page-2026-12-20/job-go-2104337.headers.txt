@@ -1,0 +1,2 @@
+HTTP/2 302 
+location: https://ynab.pinpointhq.com/postings/74f70f26-9353-4370-a8d0-d9d38d541805?utm_medium=paid_job_board&utm_source=Working+Nomads

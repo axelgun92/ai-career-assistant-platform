@@ -47,6 +47,7 @@ Project documentation lives in the folders below. There is no `docs/` folder; us
 | Source Technical Schema Inventory | `AI Job Assistant Project/Md and README Docs/SOURCE_SCHEMA_INVENTORY.md` |
 | JD Language-Pattern Inventory | `AI Job Assistant Project/Md and README Docs/JD_LANGUAGE_PATTERNS.md` |
 | Source Coverage (generated) | `AI Job Assistant Project/Md and README Docs/SOURCE_COVERAGE.md` |
+| WP2 Phase 1 pilot report (Dec 20, 2026) | `AI Job Assistant Project/Md and README Docs/WP2_PHASE1_PILOT_REPORT.md` |
 | Normalization Implementation Plan (approved Dec 8, 2026) | `AI Job Assistant Project/Md and README Docs/NORMALIZATION_IMPLEMENTATION_PLAN.md` |
 | Language Eligibility Implementation Plan (rev 2.1) | `AI Job Assistant Project/Md and README Docs/LANGUAGE_ELIGIBILITY_IMPLEMENTATION_PLAN.md` |
 | Pending spec amendments (provisional; consolidated into the PRD/TDDs after acceptance) | `AI Job Assistant Project/Md and README Docs/PENDING_SPEC_AMENDMENTS.md` |
